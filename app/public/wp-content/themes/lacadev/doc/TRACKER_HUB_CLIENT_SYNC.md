@@ -211,3 +211,16 @@ Giai đoạn 7 giải quyết triệt để vấn đề này theo kiến trúc:
    - Vào Hub `Laca Admin → Security`.
    - Bỏ tích ô **"Cho phép xác thực Legacy (secret_key không ký)"** và lưu lại.
 
+---
+
+## Giai đoạn 8: Monorepo Hub & Local Block Catalog (Bỏ `clients.lacadev.com`)
+
+Từ bản `lacadev-client` `3.10.0`:
+- **Parent theme `lacadev-client`** được quản lý và phát hành ngay trong repo `lacadev/lacadev.com` qua workflow `.github/workflows/publish-theme-updates.yml` (trigger bởi tag `lacadev-client-v*`).
+- **Block Catalog nội bộ (`App\Settings\LacaTools\LocalBlockCatalog`)**: Đọc trực tiếp danh mục & file block (các block khai báo `laca.catalog === true` trong `block.json`) từ đĩa của Hub theo thứ tự ưu tiên:
+  1. Hằng `LACA_BLOCK_LIBRARY_DIR` (nếu khai báo) — có thể tuỳ biến qua filter `laca_block_library_dirs`.
+  2. `WP_CONTENT_DIR . '/laca-block-library'` (do `deploy.yml` build và đồng bộ lên production, kèm `.htaccess` + `index.php` chặn truy cập HTTP trực tiếp).
+  3. `themes/lacadev-client/block-gutenberg` + `themes/lacadev-client-child/block-gutenberg` (môi trường local dev).
+- Định dạng JSON (`name`, `path`, `title`, `description`, `version`, `requires`, `checksum`, `preview`, `files`, `manifest`) khớp 1-1 với `BlockCatalogProvider` cũ, nên site khách không cần thay đổi giao thức.
+- **Thứ tự chọn nguồn (chuyển tiếp an toàn)**: Nếu option `_laca_catalog_source_url` có giá trị, Hub vẫn đọc nguồn remote như cũ (tránh đứt danh mục trước khi ngừng `clients.lacadev.com`); khi bỏ trống/xoá `_laca_catalog_source_url`, Hub tự động đọc trực tiếp `LocalBlockCatalog`.
+
