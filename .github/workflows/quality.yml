@@ -54,3 +54,70 @@ jobs:
           yarn install --frozen-lockfile
           cp config.json.dist config.json
           yarn build:theme && yarn build:blocks
+
+  detect-client-changes:
+    name: Detect lacadev-client changes
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.filter.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check client theme paths
+        id: filter
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+          else
+            BASE="${{ github.event.before }}"
+          fi
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${BASE}^{commit}" 2>/dev/null; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git diff --name-only "$BASE" HEAD -- \
+            app/public/wp-content/themes/lacadev-client \
+            app/public/wp-content/themes/lacadev-client-child | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  quality-client:
+    name: Code Quality & Static Analysis (lacadev-client)
+    needs: detect-client-changes
+    if: needs.detect-client-changes.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [20.x]
+        php-version: ['8.1']
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          tools: composer:v2
+
+      - name: PHP Syntax Lint (lacadev-client + child)
+        run: |
+          find app/public/wp-content/themes/lacadev-client app/public/wp-content/themes/lacadev-client-child \
+            -name "*.php" ! -path "*/vendor/*" ! -path "*/node_modules/*" -exec php -l {} + > /dev/null
+          echo "All lacadev-client & child PHP files passed syntax checks."
+
+      - name: PHPStan Static Analysis (lacadev-client)
+        run: |
+          composer global config allow-plugins.phpstan/extension-installer true
+          composer global require --no-interaction szepeviktor/phpstan-wordpress:^2.0 phpstan/extension-installer:^1.4
+          GLOBAL_COMPOSER_DIR="$(composer global config home)"
+          STUBS_PATH="${GLOBAL_COMPOSER_DIR}/vendor/php-stubs/wordpress-stubs/wordpress-stubs.php"
+          PHPSTAN_BIN="${GLOBAL_COMPOSER_DIR}/vendor/bin/phpstan"
+          php -d auto_prepend_file="$STUBS_PATH" "$PHPSTAN_BIN" analyse \
+            --configuration=app/public/wp-content/themes/lacadev-client/phpstan.neon \
+            --memory-limit=1G --no-progress

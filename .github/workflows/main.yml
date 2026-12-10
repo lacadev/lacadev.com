@@ -63,3 +63,82 @@ jobs:
       - name: Run Lint
         run: yarn lint
         continue-on-error: true
+
+  detect-client-changes:
+    name: Detect lacadev-client changes
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    outputs:
+      changed: ${{ steps.filter.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check client theme paths
+        id: filter
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+          else
+            BASE="${{ github.event.before }}"
+          fi
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${BASE}^{commit}" 2>/dev/null; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git diff --name-only "$BASE" HEAD -- \
+            app/public/wp-content/themes/lacadev-client \
+            app/public/wp-content/themes/lacadev-client-child | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  build-client:
+    name: Build & Test (lacadev-client + child)
+    needs: detect-client-changes
+    if: needs.detect-client-changes.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app/public/wp-content/themes/lacadev-client
+
+    strategy:
+      matrix:
+        node-version: [20.x]
+        php-version: ['8.1']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          tools: composer:v2
+
+      - name: Validate & Install Parent Composer Dependencies
+        run: |
+          composer validate --no-check-publish
+          composer install --prefer-dist --no-progress
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Install Child Node Dependencies & Build Parent + Child
+        working-directory: app/public/wp-content/themes/lacadev-client-child
+        run: |
+          yarn install --frozen-lockfile
+          cp config.json.dist config.json
+          yarn build:parent
+          yarn build:theme
+          yarn build:blocks
+
+      - name: Run Child Lint
+        working-directory: app/public/wp-content/themes/lacadev-client-child
+        run: yarn lint
+        continue-on-error: true

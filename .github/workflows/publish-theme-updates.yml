@@ -1,0 +1,129 @@
+name: Publish Parent Theme Updates (lacadev-client)
+
+on:
+  push:
+    tags:
+      - 'lacadev-client-v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to publish (must match theme/style.css & CHANGELOG.md, e.g. 3.10.0)'
+        required: true
+        type: string
+      child_rebuild_recommended:
+        description: 'Recommend child rebuild (1 or 0)'
+        required: false
+        default: '1'
+        type: string
+
+concurrency:
+  group: publish-lacadev-client-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Build, Sign & Publish lacadev-client
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve release version
+        id: ver
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="${{ inputs.version }}"
+            REBUILD="${{ inputs.child_rebuild_recommended }}"
+          else
+            VERSION="${GITHUB_REF_NAME#lacadev-client-v}"
+            REBUILD="1"
+          fi
+          if [ -z "$VERSION" ]; then
+            echo "Error: Could not resolve release version." >&2
+            exit 1
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "child_rebuild=${REBUILD}" >> "$GITHUB_OUTPUT"
+          echo "Publishing lacadev-client version: ${VERSION}"
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: sodium, zip
+          tools: composer:v2
+          coverage: none
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+
+      - name: Prepare child build toolchain
+        working-directory: app/public/wp-content/themes/lacadev-client-child
+        run: |
+          cp config.json.dist config.json
+          yarn install --frozen-lockfile
+
+      - name: Build & sign deterministic release package
+        env:
+          LACA_RELEASE_SIGNING_KEY: ${{ secrets.LACA_RELEASE_SIGNING_KEY }}
+        run: |
+          if [ -z "$LACA_RELEASE_SIGNING_KEY" ]; then
+            echo "Error: Secret LACA_RELEASE_SIGNING_KEY is not configured in repository secrets." >&2
+            exit 1
+          fi
+          bash app/public/wp-content/themes/lacadev-client/tools/release/build-package.sh \
+            --version "${{ steps.ver.outputs.version }}" \
+            --download-url "https://lacadev.com/wp-json/laca/v1/theme-package/lacadev-client" \
+            --child-rebuild-recommended "${{ steps.ver.outputs.child_rebuild }}"
+
+      - name: Stage upload directory for /public_html/theme-updates/
+        run: |
+          VERSION="${{ steps.ver.outputs.version }}"
+          REL_DIR="app/public/wp-content/themes/lacadev-client/releases"
+          OUT_DIR="$RUNNER_TEMP/theme-updates-publish"
+          mkdir -p "${OUT_DIR}/private"
+
+          cp "${REL_DIR}/lacadev-client-${VERSION}.json" "${OUT_DIR}/lacadev-client.json"
+          cp "${REL_DIR}/lacadev-client-${VERSION}.zip" "${OUT_DIR}/private/lacadev-client.zip"
+
+          cat > "${OUT_DIR}/private/.htaccess" <<'EOF'
+          Require all denied
+          <IfModule !mod_authz_core.c>
+              Order deny,allow
+              Deny from all
+          </IfModule>
+          EOF
+
+          cat > "${OUT_DIR}/private/index.php" <<'EOF'
+          <?php
+          // Silence is golden.
+          EOF
+
+          ls -la "${OUT_DIR}" "${OUT_DIR}/private"
+
+      - name: Upload manifest & signed zip to lacadev.com
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ${{ runner.temp }}/theme-updates-publish/
+          server-dir: /public_html/theme-updates/
+          state-name: .ftp-deploy-theme-updates-state.json
+          dangerous-clean-slate: false
+
+      - name: Verify published manifest on lacadev.com
+        run: |
+          VERSION="${{ steps.ver.outputs.version }}"
+          JSON="$(curl -fsSL --max-time 30 "https://lacadev.com/theme-updates/lacadev-client.json?t=$(date +%s)")"
+          echo "$JSON" | jq '{slug, version, sha256, size, key_id}'
+          PUBLISHED="$(echo "$JSON" | jq -r '.version // empty')"
+          if [ "$PUBLISHED" != "$VERSION" ]; then
+            echo "Error: Expected published version ${VERSION}, got '${PUBLISHED}'" >&2
+            exit 1
+          fi

@@ -3,6 +3,8 @@ name: Deploy to cPanel (Theme & Plugins)
 on:
   push:
     branches: [main, master]
+    paths-ignore:
+      - 'app/public/wp-content/themes/lacadev-client/**'
 
 # Không cho 2 lần deploy chạy chồng nhau (FTP ghi đè lẫn nhau + manifest giám sát file lệch).
 concurrency:
@@ -95,6 +97,41 @@ jobs:
         working-directory: app/public/wp-content/themes/lacadev
         run: yarn build:blocks
 
+      - name: Build & stage Block Catalog library (wp-content/laca-block-library)
+        run: |
+          if [ -f app/public/wp-content/themes/lacadev-client-child/package.json ]; then
+            cd app/public/wp-content/themes/lacadev-client-child
+            cp config.json.dist config.json
+            yarn install --frozen-lockfile
+            yarn build:blocks
+            cd "$GITHUB_WORKSPACE"
+          fi
+          mkdir -p app/public/wp-content/laca-block-library
+          if [ -d app/public/wp-content/themes/lacadev-client/block-gutenberg ]; then
+            rsync -a --exclude 'node_modules' --exclude '*.map' --exclude '.DS_Store' \
+              app/public/wp-content/themes/lacadev-client/block-gutenberg/ \
+              app/public/wp-content/laca-block-library/
+          fi
+          if [ -d app/public/wp-content/themes/lacadev-client-child/block-gutenberg ]; then
+            rsync -a --exclude 'node_modules' --exclude '*.map' --exclude '.DS_Store' \
+              app/public/wp-content/themes/lacadev-client-child/block-gutenberg/ \
+              app/public/wp-content/laca-block-library/
+          fi
+          # Chặn truy cập trực tiếp qua HTTP vào thư mục thư viện block (chỉ đọc bằng PHP).
+          # Lưu ý: dòng `.htaccess` và `index.php` trong `exclude` bên dưới không có `**/`
+          # nên chỉ loại trừ file ở gốc app/public/, 2 file trong laca-block-library/ vẫn được upload.
+          cat > app/public/wp-content/laca-block-library/.htaccess <<'EOF'
+          Require all denied
+          <IfModule !mod_authz_core.c>
+              Order deny,allow
+              Deny from all
+          </IfModule>
+          EOF
+          cat > app/public/wp-content/laca-block-library/index.php <<'EOF'
+          <?php
+          // Silence is golden.
+          EOF
+
       - name: Deploy Theme & Plugins
         id: ftp
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
@@ -130,6 +167,8 @@ jobs:
             *.md
             .cpanel.yml
             .gitignore
+            wp-content/themes/lacadev-client/**
+            wp-content/themes/lacadev-client-child/**
             wp-content/themes/**/node_modules/**
             wp-content/themes/**/doc/**
             wp-content/themes/**/theme-server/**
@@ -197,6 +236,7 @@ jobs:
           cd app/public
           # Loại trừ khớp với "exclude" của bước FTP — file không deploy thì không khai trong manifest.
           find wp-content/themes wp-content/plugins -type f -not -path '*/node_modules/*' -not -name '*.md' \
+            -not -path 'wp-content/themes/lacadev-client/*' -not -path 'wp-content/themes/lacadev-client-child/*' \
             -not -path '*/doc/*' -not -path '*/theme-server/*' -not -name 'build-release.sh' \
             -not -name 'postcss.config.js' -not -name 'tailwind.config.js' -not -name '.eslintrc.js' \
             \( -name '*.php' -o -name '*.phtml' -o -name '*.phar' -o -name '*.pht' -o -name '*.php[3-8]' \
@@ -204,7 +244,9 @@ jobs:
                -o -name '*.cgi' -o -name '.htaccess' -o -name '.user.ini' \) -print0 \
             | xargs -0 sha256sum \
             | jq -R -n '[inputs | capture("^(?<h>[0-9a-f]{64}) [ *](?<p>.+)$") | {(.p): .h}] | add // {}' > "$RUNNER_TEMP/files.json"
-          roots="$(find wp-content/themes wp-content/plugins -mindepth 1 -maxdepth 1 -type d | jq -R -s 'split("\n") | map(select(length > 0))')"
+          roots="$(find wp-content/themes wp-content/plugins -mindepth 1 -maxdepth 1 -type d \
+            -not -path 'wp-content/themes/lacadev-client' -not -path 'wp-content/themes/lacadev-client-child' \
+            | jq -R -s 'split("\n") | map(select(length > 0))')"
           jq -n \
             --slurpfile files "$RUNNER_TEMP/files.json" \
             --argjson roots "$roots" \
