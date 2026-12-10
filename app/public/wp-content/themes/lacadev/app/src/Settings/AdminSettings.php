@@ -1258,15 +1258,15 @@ class AdminSettings
 								. '</div>';
 						}),
 
-					Field::make('separator', 'sep_block_catalog_heading', __('Block Catalog — chỉ dùng trên clients.lacadev.com', 'laca')),
+					Field::make('separator', 'sep_block_catalog_heading', __('Block Catalog — nguồn chia sẻ từ xa (tuỳ chọn)', 'laca')),
 
 					Field::make('html', 'block_catalog_key_display', __('Catalog Key', 'laca'))
 						->set_html(static function () {
 							$key = \App\Settings\BlockCatalogProvider::ensureApiKey();
 							return '<div style="background:#f4f4f5;border:1px solid #e4e4e7;border-radius:6px;padding:12px 16px;margin:8px 0">'
-								. '<p style="margin:0 0 6px;font-weight:600;color:#18181b">🔑 Catalog Key của site này:</p>'
+								. '<p style="margin:0 0 6px;font-weight:600;color:#18181b">🔑 ' . esc_html__('Catalog Key của site này:', 'laca') . '</p>'
 								. '<code style="font-size:13px;word-break:break-all;background:#e4e4e7;color:#18181b;padding:6px 10px;border-radius:4px;display:block">' . esc_html($key) . '</code>'
-								. '<p style="margin:8px 0 0;font-size:12px;color:#71717a">Chỉ cấu hình trên <strong>lacadev.com</strong> (hub) để hub đọc danh mục block từ <strong>chính site clients.lacadev.com này</strong> — không liên quan tới project của khách hàng.</p>'
+								. '<p style="margin:8px 0 0;font-size:12px;color:#71717a">' . wp_kses_post(__('Chỉ dùng nếu muốn <strong>lacadev.com</strong> (hub) đọc danh mục block từ site này thay cho thư viện block nội bộ của hub — không liên quan tới project của khách hàng.', 'laca')) . '</p>'
 								. '</div>';
 						}),
 
@@ -1542,10 +1542,9 @@ class AdminSettings
 
 			
 			if (class_exists('\\App\\Settings\\LacaTools\\BlockCatalogHub')) {
-				// Block Catalog Source — nơi hub lấy danh mục block để cho site
-			// khách hàng duyệt/yêu cầu đồng bộ (khác với sync_api_key/
-			// sync_endpoint_url theo từng Project — đây là 1 nguồn DUY NHẤT
-			// dùng chung cho toàn hub: clients.lacadev.com).
+				// Block Catalog Source — mặc định hub đọc trực tiếp thư viện block nội bộ
+				// (LocalBlockCatalog). Hai ô URL/Key bên dưới chỉ dùng làm fallback nếu
+				// muốn lấy danh mục từ một site khác.
 			Container::make('theme_options', __('🗂️ Block Catalog Source', 'laca'))
 				->set_page_parent($options)
 				->set_page_file(__('laca-block-catalog-source', 'laca'))
@@ -1556,19 +1555,19 @@ class AdminSettings
 							. '<span class="dashicons dashicons-info laca-alert__icon"></span>'
 							. '<div class="laca-alert__content">'
 							. '<div class="laca-alert__title">🗂️ ' . esc_html__('Nguồn danh mục Block', 'laca') . '</div>'
-							. '<div class="laca-alert__description">' . esc_html__('Cấu hình DUY NHẤT 1 lần để hub đọc danh mục Gutenberg block từ clients.lacadev.com. Lấy Catalog Endpoint URL và Catalog Key từ trang Laca Theme → 🧩 LacaDev trên chính site clients.lacadev.com.', 'laca') . '</div>'
+							. '<div class="laca-alert__description">' . esc_html__('Nguồn mặc định là thư viện block nội bộ ngay trên Hub (wp-content/laca-block-library trên production hoặc themes/lacadev-client*/block-gutenberg ở local). Hai ô URL và Catalog Key bên dưới chỉ dùng khi muốn lấy danh mục từ một site khác (dự phòng).', 'laca') . '</div>'
 							. '</div></div>'
 						),
 
-					Field::make('text', 'laca_catalog_source_url', __('Catalog Endpoint URL', 'laca'))
+					Field::make('text', 'laca_catalog_source_url', __('Catalog Endpoint URL (chỉ dùng khi lấy từ site khác)', 'laca'))
 						->set_width(60)
-						->set_attribute('placeholder', 'https://clients.lacadev.com/wp-json/lacadev/v1/blocks-catalog')
-						->set_help_text('URL gốc của endpoint blocks-catalog trên clients.lacadev.com.'),
+						->set_attribute('placeholder', 'https://example.com/wp-json/lacadev/v1/blocks-catalog')
+						->set_help_text(__('Chỉ dùng khi muốn lấy danh mục từ site khác (bỏ trống để dùng thư viện block nội bộ).', 'laca')),
 
-					Field::make('text', 'laca_catalog_source_key', __('Catalog Key', 'laca'))
+					Field::make('text', 'laca_catalog_source_key', __('Catalog Key (chỉ dùng khi lấy từ site khác)', 'laca'))
 						->set_width(40)
 						->set_attribute('type', 'password')
-						->set_help_text('Catalog Key hiển thị ở trang Laca Theme → 🧩 LacaDev trên clients.lacadev.com.'),
+						->set_help_text(__('Chỉ dùng khi muốn lấy danh mục từ site khác (bỏ trống để dùng thư viện block nội bộ).', 'laca')),
 
 					Field::make('checkbox', 'laca_allow_legacy_auth', __('Cho phép xác thực legacy (key tĩnh)', 'laca'))
 						->set_option_value('yes')
@@ -1580,7 +1579,7 @@ class AdminSettings
 							$nonce = wp_create_nonce('laca_refresh_block_catalog');
 							return '<button type="button" id="laca-refresh-catalog-btn" class="laca-btn laca-btn--outline laca-btn--sm button" data-nonce="' . esc_attr($nonce) . '">🔄 ' . esc_html__('Làm mới danh mục ngay', 'laca') . '</button>'
 								. ' <span id="laca-refresh-catalog-status" class="laca-stat__help" style="margin-left:8px"></span>'
-								. '<p style="margin:8px 0 0;font-size:12px;color:#6b7280">' . esc_html__('Danh mục được cache 6 tiếng để đỡ tải clients.lacadev.com — bấm nút này nếu vừa thêm block mới bên đó và muốn site khách thấy ngay, không cần chờ.', 'laca') . '</p>'
+								. '<p style="margin:8px 0 0;font-size:12px;color:#6b7280">' . esc_html__('Danh mục được cache 6 tiếng — bấm nút này nếu vừa cập nhật block trong thư viện nội bộ và muốn site khách thấy ngay, không cần chờ.', 'laca') . '</p>'
 								. '<script>
 									document.getElementById("laca-refresh-catalog-btn")?.addEventListener("click", function () {
 										var btn = this, statusEl = document.getElementById("laca-refresh-catalog-status");

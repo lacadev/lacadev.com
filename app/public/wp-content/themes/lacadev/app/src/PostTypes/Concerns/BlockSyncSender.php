@@ -3,6 +3,7 @@
 namespace App\PostTypes\Concerns;
 
 use App\Contracts\AssetHandles;
+use App\Settings\LacaTools\LocalBlockCatalog;
 use App\Settings\LacaTools\SiteHealthChecker;
 
 /**
@@ -81,7 +82,7 @@ trait BlockSyncSender
         <div id="laca-block-sync-wrap" style="margin:-6px -12px -12px">
 
             <div style="padding:12px 16px 0">
-                <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;padding:12px 14px;margin:0 0 12px"><p style="margin:0;font-size:13px;color:#374151">Khu vực này để đẩy từng block Gutenberg riêng lẻ từ <strong>clients.lacadev.com</strong> xuống site của khách hàng này. Nếu bảng bên dưới xuất hiện <strong>yêu cầu đang chờ duyệt</strong> — tức khách hàng đã tự chọn block trên trang Block Marketplace của họ — bấm <strong>Duyệt &amp; Đẩy</strong> để đẩy ngay xuống site khách, hoặc <strong>Từ chối</strong> kèm lý do để khách hàng nhìn thấy vì sao yêu cầu không được duyệt. Hệ thống sẽ tự cảnh báo nếu phát hiện site khách đã tự sửa block trước khi ghi đè, và sau khi đẩy thành công sẽ tự kiểm tra site khách còn hoạt động bình thường không. Nếu bản mới có vấn đề, mỗi block đã đẩy đều có nút <strong>⏪ Rollback</strong> để quay lại phiên bản trước đó.</p></div>
+                <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;padding:12px 14px;margin:0 0 12px"><p style="margin:0;font-size:13px;color:#374151"><?php echo wp_kses_post(__('Khu vực này để đẩy từng block Gutenberg riêng lẻ từ <strong>thư viện block của Hub</strong> xuống site của khách hàng này. Nếu bảng bên dưới xuất hiện <strong>yêu cầu đang chờ duyệt</strong> — tức khách hàng đã tự chọn block trên trang Block Marketplace của họ — bấm <strong>Duyệt &amp; Đẩy</strong> để đẩy ngay xuống site khách, hoặc <strong>Từ chối</strong> kèm lý do để khách hàng nhìn thấy vì sao yêu cầu không được duyệt. Hệ thống sẽ tự cảnh báo nếu phát hiện site khách đã tự sửa block trước khi ghi đè, và sau khi đẩy thành công sẽ tự kiểm tra site khách còn hoạt động bình thường không. Nếu bản mới có vấn đề, mỗi block đã đẩy đều có nút <strong>⏪ Rollback</strong> để quay lại phiên bản trước đó.', 'laca')); ?></p></div>
             </div>
 
             <?php if (!empty($pendingRequests)): ?>
@@ -629,7 +630,7 @@ trait BlockSyncSender
         if ($remote === null) {
             return [
                 'success' => false,
-                'message' => 'Không lấy được block từ clients.lacadev.com — kiểm tra cấu hình tại Laca Admin → 🗂️ Block Catalog Source.',
+                'message' => __('Không lấy được block từ thư viện nội bộ hoặc nguồn catalog — kiểm tra lại thư viện block hoặc cấu hình tại Laca Admin → 🗂️ Block Catalog Source.', 'laca'),
                 'version' => null,
             ];
         }
@@ -677,10 +678,31 @@ trait BlockSyncSender
      */
     private function fetchBlockFilesFromCatalog(string $blockName): ?array
     {
+        // Nếu admin khai báo Catalog Endpoint URL → dùng nguồn remote (như cũ);
+        // bỏ trống → đọc trực tiếp từ thư viện block nội bộ trên Hub (LocalBlockCatalog).
         $catalogUrl = trim((string) get_option('_laca_catalog_source_url', ''));
         $catalogKey = trim((string) get_option('_laca_catalog_source_key', ''));
 
-        if (empty($catalogUrl) || empty($catalogKey)) {
+        if ($catalogUrl === '') {
+            $local = new LocalBlockCatalog();
+            if (!$local->hasLocalSource()) {
+                return null;
+            }
+
+            $localResult = $local->getBlockFiles($blockName);
+            if ($localResult === null) {
+                return null;
+            }
+
+            return [
+                'version'  => $localResult['version'],
+                'files'    => $localResult['files'],
+                'manifest' => $localResult['manifest'],
+                'requires' => $localResult['requires'],
+            ];
+        }
+
+        if ($catalogKey === '') {
             return null;
         }
 
@@ -1351,7 +1373,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 icon: 'question',
                 title: `Duyệt &amp; đẩy "${block}"?`,
                 html: isUpdate
-                    ? 'Block này <strong>đã được cài</strong> ở site khách — duyệt sẽ <strong>ghi đè</strong> bản đang chạy bằng bản mới nhất từ clients.lacadev.com.'
+                    ? 'Block này <strong>đã được cài</strong> ở site khách — duyệt sẽ <strong>ghi đè</strong> bản đang chạy bằng bản mới nhất từ thư viện block của Hub.'
                     : 'Block sẽ được đẩy xuống site khách ngay sau khi duyệt.',
                 showCancelButton: true,
                 confirmButtonText: 'Duyệt & Đẩy',

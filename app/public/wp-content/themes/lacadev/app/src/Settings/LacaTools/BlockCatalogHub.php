@@ -35,19 +35,20 @@ class BlockCatalogHub
         check_ajax_referer('laca_refresh_block_catalog', 'nonce');
 
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(['message' => 'Không có quyền'], 403);
+            wp_send_json_error(['message' => __('Không có quyền', 'laca')], 403);
         }
 
         delete_transient(self::CACHE_KEY);
         $fresh = $this->fetchFromSource();
 
         if ($fresh === null) {
-            wp_send_json_error(['message' => 'Không lấy được danh mục — kiểm tra lại Catalog Endpoint URL/Key.']);
+            wp_send_json_error(['message' => __('Không lấy được danh mục — kiểm tra thư viện block nội bộ hoặc Catalog Endpoint URL/Key.', 'laca')]);
         }
 
         set_transient(self::CACHE_KEY, $fresh, self::CACHE_TTL);
 
-        wp_send_json_success(['message' => 'Đã làm mới — tìm thấy ' . count($fresh) . ' block.', 'count' => count($fresh)]);
+        /* translators: %d: number of blocks found in catalog */
+        wp_send_json_success(['message' => sprintf(__('Đã làm mới — tìm thấy %d block.', 'laca'), count($fresh)), 'count' => count($fresh)]);
     }
 
     public function registerRoutes(): void
@@ -131,7 +132,7 @@ class BlockCatalogHub
         if ($catalog === null) {
             return new \WP_REST_Response([
                 'success' => false,
-                'message' => 'Chưa lấy được danh mục từ clients.lacadev.com. Kiểm tra cấu hình tại Laca Admin → 🗂️ Block Catalog Source.',
+                'message' => __('Chưa có danh mục block khả dụng. Kiểm tra thư viện block nội bộ hoặc cấu hình tại Laca Admin → 🗂️ Block Catalog Source.', 'laca'),
             ], 503);
         }
 
@@ -188,11 +189,18 @@ class BlockCatalogHub
 
     private function fetchFromSource(): ?array
     {
-        // Carbon Fields lưu option của simple field với tiền tố "_"
+        // Carbon Fields lưu option của simple field với tiền tố "_".
+        // Nếu admin khai báo Catalog Endpoint URL → dùng nguồn remote (như cũ);
+        // bỏ trống → đọc trực tiếp từ thư viện block nội bộ trên Hub (LocalBlockCatalog).
         $url = trim((string) get_option('_laca_catalog_source_url', ''));
         $key = trim((string) get_option('_laca_catalog_source_key', ''));
 
-        if (empty($url) || empty($key)) {
+        if ($url === '') {
+            $local = new LocalBlockCatalog();
+            return $local->hasLocalSource() ? $local->listBlocks() : null;
+        }
+
+        if ($key === '') {
             return null;
         }
 
