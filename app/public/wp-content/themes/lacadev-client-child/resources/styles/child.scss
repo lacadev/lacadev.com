@@ -1,0 +1,45 @@
+/**
+ * Child Theme CSS Overrides
+ *
+ * File này load SAU toàn bộ CSS của parent theme.
+ * Dùng để ghi đè styles mà không cần sửa theme gốc.
+ */
+
+// Variables & Mixins từ parent theme
+@use "@parent/styles/theme/abstracts/variables" as *;
+@use "@parent/styles/theme/abstracts/mixin" as *;
+
+// === Fonts (child) ===
+@use "./theme/base/fonts";
+
+// === Layout ===
+@use "./theme/layout/common-blocks";
+@use "./theme/layout/general";
+@use "./theme/layout/header";
+@use "./theme/layout/stats-info";
+@use "./theme/layout/footer";
+@use "./theme/layout/newsletter";
+@use "./theme/layout/archive";
+@use "./theme/layout/single-post";
+@use "./theme/layout/journal-single";
+@use "./theme/layout/single-product";
+@use "./theme/layout/glossary";
+@use "./theme/layout/journal";
+@use "./theme/layout/floating-contact";
+
+// === Components ===
+@use "./theme/components/breadcumb";
+@use "./theme/components/pagination";
+@use "./theme/components/share-post";
+@use "./theme/components/contact-form";
+@use "./theme/components/product-card";
+@use "./theme/components/cpt-grid";
+@use "./theme/components/glossary-tooltip";
+
+// === Pages ===
+@use "./theme/pages/contact";
+@use "./theme/pages/search-results";
+@use "./theme/pages/checkout";
+@use "./theme/pages/shop";
+
+

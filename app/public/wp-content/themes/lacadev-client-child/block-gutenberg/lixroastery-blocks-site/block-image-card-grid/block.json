@@ -1,0 +1,145 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "lacadev/image-card-grid-block",
+    "title": "Image Card Grid",
+    "category": "lixroastery-blocks-site",
+    "icon": "layout",
+    "editorScript": "block-block-image-card-grid-editor",
+    "style": "block-block-image-card-grid",
+    "textdomain": "laca",
+    "supports": {
+        "html": false,
+        "align": ["wide", "full"]
+    },
+    "attributes": {
+        "containerMode": {
+            "type": "string",
+            "default": "inherit"
+        },
+        "maxWidth": {
+            "type": "number",
+            "default": 50
+        },
+        "maxWidthTablet": {
+            "type": "number",
+            "default": 100
+        },
+        "maxWidthMobile": {
+            "type": "number",
+            "default": 100
+        },
+        "contentAlign": {
+            "type": "string",
+            "default": "center"
+        },
+        "contentAlignTablet": {
+            "type": "string",
+            "default": "center"
+        },
+        "contentAlignMobile": {
+            "type": "string",
+            "default": "center"
+        },
+        "columns": {
+            "type": "number",
+            "default": 3
+        },
+        "layoutMode": {
+            "type": "string",
+            "default": "grid"
+        },
+        "aspectRatio": {
+            "type": "string",
+            "default": "3:4"
+        },
+        "bgColor": {
+            "type": "string",
+            "default": "#2f4a34"
+        },
+        "titleAlign": {
+            "type": "string",
+            "default": "center"
+        },
+        "descAlign": {
+            "type": "string",
+            "default": "center"
+        },
+        "cardTextAlign": {
+            "type": "string",
+            "default": "center"
+        },
+        "titleTag": {
+            "type": "string",
+            "default": "h3"
+        },
+        "titleFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "titleFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "titleFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "descFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "descFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "descFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "buttonFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "buttonFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "buttonFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "buttonText": {
+            "type": "string",
+            "translatable": true,
+            "default": ""
+        },
+        "buttonLink": {
+            "type": "string",
+            "default": ""
+        },
+        "buttonTarget": {
+            "type": "string",
+            "default": "_self"
+        },
+        "items": {
+            "type": "array",
+            "translatable": true,
+            "default": [
+                { "imageId": 0, "imageUrl": "", "title": "TRANSPARENCY", "desc": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.", "link": "", "linkTarget": "_self" },
+                { "imageId": 0, "imageUrl": "", "title": "RESPONSIBILITY", "desc": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.", "link": "", "linkTarget": "_self" },
+                { "imageId": 0, "imageUrl": "", "title": "SUSTAINABILITY", "desc": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.", "link": "", "linkTarget": "_self" }
+            ]
+        },
+        "__isPreview": {
+            "type": "boolean",
+            "default": false
+        }
+    },
+    "example": {
+        "viewportWidth": 800,
+        "attributes": {
+            "__isPreview": true
+        }
+    }
+}

@@ -1,0 +1,149 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "lacadev/partnership-grid-block",
+    "title": "Partnership Grid",
+    "category": "lixroastery-blocks-site",
+    "icon": "groups",
+    "editorScript": "block-block-partnership-grid-editor",
+    "style": "block-block-partnership-grid",
+    "textdomain": "laca",
+    "supports": {
+        "html": false,
+        "align": ["wide", "full"]
+    },
+    "attributes": {
+        "containerMode": {
+            "type": "string",
+            "default": "inherit"
+        },
+        "maxWidth": {
+            "type": "number",
+            "default": 50
+        },
+        "maxWidthTablet": {
+            "type": "number",
+            "default": 100
+        },
+        "maxWidthMobile": {
+            "type": "number",
+            "default": 100
+        },
+        "contentAlign": {
+            "type": "string",
+            "default": "center"
+        },
+        "contentAlignTablet": {
+            "type": "string",
+            "default": "center"
+        },
+        "contentAlignMobile": {
+            "type": "string",
+            "default": "center"
+        },
+        "sectionTitle": {
+            "type": "string",
+            "translatable": true,
+            "default": "PARTNERSHIP"
+        },
+        "viewAllText": {
+            "type": "string",
+            "translatable": true,
+            "default": "View all"
+        },
+        "viewAllLink": {
+            "type": "string",
+            "default": ""
+        },
+        "postType": {
+            "type": "string",
+            "default": "partnership"
+        },
+        "taxonomy": {
+            "type": "string",
+            "default": ""
+        },
+        "selectedTerms": {
+            "type": "array",
+            "default": []
+        },
+        "mode": {
+            "type": "string",
+            "default": "auto"
+        },
+        "orderBy": {
+            "type": "string",
+            "default": "date"
+        },
+        "order": {
+            "type": "string",
+            "default": "DESC"
+        },
+        "postsCount": {
+            "type": "number",
+            "default": 3
+        },
+        "selectedPosts": {
+            "type": "array",
+            "default": []
+        },
+        "columns": {
+            "type": "number",
+            "default": 3
+        },
+        "titleTag": {
+            "type": "string",
+            "default": "h2"
+        },
+        "cardTitleTag": {
+            "type": "string",
+            "default": "h3"
+        },
+        "titleFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "titleFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "titleFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "cardTitleFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "cardTitleFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "cardTitleFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "cardExcerptFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "cardExcerptFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "cardExcerptFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "__isPreview": {
+            "type": "boolean",
+            "default": false
+        }
+    },
+    "example": {
+        "viewportWidth": 800,
+        "attributes": {
+            "__isPreview": true
+        }
+    }
+}

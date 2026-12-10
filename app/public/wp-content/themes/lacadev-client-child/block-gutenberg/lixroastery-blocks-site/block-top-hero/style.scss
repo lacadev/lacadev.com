@@ -1,0 +1,520 @@
+@use "@parent/styles/theme/abstracts/variables" as *;
+@use "@parent/styles/theme/abstracts/mixin" as *;
+@use "../../../resources/styles/theme/abstracts/variables" as *;
+@use "../../../resources/styles/theme/abstracts/mixin" as childMixin;
+@use "../../../resources/styles/theme/abstracts/typography" as *;
+
+
+body:not(.home) main#main_content .entry-content > .block-top-hero:first-child,
+body:not(.home) main#main_content .wrapper-content > .block-top-hero:first-child,
+body:not(.home) main#main_content > .block-top-hero:first-child {
+    margin-top: rem(-90);
+
+    @include maxWidth($md) {
+        margin-top: rem(-30);
+    }
+}
+
+.block-top-hero {
+    // Rule chung `section { padding: 60px 0 !important }` cho cả padding-bottom →
+    // section cao hơn ảnh, overlay (inset: 0) phủ luôn phần thừa bên dưới.
+    // Bỏ hẳn padding, giữ khoảng cách cũ với block sau bằng margin-bottom.
+    padding: 0 !important;
+    margin-bottom: rem(60);
+    position: relative;
+    overflow: hidden;
+
+    &__bg {
+        display: block;
+        width: 100%;
+
+        @include maxWidth($md) {
+            object-fit: cover;
+            object-position: center;
+            min-height: rem(500);
+        }
+    }
+
+    // Chiều cao "custom" theo màn hình — render.php/edit.js luôn set đủ 3 biến
+    // (Tablet/Mobile chưa chỉnh = giá trị màn lớn hơn).
+    &--custom {
+        min-height: var(--hero-h-pc, rem(560));
+
+        @include maxWidth($md) {
+            min-height: var(--hero-h-tablet, var(--hero-h-pc, rem(560)));
+        }
+
+        @include maxWidth($sm) {
+            min-height: var(--hero-h-mobile, var(--hero-h-tablet, var(--hero-h-pc, rem(560))));
+        }
+    }
+
+    &--custom &__bg {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        // Khung đã có chiều cao riêng theo màn hình; min-height 500px của &__bg
+        // (dành cho chế độ "full") sẽ làm ảnh tràn khỏi khung khi mobile thấp hơn.
+        min-height: 0;
+        object-fit: cover;
+    }
+
+    // Ảnh riêng mobile bọc <picture> — display:contents để <img> bên trong vẫn
+    // định vị theo section như khi không có <picture>.
+    &__picture {
+        display: contents;
+    }
+
+    &--full &__bg {
+        position: relative;
+        height: auto;
+    }
+
+    &__bg#{&}__yt {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        width: 100vw;
+        height: 56.25vw;
+        min-width: 177.78vh;
+        min-height: 100%;
+        object-fit: unset;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        border: 0;
+        z-index: 0;
+
+        @include maxWidth($md) {
+            min-height: 100%;
+        }
+    }
+
+    &__bg#{&}__yt-poster {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+
+        @include maxWidth($md) {
+            min-height: 100%;
+        }
+    }
+
+    &--media-youtube {
+        &.block-top-hero--full {
+            aspect-ratio: 16 / 9;
+            min-height: auto;
+        }
+    }
+
+    // Slide: các ảnh chồng lên nhau, chỉ ảnh .is-active hiện (chuyển mờ dần).
+    // Chế độ "full": ảnh đầu nằm trong luồng để giữ chiều cao theo ảnh gốc.
+    &__slides {
+        position: absolute;
+        inset: 0;
+    }
+
+    &--full &__slides {
+        position: relative;
+    }
+
+    &__slide {
+        opacity: 0;
+        transition: opacity 1s ease;
+
+        &.is-active {
+            opacity: 1;
+        }
+    }
+
+    &--full &__slide:not(:first-child) {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &__overlay {
+        position: absolute;
+        inset: 0;
+    }
+
+    &__dots {
+        position: absolute;
+        bottom: rem(16);
+        left: 50%;
+        display: flex;
+        gap: rem(4);
+        transform: translateX(-50%);
+    }
+
+    // Vùng bấm 24px (WCAG 2.5.8), chấm hiển thị 10px vẽ bằng ::before.
+    &__dot {
+        display: grid;
+        width: rem(24);
+        height: rem(24);
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        place-items: center;
+
+        &::before {
+            content: "";
+            width: rem(10);
+            height: rem(10);
+            border: 1px solid $lightColor;
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+        }
+
+        &.is-active::before {
+            background-color: $lightColor;
+        }
+    }
+
+    &__arrow,
+    &__video-toggle {
+        position: absolute;
+        display: grid;
+        width: rem(44);
+        height: rem(44);
+        padding: 0;
+        border: 1px solid rgba($lightColor, 0.5);
+        border-radius: 50%;
+        background-color: rgba($darkColor, 0.35);
+        color: $lightColor;
+        cursor: pointer;
+        place-items: center;
+        transition: background-color 0.2s ease;
+
+        &:hover {
+            background-color: rgba($darkColor, 0.6);
+        }
+
+        @include maxWidth($sm) {
+            width: rem(36);
+            height: rem(36);
+        }
+    }
+
+    &__dot:focus-visible,
+    &__arrow:focus-visible,
+    &__video-toggle:focus-visible {
+        outline: 2px solid $lightColor;
+        outline-offset: 2px;
+    }
+
+    &__arrow {
+        top: 50%;
+        font-size: rem(28);
+        line-height: 1;
+        transform: translateY(-50%);
+
+        &--prev {
+            left: rem(20);
+        }
+
+        &--next {
+            right: rem(20);
+        }
+
+        @include maxWidth($sm) {
+            font-size: rem(22);
+
+            &--prev {
+                left: rem(8);
+            }
+
+            &--next {
+                right: rem(8);
+            }
+        }
+    }
+
+    &__video-toggle {
+        right: rem(20);
+        bottom: rem(20);
+        width: rem(40);
+        height: rem(40);
+
+        @include maxWidth($sm) {
+            right: rem(12);
+            bottom: rem(12);
+        }
+    }
+
+    // Đang phát: 2 vạch (dừng). Đã dừng: tam giác (phát).
+    &__video-icon {
+        width: rem(10);
+        height: rem(12);
+        border-right: 3px solid currentcolor;
+        border-left: 3px solid currentcolor;
+    }
+
+    &__video-toggle.is-paused &__video-icon {
+        width: 0;
+        height: 0;
+        margin-left: rem(3);
+        border-top: rem(7) solid transparent;
+        border-right: 0;
+        border-bottom: rem(7) solid transparent;
+        border-left: rem(11) solid currentcolor;
+    }
+
+    // Độ rộng mặc định trên PC quy theo khung chuẩn 1920px (60% × 1720 = 1032px),
+    // chỉ co khi màn hình hẹp hơn; tablet/mobile giữ 90% — --tw-* chỉ được set khi admin tự chỉnh.
+    &__content {
+        position: absolute;
+        width: 100%;
+        max-width: var(--tw-pc, min(100%, #{rem(1032)}));
+        text-align: var(--ta-pc, center);
+
+        @include maxWidth($md) {
+            max-width: var(--tw-tablet, 90%);
+            text-align: var(--ta-tablet, center);
+        }
+
+        @include maxWidth($sm) {
+            max-width: var(--tw-mobile, 90%);
+            text-align: var(--ta-mobile, center);
+        }
+    }
+
+    // margin/text-transform khai báo rõ để admin đổi thẻ (h1…/p/div) không đổi giao diện
+    // (h1–h6 global viết hoa, p global có margin-bottom).
+    &__headline {
+        margin: 0 0 1.2rem;
+        text-align: inherit;
+        color: $lightColor;
+        font-family: $subFont;
+        font-weight: $regular;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        line-height: 1.3;
+
+        @include customFontSize("hero-headline", rem(18), rem(50));
+    }
+
+    &__desc {
+        margin: rem(50) auto 0;
+        font-family: $mainFont;
+        font-weight: $regular;
+        color: $lightColor;
+
+        @include customFontSize("hero-desc", rem(16), rem(20));
+    }
+
+    @include maxWidth($xl) {
+        margin-bottom: rem(40);
+    }
+
+    @include maxWidth($md) {
+        margin-bottom: rem(30);
+    }
+}
+
+// Vị trí khung chữ theo từng màn hình. Class tablet/mobile nằm sau, trong
+// media query → đè được class PC cùng specificity.
+@mixin hero-tier($bp) {
+    @if $bp {
+        @include maxWidth($bp) {
+            @content;
+        }
+    } @else {
+        @content;
+    }
+}
+
+@each $tier, $bp in (pc: null, tablet: $md, mobile: $sm) {
+    @include hero-tier($bp) {
+        .block-top-hero--v-#{$tier}-top .block-top-hero__content {
+            top: var(--oy-#{$tier});
+            bottom: auto;
+            transform: none;
+        }
+
+        .block-top-hero--v-#{$tier}-center .block-top-hero__content {
+            top: 50%;
+            bottom: auto;
+            transform: translateY(-50%);
+        }
+
+        .block-top-hero--v-#{$tier}-bottom .block-top-hero__content {
+            top: auto;
+            bottom: var(--oy-#{$tier});
+            transform: none;
+        }
+
+        .block-top-hero--h-#{$tier}-left .block-top-hero__content {
+            margin: 0;
+            left: var(--ox-#{$tier});
+            right: auto;
+        }
+
+        .block-top-hero--h-#{$tier}-center .block-top-hero__content {
+            margin: 0 auto;
+            left: 0;
+            right: 0;
+        }
+
+        .block-top-hero--h-#{$tier}-right .block-top-hero__content {
+            margin: 0;
+            left: auto;
+            right: var(--ox-#{$tier});
+        }
+    }
+}
+
+// Parallax: JS chỉ ghi translateY, scale đặt sẵn ở đây để ảnh không "nhảy"
+// cỡ lúc JS chạy. Không áp trong editor (JS frontend không chạy ở đó).
+body:not(.editor-styles-wrapper) .block-top-hero--parallax .block-top-hero__bg:not(.block-top-hero__yt) {
+    transform: translate3d(0, var(--parallax-y, 0), 0) scale(var(--parallax-scale, 1));
+    will-change: transform;
+
+    @media (prefers-reduced-motion: reduce) {
+        transform: none;
+    }
+}
+
+// Zoom ảnh + chữ hiện lần lượt: dùng thuộc tính `scale`/`translate` riêng
+// (không phải `transform`) để cộng dồn được với transform của parallax và
+// translateY(-50%) của chữ đặt giữa. Chỉ chạy ở frontend, tôn trọng
+// "giảm chuyển động". is-effects-pending: hero chưa cuộn tới (JS gắn).
+@keyframes heroZoomIn {
+    from {
+        opacity: 0.6;
+        scale: 1.12;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@keyframes heroZoomScale {
+    from {
+        scale: 1.12;
+    }
+
+    to {
+        scale: 1;
+    }
+}
+
+@keyframes heroFadeUp {
+    from {
+        opacity: 0;
+        translate: 0 rem(24);
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    body:not(.editor-styles-wrapper) .block-top-hero--zoom .block-top-hero__bg {
+        animation: heroZoomIn 2.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    }
+
+    // Slide: chỉ zoom, không animate opacity — fill-mode "both" giữ opacity 1
+    // sẽ làm hiện cùng lúc mọi ảnh đang ẩn.
+    body:not(.editor-styles-wrapper) .block-top-hero--zoom .block-top-hero__slide {
+        animation-name: heroZoomScale;
+    }
+
+    body:not(.editor-styles-wrapper) .block-top-hero--reveal .block-top-hero__headline,
+    body:not(.editor-styles-wrapper) .block-top-hero--reveal .block-top-hero__desc {
+        animation: heroFadeUp 0.9s ease-out 0.3s both;
+    }
+
+    body:not(.editor-styles-wrapper) .block-top-hero--reveal .block-top-hero__desc {
+        animation-delay: 0.55s;
+    }
+
+    body:not(.editor-styles-wrapper) .block-top-hero.is-effects-pending .block-top-hero__bg,
+    body:not(.editor-styles-wrapper) .block-top-hero.is-effects-pending .block-top-hero__headline,
+    body:not(.editor-styles-wrapper) .block-top-hero.is-effects-pending .block-top-hero__desc {
+        animation-name: none;
+    }
+
+    body:not(.editor-styles-wrapper) .block-top-hero--reveal.is-effects-pending .block-top-hero__headline,
+    body:not(.editor-styles-wrapper) .block-top-hero--reveal.is-effects-pending .block-top-hero__desc {
+        opacity: 0;
+    }
+}
+
+// Lớp phủ đậm dần khi cuộn: JS ghi --shade-opacity (0 → độ đậm tối đa).
+.block-top-hero__shade {
+    position: absolute;
+    inset: 0;
+    background-color: $darkColor;
+    opacity: var(--shade-opacity, 0);
+    pointer-events: none;
+}
+
+// Tràn viền: thoát khỏi padding của container/container-fluid bao ngoài, sát
+// 2 mép màn hình. Chỉ đúng khi khối cha nằm giữa màn hình (container luôn vậy).
+body:not(.wp-admin):not(.editor-styles-wrapper) .block-top-hero--bleed {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+}
+
+// Khi TẮT tràn viền: khối nằm trong lề chuẩn của site (đồng bộ gutter header)
+body:not(.wp-admin):not(.editor-styles-wrapper) .block-top-hero:not(.block-top-hero--bleed) {
+    @include childMixin.container-inset;
+}
+
+.block-top-hero__content-wrap {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    .block-top-hero__content {
+        pointer-events: auto;
+    }
+}
+
+// 100vw tính cả thanh cuộn dọc (Windows) → lệch vài px gây cuộn ngang. clip
+// thay vì hidden để không phá position: sticky của header.
+body:has(.block-top-hero--bleed) {
+    overflow-x: clip;
+}
+
+// Editor admin
+.wp-block-lacadev-top-hero-block {
+    .block-top-hero {
+        margin-left: 0;
+        margin-right: 0;
+        width: auto;
+        left: auto;
+        right: auto;
+        transition: margin 0.2s ease, border-radius 0.2s ease;
+
+        &:not(.block-top-hero--bleed) {
+            margin-left: 5%;
+            margin-right: 5%;
+            border-radius: rem(8);
+        }
+    }
+}
+
+// Parent theme ép font h1-h6 trong editor về $themeFont (Quicksand) bằng
+// !important (editor/index.scss) — cần selector cụ thể hơn + !important để
+// tiêu đề block vẫn hiện đúng font riêng ($subFont) khi soạn thảo.
+.editor-styles-wrapper .block-top-hero__headline {
+    font-family: $subFont !important;
+}
+
+.editor-styles-wrapper :where(:not(.is-layout-flex,.is-layout-grid))>.wp-block {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}

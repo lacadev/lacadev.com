@@ -1,0 +1,171 @@
+@use "../abstracts/variables.scss" as *;
+@use "../abstracts/mixin.scss" as *;
+
+body:not(.wp-admin) {
+  font-family: $mainFont !important;
+  line-height: 1.7 !important;
+  // Không dùng @include breakText của parent: mixin đó bật "hyphens: auto"
+  // nên trình duyệt tự ngắt giữa từ kèm gạch nối (vd "coun-" / "try", nhất
+  // là bản EN). Chỉ giữ overflow-wrap để chuỗi quá dài (URL, mã) vẫn xuống
+  // dòng được thay vì tràn khung; từ bình thường luôn xuống dòng nguyên từ
+  // ("none" thay vì "manual" để bỏ qua cả gạch mềm &shy; dán từ Word/AI).
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+
+  @include resFont(rem(14), rem(16));
+}
+
+body:not(.home) main#main_content {
+  padding-top: rem(90);
+
+  @include maxWidth($md) {
+    padding-top: rem(30);
+  }
+}
+
+:root {
+  --laca-container-max: 100%;
+}
+
+body.laca-layout-boxed {
+  --laca-container-max: #{$xl};
+}
+
+body.laca-layout-fluid {
+  --laca-container-max: 100%;
+}
+
+.is-layout-boxed {
+  --laca-container-max: #{$xl};
+}
+
+.is-layout-fluid {
+  --laca-container-max: 100%;
+}
+
+.container {
+  --laca-container-max: #{$xl};
+  max-width: var(--laca-container-max, #{$xl});
+  margin-inline: auto;
+}
+
+.container-fluid {
+  max-width: var(--laca-container-max, 100%);
+  margin-inline: auto;
+
+  &.is-layout-boxed {
+    --laca-container-max: #{$xl};
+  }
+
+  &.is-layout-fluid {
+    --laca-container-max: 100%;
+  }
+
+  @include container-gutter;
+}
+
+// R5: Khi block Container hoặc block Tabs (vốn có container-fluid ở ngoài) chứa
+// các block con cũng có class .container-fluid bên trong, padding cộng dồn
+// làm block con tụt vào trong, lệch lề với header/footer. Rule này triệt tiêu
+// padding của các container-fluid lồng bên trong.
+.container-fluid .container-fluid {
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+}
+
+// R1 & R3: Vùng nội dung bài viết/trang (.entry-content) không có padding ngang ở wrapper;
+// Các khối con trực tiếp (core blocks, đoạn văn, heading, list...) tự nhận lề qua container-gutter.
+.entry-content {
+  width: 100%;
+
+  > :not(section):not(.alignfull):not(.alignwide) {
+    max-width: var(--laca-container-max, 100%);
+    margin-inline: auto;
+    @include container-gutter;
+  }
+
+  > .alignwide {
+    max-width: $xl;
+    margin-left: auto;
+    margin-right: auto;
+    @include container-gutter;
+  }
+
+  > .alignfull {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+  }
+}
+
+// 100vw tính cả thanh cuộn dọc (Windows / macOS "luôn hiện thanh cuộn") →
+// khối .alignfull rộng hơn vùng hiển thị vài px → cuộn ngang (vd khối trích
+// dẫn Content Text "Full width" ở /manifesto/the-lab/). Cùng cách đã dùng cho
+// .block-top-hero--bleed: clip thay vì hidden để không phá sticky header.
+body:has(.entry-content > .alignfull) {
+  overflow-x: clip;
+}
+
+h1.page-title {
+    text-transform: uppercase;
+    font-size: rem(30);
+    font-weight: $semiBold;
+
+    @include maxWidth($md) {
+			font-size: rem(24);
+      text-align: center;
+		}
+}
+
+figcaption {
+  text-align: center;
+}
+
+.page-hero {
+  padding: 3rem 0;
+
+  @include maxWidth($md) {
+    padding: 0 0 2rem;
+  }
+}
+
+p a,
+.wp-block-list.has-marker a,
+[class*="__desc"] a,
+[class*="__description"] a {
+  color: $primaryColor;
+  text-decoration: underline !important;
+  text-underline-position: under;
+  text-decoration-color: $primaryColor !important;
+}
+
+// Typography heading đồng bộ toàn site (mobile → desktop)
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-transform: uppercase;
+  font-weight: $regular;
+}
+
+h1 {
+  @include resFont(rem(32), rem(48));
+
+}
+
+h2 {
+  @include resFont(rem(20), rem(24));
+}
+
+h3 {
+  @include resFont(rem(16), rem(16));
+}
+
+// Core WP mặc định separator dày 2px, site dùng 1px
+.wp-block-separator:not(.is-style-dots) {
+  border-top-width: 1px;
+}

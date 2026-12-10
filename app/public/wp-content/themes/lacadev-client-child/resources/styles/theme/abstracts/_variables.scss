@@ -1,0 +1,12 @@
+// Forward tất cả variables từ parent theme
+@forward "@parent/styles/theme/abstracts/variables";
+
+$mainFont: VNF-Futura, "VNF-Futura Fallback", sans-serif;
+$subFont:  "Oswald", "Oswald Fallback Narrow", "Oswald Fallback", sans-serif;
+
+$primaryColor: #3D5A45;
+$lightColor: #F9F9F9;
+$darkColor: #121212;
+
+// Màu trạng thái (không thuộc bộ nhận diện thương hiệu) — dùng cho thông báo lỗi của form.
+$errorColor: #b42318;

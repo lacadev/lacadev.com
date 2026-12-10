@@ -1,0 +1,159 @@
+// $primaryColor/$subFont/$mainFont... được định nghĩa ở CHILD theme — @use
+// theo đường dẫn tương đối, không phải @parent/...
+@use "../../../resources/styles/theme/abstracts/variables" as *;
+@use "@parent/styles/theme/abstracts/mixin" as *;
+@use "../../../resources/styles/theme/abstracts/typography" as *;
+
+.block-content-rows {
+    // maxWidth (%) do admin chọn áp dụng cho desktop/tablet — trên mobile
+    // luôn ép về full width bất kể chọn bao nhiêu, !important để thắng
+    // inline style set trực tiếp trên phần tử (xem render.php).
+    &__maxwidth {
+        max-width: var(--mw-pc, 50%);
+        margin: var(--align-margin-pc, 0 auto);
+
+        @include maxWidth($md) {
+            max-width: var(--mw-tablet, 100%);
+            margin: var(--align-margin-tablet, 0 auto);
+        }
+
+        @include maxWidth($sm) {
+            max-width: var(--mw-mobile, 100%);
+            margin: var(--align-margin-mobile, 0 auto);
+        }
+    }
+
+    // Các phần có ô chọn thẻ (main-title, sub-title, image-title) khai báo rõ
+    // margin/text-transform để đổi thẻ (h2/p/div…) không đổi giao diện.
+    &__main-title {
+        font-family: $subFont;
+        font-weight: $regular;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        margin: 0 0 3rem;
+
+        @include customFontSize("rows-main-title", rem(20), rem(40));
+    }
+
+    &__row {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 3rem;
+        margin-bottom: 3.5rem;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        @include maxWidth($md) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__sub-title {
+        font-family: $subFont;
+        font-weight: $regular;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        margin: 0 0 1.2rem;
+
+        @include customFontSize("rows-subtitle", rem(18), rem(30));
+    }
+
+    &__text {
+        color: $darkColor;
+        text-align: justify;
+
+        p {
+            margin: 0 0 1.2rem;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        @include customFontSize("rows-text", rem(14), rem(16));
+    }
+
+    &__aside {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    &__image-card {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    &__image-card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        margin-bottom: 1rem;
+        background: $primaryColor;
+    }
+
+    &__image-title {
+        font-family: $subFont;
+        font-weight: $regular;
+        text-transform: uppercase;
+        text-align: center;
+        margin: 0 0 0.5rem;
+
+        @include customFontSize("rows-image-title", rem(16), rem(20));
+    }
+
+    &__image-desc {
+        color: $darkColor;
+        text-align: center;
+        margin: 0;
+
+        @include customFontSize("rows-image-desc", rem(14), rem(16));
+    }
+
+    &__quote {
+        margin: 0;
+        padding-top: 0.5rem;
+    }
+
+    // Mặc định dùng $subFont, admin có thể đổi sang 1 Google Font khác riêng
+    // cho TỪNG đoạn quote qua --quote-font-family (xem edit.js/render.php).
+    // Cỡ chữ theo 3 tier PC/Tablet/Mobile (--quote-fs-*) thay vì nội suy
+    // fluid như trước — đúng pattern Responsive 3 màn hình (mục 2.8 skill).
+    &__quote-text {
+        font-family: var(--quote-font-family, #{$subFont});
+        font-weight: $regular;
+        color: $darkColor;
+        margin: 0 0 1.5rem;
+        font-size: var(--quote-fs-pc, #{rem(40)});
+
+        @include maxWidth($md) {
+            font-size: var(--quote-fs-tablet, #{rem(32)});
+        }
+
+        @include maxWidth($sm) {
+            font-size: var(--quote-fs-mobile, #{rem(24)});
+        }
+    }
+
+    &__quote-author {
+        display: block;
+        font-style: normal;
+        font-weight: $medium;
+        text-align: right;
+        margin: 0 0 0.4rem;
+
+        @include resFont(rem(16), rem(20));
+    }
+
+    &__quote-source {
+        color: $darkColor;
+        text-align: right;
+        margin: 0;
+
+        @include resFont(rem(16), rem(20));
+    }
+}

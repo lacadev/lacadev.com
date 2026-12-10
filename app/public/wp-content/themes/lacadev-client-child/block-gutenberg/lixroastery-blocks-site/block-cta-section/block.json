@@ -1,0 +1,154 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "lacadev/cta-section-block",
+    "title": "CTA Section",
+    "category": "lixroastery-blocks-site",
+    "icon": "align-center",
+    "editorScript": "block-block-cta-section-editor",
+    "style": "block-block-cta-section",
+    "textdomain": "laca",
+    "supports": {
+        "html": false,
+        "align": ["wide", "full"]
+    },
+    "attributes": {
+        "containerMode": {
+            "type": "string",
+            "default": "inherit"
+        },
+        "maxWidth": {
+            "type": "number",
+            "default": 50
+        },
+        "maxWidthTablet": {
+            "type": "number",
+            "default": 100
+        },
+        "maxWidthMobile": {
+            "type": "number",
+            "default": 100
+        },
+        "contentAlign": {
+            "type": "string",
+            "default": "center"
+        },
+        "contentAlignTablet": {
+            "type": "string",
+            "default": "center"
+        },
+        "contentAlignMobile": {
+            "type": "string",
+            "default": "center"
+        },
+        "headline": {
+            "type": "string",
+            "translatable": true,
+            "default": "SUSTAINABILITY IS NOT A CHOICE<br>IT'S OUR FUNDAMENTAL RESPONSIBILITY"
+        },
+        "description": {
+            "type": "string",
+            "translatable": true,
+            "default": ""
+        },
+        "buttonText": {
+            "type": "string",
+            "translatable": true,
+            "default": "Manifesto"
+        },
+        "buttonLink": {
+            "type": "string",
+            "default": ""
+        },
+        "buttonTarget": {
+            "type": "string",
+            "default": "_self"
+        },
+        "headlineAlign": {
+            "type": "string",
+            "default": "center"
+        },
+        "descriptionAlign": {
+            "type": "string",
+            "default": "center"
+        },
+        "buttonAlign": {
+            "type": "string",
+            "default": "center"
+        },
+        "headlineTag": {
+            "type": "string",
+            "default": "h2"
+        },
+        "headlineFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "headlineFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "headlineFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "descriptionFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "descriptionFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "descriptionFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "buttonFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "buttonFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "buttonFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "buttonCustomCss": {
+            "type": "string",
+            "default": ""
+        },
+        "blockId": {
+            "type": "string",
+            "default": ""
+        },
+        "textColor": {
+            "type": "string",
+            "default": "#1c2b1f"
+        },
+        "buttonColor": {
+            "type": "string",
+            "default": "#2f4a34"
+        },
+        "bgColor": {
+            "type": "string",
+            "default": "#ffffff"
+        },
+        "bgOpacity": {
+            "type": "number",
+            "default": 100
+        },
+        "__isPreview": {
+            "type": "boolean",
+            "default": false
+        }
+    },
+    "example": {
+        "viewportWidth": 800,
+        "attributes": {
+            "__isPreview": true
+        }
+    }
+}

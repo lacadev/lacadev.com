@@ -1,0 +1,82 @@
+// $primaryColor/$subFont/$mainFont... được định nghĩa ở CHILD theme — @use
+// theo đường dẫn tương đối, không phải @parent/...
+@use "../../../resources/styles/theme/abstracts/variables" as *;
+@use "@parent/styles/theme/abstracts/mixin" as *;
+@use "../../../resources/styles/theme/abstracts/typography" as *;
+
+.block-content-text {
+    // padding-top/bottom riêng (KHÔNG dùng shorthand "padding: Xrem 0") —
+    // container-fluid gắn thẳng vào section này, shorthand sẽ zero-out
+    // padding-left/right và có thể đè lên padding ngang của container-fluid
+    // tùy thứ tự nạp CSS giữa 2 file style khác nhau.
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+
+    // maxWidth (%) do admin chọn áp dụng cho desktop/tablet — trên mobile
+    // luôn ép về full width bất kể chọn bao nhiêu, !important để thắng
+    // inline style set trực tiếp trên phần tử (xem render.php).
+    &__maxwidth {
+        max-width: var(--mw-pc, 50%);
+        margin: var(--align-margin-pc, 0 auto);
+
+        @include maxWidth($md) {
+            max-width: var(--mw-tablet, 100%);
+            margin: var(--align-margin-tablet, 0 auto);
+        }
+
+        @include maxWidth($sm) {
+            max-width: var(--mw-mobile, 100%);
+            margin: var(--align-margin-mobile, 0 auto);
+        }
+    }
+
+    &__body {
+        color: $darkColor;
+
+        p {
+            margin: 0 0 1em;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        a {
+            color: $primaryColor;
+            text-decoration: underline;
+        }
+
+        // Nội dung thường — dùng $mainFont (VNF-Futura), cỡ chữ body bình thường.
+        &--normal {
+            font-family: $mainFont;
+            font-weight: $regular;
+
+            @include customFontSize("ctext-body", rem(14), rem(16));
+        }
+
+        // Trích dẫn lớn — mặc định dùng $subFont (SFUfutura), admin có thể
+        // đổi sang 1 Google Font khác riêng cho variant này (xem edit.js/
+        // render.php) qua CSS custom property --quote-font-family. Cỡ chữ
+        // theo 3 tier PC/Tablet/Mobile (--quote-fs-*) thay vì nội suy fluid
+        // như trước — đúng pattern Responsive 3 màn hình (mục 2.8 skill).
+        &--quote {
+            font-family: var(--quote-font-family, #{$subFont});
+            font-weight: $regular;
+            line-height: 1.3;
+            font-size: var(--quote-fs-pc, #{rem(40)});
+
+            @include maxWidth($md) {
+                font-size: var(--quote-fs-tablet, #{rem(32)});
+            }
+
+            @include maxWidth($sm) {
+                font-size: var(--quote-fs-mobile, #{rem(24)});
+            }
+        }
+    }
+
+    @include maxWidth($sm) {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+}

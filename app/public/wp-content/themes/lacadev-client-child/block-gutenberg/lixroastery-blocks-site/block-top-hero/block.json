@@ -1,0 +1,270 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "lacadev/top-hero-block",
+    "title": "Top Hero",
+    "category": "lixroastery-blocks-site",
+    "icon": "cover-image",
+    "editorScript": "block-block-top-hero-editor",
+    "style": "block-block-top-hero",
+    "textdomain": "laca",
+    "supports": {
+        "html": false,
+        "align": ["full"]
+    },
+    "attributes": {
+        "containerMode": {
+            "type": "string",
+            "default": "inherit"
+        },
+        "align": {
+            "type": "string",
+            "default": "full"
+        },
+        "heroImageId": {
+            "type": "number",
+            "default": 0
+        },
+        "heroImageUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "heroImageMobileId": {
+            "type": "number",
+            "default": 0
+        },
+        "heroImageMobileUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "mediaType": {
+            "type": "string",
+            "default": "image"
+        },
+        "slides": {
+            "type": "array",
+            "default": []
+        },
+        "slideInterval": {
+            "type": "number",
+            "default": 5
+        },
+        "slideAutoplay": {
+            "type": "boolean",
+            "default": true
+        },
+        "slideShowDots": {
+            "type": "boolean",
+            "default": true
+        },
+        "slideShowArrows": {
+            "type": "boolean",
+            "default": false
+        },
+        "videoId": {
+            "type": "number",
+            "default": 0
+        },
+        "videoUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "videoLoop": {
+            "type": "boolean",
+            "default": true
+        },
+        "videoSource": {
+            "type": "string",
+            "default": "upload"
+        },
+        "youtubeUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "headline": {
+            "type": "string",
+            "translatable": true,
+            "default": "SUSTAINABILITY IS NOT A CHOICE<br>IT'S OUR FUNDAMENTAL RESPONSIBILITY"
+        },
+        "description": {
+            "type": "string",
+            "translatable": true,
+            "default": ""
+        },
+        "headlineTag": {
+            "type": "string",
+            "default": "h1"
+        },
+        "headlineFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "headlineFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "headlineFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "descriptionFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "descriptionFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "descriptionFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "overlayColor": {
+            "type": "string",
+            "default": "#0f1f13"
+        },
+        "overlayOpacity": {
+            "type": "number",
+            "default": 45
+        },
+        "heightMode": {
+            "type": "string",
+            "default": "custom"
+        },
+        "minHeight": {
+            "type": "number",
+            "default": 560
+        },
+        "minHeightTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "minHeightMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "fullBleed": {
+            "type": "boolean",
+            "default": false
+        },
+        "textWidth": {
+            "type": "number"
+        },
+        "textWidthTablet": {
+            "type": "number"
+        },
+        "textWidthMobile": {
+            "type": "number"
+        },
+        "contentVertical": {
+            "type": "string",
+            "default": "bottom"
+        },
+        "contentVerticalTablet": {
+            "type": "string",
+            "default": "center"
+        },
+        "contentVerticalMobile": {
+            "type": "string",
+            "default": "center"
+        },
+        "contentHorizontal": {
+            "type": "string",
+            "default": "center"
+        },
+        "contentHorizontalTablet": {
+            "type": "string",
+            "default": "center"
+        },
+        "contentHorizontalMobile": {
+            "type": "string",
+            "default": "center"
+        },
+        "offsetY": {
+            "type": "number",
+            "default": 20
+        },
+        "offsetYTablet": {
+            "type": "number",
+            "default": 10
+        },
+        "offsetYMobile": {
+            "type": "number",
+            "default": 10
+        },
+        "offsetX": {
+            "type": "number",
+            "default": 5
+        },
+        "offsetXTablet": {
+            "type": "number",
+            "default": 5
+        },
+        "offsetXMobile": {
+            "type": "number",
+            "default": 5
+        },
+        "textAlign": {
+            "type": "string",
+            "default": "center"
+        },
+        "textAlignTablet": {
+            "type": "string",
+            "default": "center"
+        },
+        "textAlignMobile": {
+            "type": "string",
+            "default": "center"
+        },
+        "overlayType": {
+            "type": "string",
+            "default": "solid"
+        },
+        "overlayColor2": {
+            "type": "string",
+            "default": "#000000"
+        },
+        "overlayOpacity2": {
+            "type": "number",
+            "default": 0
+        },
+        "overlayDirection": {
+            "type": "string",
+            "default": "180"
+        },
+        "parallax": {
+            "type": "boolean",
+            "default": false
+        },
+        "parallaxStrength": {
+            "type": "number",
+            "default": 30
+        },
+        "zoomIn": {
+            "type": "boolean",
+            "default": false
+        },
+        "textReveal": {
+            "type": "boolean",
+            "default": false
+        },
+        "scrollDarken": {
+            "type": "boolean",
+            "default": false
+        },
+        "scrollDarkenMax": {
+            "type": "number",
+            "default": 60
+        },
+        "__isPreview": {
+            "type": "boolean",
+            "default": false
+        }
+    },
+    "example": {
+        "viewportWidth": 800,
+        "attributes": {
+            "__isPreview": true
+        }
+    }
+}

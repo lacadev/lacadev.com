@@ -1,0 +1,143 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "lacadev/timeline-block",
+    "title": "Timeline",
+    "category": "lixroastery-blocks-site",
+    "icon": "clock",
+    "editorScript": "block-block-timeline-editor",
+    "style": "block-block-timeline",
+    "textdomain": "laca",
+    "supports": {
+        "html": false,
+        "align": ["wide", "full"]
+    },
+    "attributes": {
+        "containerMode": {
+            "type": "string",
+            "default": "inherit"
+        },
+        "maxWidth": {
+            "type": "number",
+            "default": 50
+        },
+        "maxWidthTablet": {
+            "type": "number",
+            "default": 100
+        },
+        "maxWidthMobile": {
+            "type": "number",
+            "default": 100
+        },
+        "contentAlign": {
+            "type": "string",
+            "default": "center"
+        },
+        "contentAlignTablet": {
+            "type": "string",
+            "default": "center"
+        },
+        "contentAlignMobile": {
+            "type": "string",
+            "default": "center"
+        },
+        "titleTag": {
+            "type": "string",
+            "default": "h3"
+        },
+        "yearFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "yearFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "yearFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "titleFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "titleFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "titleFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "descFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "descFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "descFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "contentFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "contentFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "contentFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "items": {
+            "type": "array",
+            "translatable": true,
+            "default": [
+                {
+                    "year": "2018",
+                    "title": "Timeline 1",
+                    "desc": "Lorem ipsum dolor sit amet, consectetuer",
+                    "content": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate"
+                },
+                {
+                    "year": "2019",
+                    "title": "Timeline 1",
+                    "desc": "Lorem ipsum dolor sit amet, consectetuer",
+                    "content": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate"
+                },
+                {
+                    "year": "2019",
+                    "title": "Timeline 2",
+                    "desc": "Lorem ipsum dolor sit amet, consectetuer",
+                    "content": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate"
+                },
+                {
+                    "year": "2020",
+                    "title": "Timeline 1",
+                    "desc": "Lorem ipsum dolor sit amet, consectetuer",
+                    "content": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate"
+                },
+                {
+                    "year": "2021",
+                    "title": "Timeline 1",
+                    "desc": "Lorem ipsum dolor sit amet, consectetuer",
+                    "content": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate"
+                }
+            ]
+        },
+        "__isPreview": {
+            "type": "boolean",
+            "default": false
+        }
+    },
+    "example": {
+        "viewportWidth": 800,
+        "attributes": {
+            "__isPreview": true
+        }
+    }
+}

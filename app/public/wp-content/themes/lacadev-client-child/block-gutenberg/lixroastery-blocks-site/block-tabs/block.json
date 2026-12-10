@@ -1,0 +1,75 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "lacadev/tabs-block",
+    "title": "Tabs",
+    "category": "lixroastery-blocks-site",
+    "icon": "index-card",
+    "editorScript": "block-block-tabs-editor",
+    "style": "block-block-tabs",
+    "textdomain": "laca",
+    "supports": {
+        "html": false,
+        "align": ["wide", "full"]
+    },
+    "attributes": {
+        "containerMode": {
+            "type": "string",
+            "default": "inherit"
+        },
+        "maxWidth": {
+            "type": "number",
+            "default": 50
+        },
+        "maxWidthTablet": {
+            "type": "number",
+            "default": 100
+        },
+        "maxWidthMobile": {
+            "type": "number",
+            "default": 100
+        },
+        "contentAlign": {
+            "type": "string",
+            "default": "center"
+        },
+        "contentAlignTablet": {
+            "type": "string",
+            "default": "center"
+        },
+        "contentAlignMobile": {
+            "type": "string",
+            "default": "center"
+        },
+        "showNavButtons": {
+            "type": "boolean",
+            "default": false
+        },
+        "showPrevNext": {
+            "type": "boolean",
+            "default": false
+        },
+        "navFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "navFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "navFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "__isPreview": {
+            "type": "boolean",
+            "default": false
+        }
+    },
+    "example": {
+        "viewportWidth": 800,
+        "attributes": {
+            "__isPreview": true
+        }
+    }
+}

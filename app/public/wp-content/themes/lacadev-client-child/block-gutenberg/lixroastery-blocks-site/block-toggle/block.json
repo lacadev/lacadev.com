@@ -1,0 +1,135 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "lacadev/toggle-block",
+    "title": "Toggle / FAQ",
+    "category": "lixroastery-blocks-site",
+    "icon": "editor-expand",
+    "editorScript": "block-block-toggle-editor",
+    "style": "block-block-toggle",
+    "textdomain": "laca",
+    "supports": {
+        "html": false,
+        "align": ["wide", "full"]
+    },
+    "attributes": {
+        "containerMode": {
+            "type": "string",
+            "default": "inherit"
+        },
+        "maxWidth": {
+            "type": "number",
+            "default": 50
+        },
+        "maxWidthTablet": {
+            "type": "number",
+            "default": 100
+        },
+        "maxWidthMobile": {
+            "type": "number",
+            "default": 100
+        },
+        "contentAlign": {
+            "type": "string",
+            "default": "center"
+        },
+        "contentAlignTablet": {
+            "type": "string",
+            "default": "center"
+        },
+        "contentAlignMobile": {
+            "type": "string",
+            "default": "center"
+        },
+        "title": {
+            "type": "string",
+            "translatable": true,
+            "default": "Subject 1"
+        },
+        "description": {
+            "type": "string",
+            "translatable": true,
+            "default": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna"
+        },
+        "titleTag": {
+            "type": "string",
+            "default": "h2"
+        },
+        "titleFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "titleFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "titleFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "descriptionFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "descriptionFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "descriptionFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "questionFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "questionFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "questionFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "answerFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "answerFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "answerFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "items": {
+            "type": "array",
+            "translatable": true,
+            "default": [
+                {
+                    "question": "Where does Lix Roastery' coffee come from?",
+                    "answer": "Coffee is seasonal, so at different times of the year we use different coffees. Origin info can be found on the batch of every coffee jar, have full traceability over the entire supply chain. This way we can guarantee quality and sustainability."
+                },
+                {
+                    "question": "Are Lix Roastery's coffees from sustainable farming?",
+                    "answer": "We are working with incredibly dedicated farmers growing some of the best coffees in the world. We pay for quality - the better the coffee, the more we pay. It's the only incentive to establish sustainability and quality. All our coffees are fresh in season and fully traceable. Read more about our partners - here."
+                },
+                {
+                    "question": "What is Direct Trade?",
+                    "answer": "Our approach to coffee sourcing is, wherever feasible, through Direct Trade, which is really key within the specialty coffee market. This means that not only are the farmers we work with paid fairly/fairly traded but that we develop long-term relationships with them to ensure environmental and social sustainability."
+                }
+            ]
+        },
+        "__isPreview": {
+            "type": "boolean",
+            "default": false
+        }
+    },
+    "example": {
+        "viewportWidth": 800,
+        "attributes": {
+            "__isPreview": true
+        }
+    }
+}

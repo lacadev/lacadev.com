@@ -1,0 +1,157 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "lacadev/stats-info-block",
+    "title": "Stats Info",
+    "category": "lixroastery-blocks-site",
+    "icon": "chart-bar",
+    "editorScript": "block-block-stats-info-editor",
+    "style": "block-block-stats-info",
+    "textdomain": "laca",
+    "supports": {
+        "html": false,
+        "align": ["wide", "full"]
+    },
+    "attributes": {
+        "containerMode": {
+            "type": "string",
+            "default": "inherit"
+        },
+        "maxWidth": {
+            "type": "number",
+            "default": 50
+        },
+        "maxWidthTablet": {
+            "type": "number",
+            "default": 100
+        },
+        "maxWidthMobile": {
+            "type": "number",
+            "default": 100
+        },
+        "contentAlign": {
+            "type": "string",
+            "default": "center"
+        },
+        "contentAlignTablet": {
+            "type": "string",
+            "default": "center"
+        },
+        "contentAlignMobile": {
+            "type": "string",
+            "default": "center"
+        },
+        "items": {
+            "type": "array",
+            "translatable": true,
+            "default": [
+                { "number": "+20", "label": "Global partners in the world", "description": "Direct and indirect, transparent alliances with distinguished partners worldwide." },
+                { "number": "+50", "label": "Specialty standards to rare gems", "description": "A curated portfolio ranging from standard specialty to outstanding-rare gems." },
+                { "number": "+40", "label": "Guides to the world of sensory science", "description": "A team of sensory experts armed with deep knowledge, from agronomy to brewing." },
+                { "number": "+03", "label": "Sensory reset experience", "description": "Absolute 'Sensory Reset' sanctuaries spanning Vietnam." }
+            ]
+        },
+        "columns": {
+            "type": "number",
+            "default": 4
+        },
+        "titleAlign": {
+            "type": "string",
+            "default": "left"
+        },
+        "titleAlignTablet": {
+            "type": "string",
+            "default": "left"
+        },
+        "titleAlignMobile": {
+            "type": "string",
+            "default": "left"
+        },
+        "descriptionAlign": {
+            "type": "string",
+            "default": "left"
+        },
+        "descriptionAlignTablet": {
+            "type": "string",
+            "default": "left"
+        },
+        "descriptionAlignMobile": {
+            "type": "string",
+            "default": "left"
+        },
+        "numberTag": {
+            "type": "string",
+            "default": "div"
+        },
+        "labelTag": {
+            "type": "string",
+            "default": "div"
+        },
+        "numberFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "numberFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "numberFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "labelFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "labelFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "labelFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "descriptionFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "descriptionFontSizeTablet": {
+            "type": "number",
+            "default": 0
+        },
+        "descriptionFontSizeMobile": {
+            "type": "number",
+            "default": 0
+        },
+        "numberColor": {
+            "type": "string",
+            "default": "#1c2b1f"
+        },
+        "labelColor": {
+            "type": "string",
+            "default": "#1c2b1f"
+        },
+        "descriptionColor": {
+            "type": "string",
+            "default": "#6b7568"
+        },
+        "bgColor": {
+            "type": "string",
+            "default": "#ffffff"
+        },
+        "bgOpacity": {
+            "type": "number",
+            "default": 100
+        },
+        "__isPreview": {
+            "type": "boolean",
+            "default": false
+        }
+    },
+    "example": {
+        "viewportWidth": 800,
+        "attributes": {
+            "__isPreview": true
+        }
+    }
+}

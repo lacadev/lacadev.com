@@ -1,0 +1,81 @@
+@use "@parent/styles/theme/abstracts/variables" as *;
+@use "@parent/styles/theme/abstracts/mixin" as *;
+@use "../../../resources/styles/theme/abstracts/variables" as *;
+@use "../../../resources/styles/theme/abstracts/typography" as *;
+
+.block-cta-section {
+
+    // maxWidth (%) do admin chọn áp dụng cho desktop/tablet — trên mobile
+    // luôn ép về full width bất kể chọn bao nhiêu (xem render.php/edit.js).
+    &__maxwidth {
+        max-width: var(--mw-pc, 50%);
+        margin: var(--align-margin-pc, 0 auto);
+
+        @include maxWidth($md) {
+            max-width: var(--mw-tablet, 100%);
+            margin: var(--align-margin-tablet, 0 auto);
+        }
+
+        @include maxWidth($sm) {
+            max-width: var(--mw-mobile, 100%);
+            margin: var(--align-margin-mobile, 0 auto);
+        }
+    }
+
+    &__inner {
+        color: $darkColor;
+    }
+
+    // margin/text-transform/font-weight khai báo rõ để admin đổi thẻ (h2…/p/div)
+    // không đổi giao diện (h1–h6 global viết hoa + weight regular, p có margin-bottom).
+    &__headline {
+        margin: 0 0 1.2rem;
+        text-align: center;
+        font-family: $subFont;
+        font-weight: $regular;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        line-height: 1.25;
+
+        @include customFontSize("cta-headline", rem(28), rem(56));
+    }
+
+    // Mặc định thừa hưởng cỡ chữ body (14→16px) — giữ đúng cỡ đó khi chưa set.
+    &__desc {
+        margin: rem(48) auto;
+
+        @include customFontSize("cta-desc", rem(14), rem(16));
+    }
+
+    &__btn {
+        text-align: center;
+    }
+
+    &__link {
+        padding: 0.55em 1.35em;
+        display: inline-block;
+        font-family: $subFont;
+        background-color: $primaryColor;
+        color: $lightColor;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: $light;
+        border-radius: $rSm;
+        border: 1px solid transparent;
+        transition: opacity 0.25s ease;
+
+        &:hover {
+            background-color: $lightColor;
+            color: $primaryColor;
+            border-color: $primaryColor;
+        }
+
+        // Như __desc: mặc định = cỡ chữ body.
+        @include customFontSize("cta-button", rem(14), rem(16));
+    }
+}
+
+.editor-styles-wrapper .block-cta-section__headline {
+    font-family: $subFont !important;
+}
