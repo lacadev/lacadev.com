@@ -10,9 +10,13 @@
  * Bootstrap Carbon Fields container definitions.
  */
 function app_bootstrap_carbon_fields_register_fields() {
-    // Check if the child theme's theme-options.php exists, even if the parent theme is currently active.
+    // Chỉ nạp theme-options của lacadev-client-child khi site thực sự đang chạy child theme này.
+    // Tránh hub (theme lacadev) nạp nhầm Theme Options của child mẫu nằm cùng thư mục themes/.
     $child_theme_options = get_theme_root() . '/lacadev-client-child/theme/setup/theme-options.php';
-    if (file_exists($child_theme_options)) {
+    if (
+        in_array(get_stylesheet(), ['lacadev-client-child', 'lacadev-client-child/theme'], true)
+        && file_exists($child_theme_options)
+    ) {
         include_once $child_theme_options;
     } else {
         $theme_options = locate_template('theme/setup/theme-options.php');
