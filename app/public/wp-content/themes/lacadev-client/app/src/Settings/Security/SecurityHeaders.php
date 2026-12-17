@@ -148,7 +148,23 @@ class SecurityHeaders
 
         // Permissions-Policy — chỉ frontend
         if (!empty($config['permissions_policy']) && !is_admin()) {
-            header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
+            // Site cần micro/camera (vd luyện nói) mở qua filter, giá trị là allowlist: '()' = cấm, '(self)' = chỉ site này.
+            $features = (array) apply_filters('laca_permissions_policy', [
+                'geolocation' => '()',
+                'microphone'  => '()',
+                'camera'      => '()',
+            ]);
+            $parts = [];
+            foreach ($features as $feature => $allow) {
+                $feature = preg_replace('/[^a-z-]/', '', strtolower((string) $feature));
+                $allow   = preg_replace('/[^a-z()" *.:\/-]/i', '', (string) $allow);
+                if ($feature !== '' && $allow !== '') {
+                    $parts[] = $feature . '=' . $allow;
+                }
+            }
+            if ($parts) {
+                header('Permissions-Policy: ' . implode(', ', $parts));
+            }
         }
     }
 

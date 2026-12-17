@@ -1419,7 +1419,11 @@ class AdminSettings
 
 					Field::make('text', 'ai_gemini_key', __('Gemini API Key', 'laca'))
 						->set_attribute('type', 'password')
-						->set_help_text('Model: Gemini 1.5 Flash. ~15-30 request/phút, hàng trăm-1.500 request/ngày miễn phí. Lấy tại: <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a>'),
+						->set_help_text('Model mặc định: gemini-flash-latest → gemini-2.5-flash (v1beta). Lấy tại: <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a>'),
+
+					Field::make('text', 'ai_gemini_model', __('Gemini Model (tuỳ chọn)', 'laca'))
+						->set_attribute('placeholder', 'gemini-flash-latest')
+						->set_help_text(__('Để trống = thử lần lượt gemini-flash-latest → gemini-2.5-flash. Nhập tên model cụ thể để thử TRƯỚC (vd: gemini-2.5-flash-lite).', 'laca')),
 
 					Field::make('text', 'ai_kira_key', __('Kira AI API Key', 'laca'))
 						->set_attribute('type', 'password')

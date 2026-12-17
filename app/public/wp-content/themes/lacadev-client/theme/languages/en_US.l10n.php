@@ -15,4 +15,4 @@ Sample IPs (up to 15):
 
 View details: %4$s
 
-Note: Classification is based on technical signals only; inspect logs before blocking. Digest emails are sent at most once per hour.','Giám sát truy cập:'=>'Traffic Monitor:','%1$d lượt truy cập nghi ngờ/tấn công từ %2$d IP trong đợt tổng hợp gần nhất.'=>'%1$d suspicious/probe hits from %2$d IPs in the latest digest.','Xem nhật ký'=>'View logs','Ẩn thông báo'=>'Dismiss notice']];
+Note: Classification is based on technical signals only; inspect logs before blocking. Digest emails are sent at most once per hour.','Giám sát truy cập:'=>'Traffic Monitor:','%1$d lượt truy cập nghi ngờ/tấn công từ %2$d IP trong đợt tổng hợp gần nhất.'=>'%1$d suspicious/probe hits from %2$d IPs in the latest digest.','Xem nhật ký'=>'View logs','Ẩn thông báo'=>'Dismiss notice','Gemini Model (tuỳ chọn)'=>'Gemini Model (optional)','Để trống = thử lần lượt gemini-flash-latest → gemini-2.5-flash. Nhập tên model cụ thể để thử TRƯỚC (vd: gemini-2.5-flash-lite).'=>'Leave empty to try gemini-flash-latest → gemini-2.5-flash sequentially. Enter a specific model name to try FIRST (e.g. gemini-2.5-flash-lite).']];

@@ -1,5 +1,14 @@
 # Nhật ký thay đổi (Changelog)
 
+## [3.10.1] - 2026-12-17
+
+### Sửa lỗi & Cải thiện
+- **Gemini dùng model còn hoạt động**: `AITranslationHandler` chuyển sang API `v1beta`, thử lần lượt model admin nhập → `gemini-flash-latest` → `gemini-2.5-flash` (bản cũ gọi `v1/models/gemini-1.5-flash` đã ngừng nên AI dịch thuật có thể lỗi). Thêm ô **Gemini Model (tuỳ chọn)** trong Laca Admin › AI & API Key.
+- **API mở rộng cho child theme**: `setJsonMode()`, `setTemperature()`, `getLastModel()`, `getLastFinishReason()`, `getLastUsage()` (tính cả token suy nghĩ của Gemini) để site con chấm bài/giải thích bằng AI và theo dõi chi phí.
+
+### Bảo mật
+- **Filter `laca_permissions_policy`**: site con mở từng quyền trình duyệt (vd `microphone=(self)` cho luyện nói) thay vì header cố định. Mặc định giữ nguyên `geolocation=(), microphone=(), camera=()`.
+
 ## [3.10.0] - 2026-12-02
 
 ### Tính năng mới
