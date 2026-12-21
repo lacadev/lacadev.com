@@ -1,5 +1,10 @@
 # Nhật ký thay đổi (Changelog)
 
+## [3.10.2] - 2026-12-21
+
+### Sửa lỗi
+- **AI dịch block bỏ qua key `months`**: Thêm `'months'` vào danh sách key không dịch trong `AITranslationParser` để không làm hỏng dữ liệu biểu đồ mùa vụ dạng chuỗi 12 ký tự (`h`/`s`/`.`).
+
 ## [3.10.1] - 2026-12-17
 
 ### Sửa lỗi & Cải thiện
