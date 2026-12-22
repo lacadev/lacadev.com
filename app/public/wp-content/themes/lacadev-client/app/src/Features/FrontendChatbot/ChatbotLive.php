@@ -98,6 +98,8 @@ class ChatbotLive
         add_action('admin_init', [self::class, 'install']);
         add_action(ChatbotLog::CRON_HOOK, [self::class, 'purge']);
         add_action('admin_post_laca_chatbot_live_connect', [self::class, 'handleConnect']);
+        add_action('admin_post_laca_chatbot_live_gen_code', [self::class, 'handleGeneratePairCode']);
+        add_action('admin_post_laca_chatbot_live_select_group', [self::class, 'handleSelectGroup']);
         add_filter('laca_rest_public_routes', static function (array $routes): array {
             foreach (['start', 'send', 'poll', 'end', 'telegram'] as $r) {
                 $routes[] = '/laca/v1/chatbot/live/' . $r;
@@ -582,16 +584,36 @@ class ChatbotLive
         update_option('laca_chatbot_live_wait', max(1, min(60, absint($post['laca_chatbot_live_wait'] ?? 3))));
     }
 
-    /** Nút "Kết nối Telegram" (cột phải trang Chatbot). */
+    /** Nút "Kết nối Telegram" + tạo mã ghép nối + danh sách nhóm để admin chọn (cột phải trang Chatbot). */
     public static function renderConnectBox(string $nonceAction): void
     {
-        $result = get_transient('laca_cbot_live_conn_' . get_current_user_id());
+        $uid      = get_current_user_id();
+        $result   = get_transient('laca_cbot_live_conn_' . $uid);
+        $groups   = get_transient('laca_cbot_live_groups_' . $uid);
+        $pairCode = (string) get_transient('laca_cbot_live_pair_code');
         ?>
-        <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" style="margin-bottom:12px">
-            <?php wp_nonce_field($nonceAction, '_nonce'); ?>
-            <input type="hidden" name="action" value="laca_chatbot_live_connect">
-            <button type="submit" class="button"><?php esc_html_e('Kết nối Telegram', 'laca'); ?></button>
-        </form>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+            <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+                <?php wp_nonce_field($nonceAction, '_nonce'); ?>
+                <input type="hidden" name="action" value="laca_chatbot_live_connect">
+                <button type="submit" class="button"><?php esc_html_e('Kết nối Telegram / Tìm nhóm', 'laca'); ?></button>
+            </form>
+            <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+                <?php wp_nonce_field($nonceAction, '_nonce'); ?>
+                <input type="hidden" name="action" value="laca_chatbot_live_gen_code">
+                <button type="submit" class="button"><?php esc_html_e('Tạo mã ghép nối', 'laca'); ?></button>
+            </form>
+        </div>
+        <?php if ($pairCode !== ''): ?>
+            <div class="notice notice-info inline" style="margin:8px 0"><p><?php
+                /* translators: %s: mã ghép nối 8 ký tự */
+                echo wp_kses_post(sprintf(
+                    __('Mã ghép nối (hiệu lực 15 phút): <code>/connect %s</code> — gửi lệnh này vào nhóm Telegram của bạn rồi bấm "Kết nối Telegram / Tìm nhóm".', 'laca'),
+                    esc_html($pairCode)
+                ));
+            ?></p></div>
+        <?php endif; ?>
+        <p class="description" style="margin-bottom:10px"><?php esc_html_e('Khuyến nghị bảo mật: sau khi kết nối xong nhóm, hãy tắt tuỳ chọn "Allow Groups" của bot qua @BotFather (/setjoingroups → Disable) để người lạ không thể thêm bot vào nhóm khác.', 'laca'); ?></p>
         <?php $last = get_option('laca_chatbot_live_last_error'); ?>
         <?php if (is_array($last) && (time() - (int) $last['time']) < 3 * DAY_IN_SECONDS): ?>
             <div class="notice notice-warning inline"><p><?php
@@ -605,7 +627,77 @@ class ChatbotLive
                     <p><?php echo esc_html((string) $line); ?></p>
                 <?php endforeach; ?>
             </div>
+        <?php endif; ?>
+        <?php if (is_array($groups) && !empty($groups)): ?>
+            <div class="notice notice-info inline" style="padding:10px 12px;margin-top:8px">
+                <p><strong><?php esc_html_e('Chọn nhóm Telegram cần kết nối:', 'laca'); ?></strong></p>
+                <ul style="margin:6px 0 0;padding-left:0;list-style:none">
+                    <?php foreach ($groups as $g): ?>
+                        <li style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid #e5e7eb">
+                            <span>
+                                <strong><?php echo esc_html((string) $g['title']); ?></strong>
+                                <code><?php echo esc_html((string) $g['id']); ?></code>
+                                <?php if (!empty($g['forum'])): ?>
+                                    <span>(<?php esc_html_e('Có Chủ đề', 'laca'); ?>)</span>
+                                <?php else: ?>
+                                    <span>(<?php esc_html_e('Chưa bật Chủ đề', 'laca'); ?>)</span>
+                                <?php endif; ?>
+                                <?php if (!empty($g['verified'])): ?>
+                                    <strong>✓ <?php esc_html_e('Đã xác minh mã', 'laca'); ?></strong>
+                                <?php endif; ?>
+                            </span>
+                            <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" style="margin:0">
+                                <?php wp_nonce_field($nonceAction, '_nonce'); ?>
+                                <input type="hidden" name="action" value="laca_chatbot_live_select_group">
+                                <input type="hidden" name="chat_id" value="<?php echo esc_attr((string) $g['id']); ?>">
+                                <button type="submit" class="button button-small button-primary"><?php esc_html_e('Chọn nhóm này', 'laca'); ?></button>
+                            </form>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
         <?php endif;
+    }
+
+    /** Tạo mã ghép nối 1 lần (8 ký tự, hiệu lực 15 phút) để xác minh đúng nhóm của admin. */
+    public static function handleGeneratePairCode(): void
+    {
+        if (!current_user_can('manage_options')) {
+            wp_die(esc_html__('Không có quyền.', 'laca'));
+        }
+        check_admin_referer(FrontendChatbotHandler::NONCE, '_nonce');
+
+        $code = strtoupper(wp_generate_password(8, false, false));
+        set_transient('laca_cbot_live_pair_code', $code, 15 * MINUTE_IN_SECONDS);
+
+        wp_safe_redirect(admin_url('admin.php?page=' . FrontendChatbotHandler::MENU_SLUG));
+        exit;
+    }
+
+    /** Admin xác nhận chọn 1 nhóm từ danh sách → lúc này mới lưu `laca_chatbot_live_chat_id`. */
+    public static function handleSelectGroup(): void
+    {
+        if (!current_user_can('manage_options')) {
+            wp_die(esc_html__('Không có quyền.', 'laca'));
+        }
+        check_admin_referer(FrontendChatbotHandler::NONCE, '_nonce');
+
+        $chatId = trim(sanitize_text_field(wp_unslash((string) ($_POST['chat_id'] ?? ''))));
+        if (!preg_match('/^-?\d+$/', $chatId)) {
+            self::finishConnect(['ok' => false, 'lines' => [__('Chat ID nhóm không hợp lệ.', 'laca')]]);
+        }
+
+        update_option('laca_chatbot_live_chat_id', $chatId);
+        delete_transient('laca_cbot_live_groups_' . get_current_user_id());
+        delete_transient('laca_cbot_live_pair_code');
+
+        self::finishConnect(['ok' => true, 'lines' => [
+            sprintf(
+                /* translators: %s: Chat ID nhóm Telegram */
+                __('Đã lưu Chat ID nhóm %s. Bấm "Kết nối Telegram / Tìm nhóm" để kiểm tra quyền Chủ đề và kích hoạt webhook.', 'laca'),
+                $chatId
+            ),
+        ]]);
     }
 
     /**
@@ -645,13 +737,19 @@ class ChatbotLive
             $say(sprintf(__('Lỗi gần nhất Telegram gặp khi gửi tin về site: %s', 'laca'), (string) $info['last_error_message']));
         }
 
-        // Chưa có Chat ID → đọc tin mới nhất bot nhận được để tìm nhóm.
+        // Chưa có Chat ID → liệt kê các nhóm bot thấy để admin tự chọn (KHÔNG tự lưu để tránh người lạ chiếm nhóm).
         if (self::chatId() === '') {
             self::tg('deleteWebhook', []);
-            $found = self::findGroup((array) self::tg('getUpdates', ['limit' => 100, 'allowed_updates' => ['message', 'my_chat_member']]));
-            if ($found) {
-                update_option('laca_chatbot_live_chat_id', $found['id']);
-                $say(sprintf(__('Đã tự tìm thấy nhóm "%1$s" — Chat ID %2$s (đã lưu).', 'laca'), $found['title'], $found['id']));
+            $updates  = (array) self::tg('getUpdates', ['limit' => 100, 'allowed_updates' => ['message', 'my_chat_member']]);
+            $pairCode = (string) get_transient('laca_cbot_live_pair_code');
+            $groups   = self::listGroups($updates, $pairCode);
+            if (!empty($groups)) {
+                set_transient('laca_cbot_live_groups_' . get_current_user_id(), $groups, 10 * MINUTE_IN_SECONDS);
+                $say(sprintf(
+                    /* translators: %d: số nhóm tìm thấy */
+                    __('Tìm thấy %d nhóm — vui lòng chọn đúng nhóm của bạn ở danh sách bên dưới để lưu Chat ID.', 'laca'),
+                    count($groups)
+                ));
             }
         }
 
@@ -668,7 +766,7 @@ class ChatbotLive
         $say(__('Đã đặt webhook — Telegram sẽ gửi tin trong nhóm về website.', 'laca'));
 
         if (self::chatId() === '') {
-            $say(__('Chưa tìm thấy nhóm: hãy chắc bot đã ở trong nhóm, gửi 1 tin bất kỳ trong nhóm rồi bấm "Kết nối Telegram" lần nữa.', 'laca'));
+            $say(__('Chưa chọn nhóm: hãy chắc bot đã ở trong nhóm, gửi 1 tin bất kỳ (hoặc lệnh /connect <mã>) trong nhóm rồi chọn nhóm ở danh sách bên dưới.', 'laca'));
             self::finishConnect($out);
         }
 
@@ -695,23 +793,52 @@ class ChatbotLive
         self::finishConnect($out);
     }
 
-    /** Nhóm (ưu tiên nhóm có Chủ đề) xuất hiện gần nhất trong các update. */
-    private static function findGroup(array $updates): ?array
+    /**
+     * Liệt kê các nhóm Telegram xuất hiện trong `getUpdates` (KHÔNG tự lưu).
+     * Nếu có `$pairCode`, nhóm nào có tin `/connect <pairCode>` được gắn cờ `verified = true`.
+     *
+     * @return array<int, array{id:string,title:string,forum:bool,verified:bool}>
+     */
+    public static function listGroups(array $updates, string $pairCode = ''): array
     {
-        $best = null;
+        $byId      = [];
+        $codeUpper = strtoupper(trim($pairCode));
         foreach ($updates as $u) {
+            if (!is_array($u)) {
+                continue;
+            }
             $chat = $u['message']['chat'] ?? ($u['my_chat_member']['chat'] ?? null);
             if (!is_array($chat) || !in_array($chat['type'] ?? '', ['group', 'supergroup'], true)) {
                 continue;
             }
             // Nhóm thường lên supergroup (khi bật Chủ đề) thì đổi Chat ID.
-            $id = (string) ($u['message']['migrate_to_chat_id'] ?? $chat['id']);
-            $cand = ['id' => $id, 'title' => (string) ($chat['title'] ?? ''), 'forum' => !empty($chat['is_forum'])];
-            if ($best === null || $cand['forum'] || !$best['forum']) {
-                $best = $cand;
+            $id    = (string) ($u['message']['migrate_to_chat_id'] ?? $chat['id']);
+            $title = (string) ($chat['title'] ?? '');
+            $forum = !empty($chat['is_forum']);
+            $text  = trim((string) ($u['message']['text'] ?? ''));
+
+            $verified = !empty($byId[$id]['verified']);
+            if ($codeUpper !== '' && $text !== '' && preg_match('/^\/connect(?:@\S+)?\s+' . preg_quote($codeUpper, '/') . '\b/i', $text)) {
+                $verified = true;
             }
+
+            $byId[$id] = [
+                'id'       => $id,
+                'title'    => $title !== '' ? $title : ($byId[$id]['title'] ?? ''),
+                'forum'    => $forum || !empty($byId[$id]['forum']),
+                'verified' => $verified,
+            ];
         }
-        return $best;
+
+        $list = array_values($byId);
+        usort($list, static function (array $a, array $b): int {
+            if ($a['verified'] !== $b['verified']) {
+                return $b['verified'] <=> $a['verified'];
+            }
+            return $b['forum'] <=> $a['forum'];
+        });
+
+        return $list;
     }
 
     private static function finishConnect(array $out): never

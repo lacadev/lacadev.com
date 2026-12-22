@@ -28,7 +28,7 @@ class ContactFormEmailService
      *                      — lỗi riêng email đó không nên báo "thất bại" cho
      *                      người gửi trong khi tin nhắn của họ đã tới nơi.
      */
-    public static function sendAll(array $form, array $data, string $ip, string $lang = ''): bool
+    public static function sendAll(array $form, array $data, string $ip, string $lang = '', bool $sendCustomer = true): bool
     {
         $systemVars = [
             'ip'   => $ip,
@@ -39,7 +39,9 @@ class ContactFormEmailService
         $vars = array_merge($systemVars, $data);
 
         $adminSent = self::sendAdminEmail($form, $vars);
-        self::sendCustomerEmail($form, $vars, $lang);
+        if ($sendCustomer) {
+            self::sendCustomerEmail($form, $vars, $lang);
+        }
 
         return $adminSent;
     }

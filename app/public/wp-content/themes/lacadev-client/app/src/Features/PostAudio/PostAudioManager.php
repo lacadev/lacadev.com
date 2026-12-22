@@ -55,6 +55,8 @@ class PostAudioManager
 
         // wp_after_insert_post chạy sau khi meta/terms của REST request đã lưu xong.
         add_action('wp_after_insert_post', [$this, 'onAfterInsertPost'], 20, 2);
+        add_action('transition_post_status', [$this, 'onTransitionPostStatus'], 20, 3);
+        add_action('before_delete_post', [$this, 'onBeforeDeletePost'], 10, 1);
         add_action('laca_post_audio_generate_event', [$this, 'handleBackgroundGeneration'], 10, 2);
         add_action('laca_post_audio_poll_event', [$this, 'handleBackgroundPoll'], 10, 3);
 
@@ -667,6 +669,7 @@ class PostAudioManager
 
         if (!empty($_POST['_laca_audio_disabled'])) {
             update_post_meta($postId, '_laca_audio_disabled', '1');
+            $this->cleanupAudio($postId);
         } else {
             delete_post_meta($postId, '_laca_audio_disabled');
         }
@@ -676,9 +679,59 @@ class PostAudioManager
     // TẠO AUDIO
     // =========================================================================
 
+    /**
+     * Xoá file audio do tính năng này tạo và toàn bộ meta trạng thái audio của bài.
+     * Gọi khi bài chuyển khỏi trạng thái công khai, đặt mật khẩu, tắt audio hoặc bị xoá.
+     */
+    public function cleanupAudio(int $postId): void
+    {
+        if ($postId <= 0) {
+            return;
+        }
+
+        $attachId = (int) get_post_meta($postId, '_laca_audio_id', true);
+        if ($attachId > 0) {
+            (new AudioStorage())->deleteOwnedAttachment($attachId, $postId);
+        }
+
+        foreach ([
+            '_laca_audio_id',
+            '_laca_audio_hash',
+            '_laca_audio_status',
+            '_laca_audio_duration',
+            '_laca_audio_error',
+            '_laca_audio_fpt_urls',
+            '_laca_audio_started',
+        ] as $metaKey) {
+            delete_post_meta($postId, $metaKey);
+        }
+    }
+
+    public function onTransitionPostStatus(string $newStatus, string $oldStatus, \WP_Post $post): void
+    {
+        if ($oldStatus === 'publish' && $newStatus !== 'publish') {
+            $this->cleanupAudio((int) $post->ID);
+        }
+    }
+
+    public function onBeforeDeletePost(int $postId): void
+    {
+        if (!wp_is_post_revision($postId)) {
+            $this->cleanupAudio($postId);
+        }
+    }
+
     public function onAfterInsertPost(int $postId, \WP_Post $post): void
     {
-        if ($post->post_status !== 'publish' || wp_is_post_revision($postId) || wp_is_post_autosave($postId)) {
+        if (wp_is_post_revision($postId) || wp_is_post_autosave($postId)) {
+            return;
+        }
+
+        if ($post->post_status !== 'publish'
+            || $post->post_password !== ''
+            || get_post_meta($postId, '_laca_audio_disabled', true) === '1'
+        ) {
+            $this->cleanupAudio($postId);
             return;
         }
 
@@ -930,6 +983,12 @@ class PostAudioManager
     private function storeIfCurrent(int $postId, string $hash, array $parts): void
     {
         if (!$this->isCurrentJob($postId, $hash)) {
+            return;
+        }
+
+        // Kiểm tra lại trước khi lưu: nếu bài đã chuyển nháp/riêng tư/đặt mật khẩu/tắt audio trong lúc job chạy → huỷ kết quả.
+        if ($this->generationBlocker($postId) !== '') {
+            $this->cleanupAudio($postId);
             return;
         }
 

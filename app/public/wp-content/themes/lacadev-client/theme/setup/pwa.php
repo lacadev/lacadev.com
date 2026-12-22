@@ -64,6 +64,57 @@ class ThemePWA
     }
 
     /**
+     * Tìm URL icon PWA an toàn (không trả 404):
+     * 1. WordPress Site Icon (`get_site_icon_url`)
+     * 2. Custom logo (`has_custom_logo`)
+     * 3. File tĩnh tồn tại thực tế (`file_exists`) trong child theme trước, rồi parent theme
+     * 4. Filter `laca_pwa_icon_url` để child/site tuỳ biến tên file riêng
+     */
+    public static function resolve_icon_url(int $size = 192): string
+    {
+        $iconUrl = '';
+
+        if (function_exists('get_site_icon_url')) {
+            $siteIcon = (string) get_site_icon_url($size);
+            if ($siteIcon !== '') {
+                $iconUrl = $siteIcon;
+            }
+        }
+
+        if ($iconUrl === '' && has_custom_logo()) {
+            $logoId  = get_theme_mod('custom_logo');
+            $logoSrc = wp_get_attachment_image_url($logoId, 'thumbnail');
+            if ($logoSrc) {
+                $iconUrl = (string) $logoSrc;
+            }
+        }
+
+        if ($iconUrl === '') {
+            $candidates = [
+                "/dist/images/icon-{$size}.png",
+                '/dist/images/favicon.png',
+                "/assets/images/icon-{$size}.png",
+            ];
+            $roots = [
+                [get_stylesheet_directory(), get_stylesheet_directory_uri()],
+                [dirname(get_stylesheet_directory()), dirname(get_stylesheet_directory_uri())],
+                [get_template_directory(), get_template_directory_uri()],
+                [dirname(get_template_directory()), dirname(get_template_directory_uri())],
+            ];
+            foreach ($roots as [$dir, $uri]) {
+                foreach ($candidates as $rel) {
+                    if (is_file($dir . $rel)) {
+                        $iconUrl = $uri . $rel;
+                        break 2;
+                    }
+                }
+            }
+        }
+
+        return (string) apply_filters('laca_pwa_icon_url', $iconUrl, $size);
+    }
+
+    /**
      * Trả về manifest.json động với dữ liệu từ WordPress
      */
     public static function serve_manifest(): void
@@ -76,19 +127,22 @@ class ThemePWA
         $siteName = get_bloginfo('name');
         $tagline  = get_bloginfo('description');
 
-        // Lấy custom logo nếu có
-        $iconUrl = '';
-        if (has_custom_logo()) {
-            $logoId  = get_theme_mod('custom_logo');
-            $logoSrc = wp_get_attachment_image_url($logoId, 'thumbnail');
-            if ($logoSrc) {
-                $iconUrl = $logoSrc;
-            }
+        $icons   = [];
+        $icon192 = self::resolve_icon_url(192);
+        $icon512 = self::resolve_icon_url(512);
+        if ($icon192 !== '') {
+            $icons[] = [
+                'src'   => $icon192,
+                'sizes' => '192x192',
+                'type'  => 'image/png',
+            ];
         }
-
-        // Fallback icon từ theme
-        if (!$iconUrl) {
-            $iconUrl = get_template_directory_uri() . '/dist/images/icon-192.png';
+        if ($icon512 !== '') {
+            $icons[] = [
+                'src'   => $icon512,
+                'sizes' => '512x512',
+                'type'  => 'image/png',
+            ];
         }
 
         $manifest = [
@@ -101,18 +155,7 @@ class ThemePWA
             'background_color' => '#ffffff',
             'theme_color'      => '#2563eb',
             'lang'             => get_locale(),
-            'icons'            => [
-                [
-                    'src'   => $iconUrl,
-                    'sizes' => '192x192',
-                    'type'  => 'image/png',
-                ],
-                [
-                    'src'   => str_replace('icon-192', 'icon-512', $iconUrl),
-                    'sizes' => '512x512',
-                    'type'  => 'image/png',
-                ],
-            ],
+            'icons'            => $icons,
             'screenshots'      => [],
             'shortcuts'        => [
                 [
@@ -150,9 +193,9 @@ class ThemePWA
             return;
         }
 
-        $siteUrl   = home_url();
-        $siteName  = get_bloginfo('name');
-        $iconUrl   = get_template_directory_uri() . '/dist/images/icon-192.png';
+        $siteUrl    = home_url();
+        $siteName   = get_bloginfo('name');
+        $iconUrl    = self::resolve_icon_url(192);
         $themeColor = '#2563eb';
         ?>
         <!-- PWA Manifest -->
@@ -165,8 +208,10 @@ class ThemePWA
         <meta name="apple-mobile-web-app-title" content="<?php echo esc_attr($siteName); ?>">
         <meta name="theme-color" content="<?php echo esc_attr($themeColor); ?>">
 
+        <?php if ($iconUrl !== '') : ?>
         <!-- Apple Touch Icon -->
         <link rel="apple-touch-icon" href="<?php echo esc_url($iconUrl); ?>">
+        <?php endif; ?>
         <?php
     }
 }

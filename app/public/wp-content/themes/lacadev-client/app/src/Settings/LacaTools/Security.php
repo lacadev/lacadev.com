@@ -98,9 +98,33 @@ class Security
             '/laca/v1/view',
             '/laca/v1/nonce',
             '/laca/v1/remote-update',
+            '/lacadev/v1/sync-block',
+            '/lacadev/v1/blocks-catalog',
+            '/lix/v1/order-status',
+            '/laca-shop/v1/order-status',
         ]);
 
-        return in_array($route, $allowed, true);
+        if (in_array($route, $allowed, true)) {
+            return true;
+        }
+
+        $prefixes = (array) apply_filters('laca_rest_public_route_prefixes', [
+            '/laca/v1/chatbot/',
+            '/lacadev/v1/sync-block/',
+            '/lacadev/v1/blocks-catalog/',
+            '/lix/v1/webhook/',
+            '/lix/v1/address/',
+            '/laca-shop/v1/webhook/',
+            '/laca-shop/v1/address/',
+        ]);
+        foreach ($prefixes as $prefix) {
+            $p = '/' . trim((string) $prefix, '/') . '/';
+            if ($p !== '//' && str_starts_with($route, $p)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public function disableXmlRpc()
