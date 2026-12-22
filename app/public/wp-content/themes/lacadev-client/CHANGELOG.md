@@ -1,5 +1,23 @@
 # Nhật ký thay đổi (Changelog)
 
+## [3.10.3] - 2026-12-22
+
+### Bảo mật
+- **REST whitelist theo prefix (`Security.php`)**: Bổ sung cơ chế filter `laca_rest_public_route_prefixes` và whitelist các route con chatbot (`/laca/v1/chatbot/*`), Block Sync & Block Catalog (`/lacadev/v1/sync-block*`, `/lacadev/v1/blocks-catalog*`), và Shop webhook/address/order-status (`lix/v1`, `laca-shop/v1`) để không bị 401 khi bật chặn REST công khai.
+- **PostAudio tự dọn audio khi bài không còn công khai**: Tự động xoá attachment audio do theme tạo và meta trạng thái khi bài chuyển nháp/riêng tư/đặt mật khẩu/tắt audio/xoá bài; `storeIfCurrent()` kiểm tra lại `generationBlocker()` trước khi lưu.
+- **ChatbotLead chống spam & không gửi mail cho khách**: Chỉ gửi thông báo cho admin (`ContactFormEmailService::sendAll(..., false)`), hỗ trợ xác minh reCAPTCHA khi có token, giới hạn 5 lead/giờ/IP và trần toàn site 100 lead/ngày (`laca_chatbot_lead_daily_cap`).
+- **ChatbotLive bỏ tự gắn nhóm Telegram**: Thay tự động lưu nhóm đầu tiên bằng danh sách nhóm để admin tự chọn (POST có nonce + `manage_options`), hỗ trợ mã ghép nối 1 lần `/connect <mã>` (15 phút) và khuyến nghị tắt "Allow Groups" trên @BotFather.
+- **FIM giám sát toàn bộ `uploads/` & chuyển tiếp v2 có báo cáo**: Luôn quét file thực thi ở mọi cấp dưới `wp-content/uploads/` (kể cả trong `vendor/`, `node_modules/`, `.git/`), giữ `vendor/` trong phạm vi giám sát `CODE_DIRS`, chuyển chu kỳ sang `hourly` (`laca_fim_scan_schedule`) và gửi 1 báo cáo tóm tắt về kênh Security khi chuyển tiếp baseline v2 (`vendor_adopted`).
+
+### Hiệu năng
+- **PostViewTracker**: Chuyển lịch xả lượt xem sang `hourly` (`laca_view_flush_schedule`) và thoát sớm không đặt lock transient khi bộ đệm rỗng.
+- **Dọn `performance.php` & bỏ toastr CDN**: Thay `define(WP_POST_REVISIONS)` ở `init` bằng filter `wp_revisions_to_keep`, sửa so sánh `memory_limit` bằng `wp_convert_hr_to_bytes()`, bỏ `gc_collect_cycles()`; bỏ toastr CDN ở `auth.php` chuyển sang SweetAlert2 toast.
+
+### Sửa lỗi
+- **PWA icon không còn 404 (`theme/setup/pwa.php`)**: Ưu tiên Site Icon → Custom Logo → tìm file tồn tại trong child theme rồi parent theme (`laca_pwa_icon_url`); bỏ mục icon nếu không tồn tại.
+- **ContactFormAjaxHandler**: `showSwal()` hỗ trợ gọi `window.loadSwal()` khi SweetAlert2 tải động.
+- **Bản dịch `en_US`**: Cập nhật đầy đủ bản dịch cho các chuỗi mới và chuỗi cảnh báo `FilePuller`.
+
 ## [3.10.2] - 2026-12-21
 
 ### Sửa lỗi
