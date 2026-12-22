@@ -8,7 +8,7 @@ use App\Features\DiscordHub\Notifier;
 use App\Features\DiscordHub\Settings;
 
 /**
- * Quét định kỳ (WP-Cron twicedaily, có thể đổi qua filter `laca_fim_scan_schedule`) phát hiện file thêm/sửa/xoá NGOÀI luồng hợp lệ.
+ * Quét định kỳ (WP-Cron mỗi giờ, có thể đổi qua filter `laca_fim_scan_schedule`) phát hiện file thêm/sửa/xoá NGOÀI luồng hợp lệ.
  *
  * Luồng hợp lệ tự cập nhật baseline ngay khi xảy ra nên không bị báo:
  *  - Git deploy (GitHub Actions gửi manifest — DeployReceiver),
@@ -22,9 +22,10 @@ use App\Features\DiscordHub\Settings;
 final class Scanner
 {
     public const CRON_HOOK = 'laca_discord_hub_fim_scan';
-    public const CRON_SCHEDULE = 'twicedaily';
+    public const CRON_SCHEDULE = 'hourly';
     public const LEGACY_CRON_SCHEDULE = 'laca_dh_15min';
     public const STATE_OPTION = 'laca_dh_fim_state';
+    public const SCOPE_VERSION_OPTION = 'laca_dh_fim_scope_version';
     public const INFLIGHT_OPTION = 'laca_dh_deploy_inflight';
     private const INFLIGHT_TTL = 45 * MINUTE_IN_SECONDS;
     private const LIST_LIMIT = 15;
@@ -90,6 +91,8 @@ final class Scanner
         try {
             $baseline = Baseline::compactMap();
             $firstRun = [] === $baseline;
+            $savedScopeVersion = (int) get_option(self::SCOPE_VERSION_OPTION, 0);
+            $migratingVendorScope = !$firstRun && $savedScopeVersion < Scope::SCOPE_VERSION;
             $added = $modified = $dangerous = [];
 
             foreach (Scope::walk() as $rel => $abs) {
@@ -105,8 +108,12 @@ final class Scanner
                 $known = null !== $quick ? Baseline::get($rel) : null;
                 $hash = (string) @hash_file('sha256', $abs);
                 if (null === $known) {
-                    Baseline::upsert($rel, $size, $mtime, $hash, $firstRun ? 'baseline' : 'scan');
-                    if (!$firstRun) {
+                    // Chuyển tiếp phạm vi 1 lần (v2): nhận baseline cho */vendor/* trong CODE_DIRS không spam cảnh báo;
+                    // mọi file khác (kể cả uploads/ hoặc file ngoài vendor) vẫn cảnh báo bình thường.
+                    $isVendorScopeMigration = $migratingVendorScope && Scope::isVendorInCodeDirs($rel);
+                    $source = $firstRun ? 'baseline' : ($isVendorScopeMigration ? 'baseline:scope-v' . Scope::SCOPE_VERSION : 'scan');
+                    Baseline::upsert($rel, $size, $mtime, $hash, $source);
+                    if (!$firstRun && !$isVendorScopeMigration) {
                         $added[] = ['path' => $rel, 'size' => $size, 'mtime' => $mtime];
                         if (str_starts_with($rel, Scope::UPLOADS_DIR . '/')) {
                             $dangerous[] = ['path' => $rel, 'size' => $size, 'mtime' => $mtime];
@@ -137,6 +144,9 @@ final class Scanner
                 'seconds' => round(microtime(true) - $start, 2),
             ];
             update_option(self::STATE_OPTION, $result + ['at' => time()], false);
+            if ($savedScopeVersion < Scope::SCOPE_VERSION) {
+                update_option(self::SCOPE_VERSION_OPTION, Scope::SCOPE_VERSION, false);
+            }
 
             if ($firstRun) {
                 self::notifyBaseline($result);

@@ -14,6 +14,18 @@ class ProjectLogTable
     const VERSION_KEY            = 'laca_project_log_table_version';
     const CRON_HOOK              = 'laca_project_logs_purge';
     const DEFAULT_RETENTION_DAYS = 180;
+    /** Các loại log quan trọng luôn được giữ lại (không bị cron dọn tự động). */
+    const PROTECTED_LOG_TYPES    = [
+        'security',
+        'file_changed',
+        'file_suspicious',
+        'bug_fix',
+        'deployment',
+        'client_request',
+        'monthly_summary',
+        'maintenance_summary',
+        'payment',
+    ];
 
     /**
      * Lấy tên table có prefix của WordPress
@@ -76,7 +88,9 @@ class ProjectLogTable
     }
 
     /**
-     * Xoá log cũ hơn N ngày (mặc định 180 ngày, lọc qua `laca_project_log_retention_days`) theo lô LIMIT 1000.
+     * Xoá log tự động (is_auto = 1) không quan trọng cũ hơn N ngày (mặc định 180 ngày,
+     * lọc qua `laca_project_log_retention_days`) theo lô LIMIT 1000.
+     * Log ghi tay (is_auto = 0) và các loại trong `laca_project_log_protected_types` không bao giờ bị xoá.
      */
     public static function purgeOldLogs(): int
     {
@@ -88,19 +102,34 @@ class ProjectLogTable
             return 0;
         }
 
-        $retentionDays = max(1, (int) apply_filters('laca_project_log_retention_days', self::DEFAULT_RETENTION_DAYS));
-        $cutoff        = gmdate('Y-m-d H:i:s', time() - ($retentionDays * DAY_IN_SECONDS));
-        $batchSize     = 1000;
-        $totalDeleted  = 0;
-        $maxBatches    = 500;
+        $retentionDays  = max(1, (int) apply_filters('laca_project_log_retention_days', self::DEFAULT_RETENTION_DAYS));
+        $cutoff         = gmdate('Y-m-d H:i:s', time() - ($retentionDays * DAY_IN_SECONDS));
+        $protectedTypes = (array) apply_filters('laca_project_log_protected_types', self::PROTECTED_LOG_TYPES);
+        $protectedTypes = array_values(array_unique(array_filter(array_map('sanitize_key', $protectedTypes))));
+
+        $batchSize    = 1000;
+        $totalDeleted = 0;
+        $maxBatches   = 500;
 
         for ($i = 0; $i < $maxBatches; $i++) {
-            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-            $deleted = (int) $wpdb->query($wpdb->prepare(
-                "DELETE FROM {$table} WHERE created_at < %s LIMIT %d",
-                $cutoff,
-                $batchSize
-            ));
+            if (!empty($protectedTypes)) {
+                $placeholders = implode(', ', array_fill(0, count($protectedTypes), '%s'));
+                // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+                $sql = $wpdb->prepare(
+                    "DELETE FROM {$table} WHERE is_auto = 1 AND log_type NOT IN ({$placeholders}) AND created_at < %s LIMIT %d",
+                    array_merge($protectedTypes, [$cutoff, $batchSize])
+                );
+            } else {
+                // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                $sql = $wpdb->prepare(
+                    "DELETE FROM {$table} WHERE is_auto = 1 AND created_at < %s LIMIT %d",
+                    $cutoff,
+                    $batchSize
+                );
+            }
+
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+            $deleted = (int) $wpdb->query($sql);
             $totalDeleted += $deleted;
             if ($deleted < $batchSize) {
                 break;

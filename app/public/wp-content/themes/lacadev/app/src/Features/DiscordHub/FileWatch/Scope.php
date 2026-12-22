@@ -10,6 +10,9 @@ namespace App\Features\DiscordHub\FileWatch;
  */
 final class Scope
 {
+    /** Tăng khi thay đổi phạm vi quét để Scanner tự chuyển tiếp baseline 1 lần không spam cảnh báo. */
+    public const SCOPE_VERSION = 2;
+
     /** File có thể chứa code chạy được — chỉ những file này mới được băm/giám sát. */
     public const CODE_EXTENSIONS = ['php', 'phtml', 'phar', 'pht', 'php3', 'php4', 'php5', 'php7', 'php8', 'inc', 'js', 'ini', 'sh', 'py', 'pl', 'cgi'];
 
@@ -20,8 +23,8 @@ final class Scope
     public const UPLOADS_DIR = 'wp-content/uploads';
     public const UPLOADS_DANGEROUS = ['php', 'phtml', 'phar', 'pht', 'php3', 'php4', 'php5', 'php7', 'php8', 'inc', 'sh', 'py', 'pl', 'cgi', 'shtml'];
 
-    /** Thư mục bỏ qua ở mọi cấp (dependencies, build tool, VCS). */
-    private const SKIP_DIR_NAMES = ['vendor', 'node_modules', '.git', '.svn'];
+    /** Thư mục bỏ qua ở mọi cấp trong CODE_DIRS (build tool, VCS). Không áp dụng cho uploads/. */
+    private const SKIP_DIR_NAMES = ['node_modules', '.git', '.svn'];
 
     public static function abs(string $relative): string
     {
@@ -46,13 +49,14 @@ final class Scope
         if ('' === $relative || str_contains($relative, '../')) {
             return false;
         }
+        // Nhánh uploads đặt TRƯỚC vòng lặp SKIP_DIR_NAMES để luôn bắt file thực thi ở mọi cấp trong uploads/.
+        if (str_starts_with($relative, self::UPLOADS_DIR . '/')) {
+            return self::isDangerousUpload($relative);
+        }
         foreach (explode('/', $relative) as $segment) {
             if (in_array($segment, self::SKIP_DIR_NAMES, true)) {
                 return false;
             }
-        }
-        if (str_starts_with($relative, self::UPLOADS_DIR . '/')) {
-            return self::isDangerousUpload($relative);
         }
         if (!str_contains($relative, '/') || preg_match('#^wp-content/[^/]+$#', $relative)) {
             return self::isCodeFile($relative); // file gốc (wp-config.php, .htaccess...) và drop-in wp-content/*.php
@@ -60,6 +64,20 @@ final class Scope
         foreach (self::CODE_DIRS as $dir) {
             if (str_starts_with($relative, $dir . '/')) {
                 return self::isCodeFile($relative);
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Kiểm tra đường dẫn có nằm trong thư mục vendor/ của CODE_DIRS (không bao gồm uploads/) hay không.
+     */
+    public static function isVendorInCodeDirs(string $relative): bool
+    {
+        $relative = ltrim(wp_normalize_path($relative), '/');
+        foreach (self::CODE_DIRS as $dir) {
+            if (str_starts_with($relative, $dir . '/')) {
+                return in_array('vendor', explode('/', $relative), true);
             }
         }
         return false;
@@ -108,12 +126,18 @@ final class Scope
             return;
         }
 
+        // Không bỏ qua thư mục theo SKIP_DIR_NAMES khi đang duyệt dưới wp-content/uploads/.
+        $applySkip = $relDir !== self::UPLOADS_DIR && !str_starts_with($relDir, self::UPLOADS_DIR . '/');
+
         $iterator = new \RecursiveIteratorIterator(
             new \RecursiveCallbackFilterIterator(
                 new \RecursiveDirectoryIterator($absDir, \FilesystemIterator::SKIP_DOTS),
-                static function (\SplFileInfo $item) {
+                static function (\SplFileInfo $item) use ($applySkip) {
                     if ($item->isLink()) {
                         return false; // không đi theo symlink (vòng lặp / ra ngoài site)
+                    }
+                    if (!$applySkip) {
+                        return true;
                     }
                     return !$item->isDir() || !in_array($item->getFilename(), self::SKIP_DIR_NAMES, true);
                 }

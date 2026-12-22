@@ -129,7 +129,7 @@ define('FORCE_SSL_ADMIN', true);
 | `laca_tracker_hourly_scan` | `hourly` | Quét thay đổi plugin/theme/core gửi nhật ký về hub (`LacaDevTrackerClient`). |
 | `laca_tracker_daily_digest` | `daily` | Gửi báo cáo bảo trì tổng hợp hàng ngày về hub. |
 | `laca_tracker_heartbeat` | `twicedaily` | Gửi tín hiệu sống (heartbeat) + phiên bản về hub. |
-| `laca_discord_hub_fim_scan` | `laca_dh_15min` (sẽ chuyển `twicedaily` từ 3.10.3) | Quét toàn vẹn file code (FIM) khi bật Discord Hub. |
+| `laca_discord_hub_fim_scan` | `laca_dh_15min` (từ 3.10.3: `hourly`, filter `laca_fim_scan_schedule`) | Quét toàn vẹn file code (FIM) khi bật Discord Hub; từ 3.10.3 quét cả `vendor/` trong `CODE_DIRS`, luôn quét file thực thi ở mọi cấp trong `wp-content/uploads/` và tự chuyển tiếp baseline 1 lần (`Scope::SCOPE_VERSION = 2`). |
 | `laca_discord_hub_update_check` | `twicedaily` | Kiểm tra bản cập nhật gửi về Discord Hub. |
 | `laca_discord_hub_flush` | Theo hàng đợi | Xả hàng đợi thông báo Discord Hub. |
 | `laca_cf_purge_submissions` | `daily` | Dọn lịch sử Form liên hệ quá hạn. |

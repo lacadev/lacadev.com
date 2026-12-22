@@ -128,10 +128,10 @@ define('FORCE_SSL_ADMIN', true);
 | Cron Hook | Tần suất mặc định | Chức năng |
 | --- | --- | --- |
 | `laca_flush_view_counts` | `hourly` (filter `laca_view_flush_schedule`) | Xả bộ đệm lượt xem bài viết vào post meta `_gm_view_count` (thoát sớm không ghi DB nếu rỗng). |
-| `laca_discord_hub_fim_scan` | `twicedaily` (filter `laca_fim_scan_schedule`) | Quét toàn vẹn file code (FIM), loại trừ `vendor/`, `node_modules/`, `.git/`, `.svn/`. |
+| `laca_discord_hub_fim_scan` | `hourly` (filter `laca_fim_scan_schedule`) | Quét toàn vẹn file code (FIM) bao gồm cả `vendor/` trong `CODE_DIRS` (chỉ bỏ qua `node_modules/`, `.git/`, `.svn/`); trong `wp-content/uploads/` luôn quét file thực thi ở mọi cấp thư mục. |
 | `laca_discord_hub_update_check` | `twicedaily` | Kiểm tra bản cập nhật core/plugin/theme gửi về Discord Hub. |
 | `laca_discord_hub_flush` | Theo hàng đợi | Xả hàng đợi gửi thông báo Discord Hub khi có sự kiện. |
-| `laca_project_logs_purge` | `daily` | Dọn bản ghi cũ hơn 180 ngày (filter `laca_project_log_retention_days`) trong `wp_laca_project_logs` theo lô `LIMIT 1000`. |
+| `laca_project_logs_purge` | `daily` | Dọn log tự động (`is_auto = 1`) không thuộc danh sách giữ lại (`laca_project_log_protected_types`) cũ hơn 180 ngày (filter `laca_project_log_retention_days`) trong `wp_laca_project_logs` theo lô `LIMIT 1000`. Không bao giờ xoá log ghi tay (`is_auto = 0`). |
 | `laca_project_manager_daily_cron` | `daily` | Kiểm tra hạn tên miền/hosting/thanh toán dự án và gửi thông báo. |
 | `laca_uptime_check` | `hourly` | Kiểm tra uptime HTTP của các website dự án đang quản lý. |
 | `laca_cf_purge_submissions` | `daily` | Dọn lịch sử gửi Form liên hệ quá thời hạn lưu trữ. |
@@ -256,8 +256,8 @@ Tham khảo chi tiết tại [`SECURITY-HARDENING-GUIDE.md`](./SECURITY-HARDENIN
   - Endpoint catalog: `/wp-json/laca/v1/blocks-catalog`.
 - [ ] **Discord Hub & File Integrity Monitor (FIM)**:
   - Nhập Webhook Discord trong **Laca Admin → Discord Hub** (lưu mã hoá qua `WebhookVault`).
-  - Lịch quét mặc định `twicedaily` (đổi được qua filter `laca_fim_scan_schedule`).
-  - **Lưu ý khi nâng cấp từ bản cũ (trước khi loại trừ `vendor/`)**: lần quét đầu sau khi loại trừ `vendor/` sẽ báo các file `vendor/` cũ bị xoá khỏi baseline. Nên tái tạo baseline sạch sau deploy bằng cách xoá bảng/dữ liệu baseline cũ rồi chạy `Scanner::run()` một lần.
+  - Lịch quét mặc định `hourly` (đổi được qua filter `laca_fim_scan_schedule`), giám sát cả `vendor/` trong `wp-content/themes|plugins|mu-plugins` và luôn quét file thực thi ở mọi cấp trong `wp-content/uploads/`.
+  - **Chuyển tiếp baseline tự động (`Scope::SCOPE_VERSION = 2`)**: khi nâng cấp từ bản từng bỏ qua `vendor/`, lượt quét đầu sẽ tự ghi nhận baseline cho các file dưới `*/vendor/*` trong `CODE_DIRS` mà không gửi cảnh báo spam, đồng thời vẫn cảnh báo bình thường mọi thay đổi ngoài `vendor/` hoặc trong `uploads/`, rồi lưu option `laca_dh_fim_scope_version = 2`.
 - [ ] **Kênh thông báo Zalo / Telegram / Slack / Email**:
   - Tham khảo chi tiết cơ chế retry, hạn mức và cấu hình tại [`NOTIFICATION_RELIABILITY_AND_BILLING.md`](./NOTIFICATION_RELIABILITY_AND_BILLING.md).
 
