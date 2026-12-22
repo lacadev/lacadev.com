@@ -1,5 +1,7 @@
 # Hướng Dẫn Cấu Hình Hosting Tối Ưu Hiệu Năng & Cache Cho Laca Theme
 
+> **Xem đầy đủ quy trình cài đặt từ đầu lên hosting tại:** [`INSTALL-HOSTING-GUIDE.md`](./INSTALL-HOSTING-GUIDE.md)
+
 Tài liệu này hướng dẫn quản trị viên cấu hình máy chủ hosting để phát huy tối đa tốc độ của Laca Theme: **≤ 25 query**, **0 lần ghi DB** ở request xem trang, và sẵn sàng cho **bộ nhớ đệm toàn trang (Full-Page Cache)** lưu 24–48 giờ mà không bị lỗi tương tác.
 
 ---
@@ -7,7 +9,7 @@ Tài liệu này hướng dẫn quản trị viên cấu hình máy chủ hostin
 ## 1. Yêu Cầu Máy Chủ Khuyến Nghị
 
 - **Web Server:** Nginx hoặc LiteSpeed Enterprise / OpenLiteSpeed.
-- **PHP:** PHP 8.1 trở lên (khuyên dùng PHP 8.2 hoặc 8.3).
+- **PHP:** PHP 8.2 trở lên (khuyên dùng PHP 8.2 hoặc 8.3).
 - **Database:** MariaDB 10.6+ hoặc MySQL 8.0+.
 - **Bộ nhớ PHP (`memory_limit`):** Tối thiểu 256MB (khuyên dùng 512MB).
 - **Zend OPcache:** BẮT BUỘC BẬT.
@@ -130,4 +132,4 @@ Thêm vào `crontab` của user chạy web (vd `www-data`):
 */5 * * * * php /var/www/html/wp-cron.php > /dev/null 2>&1
 ```
 
-Điều này giúp các tác vụ định kỳ của Laca Theme (như gom lượt xem bài viết mỗi 5 phút `laca_flush_view_counts` hoặc dọn dẹp log) chạy chính xác đúng giờ mà không phụ thuộc vào lượt truy cập của người dùng.
+Điều này giúp các tác vụ định kỳ của Laca Theme (như gom lượt xem bài viết mỗi giờ `laca_flush_view_counts` hoặc dọn dẹp log) chạy chính xác đúng giờ mà không phụ thuộc vào lượt truy cập của người dùng.

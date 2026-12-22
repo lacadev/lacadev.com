@@ -243,6 +243,12 @@ Proxy URL mặc định là `localhost:3000`. Cập nhật `resources/build/brow
 - **Composer**: Latest
 - **WordPress**: Tương thích với phiên bản mới nhất
 
+## Cài đặt lên hosting
+
+Xem hướng dẫn đầy đủ từng bước cài đặt, cấu hình `wp-config.php`, System Cron, LiteSpeed/Nginx Page Cache, Redis Object Cache, OPcache, bảo mật và kết nối hub cho parent `lacadev-client` + child theme tại:
+- [`doc/INSTALL-HOSTING-GUIDE.md`](./doc/INSTALL-HOSTING-GUIDE.md)
+- [`doc/HOSTING-PERFORMANCE-GUIDE.md`](./doc/HOSTING-PERFORMANCE-GUIDE.md)
+
 ## Tài Nguyên Bổ Sung
 
 - Theme documentation: README.md
