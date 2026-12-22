@@ -60,11 +60,11 @@ final class Scanner
     }
 
     /**
-     * @return array{status:string,files:int,added:int,modified:int,deleted:int,seconds:float}
+     * @return array{status:string,files:int,added:int,modified:int,deleted:int,vendor_adopted:int,seconds:float}
      */
     public static function run(): array
     {
-        $result = ['status' => 'skipped', 'files' => 0, 'added' => 0, 'modified' => 0, 'deleted' => 0, 'seconds' => 0.0];
+        $result = ['status' => 'skipped', 'files' => 0, 'added' => 0, 'modified' => 0, 'deleted' => 0, 'vendor_adopted' => 0, 'seconds' => 0.0];
 
         if (!Settings::fileWatchEnabled() || !Baseline::ensureSchema()) {
             return $result;
@@ -93,7 +93,7 @@ final class Scanner
             $firstRun = [] === $baseline;
             $savedScopeVersion = (int) get_option(self::SCOPE_VERSION_OPTION, 0);
             $migratingVendorScope = !$firstRun && $savedScopeVersion < Scope::SCOPE_VERSION;
-            $added = $modified = $dangerous = [];
+            $added = $modified = $dangerous = $vendorAdopted = [];
 
             foreach (Scope::walk() as $rel => $abs) {
                 $size = (int) @filesize($abs);
@@ -108,12 +108,14 @@ final class Scanner
                 $known = null !== $quick ? Baseline::get($rel) : null;
                 $hash = (string) @hash_file('sha256', $abs);
                 if (null === $known) {
-                    // Chuyển tiếp phạm vi 1 lần (v2): nhận baseline cho */vendor/* trong CODE_DIRS không spam cảnh báo;
+                    // Chuyển tiếp phạm vi 1 lần (v2): nhận baseline cho */vendor/* trong CODE_DIRS và gom để gửi 1 báo cáo tóm tắt;
                     // mọi file khác (kể cả uploads/ hoặc file ngoài vendor) vẫn cảnh báo bình thường.
                     $isVendorScopeMigration = $migratingVendorScope && Scope::isVendorInCodeDirs($rel);
                     $source = $firstRun ? 'baseline' : ($isVendorScopeMigration ? 'baseline:scope-v' . Scope::SCOPE_VERSION : 'scan');
                     Baseline::upsert($rel, $size, $mtime, $hash, $source);
-                    if (!$firstRun && !$isVendorScopeMigration) {
+                    if ($isVendorScopeMigration) {
+                        $vendorAdopted[] = ['path' => $rel, 'size' => $size, 'mtime' => $mtime];
+                    } elseif (!$firstRun) {
                         $added[] = ['path' => $rel, 'size' => $size, 'mtime' => $mtime];
                         if (str_starts_with($rel, Scope::UPLOADS_DIR . '/')) {
                             $dangerous[] = ['path' => $rel, 'size' => $size, 'mtime' => $mtime];
@@ -141,6 +143,7 @@ final class Scanner
                 'added' => count($added),
                 'modified' => count($modified),
                 'deleted' => count($deleted),
+                'vendor_adopted' => count($vendorAdopted),
                 'seconds' => round(microtime(true) - $start, 2),
             ];
             update_option(self::STATE_OPTION, $result + ['at' => time()], false);
@@ -151,6 +154,9 @@ final class Scanner
             if ($firstRun) {
                 self::notifyBaseline($result);
             } else {
+                if ($vendorAdopted) {
+                    self::notifyVendorAdopted($vendorAdopted);
+                }
                 if ($dangerous) {
                     self::notifyDangerousUploads($dangerous);
                 }
@@ -177,6 +183,50 @@ final class Scanner
             ), true)
             ->field(I18n::t('Thời gian quét', 'Scan time'), $result['seconds'] . 's');
         Notifier::send(Settings::CHANNEL_SECURITY, 'files.baseline', $embed);
+    }
+
+    /**
+     * Gửi 1 thông báo tóm tắt về kênh Security khi chuyển tiếp phạm vi v2 nhận thêm các file vendor/.
+     * Liệt kê tối đa 20 file có mtime trong 7 ngày gần nhất để rà soát dấu hiệu bất thường.
+     *
+     * @param array<int,array{path:string,size:int,mtime:int}> $files
+     */
+    private static function notifyVendorAdopted(array $files): void
+    {
+        $cutoff = time() - 7 * DAY_IN_SECONDS;
+        $recent = array_values(array_filter($files, static fn (array $f): bool => ($f['mtime'] ?? 0) >= $cutoff));
+        usort($recent, static fn (array $a, array $b): int => ($b['mtime'] ?? 0) <=> ($a['mtime'] ?? 0));
+
+        $embed = Embed::make(
+            I18n::t('🛡️ FIM cập nhật phạm vi giám sát (v2)', '🛡️ FIM monitoring scope updated (v2)'),
+            $recent ? Embed::COLOR_WARNING : Embed::COLOR_INFO
+        )->description(I18n::block(
+            sprintf('Đã đưa **%d** file trong `vendor/` trở lại baseline giám sát (chuyển tiếp 1 lần).', count($files)),
+            sprintf('Adopted **%d** files under `vendor/` back into the FIM baseline (one-time transition).', count($files))
+        ), true);
+
+        if ($recent) {
+            $shown = array_slice($recent, 0, 20);
+            $lines = [];
+            foreach ($shown as $f) {
+                $lines[] = Embed::code($f['path']) . ' · ' . size_format($f['size']) . ' · ' . wp_date('d/m H:i', $f['mtime']);
+            }
+            if (count($recent) > 20) {
+                $lines[] = sprintf(I18n::t('… và %1$d file khác', '… and %1$d more'), count($recent) - 20);
+            }
+            $embed->field(
+                sprintf(I18n::t('⚠️ File vendor/ sửa trong 7 ngày gần đây (%1$d)', '⚠️ vendor/ files modified in last 7 days (%1$d)'), count($recent)),
+                Embed::truncate(implode("\n", $lines), Embed::LIMIT_FIELD_VALUE),
+                false,
+                true
+            );
+        }
+
+        if (apply_filters('laca_dh_fim_dry_notify', false, 'files.scope_v2_adopted', $embed, ['total' => count($files), 'recent_count' => count($recent)])) {
+            return;
+        }
+
+        Notifier::send(Settings::CHANNEL_SECURITY, 'files.scope_v2_adopted', $embed);
     }
 
     private static function notifyDangerousUploads(array $files): void
