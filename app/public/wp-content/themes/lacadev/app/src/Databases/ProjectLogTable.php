@@ -9,9 +9,11 @@ namespace App\Databases;
  */
 class ProjectLogTable
 {
-    const TABLE_NAME    = 'laca_project_logs';
-    const TABLE_VERSION = '1.0.0';
-    const VERSION_KEY   = 'laca_project_log_table_version';
+    const TABLE_NAME             = 'laca_project_logs';
+    const TABLE_VERSION          = '1.1.1';
+    const VERSION_KEY            = 'laca_project_log_table_version';
+    const CRON_HOOK              = 'laca_project_logs_purge';
+    const DEFAULT_RETENTION_DAYS = 180;
 
     /**
      * Lấy tên table có prefix của WordPress
@@ -38,7 +40,7 @@ class ProjectLogTable
         $tableName   = self::getTableName();
         $charsetCollate = $wpdb->get_charset_collate();
 
-        $sql = "CREATE TABLE IF NOT EXISTS {$tableName} (
+        $sql = "CREATE TABLE {$tableName} (
             id          BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
             project_id  BIGINT(20) UNSIGNED NOT NULL,
             log_date    DATE NOT NULL,
@@ -51,13 +53,61 @@ class ProjectLogTable
             PRIMARY KEY  (id),
             KEY project_id (project_id),
             KEY log_date   (log_date),
-            KEY log_type   (log_type)
+            KEY log_type   (log_type),
+            KEY created_at (created_at)
         ) {$charsetCollate};";
 
         require_once ABSPATH . 'wp-admin/includes/upgrade.php';
         dbDelta($sql);
 
         update_option(self::VERSION_KEY, self::TABLE_VERSION);
+    }
+
+    /**
+     * Đăng ký cron dọn log dự án cũ hàng ngày.
+     */
+    public static function registerCron(): void
+    {
+        add_action(self::CRON_HOOK, [self::class, 'purgeOldLogs']);
+
+        if (!wp_next_scheduled(self::CRON_HOOK)) {
+            wp_schedule_event(time() + HOUR_IN_SECONDS, 'daily', self::CRON_HOOK);
+        }
+    }
+
+    /**
+     * Xoá log cũ hơn N ngày (mặc định 180 ngày, lọc qua `laca_project_log_retention_days`) theo lô LIMIT 1000.
+     */
+    public static function purgeOldLogs(): int
+    {
+        global $wpdb;
+
+        $table = self::getTableName();
+        // Kiểm tra bảng tồn tại trước khi xoá
+        if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) !== $table) {
+            return 0;
+        }
+
+        $retentionDays = max(1, (int) apply_filters('laca_project_log_retention_days', self::DEFAULT_RETENTION_DAYS));
+        $cutoff        = gmdate('Y-m-d H:i:s', time() - ($retentionDays * DAY_IN_SECONDS));
+        $batchSize     = 1000;
+        $totalDeleted  = 0;
+        $maxBatches    = 500;
+
+        for ($i = 0; $i < $maxBatches; $i++) {
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            $deleted = (int) $wpdb->query($wpdb->prepare(
+                "DELETE FROM {$table} WHERE created_at < %s LIMIT %d",
+                $cutoff,
+                $batchSize
+            ));
+            $totalDeleted += $deleted;
+            if ($deleted < $batchSize) {
+                break;
+            }
+        }
+
+        return $totalDeleted;
     }
 
     /**

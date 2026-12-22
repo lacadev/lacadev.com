@@ -10,13 +10,14 @@ namespace App\Features\Performance;
  * - Tương thích hoàn toàn với Full-Page Cache (HTML tĩnh lưu 48h vẫn đếm đúng view).
  * - Chống spam lượt xem: 1 IP chỉ đếm 1 view / bài / 30 phút.
  * - Loại bỏ bot và crawler tự động.
- * - Gom bộ đệm ghi theo lô mỗi 5 phút qua cron, chống lock dòng MySQL khi traffic cao.
+ * - Gom bộ đệm ghi theo lô mỗi giờ qua cron, chống lock dòng MySQL khi traffic cao.
  */
 class PostViewTracker
 {
     public const BUFFER_OPTION   = 'laca_view_buffer'; // bản cũ (1 option chung) — không còn ghi, chỉ để tương thích
     public const BUFFER_PREFIX   = 'laca_vbuf_';       // 1 dòng/bài, tăng nguyên tử
     public const CRON_HOOK       = 'laca_flush_view_counts';
+    public const CRON_SCHEDULE   = 'hourly';
     public const VIEW_COUNT_META = '_gm_view_count';
     public const LOCK_TRANSIENT  = 'laca_flush_view_lock';
 
@@ -59,12 +60,17 @@ class PostViewTracker
     }
 
     /**
-     * Lên lịch cron nếu chưa có.
+     * Lên lịch cron nếu chưa có hoặc đổi chu kỳ từ lịch cũ (5 phút → hourly).
      */
     public static function maybeScheduleCron(): void
     {
+        $targetSchedule  = (string) apply_filters('laca_view_flush_schedule', self::CRON_SCHEDULE);
+        $currentSchedule = wp_get_schedule(self::CRON_HOOK);
+        if ($currentSchedule && $currentSchedule !== $targetSchedule) {
+            wp_clear_scheduled_hook(self::CRON_HOOK);
+        }
         if (!wp_next_scheduled(self::CRON_HOOK)) {
-            wp_schedule_event(time() + 300, 'five_minutes', self::CRON_HOOK);
+            wp_schedule_event(time() + HOUR_IN_SECONDS, $targetSchedule, self::CRON_HOOK);
         }
     }
 
@@ -196,12 +202,35 @@ class PostViewTracker
         if (get_transient(self::LOCK_TRANSIENT)) {
             return 0;
         }
-        set_transient(self::LOCK_TRANSIENT, 1, 60);
 
         global $wpdb;
+
+        // Kiểm tra có dữ liệu chờ xả hay không TRƯỚC khi đặt lock transient (tránh ghi DB vô ích khi rỗng)
+        $hasObjectCacheData = false;
+        if (wp_using_ext_object_cache()) {
+            foreach ((array) wp_cache_get('ids', 'laca_views') as $postId) {
+                if ((int) wp_cache_get('p_' . $postId, 'laca_views') > 0) {
+                    $hasObjectCacheData = true;
+                    break;
+                }
+            }
+        }
+        $legacy     = get_option(self::BUFFER_OPTION, null);
+        $hasLegacy  = is_array($legacy) && !empty($legacy);
+        $hasSqlRows = (bool) $wpdb->get_var($wpdb->prepare(
+            "SELECT 1 FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 1",
+            $wpdb->esc_like(self::BUFFER_PREFIX) . '%'
+        ));
+
+        if (!$hasObjectCacheData && !$hasLegacy && !$hasSqlRows) {
+            return 0;
+        }
+
+        set_transient(self::LOCK_TRANSIENT, 1, 60);
+
         $pending = [];
 
-        if (wp_using_ext_object_cache()) {
+        if ($hasObjectCacheData) {
             foreach ((array) wp_cache_get('ids', 'laca_views') as $postId) {
                 $count = (int) wp_cache_get('p_' . $postId, 'laca_views');
                 if ($count > 0) {
@@ -212,8 +241,7 @@ class PostViewTracker
         }
 
         // Bộ đệm kiểu cũ (1 option chung) còn sót từ bản trước → gộp nốt rồi bỏ
-        $legacy = get_option(self::BUFFER_OPTION, null);
-        if (is_array($legacy)) {
+        if ($hasLegacy) {
             foreach ($legacy as $postId => $count) {
                 if ((int) $postId > 0 && (int) $count > 0) {
                     $pending[(int) $postId] = ($pending[(int) $postId] ?? 0) + (int) $count;
@@ -223,10 +251,10 @@ class PostViewTracker
         }
 
         // Dòng bộ đệm SQL (kể cả còn sót khi vừa bật/tắt object cache)
-        $rows = $wpdb->get_results($wpdb->prepare(
+        $rows = $hasSqlRows ? ($wpdb->get_results($wpdb->prepare(
             "SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 2000",
             $wpdb->esc_like(self::BUFFER_PREFIX) . '%'
-        ), ARRAY_A) ?: [];
+        ), ARRAY_A) ?: []) : [];
         foreach ($rows as $row) {
             $postId = (int) substr($row['option_name'], strlen(self::BUFFER_PREFIX));
             $count  = (int) $row['option_value'];

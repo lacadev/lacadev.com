@@ -20,8 +20,8 @@ final class Scope
     public const UPLOADS_DIR = 'wp-content/uploads';
     public const UPLOADS_DANGEROUS = ['php', 'phtml', 'phar', 'pht', 'php3', 'php4', 'php5', 'php7', 'php8', 'inc', 'sh', 'py', 'pl', 'cgi', 'shtml'];
 
-    /** Thư mục bỏ qua ở mọi cấp (build tool, VCS). */
-    private const SKIP_DIR_NAMES = ['node_modules', '.git', '.svn'];
+    /** Thư mục bỏ qua ở mọi cấp (dependencies, build tool, VCS). */
+    private const SKIP_DIR_NAMES = ['vendor', 'node_modules', '.git', '.svn'];
 
     public static function abs(string $relative): string
     {

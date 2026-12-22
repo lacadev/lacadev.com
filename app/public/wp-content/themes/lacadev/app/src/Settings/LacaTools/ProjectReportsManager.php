@@ -12,16 +12,32 @@ namespace App\Settings\LacaTools;
 class ProjectReportsManager
 {
     /** CPT slug của project — điều chỉnh nếu khác */
-    private const POST_TYPE = 'project';
+    private const POST_TYPE     = 'project';
+    private const TRANSIENT_KEY = 'laca_project_reports_chart_data';
 
     public function __construct()
     {
         add_action('admin_enqueue_scripts', [$this, 'localizeChartData']);
+        add_action('save_post_' . self::POST_TYPE, [self::class, 'invalidateCache']);
+        add_action('deleted_post', static function (int $postId): void {
+            if (get_post_type($postId) === self::POST_TYPE) {
+                self::invalidateCache();
+            }
+        });
+    }
+
+    /**
+     * Xoá cache thống kê project khi có thay đổi dự án hoặc thêm log mới.
+     */
+    public static function invalidateCache(): void
+    {
+        delete_transient(self::TRANSIENT_KEY);
+        delete_transient('laca_dashboard_project_charts');
     }
 
     /**
      * Inject dữ liệu chart vào JS.
-     * Chỉ enqueue khi có canvas element (widget tồn tại).
+     * Chỉ chạy trên Dashboard (index.php) hoặc màn hình báo cáo dự án, cache transient 15 phút.
      */
     public function localizeChartData(): void
     {
@@ -29,11 +45,22 @@ class ProjectReportsManager
             return;
         }
 
-        wp_localize_script('theme-admin-js-bundle', 'lacaProjectCharts', [
-            'primary'  => '#18181b',
-            'byStatus' => $this->getByStatus(),
-            'byMonth'  => $this->getByMonth(),
-        ]);
+        $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+        if (! $screen || ($screen->id !== 'dashboard' && ! str_contains((string) $screen->id, 'laca-project'))) {
+            return;
+        }
+
+        $data = get_transient(self::TRANSIENT_KEY);
+        if (false === $data) {
+            $data = [
+                'primary'  => '#18181b',
+                'byStatus' => $this->getByStatus(),
+                'byMonth'  => $this->getByMonth(),
+            ];
+            set_transient(self::TRANSIENT_KEY, $data, 15 * MINUTE_IN_SECONDS);
+        }
+
+        wp_localize_script('theme-admin-js-bundle', 'lacaProjectCharts', $data);
     }
 
     /**

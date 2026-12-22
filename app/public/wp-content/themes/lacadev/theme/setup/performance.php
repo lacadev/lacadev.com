@@ -30,7 +30,6 @@ class ThemePerformance
 
         // Memory management
         add_action('wp_head', [self::class, 'optimize_memory_usage']);
-        add_action('wp_footer', [self::class, 'cleanup_memory'], 999);
 
         // Image optimizations
         add_filter('wp_get_attachment_image_attributes', [self::class, 'optimize_images'], 10, 3);
@@ -85,15 +84,14 @@ class ThemePerformance
      */
     public static function optimize_database_queries()
     {
-        // Reduce post revisions
-        if (!defined('WP_POST_REVISIONS')) {
-            define('WP_POST_REVISIONS', 3);
-        }
-
-        // Optimize autosave interval
-        if (!defined('AUTOSAVE_INTERVAL')) {
-            define('AUTOSAVE_INTERVAL', 300); // 5 minutes
-        }
+        // Giới hạn revision qua filter (define WP_POST_REVISIONS/AUTOSAVE_INTERVAL
+        // ở init là quá muộn — đặt trong wp-config.php nếu muốn đổi autosave).
+        add_filter('wp_revisions_to_keep', static function ($num) {
+            if (defined('WP_POST_REVISIONS')) {
+                return $num;
+            }
+            return 3;
+        }, 10, 1);
 
         // Enable object caching
         if (function_exists('wp_cache_set')) {
@@ -117,24 +115,12 @@ class ThemePerformance
      */
     public static function optimize_memory_usage()
     {
-        // Increase memory limit if needed
-        if (function_exists('ini_get') && ini_get('memory_limit') < 256) {
-            ini_set('memory_limit', '256M');
-        }
-
-        // Enable garbage collection
-        if (function_exists('gc_enable')) {
-            gc_enable();
-        }
-    }
-
-    /**
-     * Cleanup memory at the end
-     */
-    public static function cleanup_memory()
-    {
-        if (function_exists('gc_collect_cycles')) {
-            gc_collect_cycles();
+        // Increase memory limit if needed (so sánh theo byte, bỏ qua nếu -1 = không giới hạn)
+        if (function_exists('ini_get') && function_exists('wp_convert_hr_to_bytes')) {
+            $current = trim((string) ini_get('memory_limit'));
+            if ($current !== '' && $current !== '-1' && wp_convert_hr_to_bytes($current) < 256 * MB_IN_BYTES) {
+                @ini_set('memory_limit', '256M');
+            }
         }
     }
 

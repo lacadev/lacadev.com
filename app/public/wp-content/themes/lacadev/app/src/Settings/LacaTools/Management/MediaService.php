@@ -9,9 +9,24 @@ namespace App\Settings\LacaTools\Management;
  */
 class MediaService
 {
+    private const USED_IDS_TRANSIENT = 'laca_media_commonly_used_ids';
+    private const STATS_TRANSIENT    = 'laca_media_stats_cache';
+    private const CACHE_TTL          = 30 * MINUTE_IN_SECONDS;
+
     public function register(): void
     {
         add_action('pre_get_posts', [$this, 'filterDetachedMedia']);
+        add_action('save_post', [self::class, 'invalidateCache']);
+        add_action('deleted_post', [self::class, 'invalidateCache']);
+        add_action('add_attachment', [self::class, 'invalidateCache']);
+        add_action('delete_attachment', [self::class, 'invalidateCache']);
+    }
+
+    public static function invalidateCache(): void
+    {
+        delete_transient(self::USED_IDS_TRANSIENT);
+        delete_transient(self::STATS_TRANSIENT);
+        delete_transient('lacadev_media_total_size');
     }
 
     /**
@@ -33,9 +48,15 @@ class MediaService
 
     /**
      * Collects media IDs that are used globally but have no post_parent.
+     * Cached in a 30-minute transient, invalidated on post/attachment changes.
      */
     public function getCommonlyUsedMediaIds(): array
     {
+        $cached = get_transient(self::USED_IDS_TRANSIENT);
+        if (is_array($cached)) {
+            return $cached;
+        }
+
         global $wpdb;
         $used_ids = [];
 
@@ -63,14 +84,22 @@ class MediaService
             $used_ids = array_merge($used_ids, array_map('intval', $meta_ids));
         }
 
-        return array_unique(array_filter($used_ids));
+        $result = array_values(array_unique(array_filter($used_ids)));
+        set_transient(self::USED_IDS_TRANSIENT, $result, self::CACHE_TTL);
+
+        return $result;
     }
 
     /**
-     * Returns media stats: total files, total size (cached 1h), orphan count.
+     * Returns media stats: total files, total size, orphan count (cached 30m).
      */
     public function getMediaStats(): array
     {
+        $cached = get_transient(self::STATS_TRANSIENT);
+        if (is_array($cached)) {
+            return $cached;
+        }
+
         global $wpdb;
 
         $counts      = wp_count_attachments();
@@ -106,10 +135,13 @@ class MediaService
         $orphans      = new \WP_Query($query_args);
         $orphan_count = $orphans->found_posts;
 
-        return [
-            'total_files'    => $total_files,
-            'total_size'     => size_format($total_size_raw),
-            'orphan_count'   => $orphan_count,
+        $stats = [
+            'total_files'  => $total_files,
+            'total_size'   => size_format($total_size_raw),
+            'orphan_count' => $orphan_count,
         ];
+        set_transient(self::STATS_TRANSIENT, $stats, self::CACHE_TTL);
+
+        return $stats;
     }
 }

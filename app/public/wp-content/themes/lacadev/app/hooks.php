@@ -270,7 +270,7 @@ add_action('init', static function () {
  * ============================================================================
  */
 if (!defined('LACADEV_HUB_SCHEMA_VERSION')) {
-    define('LACADEV_HUB_SCHEMA_VERSION', '1.3.0');
+    define('LACADEV_HUB_SCHEMA_VERSION', '1.3.2');
 }
 
 function laca_install_project_manager_tables(): void
@@ -303,6 +303,10 @@ add_action('init', function () {
 
     if (class_exists('\App\Features\ProjectManagement\ProjectGlobalAlertsPage')) {
         (new \App\Features\ProjectManagement\ProjectGlobalAlertsPage())->register();
+    }
+
+    if (class_exists('\App\Databases\ProjectLogTable')) {
+        \App\Databases\ProjectLogTable::registerCron();
     }
 });
 

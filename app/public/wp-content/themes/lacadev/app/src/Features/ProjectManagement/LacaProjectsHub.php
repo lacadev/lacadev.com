@@ -1224,11 +1224,13 @@ class LacaProjectsHub
     private function getProjects(): array
     {
         return get_posts([
-            'post_type' => self::POST_TYPE,
-            'post_status' => ['publish', 'draft', 'pending', 'private'],
-            'posts_per_page' => -1,
-            'orderby' => 'modified',
-            'order' => 'DESC',
+            'post_type'              => self::POST_TYPE,
+            'post_status'            => ['publish', 'draft', 'pending', 'private'],
+            'posts_per_page'         => -1,
+            'orderby'                => 'modified',
+            'order'                  => 'DESC',
+            'no_found_rows'          => true,
+            'update_post_term_cache' => false,
         ]);
     }
 

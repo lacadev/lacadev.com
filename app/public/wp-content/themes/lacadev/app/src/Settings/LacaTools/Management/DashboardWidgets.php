@@ -10,7 +10,9 @@ namespace App\Settings\LacaTools\Management;
  */
 class DashboardWidgets
 {
-    private const VIEW_COUNT_META = '_gm_view_count';
+    private const VIEW_COUNT_META          = '_gm_view_count';
+    private const TRACKER_CACHE_TRANSIENT  = 'laca_dashboard_content_tracker';
+    private const TRACKER_CACHE_TTL        = 30 * MINUTE_IN_SECONDS;
 
     public function __construct(
         private ContentAuditService $auditService,
@@ -53,6 +55,16 @@ class DashboardWidgets
 
         add_action('wp_ajax_lacadev_quick_search', [$this, 'ajaxQuickSearch']);
         add_action('wp_ajax_laca_storage_health_refresh', [$this, 'ajaxStorageHealthRefresh']);
+
+        add_action('save_post', [self::class, 'invalidateContentTrackerCache']);
+        add_action('deleted_post', [self::class, 'invalidateContentTrackerCache']);
+        add_action('add_attachment', [self::class, 'invalidateContentTrackerCache']);
+        add_action('delete_attachment', [self::class, 'invalidateContentTrackerCache']);
+    }
+
+    public static function invalidateContentTrackerCache(): void
+    {
+        delete_transient(self::TRACKER_CACHE_TRANSIENT);
     }
 
     public function enqueueDashboardScripts(string $hook): void
@@ -501,30 +513,91 @@ class DashboardWidgets
         $limit            = max(1, (int) carbon_get_theme_option('dashboard_widget_limit') ?: 5);
         $paged_limit      = 100;
 
-        $new_posts = new \WP_Query(['post_type' => $allow_post_types, 'posts_per_page' => $paged_limit, 'orderby' => 'date', 'order' => 'DESC', 'post_status' => 'publish', 'no_found_rows' => false]);
-
-        global $wpdb;
-        $pt_in        = implode(',', array_fill(0, count((array) $allow_post_types), '%s'));
-        $updated_posts = $wpdb->get_results($wpdb->prepare(
-            "SELECT SQL_CALC_FOUND_ROWS ID, post_title, post_modified, post_type, post_date
-             FROM {$wpdb->posts}
-             WHERE post_type IN ($pt_in) AND post_status = 'publish' AND post_modified != post_date
-             ORDER BY post_modified DESC LIMIT %d",
-            array_merge((array) $allow_post_types, [$paged_limit])
-        ));
-        $updated_found = $wpdb->get_var('SELECT FOUND_ROWS()');
-
-        $view_posts = new \WP_Query(['post_type' => $allow_post_types, 'posts_per_page' => $paged_limit, 'meta_key' => self::VIEW_COUNT_META, 'orderby' => 'meta_value_num', 'order' => 'DESC', 'post_status' => 'publish', 'no_found_rows' => false]);
-
-        $seo_meta_key  = '';
-        if (class_exists('\App\Features\LacaSeo\LacaSeo'))   $seo_meta_key = '_laca_seo_seo_score';
-        elseif (defined('RANK_MATH_VERSION'))  $seo_meta_key = 'rank_math_seo_score';
-        elseif (defined('WPSEO_VERSION')) $seo_meta_key = '_yoast_wpseo_linkdex';
-
-        $low_seo_posts = null;
-        if ($seo_meta_key) {
-            $low_seo_posts = new \WP_Query(['post_type' => $allow_post_types, 'posts_per_page' => $paged_limit, 'meta_key' => $seo_meta_key, 'orderby' => 'meta_value_num', 'order' => 'ASC', 'post_status' => 'publish', 'no_found_rows' => false, 'meta_query' => [['key' => $seo_meta_key, 'value' => 0, 'compare' => '>', 'type' => 'NUMERIC']]]);
+        $seo_meta_key = '';
+        if (class_exists('\App\Features\LacaSeo\LacaSeo')) {
+            $seo_meta_key = '_laca_seo_seo_score';
+        } elseif (defined('RANK_MATH_VERSION')) {
+            $seo_meta_key = 'rank_math_seo_score';
+        } elseif (defined('WPSEO_VERSION')) {
+            $seo_meta_key = '_yoast_wpseo_linkdex';
         }
+
+        $cache_sig = md5(wp_json_encode([$allow_post_types, $seo_meta_key, $paged_limit]));
+        $cached    = get_transient(self::TRACKER_CACHE_TRANSIENT);
+        if (!is_array($cached) || ($cached['sig'] ?? '') !== $cache_sig) {
+            $new_q = new \WP_Query(['post_type' => $allow_post_types, 'posts_per_page' => $paged_limit, 'orderby' => 'date', 'order' => 'DESC', 'post_status' => 'publish', 'no_found_rows' => false]);
+            $new_items = array_map(static fn ($p) => [
+                'ID'         => (int) $p->ID,
+                'post_title' => $p->post_title,
+                'post_type'  => $p->post_type,
+                'date'       => get_the_date('d/m/Y', $p->ID),
+            ], $new_q->posts);
+            $new_found = (int) $new_q->found_posts;
+            wp_reset_postdata();
+
+            global $wpdb;
+            $pt_in         = implode(',', array_fill(0, count((array) $allow_post_types), '%s'));
+            $updated_rows  = $wpdb->get_results($wpdb->prepare(
+                "SELECT SQL_CALC_FOUND_ROWS ID, post_title, post_modified, post_type, post_date
+                 FROM {$wpdb->posts}
+                 WHERE post_type IN ($pt_in) AND post_status = 'publish' AND post_modified != post_date
+                 ORDER BY post_modified DESC LIMIT %d",
+                array_merge((array) $allow_post_types, [$paged_limit])
+            ));
+            $updated_found = (int) $wpdb->get_var('SELECT FOUND_ROWS()');
+            $updated_items = array_map(static fn ($u) => [
+                'ID'            => (int) $u->ID,
+                'post_title'    => $u->post_title,
+                'post_type'     => $u->post_type,
+                'post_modified' => $u->post_modified,
+            ], $updated_rows ?: []);
+
+            $view_q = new \WP_Query(['post_type' => $allow_post_types, 'posts_per_page' => $paged_limit, 'meta_key' => self::VIEW_COUNT_META, 'orderby' => 'meta_value_num', 'order' => 'DESC', 'post_status' => 'publish', 'no_found_rows' => false]);
+            $view_items = array_map(static fn ($vp) => [
+                'ID'         => (int) $vp->ID,
+                'post_title' => $vp->post_title,
+                'post_type'  => $vp->post_type,
+                'views'      => (int) (get_post_meta($vp->ID, self::VIEW_COUNT_META, true) ?: 0),
+            ], $view_q->posts);
+            $view_found = (int) $view_q->found_posts;
+            wp_reset_postdata();
+
+            $seo_items = [];
+            $seo_found = 0;
+            if ($seo_meta_key) {
+                $seo_q = new \WP_Query(['post_type' => $allow_post_types, 'posts_per_page' => $paged_limit, 'meta_key' => $seo_meta_key, 'orderby' => 'meta_value_num', 'order' => 'ASC', 'post_status' => 'publish', 'no_found_rows' => false, 'meta_query' => [['key' => $seo_meta_key, 'value' => 0, 'compare' => '>', 'type' => 'NUMERIC']]]);
+                $seo_items = array_map(static fn ($sp) => [
+                    'ID'         => (int) $sp->ID,
+                    'post_title' => $sp->post_title,
+                    'post_type'  => $sp->post_type,
+                    'score'      => (int) get_post_meta($sp->ID, $seo_meta_key, true),
+                ], $seo_q->posts);
+                $seo_found = (int) $seo_q->found_posts;
+                wp_reset_postdata();
+            }
+
+            $cached = [
+                'sig'           => $cache_sig,
+                'new_items'     => $new_items,
+                'new_found'     => $new_found,
+                'updated_items' => $updated_items,
+                'updated_found' => $updated_found,
+                'view_items'    => $view_items,
+                'view_found'    => $view_found,
+                'seo_items'     => $seo_items,
+                'seo_found'     => $seo_found,
+            ];
+            set_transient(self::TRACKER_CACHE_TRANSIENT, $cached, self::TRACKER_CACHE_TTL);
+        }
+
+        $new_items     = $cached['new_items'];
+        $new_found     = $cached['new_found'];
+        $updated_items = $cached['updated_items'];
+        $updated_found = $cached['updated_found'];
+        $view_items    = $cached['view_items'];
+        $view_found    = $cached['view_found'];
+        $seo_items     = $cached['seo_items'];
+        $seo_found     = $cached['seo_found'];
 
         $health_report = get_option('lacadev_deep_health_report');
         $health_raw    = $health_report['issues'] ?? [];
@@ -545,19 +618,19 @@ class DashboardWidgets
         <!-- Tab: Mới nhất -->
         <div id="laca-new" class="laca-tab-content active" data-per-page="<?php echo $limit; ?>">
             <ul class="laca-post-list laca-paged-list">
-                <?php if ($new_posts->have_posts()) : foreach ($new_posts->posts as $idx => $p) :
-                    $pt_obj = get_post_type_object($p->post_type); ?>
+                <?php if (!empty($new_items)) : foreach ($new_items as $idx => $p) :
+                    $pt_obj = get_post_type_object($p['post_type']); ?>
                     <li class="laca-list-item" <?php echo ($idx >= $limit) ? 'style="display:none; /* động */"' : ''; ?>>
                         <div class="laca-post-info">
-                            <a href="<?php echo esc_url(get_edit_post_link($p->ID)); ?>" class="laca-post-link"><?php echo esc_html($this->decodeTitleForDisplay($p->post_title)); ?></a>
-                            <span class="laca-post-meta"><span class="laca-badge badge-date"><?php esc_html_e('Mới', 'laca'); ?></span> <?php echo esc_html($pt_obj ? $pt_obj->labels->singular_name : $p->post_type); ?> · <?php echo esc_html(get_the_date('d/m/Y', $p->ID)); ?></span>
+                            <a href="<?php echo esc_url(get_edit_post_link($p['ID'])); ?>" class="laca-post-link"><?php echo esc_html($this->decodeTitleForDisplay($p['post_title'])); ?></a>
+                            <span class="laca-post-meta"><span class="laca-badge badge-date"><?php esc_html_e('Mới', 'laca'); ?></span> <?php echo esc_html($pt_obj ? $pt_obj->labels->singular_name : $p['post_type']); ?> · <?php echo esc_html($p['date']); ?></span>
                         </div>
                     </li>
-                <?php endforeach; wp_reset_postdata(); ?>
-                    <?php if ($new_posts->found_posts > $limit) : ?>
+                <?php endforeach; ?>
+                    <?php if ($new_found > $limit) : ?>
                         <li class="laca-pagination-row">
                             <button class="laca-page-btn prev" disabled>« <?php esc_html_e('Trước', 'laca'); ?></button>
-                            <span class="laca-page-info"><?php printf(esc_html__('Trang %1$d / %2$d', 'laca'), 1, ceil($new_posts->found_posts / $limit)); ?></span>
+                            <span class="laca-page-info"><?php printf(esc_html__('Trang %1$d / %2$d', 'laca'), 1, ceil($new_found / $limit)); ?></span>
                             <button class="laca-page-btn next"><?php esc_html_e('Sau', 'laca'); ?> »</button>
                         </li>
                     <?php endif; ?>
@@ -568,12 +641,12 @@ class DashboardWidgets
         <!-- Tab: Cập nhật -->
         <div id="laca-updated" class="laca-tab-content" data-per-page="<?php echo $limit; ?>">
             <ul class="laca-post-list laca-paged-list">
-                <?php if ($updated_posts) : foreach ($updated_posts as $idx => $upost) :
-                    $pt_obj = get_post_type_object($upost->post_type); ?>
+                <?php if (!empty($updated_items)) : foreach ($updated_items as $idx => $upost) :
+                    $pt_obj = get_post_type_object($upost['post_type']); ?>
                     <li class="laca-list-item" <?php echo ($idx >= $limit) ? 'style="display:none; /* động */"' : ''; ?>>
                         <div class="laca-post-info">
-                            <a href="<?php echo esc_url(get_edit_post_link($upost->ID)); ?>" class="laca-post-link"><?php echo esc_html($this->decodeTitleForDisplay($upost->post_title)); ?></a>
-                            <span class="laca-post-meta"><span class="laca-badge badge-date"><?php esc_html_e('Cập nhật', 'laca'); ?></span> <?php echo esc_html($pt_obj ? $pt_obj->labels->singular_name : $upost->post_type); ?> · <?php echo esc_html(mysql2date('d/m/Y', $upost->post_modified)); ?></span>
+                            <a href="<?php echo esc_url(get_edit_post_link($upost['ID'])); ?>" class="laca-post-link"><?php echo esc_html($this->decodeTitleForDisplay($upost['post_title'])); ?></a>
+                            <span class="laca-post-meta"><span class="laca-badge badge-date"><?php esc_html_e('Cập nhật', 'laca'); ?></span> <?php echo esc_html($pt_obj ? $pt_obj->labels->singular_name : $upost['post_type']); ?> · <?php echo esc_html(mysql2date('d/m/Y', $upost['post_modified'])); ?></span>
                         </div>
                     </li>
                 <?php endforeach; ?>
@@ -620,20 +693,19 @@ class DashboardWidgets
         <!-- Tab: Xem nhiều -->
         <div id="laca-views" class="laca-tab-content" data-per-page="<?php echo $limit; ?>">
             <ul class="laca-post-list laca-paged-list">
-                <?php if ($view_posts->have_posts()) : foreach ($view_posts->posts as $idx => $vp) :
-                    $views  = get_post_meta($vp->ID, self::VIEW_COUNT_META, true) ?: 0;
-                    $pt_obj = get_post_type_object($vp->post_type); ?>
+                <?php if (!empty($view_items)) : foreach ($view_items as $idx => $vp) :
+                    $pt_obj = get_post_type_object($vp['post_type']); ?>
                     <li class="laca-list-item" <?php echo ($idx >= $limit) ? 'style="display:none; /* động */"' : ''; ?>>
                         <div class="laca-post-info">
-                            <a href="<?php echo esc_url(get_edit_post_link($vp->ID)); ?>" class="laca-post-link"><?php echo esc_html($this->decodeTitleForDisplay($vp->post_title)); ?></a>
-                            <span class="laca-post-meta"><span class="laca-badge badge-views"><?php echo (int) $views; ?> <?php esc_html_e('xem', 'laca'); ?></span> <?php echo esc_html($pt_obj ? $pt_obj->labels->singular_name : $vp->post_type); ?></span>
+                            <a href="<?php echo esc_url(get_edit_post_link($vp['ID'])); ?>" class="laca-post-link"><?php echo esc_html($this->decodeTitleForDisplay($vp['post_title'])); ?></a>
+                            <span class="laca-post-meta"><span class="laca-badge badge-views"><?php echo (int) $vp['views']; ?> <?php esc_html_e('xem', 'laca'); ?></span> <?php echo esc_html($pt_obj ? $pt_obj->labels->singular_name : $vp['post_type']); ?></span>
                         </div>
                     </li>
-                <?php endforeach; wp_reset_postdata(); ?>
-                    <?php if ($view_posts->found_posts > $limit) : ?>
+                <?php endforeach; ?>
+                    <?php if ($view_found > $limit) : ?>
                         <li class="laca-pagination-row">
                             <button class="laca-page-btn prev" disabled>« <?php esc_html_e('Trước', 'laca'); ?></button>
-                            <span class="laca-page-info"><?php printf(esc_html__('Trang %1$d / %2$d', 'laca'), 1, ceil($view_posts->found_posts / $limit)); ?></span>
+                            <span class="laca-page-info"><?php printf(esc_html__('Trang %1$d / %2$d', 'laca'), 1, ceil($view_found / $limit)); ?></span>
                             <button class="laca-page-btn next"><?php esc_html_e('Sau', 'laca'); ?> »</button>
                         </li>
                     <?php endif; ?>
@@ -645,20 +717,19 @@ class DashboardWidgets
         <?php if ($seo_meta_key) : ?>
         <div id="laca-seo" class="laca-tab-content" data-per-page="<?php echo $limit; ?>">
             <ul class="laca-post-list laca-paged-list">
-                <?php if ($low_seo_posts && $low_seo_posts->have_posts()) : foreach ($low_seo_posts->posts as $idx => $sp) :
-                    $score  = get_post_meta($sp->ID, $seo_meta_key, true);
-                    $pt_obj = get_post_type_object($sp->post_type); ?>
+                <?php if (!empty($seo_items)) : foreach ($seo_items as $idx => $sp) :
+                    $pt_obj = get_post_type_object($sp['post_type']); ?>
                     <li class="laca-list-item" <?php echo ($idx >= $limit) ? 'style="display:none; /* động */"' : ''; ?>>
                         <div class="laca-post-info">
-                            <a href="<?php echo esc_url(get_edit_post_link($sp->ID)); ?>" class="laca-post-link"><?php echo esc_html($this->decodeTitleForDisplay($sp->post_title)); ?></a>
-                            <span class="laca-post-meta"><span class="laca-badge badge-seo"><?php echo (int) $score; ?>đ</span> <?php echo esc_html($pt_obj ? $pt_obj->labels->singular_name : $sp->post_type); ?> · <?php esc_html_e('Cần tối ưu SEO', 'laca'); ?></span>
+                            <a href="<?php echo esc_url(get_edit_post_link($sp['ID'])); ?>" class="laca-post-link"><?php echo esc_html($this->decodeTitleForDisplay($sp['post_title'])); ?></a>
+                            <span class="laca-post-meta"><span class="laca-badge badge-seo"><?php echo (int) $sp['score']; ?>đ</span> <?php echo esc_html($pt_obj ? $pt_obj->labels->singular_name : $sp['post_type']); ?> · <?php esc_html_e('Cần tối ưu SEO', 'laca'); ?></span>
                         </div>
                     </li>
-                <?php endforeach; wp_reset_postdata(); ?>
-                    <?php if ($low_seo_posts->found_posts > $limit) : ?>
+                <?php endforeach; ?>
+                    <?php if ($seo_found > $limit) : ?>
                         <li class="laca-pagination-row">
                             <button class="laca-page-btn prev" disabled>« <?php esc_html_e('Trước', 'laca'); ?></button>
-                            <span class="laca-page-info"><?php printf(esc_html__('Trang %1$d / %2$d', 'laca'), 1, ceil($low_seo_posts->found_posts / $limit)); ?></span>
+                            <span class="laca-page-info"><?php printf(esc_html__('Trang %1$d / %2$d', 'laca'), 1, ceil($seo_found / $limit)); ?></span>
                             <button class="laca-page-btn next"><?php esc_html_e('Sau', 'laca'); ?> »</button>
                         </li>
                     <?php endif; ?>

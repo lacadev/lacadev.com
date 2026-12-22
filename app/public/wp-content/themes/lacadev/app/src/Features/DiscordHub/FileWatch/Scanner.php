@@ -8,7 +8,7 @@ use App\Features\DiscordHub\Notifier;
 use App\Features\DiscordHub\Settings;
 
 /**
- * Quét định kỳ (WP-Cron 15 phút) phát hiện file thêm/sửa/xoá NGOÀI luồng hợp lệ.
+ * Quét định kỳ (WP-Cron twicedaily, có thể đổi qua filter `laca_fim_scan_schedule`) phát hiện file thêm/sửa/xoá NGOÀI luồng hợp lệ.
  *
  * Luồng hợp lệ tự cập nhật baseline ngay khi xảy ra nên không bị báo:
  *  - Git deploy (GitHub Actions gửi manifest — DeployReceiver),
@@ -22,7 +22,8 @@ use App\Features\DiscordHub\Settings;
 final class Scanner
 {
     public const CRON_HOOK = 'laca_discord_hub_fim_scan';
-    public const CRON_SCHEDULE = 'laca_dh_15min';
+    public const CRON_SCHEDULE = 'twicedaily';
+    public const LEGACY_CRON_SCHEDULE = 'laca_dh_15min';
     public const STATE_OPTION = 'laca_dh_fim_state';
     public const INFLIGHT_OPTION = 'laca_dh_deploy_inflight';
     private const INFLIGHT_TTL = 45 * MINUTE_IN_SECONDS;
@@ -31,13 +32,18 @@ final class Scanner
     public function register(): void
     {
         add_filter('cron_schedules', static function ($schedules) {
-            $schedules[self::CRON_SCHEDULE] = ['interval' => 15 * MINUTE_IN_SECONDS, 'display' => 'Laca Discord Hub — 15 phút'];
+            $schedules[self::LEGACY_CRON_SCHEDULE] = ['interval' => 15 * MINUTE_IN_SECONDS, 'display' => 'Laca Discord Hub — 15 phút'];
             return $schedules;
         });
         add_action(self::CRON_HOOK, [self::class, 'run']);
 
+        $targetSchedule  = (string) apply_filters('laca_fim_scan_schedule', self::CRON_SCHEDULE);
+        $currentSchedule = wp_get_schedule(self::CRON_HOOK);
+        if ($currentSchedule && $currentSchedule !== $targetSchedule) {
+            wp_clear_scheduled_hook(self::CRON_HOOK);
+        }
         if (!wp_next_scheduled(self::CRON_HOOK)) {
-            wp_schedule_event(time() + MINUTE_IN_SECONDS, self::CRON_SCHEDULE, self::CRON_HOOK);
+            wp_schedule_event(time() + MINUTE_IN_SECONDS, $targetSchedule, self::CRON_HOOK);
         }
     }
 

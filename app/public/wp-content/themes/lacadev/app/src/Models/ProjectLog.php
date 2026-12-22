@@ -70,6 +70,10 @@ class ProjectLog
             ['%d', '%s', '%s', '%s', '%s', '%d', '%s', '%s']
         );
 
+        if ($inserted && class_exists('\App\Settings\LacaTools\ProjectReportsManager')) {
+            \App\Settings\LacaTools\ProjectReportsManager::invalidateCache();
+        }
+
         return $inserted ? $wpdb->insert_id : false;
     }
 
