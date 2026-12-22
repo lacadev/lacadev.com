@@ -296,7 +296,7 @@ abstract class AbstractPostType
 
 
 	/**
-	 * Custom style – Extracted to resources/styles/admin/_admin-custom.scss
+	 * Custom style – Extracted to resources/styles/admin/_admin-column-style.scss
 	 */
 	public function adminCustomColumnStyle(): void
 	{

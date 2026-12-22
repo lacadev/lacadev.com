@@ -87,6 +87,23 @@ add_action('init', function () {
 });
 
 /**
+ * Form liên hệ: tự xoá submission cũ (mặc định 90 ngày) — đăng ký ở mọi ngữ
+ * cảnh vì WP-Cron chạy ngoài admin.
+ */
+if (class_exists('\App\Features\ContactForm\SubmissionRetention')) {
+    (new \App\Features\ContactForm\SubmissionRetention())->register();
+}
+
+/**
+ * Hướng dẫn cấu hình Laca Admin + Laca SEO (Laca Admin → Tổng quan, menu HD Sử dụng).
+ */
+add_action('init', function () {
+    if (is_admin() && class_exists('\App\Settings\LacaAdmin\ConfigGuidePage')) {
+        (new \App\Settings\LacaAdmin\ConfigGuidePage())->register();
+    }
+});
+
+/**
  * Checklist phát hành production — đầu trang Laca Admin (chỉ Super User).
  */
 add_action('init', function () {

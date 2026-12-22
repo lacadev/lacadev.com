@@ -447,6 +447,9 @@ $folders = [
 ];
 
 foreach ($folders as $folder) {
+    if (!is_dir($folder)) {
+        continue;
+    }
     $filesPath = scandir($folder);
     if ($filesPath !== false) {
         foreach ($filesPath as $item) {

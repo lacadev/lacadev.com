@@ -37,6 +37,8 @@
 @use "project";
 @use "settings-screens";
 @use "laca-dashboard";
+@use "chatbot-report";
+@use "config-guide";
 
 html :where(.wp-block) {
   max-width: 95% !important;

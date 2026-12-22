@@ -11,6 +11,152 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('lacadev_normalize_block_name')) {
+    /**
+     * Normalize Gutenberg block name (namespace/block-name).
+     */
+    function lacadev_normalize_block_name($block_name)
+    {
+        $block_name = strtolower(trim((string) $block_name));
+        return preg_replace('/[^a-z0-9_\-\/]/', '', $block_name);
+    }
+}
+
+if (!function_exists('lacadev_read_block_metadata')) {
+    /**
+     * Parse block.json metadata.
+     */
+    function lacadev_read_block_metadata($block_json_path)
+    {
+        if (!file_exists($block_json_path)) {
+            return [];
+        }
+
+        if (function_exists('wp_json_file_decode')) {
+            $decoded = wp_json_file_decode($block_json_path, ['associative' => true]);
+            if (is_array($decoded)) {
+                return $decoded;
+            }
+        }
+
+        $content = file_get_contents($block_json_path);
+        if ($content === false || $content === '') {
+            return [];
+        }
+
+        if (strncmp($content, "\xEF\xBB\xBF", 3) === 0) {
+            $content = substr($content, 3);
+        }
+
+        $decoded = json_decode($content, true);
+        return is_array($decoded) ? $decoded : [];
+    }
+}
+
+if (!function_exists('lacadev_scan_block_relative_paths')) {
+    /**
+     * Quét 1 thư mục block-gutenberg, trả về relative path của từng block tìm được.
+     *
+     * @return string[]
+     */
+    function lacadev_scan_block_relative_paths(string $rootDir): array
+    {
+        if (!is_dir($rootDir)) {
+            return [];
+        }
+
+        $relative_paths = [];
+        $entries = scandir($rootDir);
+
+        foreach ($entries as $entry) {
+            if ($entry === '.' || $entry === '..') {
+                continue;
+            }
+
+            $entry_path = "{$rootDir}/{$entry}";
+            if (!is_dir($entry_path)) {
+                continue;
+            }
+
+            if (file_exists("{$entry_path}/block.json")) {
+                $relative_paths[] = $entry;
+                continue;
+            }
+
+            $sub_entries = scandir($entry_path);
+            if (!is_array($sub_entries)) {
+                continue;
+            }
+
+            foreach ($sub_entries as $sub_entry) {
+                if ($sub_entry === '.' || $sub_entry === '..') {
+                    continue;
+                }
+
+                $sub_entry_path = "{$entry_path}/{$sub_entry}";
+                if (is_dir($sub_entry_path) && file_exists("{$sub_entry_path}/block.json")) {
+                    $relative_paths[] = "{$entry}/{$sub_entry}";
+                }
+            }
+        }
+
+        return $relative_paths;
+    }
+}
+
+if (!function_exists('lacadev_get_translatable_block_attrs')) {
+    /**
+     * Quét toàn bộ block.json để lấy map block_name => danh sách attribute có "translatable": true.
+     *
+     * @return array<string, string[]>
+     */
+    function lacadev_get_translatable_block_attrs(): array
+    {
+        static $map = null;
+        if ($map !== null) {
+            return $map;
+        }
+
+        $map = [];
+        $roots = [];
+        if (defined('APP_DIR')) {
+            $roots[] = trailingslashit(APP_DIR) . 'block-gutenberg';
+        }
+        $childRoot = dirname(get_stylesheet_directory()) . '/block-gutenberg';
+        if (!in_array($childRoot, $roots, true)) {
+            $roots[] = $childRoot;
+        }
+
+        foreach ($roots as $root) {
+            if (!is_dir($root)) {
+                continue;
+            }
+            foreach (lacadev_scan_block_relative_paths($root) as $relPath) {
+                $blockJson = "{$root}/{$relPath}/block.json";
+                if (!file_exists($blockJson)) {
+                    continue;
+                }
+                $metadata = lacadev_read_block_metadata($blockJson);
+                $name = isset($metadata['name']) ? lacadev_normalize_block_name($metadata['name']) : '';
+                if ($name === '' || empty($metadata['attributes']) || !is_array($metadata['attributes'])) {
+                    continue;
+                }
+                $keys = [];
+                foreach ($metadata['attributes'] as $attrKey => $attrDef) {
+                    if (is_array($attrDef) && !empty($attrDef['translatable'])) {
+                        $keys[] = $attrKey;
+                    }
+                }
+                if ($keys) {
+                    $map[$name] = $keys;
+                }
+            }
+        }
+
+        return $map;
+    }
+}
+
 /**
  * Register Gutenberg blocks scripts and styles
  */
@@ -194,7 +340,7 @@ function lacadev_register_rank_math_block_aliases(): void
     if (!$registry->is_registered('rank-math/faq-block')) {
         register_block_type('rank-math/faq-block', [
             'render_callback' => function ($attributes) {
-                $file = get_template_directory() . '/block-gutenberg/block-seo-faq/render.php';
+                $file = trailingslashit(APP_DIR) . 'block-gutenberg/block-seo-faq/render.php';
                 if (file_exists($file)) {
                     ob_start();
                     require $file;
@@ -209,7 +355,7 @@ function lacadev_register_rank_math_block_aliases(): void
     if (!$registry->is_registered('rank-math/howto-block')) {
         register_block_type('rank-math/howto-block', [
             'render_callback' => function ($attributes) {
-                $file = get_template_directory() . '/block-gutenberg/block-seo-howto/render.php';
+                $file = trailingslashit(APP_DIR) . 'block-gutenberg/block-seo-howto/render.php';
                 if (file_exists($file)) {
                     ob_start();
                     require $file;
@@ -224,7 +370,7 @@ function lacadev_register_rank_math_block_aliases(): void
     if (!$registry->is_registered('rank-math/toc-block')) {
         register_block_type('rank-math/toc-block', [
             'render_callback' => function ($attributes) {
-                $file = get_template_directory() . '/block-gutenberg/block-seo-toc/render.php';
+                $file = trailingslashit(APP_DIR) . 'block-gutenberg/block-seo-toc/render.php';
                 if (file_exists($file)) {
                     ob_start();
                     require $file;

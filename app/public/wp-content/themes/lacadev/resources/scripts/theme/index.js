@@ -30,6 +30,7 @@ import {
 } from './micro-interactions.js';
 import { initReadingProgress } from './components/reading-progress.js';
 import { initContactFormMultiSteps } from './components/contact-form-multistep.js';
+import { initPostAudio } from './components/post-audio.js';
 import {
 	initBackToTop,
 	initCopyCode,
@@ -79,6 +80,7 @@ function initPageFeatures() {
 	initContactFormMultiSteps();
 	initCopyCode();
 	initImageLightbox();
+	initPostAudio();
 
 	setTimeout( () => ScrollTrigger.refresh(), 500 );
 }
