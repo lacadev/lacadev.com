@@ -17,21 +17,7 @@ $optionsPage = Container::make('theme_options', __('Laca Theme', 'laca'))
 	->set_page_menu_position(3)
 	->add_tab(__('Branding | Thương hiệu', 'laca'), [
 		Field::make('html', 'branding_intro', '')
-			->set_html('<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;padding:14px 16px;margin:8px 0"><p style="margin:0 0 8px;font-weight:600;color:#0369a1">🔧 Thương hiệu</p><p style="margin:0;font-size:13px;color:#374151">Các trường ở đây thiết lập màu sắc và logo của website, được áp dụng đồng bộ trên toàn bộ theme (cả giao diện sáng và tối).</p></div>'),
-		Field::make('color', 'primary_color', __('Primary color', 'laca'))
-			->set_width(33.33),
-		Field::make('color', 'secondary_color', __('Secondary color', 'laca'))
-			->set_width(33.33),
-		Field::make('color', 'bg_color', __('Background color', 'laca'))
-			->set_width(33.33),
-
-		Field::make('color', 'primary_color_dark', __('Primary color dark', 'laca'))
-			->set_width(33.33),
-		Field::make('color', 'secondary_color_dark', __('Secondary color dark', 'laca'))
-			->set_width(33.33),
-		Field::make('color', 'bg_color_dark', __('Background color dark', 'laca'))
-			->set_width(33.33),
-
+			->set_html('<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;padding:14px 16px;margin:8px 0"><p style="margin:0 0 8px;font-weight:600;color:#0369a1">🔧 ' . esc_html__('Thương hiệu', 'laca') . '</p><p style="margin:0;font-size:13px;color:#374151">' . esc_html__('Logo và hình ảnh mặc định dùng chung cho toàn bộ website (cả giao diện sáng và tối).', 'laca') . '</p></div>'),
 		Field::make('image', 'logo', __('Logo', 'laca'))
 			->set_width(33.33),
 		Field::make('image', 'logo_dark', __('Logo Dark', 'laca'))

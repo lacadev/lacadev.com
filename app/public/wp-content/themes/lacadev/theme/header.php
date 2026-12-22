@@ -44,33 +44,28 @@ if (!defined('ABSPATH')) {
     if (file_exists($critical_css_path)) {
         echo '<style id="critical-css">' . file_get_contents($critical_css_path) . '</style>';
     }
-    $primary_color = lacaSanitizeCssColor(function_exists('laca_theme_option') ? laca_theme_option('primary_color', '#0ea5e9') : (function_exists('carbon_get_theme_option') ? carbon_get_theme_option('primary_color') : '#0ea5e9'), '#0ea5e9');
-    $secondary_color = lacaSanitizeCssColor(function_exists('laca_theme_option') ? laca_theme_option('secondary_color', '#f59e0b') : (function_exists('carbon_get_theme_option') ? carbon_get_theme_option('secondary_color') : '#f59e0b'), '#f59e0b');
-    $bg_color = lacaSanitizeCssColor(function_exists('laca_theme_option') ? laca_theme_option('bg_color', '#ffffff') : (function_exists('carbon_get_theme_option') ? carbon_get_theme_option('bg_color') : '#ffffff'), '#ffffff');
-    $primary_color_dark = lacaSanitizeCssColor(function_exists('laca_theme_option') ? laca_theme_option('primary_color_dark', '#0284c7') : (function_exists('carbon_get_theme_option') ? carbon_get_theme_option('primary_color_dark') : '#0284c7'), '#0284c7');
-    $secondary_color_dark = lacaSanitizeCssColor(function_exists('laca_theme_option') ? laca_theme_option('secondary_color_dark', '#d97706') : (function_exists('carbon_get_theme_option') ? carbon_get_theme_option('secondary_color_dark') : '#d97706'), '#d97706');
-    $bg_color_dark = lacaSanitizeCssColor(function_exists('laca_theme_option') ? laca_theme_option('bg_color_dark', '#0f172a') : (function_exists('carbon_get_theme_option') ? carbon_get_theme_option('bg_color_dark') : '#0f172a'), '#0f172a');
+    $laca_colors = laca_theme_colors();
     ?>
     <style>
         :root {
             /* Theme colors */
-            --primary-color: <?php echo esc_html($primary_color); ?>;
-            --secondary-color: <?php echo esc_html($secondary_color); ?>;
-            --bg-color: <?php echo esc_html($bg_color); ?>;
+            --primary-color: <?php echo esc_html($laca_colors['primary']); ?>;
+            --secondary-color: <?php echo esc_html($laca_colors['secondary']); ?>;
+            --bg-color: <?php echo esc_html($laca_colors['bg']); ?>;
 
-            --primary-color-dark: <?php echo esc_html($primary_color_dark); ?>;
-            --secondary-color-dark: <?php echo esc_html($secondary_color_dark); ?>;
-            --bg-color-dark: <?php echo esc_html($bg_color_dark); ?>;
+            --primary-color-dark: <?php echo esc_html($laca_colors['primary_dark']); ?>;
+            --secondary-color-dark: <?php echo esc_html($laca_colors['secondary_dark']); ?>;
+            --bg-color-dark: <?php echo esc_html($laca_colors['bg_dark']); ?>;
         }
 
         html[data-theme="dark"] {
-            --primary-color: <?php echo esc_html($primary_color_dark); ?>;
-            --secondary-color: <?php echo esc_html($secondary_color_dark); ?>;
-            --bg-color: <?php echo esc_html($bg_color_dark); ?>;
+            --primary-color: <?php echo esc_html($laca_colors['primary_dark']); ?>;
+            --secondary-color: <?php echo esc_html($laca_colors['secondary_dark']); ?>;
+            --bg-color: <?php echo esc_html($laca_colors['bg_dark']); ?>;
 
-            --primary-color-dark: <?php echo esc_html($primary_color); ?>;
-            --secondary-color-dark: <?php echo esc_html($secondary_color); ?>;
-            --bg-color-dark: <?php echo esc_html($bg_color); ?>;
+            --primary-color-dark: <?php echo esc_html($laca_colors['primary']); ?>;
+            --secondary-color-dark: <?php echo esc_html($laca_colors['secondary']); ?>;
+            --bg-color-dark: <?php echo esc_html($laca_colors['bg']); ?>;
         }
     </style>
 </head>

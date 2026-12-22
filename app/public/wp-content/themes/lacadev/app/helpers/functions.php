@@ -71,6 +71,29 @@ function lacaSanitizeCssColor($value, $fallback = '#000000')
     return $fallback ?: '#000000';
 }
 
+/**
+ * Bảng màu cố định của theme hub (trước đây chỉnh ở Laca Theme → Branding).
+ * Đổi màu: sửa giá trị mặc định ở đây hoặc dùng filter 'laca_theme_colors'.
+ *
+ * @return array{primary:string,secondary:string,bg:string,primary_dark:string,secondary_dark:string,bg_dark:string}
+ */
+function laca_theme_colors(): array
+{
+    $defaults = [
+        'primary'        => '#0ea5e9',
+        'secondary'      => '#f59e0b',
+        'bg'             => '#ffffff',
+        'primary_dark'   => '#0284c7',
+        'secondary_dark' => '#d97706',
+        'bg_dark'        => '#0f172a',
+    ];
+    $colors = (array) apply_filters('laca_theme_colors', $defaults);
+    foreach ($defaults as $key => $fallback) {
+        $defaults[$key] = lacaSanitizeCssColor($colors[$key] ?? '', $fallback);
+    }
+    return $defaults;
+}
+
 function adminAsset($path)
 {
     return lacaDistUrl($path);
