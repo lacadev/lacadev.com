@@ -387,8 +387,8 @@ msgstr ""
 
 #: app/src/Features/ClientSupport/ClientSupportManager.php:122
 #: app/src/Features/ContactForm/ContactFormAjaxHandler.php:165
-#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:879
-#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:898
+#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:888
+#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:907
 #: app/src/Features/LacaSeo/Admin/views/general.php:24
 #: app/src/Features/Shop/Shipping/CarrierRegistry.php:84
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:100
@@ -405,7 +405,7 @@ msgid "Thấp (Không gấp)"
 msgstr ""
 
 #: app/src/Features/ClientSupport/ClientSupportManager.php:129
-#: app/src/Features/PostAudio/PostAudioManager.php:174
+#: app/src/Features/PostAudio/PostAudioManager.php:176
 msgid "Bình thường"
 msgstr "Normal"
 
@@ -568,8 +568,8 @@ msgstr ""
 msgid "Trường này"
 msgstr ""
 
-#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:889
-#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:925
+#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:898
+#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:934
 msgid "Vui lòng ghi rõ…"
 msgstr ""
 
@@ -581,7 +581,7 @@ msgstr ""
 #: app/src/Features/ContactForm/ContactFormManager.php:116
 #: app/src/Features/DiscordHub/AdminPage.php:210
 #: app/src/Features/LacaSeo/Admin/AdminPage.php:161
-#: app/src/Features/PostAudio/PostAudioManager.php:154
+#: app/src/Features/PostAudio/PostAudioManager.php:156
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:366
 #: app/src/Settings/LacaAdmin/LacaDashboard.php:88
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:48
@@ -604,9 +604,11 @@ msgstr ""
 #: app/src/Features/ContactForm/ContactFormManager.php:1438
 #: app/src/Features/ContactForm/ContactFormManager.php:1455
 #: app/src/Features/ContactForm/SubmissionRetention.php:68
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:619
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:666
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:681
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:711
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:691
-#: app/src/Features/PostAudio/PostAudioManager.php:461
+#: app/src/Features/PostAudio/PostAudioManager.php:463
 #: app/src/Settings/LacaTools/Management/ConfigChangeLog.php:139
 #: app/src/Settings/LacaTools/Management/ConfigExportImport.php:50
 #: app/src/Settings/LacaTools/Management/ConfigExportImport.php:106
@@ -1231,7 +1233,7 @@ msgstr ""
 msgid "Gửi Form liên hệ"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:94
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:109
 #: app/src/Features/GoogleServices/GoogleDashboardService.php:729
 msgid "Liên hệ"
 msgstr ""
@@ -4265,402 +4267,402 @@ msgstr "Audio is not ready yet (HTTP %d)."
 msgid "Dữ liệu tải về chưa phải file MP3."
 msgstr "The downloaded data is not an MP3 file yet."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:143
+#: app/src/Features/PostAudio/PostAudioManager.php:145
 msgid "Nghe bài viết (Audio)"
 msgstr "Listen to Article (Audio)"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:144
-#: app/src/Features/PostAudio/PostAudioManager.php:574
-#: app/src/Features/PostAudio/PostAudioManager.php:1020
-#: app/src/Features/PostAudio/PostAudioManager.php:1038
+#: app/src/Features/PostAudio/PostAudioManager.php:146
+#: app/src/Features/PostAudio/PostAudioManager.php:576
+#: app/src/Features/PostAudio/PostAudioManager.php:1079
+#: app/src/Features/PostAudio/PostAudioManager.php:1097
 #: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:312
 msgid "Nghe bài viết"
 msgstr "Listen to post"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:173
+#: app/src/Features/PostAudio/PostAudioManager.php:175
 msgid "Chậm"
 msgstr "Slow"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:175
+#: app/src/Features/PostAudio/PostAudioManager.php:177
 msgid "Hơi nhanh"
 msgstr "Slightly fast"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:176
+#: app/src/Features/PostAudio/PostAudioManager.php:178
 msgid "Nhanh"
 msgstr "Fast"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:177
+#: app/src/Features/PostAudio/PostAudioManager.php:179
 msgid "Rất nhanh"
 msgstr "Very fast"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:181
+#: app/src/Features/PostAudio/PostAudioManager.php:183
 msgid "Cài đặt Nghe bài viết"
 msgstr "Listen to Article Settings"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:185
+#: app/src/Features/PostAudio/PostAudioManager.php:187
 #: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:2313
 msgid "Đã lưu cấu hình thành công."
 msgstr "Settings saved successfully."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:193
+#: app/src/Features/PostAudio/PostAudioManager.php:195
 msgid "Cấu hình chung"
 msgstr "General settings"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:196
+#: app/src/Features/PostAudio/PostAudioManager.php:198
 msgid "Kích hoạt tính năng"
 msgstr "Enable feature"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:200
+#: app/src/Features/PostAudio/PostAudioManager.php:202
 msgid "Bật tạo và phát audio bài viết"
 msgstr "Enable post audio generation and player"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:202
+#: app/src/Features/PostAudio/PostAudioManager.php:204
 msgid "Tự động tạo file MP3 khi xuất bản hoặc cập nhật nội dung bài viết. Bài có mật khẩu sẽ không được tạo audio."
 msgstr "Automatically create an MP3 file when a post is published or its content is updated. Password-protected posts do not get audio."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:206
+#: app/src/Features/PostAudio/PostAudioManager.php:208
 msgid "Dự phòng giọng trình duyệt"
 msgstr "Browser voice fallback"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:210
+#: app/src/Features/PostAudio/PostAudioManager.php:212
 msgid "Dùng giọng đọc của trình duyệt khi bài viết chưa có file MP3"
 msgstr "Use the browser's voice when the post has no MP3 file yet"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:215
+#: app/src/Features/PostAudio/PostAudioManager.php:217
 msgid "Loại nội dung áp dụng"
 msgstr "Content types"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:228
+#: app/src/Features/PostAudio/PostAudioManager.php:230
 msgid "Giới hạn ký tự mỗi bài"
 msgstr "Character limit per post"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:231
+#: app/src/Features/PostAudio/PostAudioManager.php:233
 msgid "Bài dài hơn giới hạn này sẽ không gọi API, tránh phát sinh chi phí lớn ngoài ý muốn."
 msgstr "Posts longer than this limit will not call the API, avoiding unexpected costs."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:235
+#: app/src/Features/PostAudio/PostAudioManager.php:237
 msgid "Tốc độ đọc khi tạo file"
 msgstr "Reading speed for generated files"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:247
+#: app/src/Features/PostAudio/PostAudioManager.php:249
 msgid "Nhà cung cấp"
 msgstr "Provider"
 
 #. translators: %s: tên nhà cung cấp TTS
-#: app/src/Features/PostAudio/PostAudioManager.php:267
+#: app/src/Features/PostAudio/PostAudioManager.php:269
 #, php-format
 msgid "Cấu hình %s"
 msgstr "%s settings"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:274
+#: app/src/Features/PostAudio/PostAudioManager.php:276
 #: app/src/Features/Shop/Support/ShopHealth.php:1307
 #: app/src/Settings/AdminSettings.php:1224
 msgid "API Key"
 msgstr "API Key"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:277
+#: app/src/Features/PostAudio/PostAudioManager.php:279
 msgid "Để trống để giữ key đã lưu"
 msgstr "Leave empty to keep the saved key"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:277
+#: app/src/Features/PostAudio/PostAudioManager.php:279
 msgid "Nhập API Key"
 msgstr "Enter API key"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:278
+#: app/src/Features/PostAudio/PostAudioManager.php:280
 msgid "Kiểm tra kết nối"
 msgstr "Test Connection"
 
 #. translators: %s: API key đã che, vd ••••1234
-#: app/src/Features/PostAudio/PostAudioManager.php:284
+#: app/src/Features/PostAudio/PostAudioManager.php:286
 #, php-format
 msgid "Đã lưu key: %s. Key được mã hoá trước khi lưu."
 msgstr "Saved key: %s. Keys are encrypted before saving."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:288
+#: app/src/Features/PostAudio/PostAudioManager.php:290
 msgid "Chưa có key. Key được mã hoá trước khi lưu."
 msgstr "No key saved. Keys are encrypted before saving."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:293
+#: app/src/Features/PostAudio/PostAudioManager.php:295
 msgid "Xoá key đã lưu"
 msgstr "Delete saved key"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:300
+#: app/src/Features/PostAudio/PostAudioManager.php:302
 msgid "Giọng tiếng Việt"
 msgstr "Vietnamese voice"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:301
+#: app/src/Features/PostAudio/PostAudioManager.php:303
 msgid "Giọng tiếng Anh (bài Polylang tiếng Anh)"
 msgstr "English voice (English Polylang posts)"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:304
+#: app/src/Features/PostAudio/PostAudioManager.php:306
 msgid "Giọng đọc"
 msgstr "Voice"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:327
+#: app/src/Features/PostAudio/PostAudioManager.php:329
 msgid "Trình phát được chèn tự động ở đầu bài. Muốn đặt ở vị trí khác: dùng shortcode [laca_post_audio] và tắt chèn tự động bằng filter laca_post_audio_auto_prepend."
 msgstr "The player is inserted automatically at the top of the post. To place it elsewhere, use the [laca_post_audio] shortcode and turn off auto-insert with the laca_post_audio_auto_prepend filter."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:330
+#: app/src/Features/PostAudio/PostAudioManager.php:332
 #: app/src/Settings/Security/SecurityManager.php:156
 #: app/src/Settings/Security/SecurityManager.php:448
 #: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1836
 msgid "Lưu cài đặt"
 msgstr "Save Settings"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:337
+#: app/src/Features/PostAudio/PostAudioManager.php:339
 msgid "Đang kiểm tra kết nối API…"
 msgstr "Testing API connection…"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:338
+#: app/src/Features/PostAudio/PostAudioManager.php:340
 msgid "Kết nối thất bại."
 msgstr "Connection failed."
 
 #. translators: %s: link tới Google Cloud Console
-#: app/src/Features/PostAudio/PostAudioManager.php:396
+#: app/src/Features/PostAudio/PostAudioManager.php:398
 #, php-format
 msgid "Đăng nhập %s, tạo hoặc chọn 1 project."
 msgstr "Sign in to %s and create or select a project."
 
 #. translators: %s: link tới trang Billing
-#: app/src/Features/PostAudio/PostAudioManager.php:401
+#: app/src/Features/PostAudio/PostAudioManager.php:403
 #, php-format
 msgid "Gắn tài khoản thanh toán cho project tại %s (bắt buộc; chỉ tính phí khi vượt hạn mức miễn phí)."
 msgstr "Link a billing account to the project on %s (required; you are only charged above the free quota)."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:402
+#: app/src/Features/PostAudio/PostAudioManager.php:404
 msgid "trang Billing"
 msgstr "the Billing page"
 
 #. translators: %s: link bật Cloud Text-to-Speech API
-#: app/src/Features/PostAudio/PostAudioManager.php:406
+#: app/src/Features/PostAudio/PostAudioManager.php:408
 #, php-format
 msgid "Bật %s."
 msgstr "Enable the %s."
 
 #. translators: %s: link trang Credentials
-#: app/src/Features/PostAudio/PostAudioManager.php:411
+#: app/src/Features/PostAudio/PostAudioManager.php:413
 #, php-format
 msgid "Vào %s → Create credentials → API key."
 msgstr "Go to %s → Create credentials → API key."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:412
+#: app/src/Features/PostAudio/PostAudioManager.php:414
 msgid "trang Credentials"
 msgstr "the Credentials page"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:414
+#: app/src/Features/PostAudio/PostAudioManager.php:416
 msgid "Bấm vào key vừa tạo → API restrictions → chọn \"Restrict key\" và chỉ tick Cloud Text-to-Speech API, để key bị lộ cũng không dùng được cho dịch vụ khác."
 msgstr "Open the new key → API restrictions → choose \"Restrict key\" and tick only Cloud Text-to-Speech API, so a leaked key cannot be used for other services."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:415
-#: app/src/Features/PostAudio/PostAudioManager.php:433
+#: app/src/Features/PostAudio/PostAudioManager.php:417
+#: app/src/Features/PostAudio/PostAudioManager.php:435
 msgid "Copy key, dán vào ô API Key ở trên, bấm \"Kiểm tra kết nối\" rồi \"Lưu cài đặt\"."
 msgstr "Copy the key, paste it into the API Key field above, click \"Test connection\" and then \"Save settings\"."
 
 #. translators: 1, 2: link tới tài liệu tham khảo
-#: app/src/Features/PostAudio/PostAudioManager.php:419
-#: app/src/Features/PostAudio/PostAudioManager.php:438
+#: app/src/Features/PostAudio/PostAudioManager.php:421
+#: app/src/Features/PostAudio/PostAudioManager.php:440
 #, php-format
 msgid "Xem thêm: %1$s · %2$s"
 msgstr "See also: %1$s · %2$s"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:420
+#: app/src/Features/PostAudio/PostAudioManager.php:422
 msgid "Bảng giá & hạn mức miễn phí"
 msgstr "Pricing & free quota"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:421
+#: app/src/Features/PostAudio/PostAudioManager.php:423
 msgid "Tài liệu hướng dẫn"
 msgstr "Documentation"
 
 #. translators: %s: link tới FPT.AI Console
-#: app/src/Features/PostAudio/PostAudioManager.php:427
+#: app/src/Features/PostAudio/PostAudioManager.php:429
 #, php-format
 msgid "Đăng ký tài khoản FPT ID và đăng nhập %s."
 msgstr "Sign up for an FPT ID account and sign in to %s."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:430
+#: app/src/Features/PostAudio/PostAudioManager.php:432
 msgid "Bật (toggle) Text to Speech API, bấm Confirm."
 msgstr "Toggle on the Text to Speech API and click Confirm."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:431
+#: app/src/Features/PostAudio/PostAudioManager.php:433
 msgid "Nếu chưa có project: nhập tên project và bấm Create."
 msgstr "If you have no project yet, enter a project name and click Create."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:432
+#: app/src/Features/PostAudio/PostAudioManager.php:434
 msgid "Nhập tên key và bấm Create để tạo API key."
 msgstr "Enter a key name and click Create to generate the API key."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:434
+#: app/src/Features/PostAudio/PostAudioManager.php:436
 msgid "Tính phí theo số ký tự; xem hạn mức miễn phí còn lại ở Dashboard, mua thêm bằng nút Buy (VNPay QR, thẻ ATM, thẻ quốc tế…)."
 msgstr "Billing is per character; check your remaining free quota on the Dashboard and buy more with the Buy button (VNPay QR, ATM cards, international cards…)."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:439
+#: app/src/Features/PostAudio/PostAudioManager.php:441
 msgid "Hướng dẫn FPT.AI Console"
 msgstr "FPT.AI Console guide"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:440
+#: app/src/Features/PostAudio/PostAudioManager.php:442
 msgid "Tài liệu API Text to Speech"
 msgstr "Text to Speech API documentation"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:447
+#: app/src/Features/PostAudio/PostAudioManager.php:449
 msgid "Cách lấy API key"
 msgstr "How to get an API key"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:522
+#: app/src/Features/PostAudio/PostAudioManager.php:524
 msgid "Không có quyền thực hiện."
 msgstr "Permission denied."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:528
+#: app/src/Features/PostAudio/PostAudioManager.php:530
 msgid "Nhà cung cấp không tồn tại."
 msgstr "Provider does not exist."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:550
+#: app/src/Features/PostAudio/PostAudioManager.php:552
 msgid "Không có quyền chỉnh sửa bài viết này."
 msgstr "Permission denied to edit this post."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:560
+#: app/src/Features/PostAudio/PostAudioManager.php:562
 msgid "Đã đưa yêu cầu tạo lại audio vào hàng đợi xử lý ngầm."
 msgstr "Audio regeneration has been queued for background processing."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:588
+#: app/src/Features/PostAudio/PostAudioManager.php:590
 msgid "Đã có MP3"
 msgstr "MP3 Ready"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:589
+#: app/src/Features/PostAudio/PostAudioManager.php:591
 msgid "Đang chờ trong hàng đợi"
 msgstr "Waiting in queue"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:590
+#: app/src/Features/PostAudio/PostAudioManager.php:592
 #: app/src/Features/Shop/Shipping/Admin/ShippingMetaBox.php:109
 msgid "Đang xử lý…"
 msgstr "Processing…"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:591
+#: app/src/Features/PostAudio/PostAudioManager.php:593
 msgid "Tạo thất bại"
 msgstr "Failed"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:593
+#: app/src/Features/PostAudio/PostAudioManager.php:595
 msgid "Chưa có audio"
 msgstr "No audio yet"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:597
+#: app/src/Features/PostAudio/PostAudioManager.php:599
 msgid "Trạng thái:"
 msgstr "Status:"
 
 #. translators: %s: thời lượng audio dạng phút:giây
-#: app/src/Features/PostAudio/PostAudioManager.php:605
+#: app/src/Features/PostAudio/PostAudioManager.php:607
 #, php-format
 msgid "Thời lượng: %s"
 msgstr "Duration: %s"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:613
+#: app/src/Features/PostAudio/PostAudioManager.php:615
 #: app/src/Settings/Security/LoginHoneypot.php:66
 #: app/src/Settings/Security/TwoFactorAuth.php:217
 msgid "Lỗi:"
 msgstr "Error:"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:617
-#: app/src/Features/PostAudio/PostAudioManager.php:708
+#: app/src/Features/PostAudio/PostAudioManager.php:619
+#: app/src/Features/PostAudio/PostAudioManager.php:761
 msgid "Bài có mật khẩu nên không tạo audio."
 msgstr "This post is password-protected, so no audio is created."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:623
+#: app/src/Features/PostAudio/PostAudioManager.php:625
 msgid "Tắt nghe bài viết cho bài này"
 msgstr "Disable audio player for this post"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:629
+#: app/src/Features/PostAudio/PostAudioManager.php:631
 msgid "Tạo lại audio"
 msgstr "Regenerate audio"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:636
+#: app/src/Features/PostAudio/PostAudioManager.php:638
 msgid "Gửi yêu cầu thất bại."
 msgstr "Request failed."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:639
+#: app/src/Features/PostAudio/PostAudioManager.php:641
 msgid "Đang gửi yêu cầu…"
 msgstr "Sending request…"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:694
+#: app/src/Features/PostAudio/PostAudioManager.php:747
 msgid "Tính năng Nghe bài viết đang tắt."
 msgstr "Listen to Article is turned off."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:699
+#: app/src/Features/PostAudio/PostAudioManager.php:752
 msgid "Chỉ tạo audio cho bài đã xuất bản."
 msgstr "Audio is only created for published posts."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:703
+#: app/src/Features/PostAudio/PostAudioManager.php:756
 msgid "Loại nội dung này chưa bật Nghe bài viết."
 msgstr "Listen to Article is not enabled for this content type."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:712
+#: app/src/Features/PostAudio/PostAudioManager.php:765
 msgid "Bài này đã tắt Nghe bài viết."
 msgstr "Listen to Article is turned off for this post."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:770
+#: app/src/Features/PostAudio/PostAudioManager.php:823
 msgid "Nội dung bài viết rỗng."
 msgstr "Post content is empty."
 
 #. translators: 1: số ký tự của bài, 2: giới hạn trong cài đặt
-#: app/src/Features/PostAudio/PostAudioManager.php:778
+#: app/src/Features/PostAudio/PostAudioManager.php:831
 #, php-format
 msgid "Bài viết có %1$s ký tự, vượt quá giới hạn cấu hình (%2$s ký tự)."
 msgstr "This post has %1$s characters, exceeding the configured limit (%2$s characters)."
 
 #. translators: 1: mã ngôn ngữ của bài, 2: tên nhà cung cấp
-#: app/src/Features/PostAudio/PostAudioManager.php:789
+#: app/src/Features/PostAudio/PostAudioManager.php:842
 #, php-format
 msgid "Ngôn ngữ \"%1$s\" chưa được %2$s hỗ trợ."
 msgstr "Language \"%1$s\" is not supported by %2$s."
 
-#: app/src/Features/PostAudio/PostAudioManager.php:862
+#: app/src/Features/PostAudio/PostAudioManager.php:915
 msgid "Lỗi không xác định khi gọi TTS API."
 msgstr "Unknown error calling TTS API."
 
 #. translators: %s: chi tiết lỗi lần tải cuối
-#: app/src/Features/PostAudio/PostAudioManager.php:922
+#: app/src/Features/PostAudio/PostAudioManager.php:975
 #, php-format
 msgid "Không tải được audio từ FPT.AI: %s"
 msgstr "Could not download audio from FPT.AI: %s"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:1023
-#: app/src/Features/PostAudio/PostAudioManager.php:1042
+#: app/src/Features/PostAudio/PostAudioManager.php:1082
+#: app/src/Features/PostAudio/PostAudioManager.php:1101
 msgid "Phát"
 msgstr "Play"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:1024
+#: app/src/Features/PostAudio/PostAudioManager.php:1083
 msgid "Tạm dừng"
 msgstr "Pause"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:1025
-#: app/src/Features/PostAudio/PostAudioManager.php:1057
+#: app/src/Features/PostAudio/PostAudioManager.php:1084
+#: app/src/Features/PostAudio/PostAudioManager.php:1116
 msgid "Bấm để nghe bằng giọng đọc của trình duyệt"
 msgstr "Press to listen with your browser's voice"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:1026
+#: app/src/Features/PostAudio/PostAudioManager.php:1085
 msgid "Đang đọc…"
 msgstr "Reading…"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:1027
+#: app/src/Features/PostAudio/PostAudioManager.php:1086
 msgid "Đã tạm dừng"
 msgstr "Paused"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:1028
+#: app/src/Features/PostAudio/PostAudioManager.php:1087
 msgid "Đã đọc xong bài viết."
 msgstr "Finished reading the article."
 
 #. translators: %s: tốc độ hiện tại, vd 1.25x
-#: app/src/Features/PostAudio/PostAudioManager.php:1029
-#: app/src/Features/PostAudio/PostAudioManager.php:1061
+#: app/src/Features/PostAudio/PostAudioManager.php:1088
+#: app/src/Features/PostAudio/PostAudioManager.php:1120
 #, php-format
 msgid "Tốc độ đọc: %s"
 msgstr "Reading speed: %s"
 
 #. translators: 1: thời gian đã nghe, 2: tổng thời lượng
-#: app/src/Features/PostAudio/PostAudioManager.php:1030
+#: app/src/Features/PostAudio/PostAudioManager.php:1089
 #, php-format
 msgid "Đã nghe %1$s trên %2$s"
 msgstr "%1$s of %2$s"
 
-#: app/src/Features/PostAudio/PostAudioManager.php:1049
+#: app/src/Features/PostAudio/PostAudioManager.php:1108
 msgid "Vị trí đang nghe"
 msgstr "Playback position"
 
@@ -6128,7 +6130,7 @@ msgstr ""
 msgid "Máy tính bảng"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:86
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:101
 #: app/src/Settings/LacaAdmin/UiKitPage.php:210
 #: theme/page_templates/template-contact.php:64
 msgid "Điện thoại"
@@ -6853,7 +6855,7 @@ msgstr ""
 
 #: app/src/Databases/ContactFormTable.php:148
 #: app/src/Databases/ContactFormTable.php:157
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:88
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:103
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:175
 #: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:282
 #: theme/page_templates/template-contact.php:167
@@ -7049,7 +7051,7 @@ msgstr ""
 msgid "Block"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:89
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:104
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:996
 #: theme/setup/gutenberg-blocks.php:581
 msgid "Nguồn"
@@ -7092,7 +7094,7 @@ msgstr ""
 msgid "Menu image"
 msgstr ""
 
-#: theme/setup/performance.php:78
+#: theme/setup/performance.php:77
 msgid "That key doesn't seem to work. Please check and try again."
 msgstr ""
 
@@ -7876,7 +7878,7 @@ msgstr ""
 msgid "Bật thông báo Telegram"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:533
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:535
 #: app/src/Settings/AdminSettings.php:1521
 msgid "Bot Token"
 msgstr ""
@@ -9636,7 +9638,7 @@ msgstr ""
 msgid "Muốn sao chép toàn bộ cấu hình site (Laca Admin + Laca SEO) trong 1 file, dùng <a href=\"%s\"><strong>Laca Admin &rarr; Cấu hình &rarr;</strong></a>"
 msgstr ""
 
-#: app/src/Features/Performance/PostViewTracker.php:55
+#: app/src/Features/Performance/PostViewTracker.php:56
 msgid "Mỗi 5 phút (Laca)"
 msgstr ""
 
@@ -11578,10 +11580,10 @@ msgstr ""
 
 #: app/src/Features/ContactForm/ContactFormAjaxHandler.php:88
 #: app/src/Features/ContactForm/FooterContactHandler.php:51
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:53
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:259
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:54
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:261
 msgid "Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau ít phút."
-msgstr ""
+msgstr "You have sent too many requests. Please try again in a few minutes."
 
 #: app/src/Features/ContactForm/FooterContactHandler.php:83
 msgid "Vui lòng điền đầy đủ thông tin bắt buộc."
@@ -12692,7 +12694,7 @@ msgstr "Leave empty to try gemini-flash-latest → gemini-2.5-flash sequentially
 
 #: app/src/Cli/Sync/FilePuller.php:144
 msgid "CHÚ Ý: lacadev-client là theme cha dùng chung cho nhiều site. Nếu có thay đổi, hãy sửa tại bản gốc ~/Documents/wordpress/lacadev/app/public/wp-content/themes/lacadev-client rồi đồng bộ sang các site khác, không nên chỉ sửa ở site này."
-msgstr ""
+msgstr "NOTE: lacadev-client is a shared parent theme across multiple sites. If changes are needed, edit the upstream source at ~/Documents/wordpress/lacadev/app/public/wp-content/themes/lacadev-client and sync to other sites rather than editing only on this site."
 
 #: app/src/Features/ContactForm/ContactFormAjaxHandler.php:337
 msgid "Để trống ô này"
@@ -12714,254 +12716,241 @@ msgstr ""
 msgid "Chọn Page ở 1 ngôn ngữ — trang archive tự dùng bản dịch của Page theo ngôn ngữ đang xem."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:65
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:79
 msgid "Vui lòng nhập tên và số điện thoại hoặc email hợp lệ."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:71
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:85
 #, php-format
 msgid "Trang đang xem: %s"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:72
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:86
 msgid "Tóm tắt cuộc chat:"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:85
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:94
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:100
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:109
 msgid "Tên"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:95
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:110
 #, php-format
 msgid "[Chatbot] Liên hệ mới từ %s"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:99
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:103
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:114
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:118
 msgid "Chưa gửi được thông tin. Vui lòng thử lại hoặc gọi trực tiếp cho chúng tôi."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:111
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:126
 msgid "Cảm ơn bạn! Chúng tôi đã nhận thông tin và sẽ liên hệ lại sớm."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:186
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:201
 msgid "Khách"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:233
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:235
 msgid "Chat trực tiếp đang tắt."
 msgstr ""
 
 #. translators: 1: giờ mở, 2: giờ đóng
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:249
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:251
 #, php-format
 msgid "Hiện đang ngoài giờ làm việc (%1$s–%2$s). Bạn để lại thông tin, chúng tôi sẽ liên hệ lại sớm nhé!"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:274
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:276
 msgid "Chưa kết nối được nhân viên. Bạn để lại thông tin, chúng tôi sẽ liên hệ lại sớm nhé!"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:319
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:339
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:321
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:341
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:641
 msgid "Cuộc chat với nhân viên đã kết thúc."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:323
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:325
 msgid "Vui lòng nhập tin nhắn."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:326
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:328
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:118
 msgid "Bạn đã gửi quá nhiều tin nhắn. Vui lòng thử lại sau ít phút."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:342
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:344
 msgid "Chưa gửi được tin nhắn. Vui lòng thử lại."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:466
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:553
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:468
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:555
 msgid "Nhân viên tư vấn"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:523
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:525
 msgid "T2"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:523
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:525
 msgid "T3"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:523
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:525
 msgid "T4"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:523
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:525
 msgid "T5"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:523
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:525
 msgid "T6"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:523
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:525
 msgid "T7"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:523
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:525
 msgid "CN"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:526
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:528
 msgid "Chat với nhân viên (Telegram)"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:530
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:532
 msgid "Cho khách chuyển sang nhắn trực tiếp với nhân viên qua nhóm Telegram"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:537
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:539
 msgid "Chat ID của nhóm"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:541
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:543
 msgid "Giờ làm việc"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:544
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:546
 msgid "Giờ kết thúc"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:552
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:554
 msgid "Tên nhân viên hiển thị cho khách"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:556
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:558
 msgid "Chờ nhân viên tối đa"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:558
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:560
 msgid "phút — quá thời gian chưa ai trả lời thì mời khách để lại thông tin."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:561
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:563
 msgid "Cách cài:"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:562
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:564
 msgid "Tạo bot bằng @BotFather, dán Bot Token ở trên (để trống = dùng bot ở mục Thông báo → Telegram)."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:563
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:565
 msgid "Tạo nhóm Telegram, bật \"Chủ đề\" (Topics), thêm bot làm quản trị viên có quyền \"Quản lý chủ đề\"."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:564
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:566
 msgid "Gửi 1 tin bất kỳ trong nhóm, rồi Lưu cài đặt và bấm \"Kết nối Telegram\" bên phải — hệ thống tự tìm Chat ID nhóm và kiểm tra quyền của bot (hoặc gõ /chatid trong nhóm để bot trả Chat ID)."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:565
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:567
 msgid "Mỗi khách là 1 chủ đề trong nhóm: trả lời ngay trong chủ đề, gõ /end để kết thúc."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:593
-msgid "Kết nối Telegram"
-msgstr ""
-
 #. translators: 1: thời điểm, 2: thao tác Telegram, 3: lỗi
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:599
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:621
 #, php-format
 msgid "Lỗi Telegram gần nhất (%1$s, %2$s): %3$s"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:631
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:723
 msgid "Chưa có Bot Token — dán token BotFather gửi vào ô \"Bot Token\" rồi lưu."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:632
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:724
 #, php-format
 msgid "Bot Token không đúng: %s"
 msgstr ""
 
 #. translators: %s: username của bot
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:638
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:730
 #, php-format
 msgid "Bot đang dùng: @%s"
 msgstr ""
 
 #. translators: %s: username của bot
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:638
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:730
 msgid "(lấy từ mục Thông báo → Telegram)"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:645
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:737
 #, php-format
 msgid "Lỗi gần nhất Telegram gặp khi gửi tin về site: %s"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:654
-#, php-format
-msgid "Đã tự tìm thấy nhóm \"%1$s\" — Chat ID %2$s (đã lưu)."
-msgstr ""
-
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:665
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:763
 #, php-format
 msgid "Không đặt được webhook: %s"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:668
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:766
 msgid "Đã đặt webhook — Telegram sẽ gửi tin trong nhóm về website."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:671
-msgid "Chưa tìm thấy nhóm: hãy chắc bot đã ở trong nhóm, gửi 1 tin bất kỳ trong nhóm rồi bấm \"Kết nối Telegram\" lần nữa."
-msgstr ""
-
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:677
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:775
 #, php-format
 msgid "Không đọc được nhóm (Chat ID %1$s): %2$s"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:682
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:780
 #, php-format
 msgid "Nhóm \"%s\" chưa bật Chủ đề (Topics)."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:688
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:786
 #, php-format
 msgid "Bot chưa là quản trị viên có quyền \"Quản lý chủ đề\" (Manage Topics) trong nhóm \"%s\"."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:694
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:792
 #, php-format
 msgid "Sẵn sàng: nhóm \"%s\". Thử mở chatbot ngoài trang và bấm \"Chat với nhân viên\"."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:741
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:868
 msgid "bot chưa có quyền \"Quản lý chủ đề\" (Manage Topics) — vào Administrators, chọn bot, bật quyền này."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:742
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:869
 msgid "nhóm chưa bật Chủ đề (Topics)."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:743
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:870
 msgid "sai Chat ID hoặc bot chưa ở trong nhóm."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:744
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:871
 msgid "bot đã bị xoá khỏi nhóm."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:745
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:872
 msgid "Bot Token sai hoặc đã bị thu hồi."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLive.php:746
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:873
 msgid "nhóm đã đổi Chat ID — bấm \"Kết nối Telegram\" để cập nhật."
 msgstr ""
 
@@ -17821,3 +17810,72 @@ msgstr ""
 #: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:316
 msgid "Nguồn khối giao diện"
 msgstr ""
+
+#: app/src/Features/DiscordHub/AdminPage.php:381
+msgid "Quét file code định kỳ mỗi giờ (đổi qua filter)"
+msgstr "Scan code files hourly (configurable via filter)"
+
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:58
+msgid "Hệ thống đã đạt giới hạn tiếp nhận hôm nay. Vui lòng gọi trực tiếp cho chúng tôi."
+msgstr "We have reached today's submission limit. Please call us directly."
+
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:66
+msgid "Xác minh bảo mật thất bại. Vui lòng thử lại."
+msgstr "Security verification failed. Please try again."
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:599
+msgid "Kết nối Telegram / Tìm nhóm"
+msgstr "Connect Telegram / Find groups"
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:604
+msgid "Tạo mã ghép nối"
+msgstr "Generate pairing code"
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:611
+#, php-format
+msgid "Mã ghép nối (hiệu lực 15 phút): <code>/connect %s</code> — gửi lệnh này vào nhóm Telegram của bạn rồi bấm \"Kết nối Telegram / Tìm nhóm\"."
+msgstr "Pairing code (valid for 15 minutes): <code>/connect %s</code> — send this command in your Telegram group, then click \"Connect Telegram / Find groups\"."
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:616
+msgid "Khuyến nghị bảo mật: sau khi kết nối xong nhóm, hãy tắt tuỳ chọn \"Allow Groups\" của bot qua @BotFather (/setjoingroups → Disable) để người lạ không thể thêm bot vào nhóm khác."
+msgstr "Security recommendation: after connecting your group, disable \"Allow Groups\" for your bot via @BotFather (/setjoingroups → Disable) so strangers cannot add the bot to other groups."
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:633
+msgid "Chọn nhóm Telegram cần kết nối:"
+msgstr "Select the Telegram group to connect:"
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:641
+msgid "Có Chủ đề"
+msgstr "Topics enabled"
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:643
+msgid "Chưa bật Chủ đề"
+msgstr "Topics disabled"
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:646
+msgid "Đã xác minh mã"
+msgstr "Code verified"
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:653
+msgid "Chọn nhóm này"
+msgstr "Select this group"
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:687
+msgid "Chat ID nhóm không hợp lệ."
+msgstr "Invalid group Chat ID."
+
+#. translators: %s: Chat ID nhóm Telegram
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:697
+#, php-format
+msgid "Đã lưu Chat ID nhóm %s. Bấm \"Kết nối Telegram / Tìm nhóm\" để kiểm tra quyền Chủ đề và kích hoạt webhook."
+msgstr "Saved group Chat ID %s. Click \"Connect Telegram / Find groups\" to verify Topics permissions and activate the webhook."
+
+#. translators: %d: số nhóm tìm thấy
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:750
+#, php-format
+msgid "Tìm thấy %d nhóm — vui lòng chọn đúng nhóm của bạn ở danh sách bên dưới để lưu Chat ID."
+msgstr "Found %d group(s) — please select your group from the list below to save its Chat ID."
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:769
+msgid "Chưa chọn nhóm: hãy chắc bot đã ở trong nhóm, gửi 1 tin bất kỳ (hoặc lệnh /connect <mã>) trong nhóm rồi chọn nhóm ở danh sách bên dưới."
+msgstr "No group selected yet: make sure the bot is in your group, send any message (or /connect <code>) in the group, then select the group from the list below."
