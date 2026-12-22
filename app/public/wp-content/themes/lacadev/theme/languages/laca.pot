@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the La Cà Dev theme.
 msgid ""
 msgstr ""
-"Project-Id-Version: La Cà Dev 3.2\n"
+"Project-Id-Version: La Cà Dev 3.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/lacadev\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T09:28:01+00:00\n"
+"POT-Creation-Date: 2026-12-22T07:42:03+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -121,26 +121,26 @@ msgstr ""
 msgid "No posts found."
 msgstr ""
 
-#: app/helpers/functions.php:461
+#: app/helpers/functions.php:484
 msgid "Vừa mới đây"
 msgstr ""
 
-#: app/helpers/functions.php:463
+#: app/helpers/functions.php:486
 #, php-format
 msgid "Khoảng %d phút trước"
 msgstr ""
 
-#: app/helpers/functions.php:465
+#: app/helpers/functions.php:488
 #, php-format
 msgid "Khoảng %d giờ trước"
 msgstr ""
 
-#: app/helpers/functions.php:467
+#: app/helpers/functions.php:490
 #, php-format
 msgid "Khoảng %d ngày trước"
 msgstr ""
 
-#: app/helpers/functions.php:468
+#: app/helpers/functions.php:491
 #, php-format
 msgid "Khoảng %d tuần trước"
 msgstr ""
@@ -231,23 +231,23 @@ msgstr ""
 msgid "Thêm vào giỏ thất bại"
 msgstr ""
 
-#: app/hooks.php:156
+#: app/hooks.php:173
 msgid "Đã tự động lưu cài đặt thành công."
 msgstr ""
 
-#: app/hooks.php:376
+#: app/hooks.php:393
 msgid "Bạn có chắc muốn xoá?"
 msgstr ""
 
-#: app/hooks.php:377
+#: app/hooks.php:394
 msgid "Đang xử lý..."
 msgstr ""
 
-#: app/hooks.php:378
+#: app/hooks.php:395
 msgid "Đã xoá"
 msgstr ""
 
-#: app/hooks.php:379
+#: app/hooks.php:396
 msgid "Đã đánh dấu xử lý"
 msgstr ""
 
@@ -719,7 +719,7 @@ msgid "Lỗi rsync %s: %s"
 msgstr ""
 
 #: app/src/Cli/Sync/FilePuller.php:144
-msgid "CHÚ Ý: lacadev-client là theme cha dùng chung cho nhiều site. Nếu có thay đổi, hãy sửa tại bản gốc ~/Documents/wordpress/lacadev-client rồi đồng bộ sang các site khác, không nên chỉ sửa ở site này."
+msgid "CHÚ Ý: lacadev-client là theme cha dùng chung cho nhiều site. Nếu có thay đổi, hãy sửa tại bản gốc ~/Documents/wordpress/lacadev/app/public/wp-content/themes/lacadev-client rồi đồng bộ sang các site khác, không nên chỉ sửa ở site này."
 msgstr ""
 
 #: app/src/Cli/Sync/LocalSafe.php:42
@@ -964,17 +964,20 @@ msgstr ""
 #: app/src/Databases/ContactFormTable.php:147
 #: app/src/Databases/ContactFormTable.php:156
 #: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:28
-#: app/src/Settings/AdminSettings.php:1718
+#: app/src/Settings/AdminSettings.php:1829
 #: theme/page_templates/template-contact.php:52
 msgid "Email"
 msgstr ""
 
 #: app/src/Databases/ContactFormTable.php:148
 #: app/src/Databases/ContactFormTable.php:157
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:88
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:635
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:1048
 #: app/src/Features/ProjectManagement/Views/meta-box-col2.php:27
 #: app/src/Features/ProjectManagement/Views/meta-box-col2.php:91
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:175
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:282
 #: theme/page_templates/template-contact.php:167
 #: block-gutenberg/about-laca-block/build/index.js:1
 #: block-gutenberg/about-laca-block/edit.js:202
@@ -997,9 +1000,17 @@ msgstr ""
 msgid "Chúng tôi đã nhận được lời nhắn của bạn và sẽ phản hồi sớm nhất."
 msgstr ""
 
-#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:146
-#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:855
-#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:874
+#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:88
+#: app/src/Features/ContactForm/FooterContactHandler.php:51
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:53
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:259
+msgid "Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau ít phút."
+msgstr ""
+
+#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:165
+#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:879
+#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:898
+#: app/src/Features/LacaSeo/Admin/views/general.php:24
 #: app/src/Features/ProjectManagement/Views/meta-box-col2.php:30
 #: app/src/Features/ProjectManagement/Views/meta-box-col2.php:94
 #: app/src/Settings/LacaTools/ClientRequestHandler.php:161
@@ -1008,22 +1019,27 @@ msgstr ""
 msgid "Khác"
 msgstr ""
 
-#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:179
-#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:447
+#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:198
+#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:471
 msgid "Vui lòng nhập hoặc chọn ít nhất một thông tin trước khi gửi."
 msgstr ""
 
-#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:375
-#: app/src/Features/ContactForm/ContactFormManager.php:597
+#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:337
+msgid "Để trống ô này"
+msgstr ""
+
+#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:399
+#: app/src/Features/ContactForm/ContactFormManager.php:601
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:633
 msgid "Gửi thông tin"
 msgstr ""
 
-#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:443
+#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:467
 msgid "Trường này"
 msgstr ""
 
-#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:865
-#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:901
+#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:889
+#: app/src/Features/ContactForm/ContactFormAjaxHandler.php:925
 msgid "Vui lòng ghi rõ…"
 msgstr ""
 
@@ -1035,7 +1051,9 @@ msgstr ""
 #: app/src/Features/ContactForm/ContactFormManager.php:116
 #: app/src/Features/DiscordHub/AdminPage.php:210
 #: app/src/Features/LacaSeo/Admin/AdminPage.php:149
+#: app/src/Features/PostAudio/PostAudioManager.php:154
 #: app/src/Features/ProjectManagement/FleetPage.php:20
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:366
 #: app/src/Settings/LacaAdmin/LacaDashboard.php:88
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:48
 #: app/src/Settings/LacaTools/Management/SystemInfoPage.php:78
@@ -1045,54 +1063,58 @@ msgstr ""
 
 #: app/src/Features/ContactForm/ContactFormManager.php:129
 #: app/src/Features/ContactForm/ContactFormManager.php:136
-#: app/src/Features/ContactForm/ContactFormManager.php:1455
+#: app/src/Features/ContactForm/ContactFormManager.php:1462
 msgid "Form không tồn tại."
 msgstr ""
 
-#: app/src/Features/ContactForm/ContactFormManager.php:573
+#: app/src/Features/ContactForm/ContactFormManager.php:577
 msgid "Kiểu hiển thị form"
 msgstr ""
 
-#: app/src/Features/ContactForm/ContactFormManager.php:575
+#: app/src/Features/ContactForm/ContactFormManager.php:579
 msgid "Form thường"
 msgstr ""
 
-#: app/src/Features/ContactForm/ContactFormManager.php:576
+#: app/src/Features/ContactForm/ContactFormManager.php:580
 msgid "Form từng bước"
 msgstr ""
 
-#: app/src/Features/ContactForm/ContactFormManager.php:578
+#: app/src/Features/ContactForm/ContactFormManager.php:582
 msgid "Dùng \"Ngắt bước (Step)\" trong tab Trường để chia form thành nhiều bước."
 msgstr ""
 
-#: app/src/Features/ContactForm/ContactFormManager.php:582
+#: app/src/Features/ContactForm/ContactFormManager.php:586
 msgid "Nút tiếp theo"
 msgstr ""
 
-#: app/src/Features/ContactForm/ContactFormManager.php:585
+#: app/src/Features/ContactForm/ContactFormManager.php:589
 msgid "Tiếp theo"
 msgstr ""
 
-#: app/src/Features/ContactForm/ContactFormManager.php:588
+#: app/src/Features/ContactForm/ContactFormManager.php:592
 msgid "Nút quay lại"
 msgstr ""
 
-#: app/src/Features/ContactForm/ContactFormManager.php:591
+#: app/src/Features/ContactForm/ContactFormManager.php:595
 #: app/src/Features/DynamicCPT/DynamicCptMetaEditor.php:311
 msgid "Quay lại"
 msgstr ""
 
-#: app/src/Features/ContactForm/ContactFormManager.php:594
+#: app/src/Features/ContactForm/ContactFormManager.php:598
 msgid "Nút gửi ở bước cuối"
 msgstr ""
 
-#: app/src/Features/ContactForm/ContactFormManager.php:1018
-#: app/src/Features/ContactForm/ContactFormManager.php:1264
-#: app/src/Features/ContactForm/ContactFormManager.php:1278
-#: app/src/Features/ContactForm/ContactFormManager.php:1294
-#: app/src/Features/ContactForm/ContactFormManager.php:1414
-#: app/src/Features/ContactForm/ContactFormManager.php:1431
-#: app/src/Features/ContactForm/ContactFormManager.php:1448
+#: app/src/Features/ContactForm/ContactFormManager.php:1025
+#: app/src/Features/ContactForm/ContactFormManager.php:1271
+#: app/src/Features/ContactForm/ContactFormManager.php:1285
+#: app/src/Features/ContactForm/ContactFormManager.php:1301
+#: app/src/Features/ContactForm/ContactFormManager.php:1421
+#: app/src/Features/ContactForm/ContactFormManager.php:1438
+#: app/src/Features/ContactForm/ContactFormManager.php:1455
+#: app/src/Features/ContactForm/SubmissionRetention.php:68
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:619
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:691
+#: app/src/Features/PostAudio/PostAudioManager.php:461
 #: app/src/Settings/LacaTools/Management/ConfigChangeLog.php:139
 #: app/src/Settings/LacaTools/Management/ConfigExportImport.php:50
 #: app/src/Settings/LacaTools/Management/ConfigExportImport.php:106
@@ -1105,12 +1127,12 @@ msgstr ""
 msgid "Không có quyền."
 msgstr ""
 
-#: app/src/Features/ContactForm/FooterContactHandler.php:31
-msgid "Phiên làm việc đã hết hạn, vui lòng tải lại trang và thử lại."
+#: app/src/Features/ContactForm/ContactFormManager.php:1557
+msgid "Đã lưu thời gian giữ submission và dọn bản cũ."
 msgstr ""
 
-#: app/src/Features/ContactForm/FooterContactHandler.php:51
-msgid "Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau ít phút."
+#: app/src/Features/ContactForm/FooterContactHandler.php:31
+msgid "Phiên làm việc đã hết hạn, vui lòng tải lại trang và thử lại."
 msgstr ""
 
 #: app/src/Features/ContactForm/FooterContactHandler.php:83
@@ -1155,6 +1177,24 @@ msgstr ""
 msgid "Yêu cầu tư vấn mới [$tf_name - $tf_phone]"
 msgstr ""
 
+#: app/src/Features/ContactForm/SubmissionRetention.php:88
+msgid "Tự xoá submission cũ hơn"
+msgstr ""
+
+#: app/src/Features/ContactForm/SubmissionRetention.php:90
+msgid "ngày (0 = không tự xoá). Email vẫn là kênh nhận chính."
+msgstr ""
+
+#: app/src/Features/ContactForm/SubmissionRetention.php:91
+#: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:102
+#: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:217
+#: app/src/Settings/Security/SecurityManager.php:155
+#: app/src/Settings/Security/SecurityManager.php:515
+#: app/src/Settings/Security/SecurityManager.php:534
+#: app/src/Settings/Security/SecurityManager.php:931
+msgid "Lưu"
+msgstr ""
+
 #: app/src/Features/Dev/LocalMediaProxy.php:303
 msgid "Ảnh từ Production (Proxy)"
 msgstr ""
@@ -1180,8 +1220,8 @@ msgstr ""
 #: app/src/Settings/LacaAdmin/GoogleServicesPage.php:300
 #: app/src/Settings/LacaAdmin/GoogleServicesPage.php:314
 #: app/src/Settings/LacaAdmin/GoogleServicesPage.php:334
-#: app/src/Settings/LacaAdmin/ReleaseChecklist.php:950
-#: app/src/Settings/LacaAdmin/ReleaseChecklist.php:952
+#: app/src/Settings/LacaAdmin/ReleaseChecklist.php:955
+#: app/src/Settings/LacaAdmin/ReleaseChecklist.php:957
 #: app/src/Settings/LacaTools/ClientRequestHandler.php:401
 #: app/src/Settings/LacaTools/Management/SiteConfig/SiteConfigExporter.php:307
 #: app/src/Settings/LacaTools/ProjectPdfExporter.php:369
@@ -1194,6 +1234,8 @@ msgstr ""
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:36
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:37
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:96
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:179
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:305
 msgid "Custom Post Types"
 msgstr ""
 
@@ -1246,6 +1288,7 @@ msgid "Thêm Post Type mới"
 msgstr ""
 
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:204
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:634
 msgid "Huỷ"
 msgstr ""
 
@@ -1311,94 +1354,98 @@ msgstr ""
 msgid "soạn bằng Block Editor, hiện ở đầu trang archive — giống Shop page của WooCommerce"
 msgstr ""
 
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:302
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:297
+msgid "Chọn Page ở 1 ngôn ngữ — trang archive tự dùng bản dịch của Page theo ngôn ngữ đang xem."
+msgstr ""
+
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:305
 msgid "— Không dùng —"
 msgstr ""
 
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:311
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:314
 msgid "Taxonomy"
 msgstr ""
 
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:317
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:320
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:874
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:538
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:576
 msgid "Cập nhật"
 msgstr ""
 
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:317
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:320
 msgid "Tạo Post Type"
 msgstr ""
 
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:367
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:370
 msgid "Category"
 msgstr ""
 
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:368
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:373
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:371
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:376
 msgid "dùng chung với Posts"
 msgstr ""
 
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:372
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:375
 msgid "Tag"
 msgstr ""
 
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:378
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:381
 #: theme/setup/taxonomies/blog_cat.php:29
 #: theme/setup/taxonomies/template_cat.php:29
 msgid "Custom Taxonomy"
 msgstr ""
 
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:381
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:384
 #: app/src/Features/ProjectManagement/Views/meta-box-col2.php:97
 msgid "Thêm"
 msgstr ""
 
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:399
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:402
 msgid "slug (vd: portfolio-cat)"
 msgstr ""
 
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:403
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:406
 msgid "Tên số ít (vd: Danh mục)"
 msgstr ""
 
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:406
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:409
 msgid "Tên số nhiều (vd: Danh mục)"
 msgstr ""
 
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:413
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:416
 msgid "Phân cấp"
 msgstr ""
 
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:492
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:579
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:609
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:495
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:585
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:615
 #: app/src/Features/DynamicCPT/DynamicCptMetaEditor.php:290
 #: app/src/Features/DynamicCPT/DynamicCptMetaEditor.php:359
 msgid "Permission denied."
 msgstr ""
 
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:649
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:655
 msgid "Post type đã được lưu. Template archive/single được tạo tự động."
 msgstr ""
 
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:650
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:656
 msgid "Post type đã bị xoá."
 msgstr ""
 
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:651
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:657
 msgid "Slug này đã tồn tại, vui lòng chọn slug khác."
 msgstr ""
 
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:652
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:658
 msgid "Có lỗi xảy ra, vui lòng thử lại."
 msgstr ""
 
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:653
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:659
 msgid "Template archive & single đã được sinh thành công!"
 msgstr ""
 
-#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:654
+#: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:660
 msgid "Không thể sinh template — kiểm tra quyền ghi vào thư mục theme."
 msgstr ""
 
@@ -1475,6 +1522,509 @@ msgstr ""
 msgid "Tạo file mới"
 msgstr ""
 
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:65
+msgid "Vui lòng nhập tên và số điện thoại hoặc email hợp lệ."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:71
+#, php-format
+msgid "Trang đang xem: %s"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:72
+msgid "Tóm tắt cuộc chat:"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:85
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:94
+msgid "Tên"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:86
+#: app/src/Settings/LacaAdmin/UiKitPage.php:210
+#: theme/page_templates/template-contact.php:64
+msgid "Điện thoại"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:89
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:996
+msgid "Nguồn"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:94
+#: app/src/Features/GoogleServices/GoogleDashboardService.php:729
+msgid "Liên hệ"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:95
+#, php-format
+msgid "[Chatbot] Liên hệ mới từ %s"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:99
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:103
+msgid "Chưa gửi được thông tin. Vui lòng thử lại hoặc gọi trực tiếp cho chúng tôi."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:111
+msgid "Cảm ơn bạn! Chúng tôi đã nhận thông tin và sẽ liên hệ lại sớm."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:186
+msgid "Khách"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:233
+msgid "Chat trực tiếp đang tắt."
+msgstr ""
+
+#. translators: 1: giờ mở, 2: giờ đóng
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:249
+#, php-format
+msgid "Hiện đang ngoài giờ làm việc (%1$s–%2$s). Bạn để lại thông tin, chúng tôi sẽ liên hệ lại sớm nhé!"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:274
+msgid "Chưa kết nối được nhân viên. Bạn để lại thông tin, chúng tôi sẽ liên hệ lại sớm nhé!"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:319
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:339
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:641
+msgid "Cuộc chat với nhân viên đã kết thúc."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:323
+msgid "Vui lòng nhập tin nhắn."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:326
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:118
+msgid "Bạn đã gửi quá nhiều tin nhắn. Vui lòng thử lại sau ít phút."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:342
+msgid "Chưa gửi được tin nhắn. Vui lòng thử lại."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:466
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:553
+msgid "Nhân viên tư vấn"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:523
+msgid "T2"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:523
+msgid "T3"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:523
+msgid "T4"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:523
+msgid "T5"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:523
+msgid "T6"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:523
+msgid "T7"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:523
+msgid "CN"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:526
+msgid "Chat với nhân viên (Telegram)"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:530
+msgid "Cho khách chuyển sang nhắn trực tiếp với nhân viên qua nhóm Telegram"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:533
+#: app/src/Settings/AdminSettings.php:1565
+msgid "Bot Token"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:537
+msgid "Chat ID của nhóm"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:541
+msgid "Giờ làm việc"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:544
+msgid "Giờ kết thúc"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:552
+msgid "Tên nhân viên hiển thị cho khách"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:556
+msgid "Chờ nhân viên tối đa"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:558
+msgid "phút — quá thời gian chưa ai trả lời thì mời khách để lại thông tin."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:561
+msgid "Cách cài:"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:562
+msgid "Tạo bot bằng @BotFather, dán Bot Token ở trên (để trống = dùng bot ở mục Thông báo → Telegram)."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:563
+msgid "Tạo nhóm Telegram, bật \"Chủ đề\" (Topics), thêm bot làm quản trị viên có quyền \"Quản lý chủ đề\"."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:564
+msgid "Gửi 1 tin bất kỳ trong nhóm, rồi Lưu cài đặt và bấm \"Kết nối Telegram\" bên phải — hệ thống tự tìm Chat ID nhóm và kiểm tra quyền của bot (hoặc gõ /chatid trong nhóm để bot trả Chat ID)."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:565
+msgid "Mỗi khách là 1 chủ đề trong nhóm: trả lời ngay trong chủ đề, gõ /end để kết thúc."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:593
+msgid "Kết nối Telegram"
+msgstr ""
+
+#. translators: 1: thời điểm, 2: thao tác Telegram, 3: lỗi
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:599
+#, php-format
+msgid "Lỗi Telegram gần nhất (%1$s, %2$s): %3$s"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:631
+msgid "Chưa có Bot Token — dán token BotFather gửi vào ô \"Bot Token\" rồi lưu."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:632
+#, php-format
+msgid "Bot Token không đúng: %s"
+msgstr ""
+
+#. translators: %s: username của bot
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:638
+#, php-format
+msgid "Bot đang dùng: @%s"
+msgstr ""
+
+#. translators: %s: username của bot
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:638
+msgid "(lấy từ mục Thông báo → Telegram)"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:645
+#, php-format
+msgid "Lỗi gần nhất Telegram gặp khi gửi tin về site: %s"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:654
+#, php-format
+msgid "Đã tự tìm thấy nhóm \"%1$s\" — Chat ID %2$s (đã lưu)."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:665
+#, php-format
+msgid "Không đặt được webhook: %s"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:668
+msgid "Đã đặt webhook — Telegram sẽ gửi tin trong nhóm về website."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:671
+msgid "Chưa tìm thấy nhóm: hãy chắc bot đã ở trong nhóm, gửi 1 tin bất kỳ trong nhóm rồi bấm \"Kết nối Telegram\" lần nữa."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:677
+#, php-format
+msgid "Không đọc được nhóm (Chat ID %1$s): %2$s"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:682
+#, php-format
+msgid "Nhóm \"%s\" chưa bật Chủ đề (Topics)."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:688
+#, php-format
+msgid "Bot chưa là quản trị viên có quyền \"Quản lý chủ đề\" (Manage Topics) trong nhóm \"%s\"."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:694
+#, php-format
+msgid "Sẵn sàng: nhóm \"%s\". Thử mở chatbot ngoài trang và bấm \"Chat với nhân viên\"."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:741
+msgid "bot chưa có quyền \"Quản lý chủ đề\" (Manage Topics) — vào Administrators, chọn bot, bật quyền này."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:742
+msgid "nhóm chưa bật Chủ đề (Topics)."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:743
+msgid "sai Chat ID hoặc bot chưa ở trong nhóm."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:744
+msgid "bot đã bị xoá khỏi nhóm."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:745
+msgid "Bot Token sai hoặc đã bị thu hồi."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLive.php:746
+msgid "nhóm đã đổi Chat ID — bấm \"Kết nối Telegram\" để cập nhật."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:108
+msgid "Chatbot đang tắt."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:150
+msgid "Hiện có nhiều người đang hỏi. Bạn để lại thông tin, chúng tôi sẽ liên hệ lại ngay nhé!"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:164
+msgid "Không thể kết nối AI lúc này. Vui lòng thử lại."
+msgstr ""
+
+#. translators: %s: site name
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:603
+#, php-format
+msgid "Xin chào! Tôi có thể giúp bạn tìm thông tin về %s."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:607
+msgid "Hỏi về dịch vụ, bài viết..."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:620
+#: app/src/Features/GoogleServices/views/partials/google-report.php:954
+msgid "Đóng"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:621
+msgid "Gửi"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:622
+msgid "Đang trả lời…"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:623
+msgid "Đã có lỗi xảy ra. Vui lòng thử lại."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:624
+msgid "Không thể kết nối tới máy chủ. Vui lòng kiểm tra kết nối internet."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:625
+msgid "Cần người hỗ trợ?"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:626
+msgid "Gọi"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:627
+msgid "Zalo"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:628
+msgid "Để lại thông tin"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:629
+msgid "Để lại thông tin, chúng tôi sẽ liên hệ lại"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:630
+msgid "Tên của bạn"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:631
+msgid "Số điện thoại hoặc email"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:632
+msgid "Bạn cần hỗ trợ gì?"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:635
+msgid "Câu trả lời hữu ích"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:636
+msgid "Câu trả lời chưa hữu ích"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:637
+msgid "Cảm ơn bạn đã đánh giá!"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:638
+msgid "Chat với nhân viên"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:639
+msgid "Đã báo nhân viên. Bạn cứ nhắn, nhân viên sẽ trả lời ngay tại đây."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:640
+msgid "Nhân viên đang bận. Bạn có thể để lại thông tin để chúng tôi liên hệ lại, hoặc tiếp tục chờ tại đây."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:642
+msgid "Kết thúc"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:643
+msgid "Đang chat với nhân viên"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:644
+msgid "Nhắn cho nhân viên…"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:645
+msgid "Nhân viên"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:646
+msgid "Nhân viên nên gọi bạn là gì?"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:647
+msgid "Tên của bạn (không bắt buộc)"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:648
+msgid "Bỏ qua"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:649
+msgid "Bắt đầu chat"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:650
+msgid "Có tin nhắn mới"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:685
+msgid "AI không trả về phản hồi."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:922
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:965
+msgid "Câu hỏi"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:923
+msgid "Cuộc chat"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:924
+msgid "Chưa trả lời được"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:925
+msgid "Trả lời bằng FAQ"
+msgstr ""
+
+#. translators: %s: giới hạn câu gọi AI mỗi ngày
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:928
+msgid "Gọi AI hôm nay"
+msgstr ""
+
+#. translators: %s: giới hạn câu gọi AI mỗi ngày
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:928
+#, php-format
+msgid "trên %s"
+msgstr ""
+
+#. translators: %s: giới hạn câu gọi AI mỗi ngày
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:928
+msgid "không giới hạn"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:934
+msgid "Báo cáo 30 ngày"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:936
+msgid "Nhật ký đang tắt — bật \"Nhật ký hội thoại\" ở trên để có báo cáo."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:956
+msgid "Câu chưa trả lời được"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:957
+msgid "Website chưa có nội dung cho các câu này — gợi ý viết bài hoặc thêm vào FAQ ghim."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:960
+msgid "Chưa có câu nào."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:966
+msgid "Số lần"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:967
+#: app/src/Features/ProjectManagement/LacaProjectsHub.php:874
+msgid "Gần nhất"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:985
+msgid "Hội thoại gần đây"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:986
+msgid "30 câu hỏi mới nhất. ⚠ = chưa trả lời được."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:989
+msgid "Chưa có hội thoại nào."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:994
+#: app/src/Settings/LacaTools/Management/ConfigPage.php:365
+#: app/src/Settings/LacaTools/Management/ConfigPage.php:1033
+#: app/src/Settings/Security/AdminLoginAlert.php:84
+#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:842
+#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1616
+#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1876
+msgid "Thời gian"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:995
+msgid "Câu hỏi / trả lời"
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:997
+msgid "Đánh giá"
+msgstr ""
+
 #: app/src/Features/GoogleServices/Chart.php:46
 msgid "Kỳ hiện tại"
 msgstr ""
@@ -1519,31 +2069,31 @@ msgstr ""
 msgid "90 ngày qua"
 msgstr ""
 
-#: app/src/Features/GoogleServices/EntityStats.php:86
+#: app/src/Features/GoogleServices/EntityStats.php:87
 msgid "Hiệu suất trang — 28 ngày"
 msgstr ""
 
-#: app/src/Features/GoogleServices/EntityStats.php:125
+#: app/src/Features/GoogleServices/EntityStats.php:126
 msgid "Đang tải dữ liệu 28 ngày..."
 msgstr ""
 
-#: app/src/Features/GoogleServices/EntityStats.php:265
+#: app/src/Features/GoogleServices/EntityStats.php:266
 msgid "Google: 28 ngày"
 msgstr ""
 
-#: app/src/Features/GoogleServices/EntityStats.php:268
+#: app/src/Features/GoogleServices/EntityStats.php:269
 msgid "Xem nhanh số liệu 28 ngày qua từ Google Search Console & GA4"
 msgstr ""
 
-#: app/src/Features/GoogleServices/EntityStats.php:279
+#: app/src/Features/GoogleServices/EntityStats.php:280
 msgid "Đang tải số liệu..."
 msgstr ""
 
-#: app/src/Features/GoogleServices/EntityStats.php:375
+#: app/src/Features/GoogleServices/EntityStats.php:376
 msgid "Bạn không có quyền xem báo cáo."
 msgstr ""
 
-#: app/src/Features/GoogleServices/EntityStats.php:380
+#: app/src/Features/GoogleServices/EntityStats.php:381
 msgid "Thiếu tham số URL."
 msgstr ""
 
@@ -1800,10 +2350,6 @@ msgstr ""
 
 #: app/src/Features/GoogleServices/GoogleDashboardService.php:726
 msgid "Gửi Form liên hệ"
-msgstr ""
-
-#: app/src/Features/GoogleServices/GoogleDashboardService.php:729
-msgid "Liên hệ"
 msgstr ""
 
 #: app/src/Features/GoogleServices/GoogleServices.php:291
@@ -2395,8 +2941,8 @@ msgstr ""
 #: app/src/Features/ProjectManagement/FleetPage.php:129
 #: app/src/Features/ProjectManagement/FleetPage.php:714
 #: app/src/Features/ProjectManagement/FleetPage.php:718
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:181
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:712
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:187
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:718
 msgid "Tốt"
 msgstr ""
 
@@ -2809,10 +3355,6 @@ msgstr ""
 msgid "100 từ khoá tìm kiếm hàng đầu"
 msgstr ""
 
-#: app/src/Features/GoogleServices/views/partials/google-report.php:954
-msgid "Đóng"
-msgstr ""
-
 #: app/src/Features/GoogleServices/views/partials/google-report.php:961
 msgid "Lọc theo từ khoá..."
 msgstr ""
@@ -2900,7 +3442,7 @@ msgstr ""
 #: app/src/Features/GoogleServices/views/partials/pagespeed-panel.php:105
 #: app/src/Features/GoogleServices/views/partials/pagespeed-panel.php:180
 #: app/src/Settings/LacaAdmin/LacaDashboard.php:63
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:236
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:242
 msgid "Kiểm tra lại"
 msgstr ""
 
@@ -3197,6 +3739,8 @@ msgstr ""
 
 #: app/src/Features/LacaSeo/Admin/Metabox/PostMetabox.php:245
 #: app/src/Features/LacaSeo/Admin/Metabox/TermMetabox.php:157
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:238
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:285
 msgid "Nâng cao"
 msgstr ""
 
@@ -3525,7 +4069,7 @@ msgid "Ảnh chia sẻ Facebook"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Admin/SaveHandler.php:33
-#: app/src/Settings/LacaAdmin/ReleaseChecklist.php:958
+#: app/src/Settings/LacaAdmin/ReleaseChecklist.php:963
 msgid "Phiên làm việc đã hết hạn. Vui lòng tải lại trang."
 msgstr ""
 
@@ -3664,11 +4208,61 @@ msgstr ""
 msgid "Cốt lõi"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Admin/views/general.php:73
+#: app/src/Features/LacaSeo/Admin/views/general.php:14
+#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:844
+#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1619
+msgid "Đường dẫn"
+msgstr ""
+
+#: app/src/Features/LacaSeo/Admin/views/general.php:15
+msgid "Hình ảnh (alt, title)"
+msgstr ""
+
+#: app/src/Features/LacaSeo/Admin/views/general.php:16
+msgid "Breadcrumbs"
+msgstr ""
+
+#: app/src/Features/LacaSeo/Admin/views/general.php:17
+msgid "Xác minh Google / Bing"
+msgstr ""
+
+#: app/src/Features/LacaSeo/Admin/views/general.php:18
+msgid "Google Analytics / GTM"
+msgstr ""
+
+#: app/src/Features/LacaSeo/Admin/views/general.php:19
+msgid "robots.txt"
+msgstr ""
+
+#: app/src/Features/LacaSeo/Admin/views/general.php:20
+msgid ".htaccess"
+msgstr ""
+
+#: app/src/Features/LacaSeo/Admin/views/general.php:21
+msgid "WooCommerce"
+msgstr ""
+
+#: app/src/Features/LacaSeo/Admin/views/general.php:22
+msgid "Khối Mục lục"
+msgstr ""
+
+#: app/src/Features/LacaSeo/Admin/views/general.php:23
+msgid "Podcast"
+msgstr ""
+
+#: app/src/Features/LacaSeo/Admin/views/general.php:25
+msgid "Cài đặt chuyển hướng"
+msgstr ""
+
+#: app/src/Features/LacaSeo/Admin/views/general.php:26
+msgid "Cài đặt theo dõi 404"
+msgstr ""
+
+#: app/src/Features/LacaSeo/Admin/views/general.php:81
 msgid "Đã chuyển sang Laca Admin → Dịch vụ Google để quản lý tập trung và tích hợp kết nối Google OAuth."
 msgstr ""
 
-#: app/src/Features/LacaSeo/Admin/views/general.php:77
+#: app/src/Features/LacaSeo/Admin/views/general.php:85
 msgid "Chuyển sang trang Cấu hình Google Analytics & GTM"
 msgstr ""
 
@@ -4343,7 +4937,8 @@ msgid "Danh mục %1$s – %2$s"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/AdminBar/AdminBarMenu.php:32
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:496
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:269
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:502
 #: app/src/Settings/LacaAdmin/UiKitPage.php:289
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:177
 #: app/src/Settings/LacaTools/Management/SiteConfig/SiteConfigImporter.php:876
@@ -4360,6 +4955,7 @@ msgid "Bảng điều khiển"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/AdminBar/AdminBarMenu.php:48
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:273
 msgid "Tiêu đề & Meta"
 msgstr ""
 
@@ -4408,11 +5004,11 @@ msgstr ""
 msgid "Avatar of %s"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Modules/ImageSeo/ThumbnailOverlay.php:39
+#: app/src/Features/LacaSeo/Modules/ImageSeo/ThumbnailOverlay.php:41
 msgid "Play icon"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Modules/ImageSeo/ThumbnailOverlay.php:44
+#: app/src/Features/LacaSeo/Modules/ImageSeo/ThumbnailOverlay.php:46
 msgid "GIF icon"
 msgstr ""
 
@@ -4817,7 +5413,7 @@ msgid "Đang bật"
 msgstr ""
 
 #: app/src/Features/Performance/CacheCompat.php:166
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:573
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:579
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:324
 #: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:426
 #: app/src/Settings/LacaTools/Management/SystemInfoPage.php:169
@@ -4831,6 +5427,589 @@ msgstr ""
 
 #: app/src/Features/Performance/PostViewTracker.php:55
 msgid "Mỗi 5 phút (Laca)"
+msgstr ""
+
+#: app/src/Features/PostAudio/AudioStorage.php:28
+msgid "Không có dữ liệu âm thanh để lưu."
+msgstr ""
+
+#. translators: %s: thông báo lỗi khi ghi file vào thư mục uploads
+#: app/src/Features/PostAudio/AudioStorage.php:49
+#, php-format
+msgid "Lỗi lưu file: %s"
+msgstr ""
+
+#. translators: %s: tiêu đề bài viết
+#: app/src/Features/PostAudio/AudioStorage.php:61
+#, php-format
+msgid "Audio bài viết: %s"
+msgstr ""
+
+#: app/src/Features/PostAudio/AudioStorage.php:69
+msgid "Không thể tạo attachment cho file audio."
+msgstr ""
+
+#: app/src/Features/PostAudio/AudioStorage.php:101
+msgid "Đường dẫn audio trả về không hợp lệ."
+msgstr ""
+
+#. translators: %d: mã HTTP
+#: app/src/Features/PostAudio/AudioStorage.php:121
+#, php-format
+msgid "Audio chưa sẵn sàng (HTTP %d)."
+msgstr ""
+
+#: app/src/Features/PostAudio/AudioStorage.php:129
+msgid "Dữ liệu tải về chưa phải file MP3."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:143
+msgid "Nghe bài viết (Audio)"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:144
+#: app/src/Features/PostAudio/PostAudioManager.php:574
+#: app/src/Features/PostAudio/PostAudioManager.php:1020
+#: app/src/Features/PostAudio/PostAudioManager.php:1038
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:312
+msgid "Nghe bài viết"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:173
+msgid "Chậm"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:174
+#: app/src/Features/ProjectManagement/LacaProjectsHub.php:698
+#: app/src/Settings/LacaTools/ClientRequestHandler.php:167
+#: app/src/Settings/LacaTools/ClientRequestHandler.php:171
+#: app/src/Settings/LacaTools/ClientRequestHandler.php:309
+msgid "Bình thường"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:175
+msgid "Hơi nhanh"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:176
+msgid "Nhanh"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:177
+msgid "Rất nhanh"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:181
+msgid "Cài đặt Nghe bài viết"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:185
+#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:2313
+msgid "Đã lưu cấu hình thành công."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:193
+msgid "Cấu hình chung"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:196
+msgid "Kích hoạt tính năng"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:200
+msgid "Bật tạo và phát audio bài viết"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:202
+msgid "Tự động tạo file MP3 khi xuất bản hoặc cập nhật nội dung bài viết. Bài có mật khẩu sẽ không được tạo audio."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:206
+msgid "Dự phòng giọng trình duyệt"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:210
+msgid "Dùng giọng đọc của trình duyệt khi bài viết chưa có file MP3"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:215
+msgid "Loại nội dung áp dụng"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:228
+msgid "Giới hạn ký tự mỗi bài"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:231
+msgid "Bài dài hơn giới hạn này sẽ không gọi API, tránh phát sinh chi phí lớn ngoài ý muốn."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:235
+msgid "Tốc độ đọc khi tạo file"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:247
+#: theme/single-project.php:131
+msgid "Nhà cung cấp"
+msgstr ""
+
+#. translators: %s: tên nhà cung cấp TTS
+#: app/src/Features/PostAudio/PostAudioManager.php:267
+#, php-format
+msgid "Cấu hình %s"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:274
+#: app/src/Settings/AdminSettings.php:1224
+msgid "API Key"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:277
+msgid "Để trống để giữ key đã lưu"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:277
+msgid "Nhập API Key"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:278
+msgid "Kiểm tra kết nối"
+msgstr ""
+
+#. translators: %s: API key đã che, vd ••••1234
+#: app/src/Features/PostAudio/PostAudioManager.php:284
+#, php-format
+msgid "Đã lưu key: %s. Key được mã hoá trước khi lưu."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:288
+msgid "Chưa có key. Key được mã hoá trước khi lưu."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:293
+msgid "Xoá key đã lưu"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:300
+msgid "Giọng tiếng Việt"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:301
+msgid "Giọng tiếng Anh (bài Polylang tiếng Anh)"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:304
+msgid "Giọng đọc"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:327
+msgid "Trình phát được chèn tự động ở đầu bài. Muốn đặt ở vị trí khác: dùng shortcode [laca_post_audio] và tắt chèn tự động bằng filter laca_post_audio_auto_prepend."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:330
+#: app/src/Settings/Security/SecurityManager.php:156
+#: app/src/Settings/Security/SecurityManager.php:448
+#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1836
+msgid "Lưu cài đặt"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:337
+msgid "Đang kiểm tra kết nối API…"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:338
+msgid "Kết nối thất bại."
+msgstr ""
+
+#. translators: %s: link tới Google Cloud Console
+#: app/src/Features/PostAudio/PostAudioManager.php:396
+#, php-format
+msgid "Đăng nhập %s, tạo hoặc chọn 1 project."
+msgstr ""
+
+#. translators: %s: link tới trang Billing
+#: app/src/Features/PostAudio/PostAudioManager.php:401
+#, php-format
+msgid "Gắn tài khoản thanh toán cho project tại %s (bắt buộc; chỉ tính phí khi vượt hạn mức miễn phí)."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:402
+msgid "trang Billing"
+msgstr ""
+
+#. translators: %s: link bật Cloud Text-to-Speech API
+#: app/src/Features/PostAudio/PostAudioManager.php:406
+#, php-format
+msgid "Bật %s."
+msgstr ""
+
+#. translators: %s: link trang Credentials
+#: app/src/Features/PostAudio/PostAudioManager.php:411
+#, php-format
+msgid "Vào %s → Create credentials → API key."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:412
+msgid "trang Credentials"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:414
+msgid "Bấm vào key vừa tạo → API restrictions → chọn \"Restrict key\" và chỉ tick Cloud Text-to-Speech API, để key bị lộ cũng không dùng được cho dịch vụ khác."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:415
+#: app/src/Features/PostAudio/PostAudioManager.php:433
+msgid "Copy key, dán vào ô API Key ở trên, bấm \"Kiểm tra kết nối\" rồi \"Lưu cài đặt\"."
+msgstr ""
+
+#. translators: 1, 2: link tới tài liệu tham khảo
+#: app/src/Features/PostAudio/PostAudioManager.php:419
+#: app/src/Features/PostAudio/PostAudioManager.php:438
+#, php-format
+msgid "Xem thêm: %1$s · %2$s"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:420
+msgid "Bảng giá & hạn mức miễn phí"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:421
+msgid "Tài liệu hướng dẫn"
+msgstr ""
+
+#. translators: %s: link tới FPT.AI Console
+#: app/src/Features/PostAudio/PostAudioManager.php:427
+#, php-format
+msgid "Đăng ký tài khoản FPT ID và đăng nhập %s."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:430
+msgid "Bật (toggle) Text to Speech API, bấm Confirm."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:431
+msgid "Nếu chưa có project: nhập tên project và bấm Create."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:432
+msgid "Nhập tên key và bấm Create để tạo API key."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:434
+msgid "Tính phí theo số ký tự; xem hạn mức miễn phí còn lại ở Dashboard, mua thêm bằng nút Buy (VNPay QR, thẻ ATM, thẻ quốc tế…)."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:439
+msgid "Hướng dẫn FPT.AI Console"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:440
+msgid "Tài liệu API Text to Speech"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:447
+msgid "Cách lấy API key"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:522
+#: app/src/Features/ProjectManagement/ProjectKeyManager.php:300
+msgid "Không có quyền thực hiện."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:528
+msgid "Nhà cung cấp không tồn tại."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:550
+msgid "Không có quyền chỉnh sửa bài viết này."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:560
+msgid "Đã đưa yêu cầu tạo lại audio vào hàng đợi xử lý ngầm."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:588
+msgid "Đã có MP3"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:589
+msgid "Đang chờ trong hàng đợi"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:590
+msgid "Đang xử lý…"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:591
+msgid "Tạo thất bại"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:593
+msgid "Chưa có audio"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:597
+msgid "Trạng thái:"
+msgstr ""
+
+#. translators: %s: thời lượng audio dạng phút:giây
+#: app/src/Features/PostAudio/PostAudioManager.php:605
+#, php-format
+msgid "Thời lượng: %s"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:613
+#: app/src/Settings/LacaTools/ProjectNotificationHandler.php:71
+#: app/src/Settings/Security/LoginHoneypot.php:66
+#: app/src/Settings/Security/TwoFactorAuth.php:217
+msgid "Lỗi:"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:617
+#: app/src/Features/PostAudio/PostAudioManager.php:708
+msgid "Bài có mật khẩu nên không tạo audio."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:623
+msgid "Tắt nghe bài viết cho bài này"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:629
+msgid "Tạo lại audio"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:636
+msgid "Gửi yêu cầu thất bại."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:639
+msgid "Đang gửi yêu cầu…"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:694
+msgid "Tính năng Nghe bài viết đang tắt."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:699
+msgid "Chỉ tạo audio cho bài đã xuất bản."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:703
+msgid "Loại nội dung này chưa bật Nghe bài viết."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:712
+msgid "Bài này đã tắt Nghe bài viết."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:770
+msgid "Nội dung bài viết rỗng."
+msgstr ""
+
+#. translators: 1: số ký tự của bài, 2: giới hạn trong cài đặt
+#: app/src/Features/PostAudio/PostAudioManager.php:778
+#, php-format
+msgid "Bài viết có %1$s ký tự, vượt quá giới hạn cấu hình (%2$s ký tự)."
+msgstr ""
+
+#. translators: 1: mã ngôn ngữ của bài, 2: tên nhà cung cấp
+#: app/src/Features/PostAudio/PostAudioManager.php:789
+#, php-format
+msgid "Ngôn ngữ \"%1$s\" chưa được %2$s hỗ trợ."
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:862
+msgid "Lỗi không xác định khi gọi TTS API."
+msgstr ""
+
+#. translators: %s: chi tiết lỗi lần tải cuối
+#: app/src/Features/PostAudio/PostAudioManager.php:922
+#, php-format
+msgid "Không tải được audio từ FPT.AI: %s"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:1023
+#: app/src/Features/PostAudio/PostAudioManager.php:1042
+msgid "Phát"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:1024
+msgid "Tạm dừng"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:1025
+#: app/src/Features/PostAudio/PostAudioManager.php:1057
+msgid "Bấm để nghe bằng giọng đọc của trình duyệt"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:1026
+msgid "Đang đọc…"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:1027
+msgid "Đã tạm dừng"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:1028
+msgid "Đã đọc xong bài viết."
+msgstr ""
+
+#. translators: %s: tốc độ hiện tại, vd 1.25x
+#: app/src/Features/PostAudio/PostAudioManager.php:1029
+#: app/src/Features/PostAudio/PostAudioManager.php:1061
+#, php-format
+msgid "Tốc độ đọc: %s"
+msgstr ""
+
+#. translators: 1: thời gian đã nghe, 2: tổng thời lượng
+#: app/src/Features/PostAudio/PostAudioManager.php:1030
+#, php-format
+msgid "Đã nghe %1$s trên %2$s"
+msgstr ""
+
+#: app/src/Features/PostAudio/PostAudioManager.php:1049
+msgid "Vị trí đang nghe"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/FptAiProvider.php:37
+msgid "Ban Mai - Nữ miền Bắc"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/FptAiProvider.php:38
+msgid "Thu Minh - Nữ miền Bắc"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/FptAiProvider.php:39
+msgid "Lê Minh - Nam miền Bắc"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/FptAiProvider.php:40
+msgid "Mỹ An - Nữ miền Trung"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/FptAiProvider.php:41
+msgid "Gia Huy - Nam miền Trung"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/FptAiProvider.php:42
+msgid "Lan Nhi - Nữ miền Nam"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/FptAiProvider.php:43
+msgid "Linh San - Nữ miền Nam"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/FptAiProvider.php:51
+msgid "Chưa cấu hình FPT.AI API Key trong cài đặt."
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/FptAiProvider.php:84
+msgid "Vui lòng nhập FPT.AI API Key để kiểm tra."
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/FptAiProvider.php:90
+#: app/src/Features/PostAudio/Providers/GoogleTtsProvider.php:96
+msgid "Xin chào, đây là âm thanh thử nghiệm từ hệ thống."
+msgstr ""
+
+#. translators: %s: thông báo lỗi từ FPT.AI
+#: app/src/Features/PostAudio/Providers/FptAiProvider.php:101
+#, php-format
+msgid "Kết nối FPT.AI thất bại: %s"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/FptAiProvider.php:109
+msgid "Kết nối FPT.AI TTS thành công! API Key hợp lệ."
+msgstr ""
+
+#. translators: %d: mã HTTP
+#: app/src/Features/PostAudio/Providers/FptAiProvider.php:141
+#, php-format
+msgid "Lỗi HTTP %d từ FPT.AI TTS API"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/GoogleTtsProvider.php:33
+msgid "Tiếng Anh - Nữ (Neural2)"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/GoogleTtsProvider.php:34
+msgid "Tiếng Anh - Nam (Neural2)"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/GoogleTtsProvider.php:35
+msgid "Tiếng Anh - Nữ (Tiêu chuẩn)"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/GoogleTtsProvider.php:36
+msgid "Tiếng Anh - Nam (Tiêu chuẩn)"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/GoogleTtsProvider.php:41
+msgid "Tiếng Việt - Nữ A (Neural2)"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/GoogleTtsProvider.php:42
+msgid "Tiếng Việt - Nam D (Neural2)"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/GoogleTtsProvider.php:43
+msgid "Tiếng Việt - Nữ A (WaveNet)"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/GoogleTtsProvider.php:44
+msgid "Tiếng Việt - Nam B (WaveNet)"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/GoogleTtsProvider.php:45
+msgid "Tiếng Việt - Nữ C (WaveNet)"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/GoogleTtsProvider.php:46
+msgid "Tiếng Việt - Nam D (WaveNet)"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/GoogleTtsProvider.php:47
+msgid "Tiếng Việt - Nữ A (Tiêu chuẩn)"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/GoogleTtsProvider.php:48
+msgid "Tiếng Việt - Nam B (Tiêu chuẩn)"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/GoogleTtsProvider.php:49
+msgid "Tiếng Việt - Nữ C (Tiêu chuẩn)"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/GoogleTtsProvider.php:50
+msgid "Tiếng Việt - Nam D (Tiêu chuẩn)"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/GoogleTtsProvider.php:58
+msgid "Chưa cấu hình Google Cloud API Key trong cài đặt."
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/GoogleTtsProvider.php:90
+msgid "Vui lòng nhập Google Cloud API Key để kiểm tra."
+msgstr ""
+
+#. translators: %s: thông báo lỗi từ Google
+#: app/src/Features/PostAudio/Providers/GoogleTtsProvider.php:107
+#, php-format
+msgid "Kết nối thất bại: %s"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/GoogleTtsProvider.php:115
+msgid "Kết nối Google Cloud TTS thành công! API Key hợp lệ."
+msgstr ""
+
+#. translators: %d: mã HTTP
+#: app/src/Features/PostAudio/Providers/GoogleTtsProvider.php:158
+#, php-format
+msgid "Lỗi HTTP %d từ Google TTS API"
+msgstr ""
+
+#: app/src/Features/PostAudio/Providers/GoogleTtsProvider.php:169
+msgid "Google TTS không trả về dữ liệu âm thanh."
 msgstr ""
 
 #: app/src/Features/ProjectManagement/FleetPage.php:31
@@ -4979,7 +6158,9 @@ msgid "Chọn tất cả"
 msgstr ""
 
 #: app/src/Features/ProjectManagement/FleetPage.php:152
-#: app/src/Settings/AdminSettings.php:1719
+#: app/src/Settings/AdminSettings.php:1830
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:79
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:280
 msgid "Website"
 msgstr ""
 
@@ -5330,13 +6511,6 @@ msgstr ""
 msgid "Hỗ trợ"
 msgstr ""
 
-#: app/src/Features/ProjectManagement/LacaProjectsHub.php:698
-#: app/src/Settings/LacaTools/ClientRequestHandler.php:167
-#: app/src/Settings/LacaTools/ClientRequestHandler.php:171
-#: app/src/Settings/LacaTools/ClientRequestHandler.php:309
-msgid "Bình thường"
-msgstr ""
-
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:703
 msgid "Xem ảnh đính kèm"
 msgstr ""
@@ -5379,10 +6553,6 @@ msgstr ""
 
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:874
 msgid "Bảo trì / task"
-msgstr ""
-
-#: app/src/Features/ProjectManagement/LacaProjectsHub.php:874
-msgid "Gần nhất"
 msgstr ""
 
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:914
@@ -5780,10 +6950,6 @@ msgstr ""
 msgid "URL đến REST endpoint. Ví dụ: https://client.com/wp-json/lacadev/v1/sync-block"
 msgstr ""
 
-#: app/src/Features/ProjectManagement/ProjectKeyManager.php:300
-msgid "Không có quyền thực hiện."
-msgstr ""
-
 #: app/src/Features/ProjectManagement/ProjectKeyManager.php:305
 msgid "Loại key không hợp lệ."
 msgstr ""
@@ -5917,7 +7083,7 @@ msgid "Endpoint URL"
 msgstr ""
 
 #: app/src/Features/ProjectManagement/Views/meta-box-col1.php:236
-#: app/src/Settings/AdminSettings.php:1322
+#: app/src/Settings/AdminSettings.php:1305
 msgid "Public Project ID"
 msgstr ""
 
@@ -6246,7 +7412,7 @@ msgid "Sẵn sàng"
 msgstr ""
 
 #: app/src/PostTypes/project.php:176
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:744
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:750
 msgid "Chưa cấu hình"
 msgstr ""
 
@@ -6484,7 +7650,7 @@ msgid "Hoàn thành"
 msgstr ""
 
 #: app/src/Settings/AdminSettings.php:277
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:186
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:192
 msgid "Cần chú ý"
 msgstr ""
 
@@ -6511,731 +7677,1517 @@ msgstr ""
 msgid "Xem tất cả dự án"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:964
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:195
+#: app/src/Settings/AdminSettings.php:935
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:206
 msgid "Laca Admin"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:965
+#: app/src/Settings/AdminSettings.php:936
 msgid "laca-admin"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:967
-msgid "ADMIN"
-msgstr ""
-
-#: app/src/Settings/AdminSettings.php:968
+#: app/src/Settings/AdminSettings.php:942
 msgid "Bật chế độ bảo trì"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:975
+#: app/src/Settings/AdminSettings.php:949
 msgid "Tắt chức năng chỉnh sửa code"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:981
+#: app/src/Settings/AdminSettings.php:955
 msgid "Tắt chức năng xác thực email khi thay đổi email admin"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:987
+#: app/src/Settings/AdminSettings.php:961
 msgid "Tắt chức năng sử dụng mật khẩu yếu"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:993
+#: app/src/Settings/AdminSettings.php:967
 msgid "Ẩn menu bài viết mặc định"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:999
+#: app/src/Settings/AdminSettings.php:973
 msgid "Ẩn menu bình luận mặc định"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1006
-msgid "SMTP"
+#: app/src/Settings/AdminSettings.php:981
+msgid "Email SMTP"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1007
+#: app/src/Settings/AdminSettings.php:984
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:298
+msgid "Email (SMTP)"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:986
 msgid "Sử dụng SMTP để gửi mail"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1009
+#: app/src/Settings/AdminSettings.php:988
 msgid "Thông tin máy chủ SMTP"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1010
+#: app/src/Settings/AdminSettings.php:989
 msgid "Địa chỉ máy chủ"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1013
+#: app/src/Settings/AdminSettings.php:992
 msgid "Cổng máy chủ"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1016
+#: app/src/Settings/AdminSettings.php:995
 msgid "Phương thức mã hóa"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1020
+#: app/src/Settings/AdminSettings.php:999
 msgid "Thông tin email hệ thống"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1021
+#: app/src/Settings/AdminSettings.php:1000
 msgid "Địa chỉ email"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1023
+#: app/src/Settings/AdminSettings.php:1002
 msgid "Mật khẩu"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1028
-msgid "LOGIN"
+#: app/src/Settings/AdminSettings.php:1008
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:93
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:297
+msgid "Trang đăng nhập"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1029
+#: app/src/Settings/AdminSettings.php:1012
 msgid "Login logo"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1033
+#: app/src/Settings/AdminSettings.php:1016
 msgid "Lời chào (VI)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1038
+#: app/src/Settings/AdminSettings.php:1021
 msgid "Welcome text (EN)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1043
+#: app/src/Settings/AdminSettings.php:1026
 msgid "Label user (VI)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1046
+#: app/src/Settings/AdminSettings.php:1029
 msgid "Label user (EN)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1050
+#: app/src/Settings/AdminSettings.php:1033
 msgid "Label password (VI)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1053
+#: app/src/Settings/AdminSettings.php:1036
 msgid "Label password (EN)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1057
+#: app/src/Settings/AdminSettings.php:1040
 msgid "Placeholder user (VI)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1060
+#: app/src/Settings/AdminSettings.php:1043
 msgid "Placeholder user (EN)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1064
+#: app/src/Settings/AdminSettings.php:1047
 msgid "Placeholder password (VI)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1067
+#: app/src/Settings/AdminSettings.php:1050
 msgid "Placeholder password (EN)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1071
+#: app/src/Settings/AdminSettings.php:1054
 msgid "Label rớt chìa khoá (VI)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1074
+#: app/src/Settings/AdminSettings.php:1057
 msgid "Forgot label (EN)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1078
+#: app/src/Settings/AdminSettings.php:1061
 msgid "Label rời khỏi trạm (VI)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1081
+#: app/src/Settings/AdminSettings.php:1064
 msgid "Back label (EN)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1086
-#: app/src/Settings/AdminSettings.php:1089
+#: app/src/Settings/AdminSettings.php:1069
+#: app/src/Settings/AdminSettings.php:1072
 msgid "Tối ưu hóa"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1088
+#: app/src/Settings/AdminSettings.php:1071
 msgid "laca-tools"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1096
+#: app/src/Settings/AdminSettings.php:1079
 msgid "Gỡ oEmbed, ẩn phiên bản WordPress, tắt pingback nằm ở"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1098
+#: app/src/Settings/AdminSettings.php:1081
 msgid "Bảo mật → Gia cố →"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1102
+#: app/src/Settings/AdminSettings.php:1085
 msgid "Tắt thành phần không cần thiết"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1103
+#: app/src/Settings/AdminSettings.php:1086
 msgid "Bỏ thư viện JavaScript cũ (jQuery Migrate)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1107
+#: app/src/Settings/AdminSettings.php:1090
 msgid "Chỉ cần cho theme/plugin rất cũ (~10KB). Bật xong kiểm tra site; nếu gặp lỗi giao diện thì tắt lại."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1109
+#: app/src/Settings/AdminSettings.php:1092
 msgid "Tắt CSS Gutenberg ngoài Frontend"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1113
+#: app/src/Settings/AdminSettings.php:1096
 msgid "Bỏ nạp file block-library CSS mặc định nếu theme tự xây dựng style riêng. Giúp giảm tải CSS."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1115
+#: app/src/Settings/AdminSettings.php:1098
 msgid "Tắt CSS Classic Theme"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1119
+#: app/src/Settings/AdminSettings.php:1102
 msgid "Bỏ nạp file CSS tương thích theme cổ điển không dùng đến."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1121
+#: app/src/Settings/AdminSettings.php:1104
 msgid "Tắt Emoji của WordPress"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1125
+#: app/src/Settings/AdminSettings.php:1108
 msgid "Bỏ ~15KB script/CSS emoji; biểu tượng cảm xúc vẫn hiển thị tốt bằng font tích hợp sẵn trên thiết bị."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1128
+#: app/src/Settings/AdminSettings.php:1111
 msgid "Thư viện tối ưu trải nghiệm"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1129
+#: app/src/Settings/AdminSettings.php:1112
 msgid "Tải trước trang khi rê chuột (Instant.page)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1133
+#: app/src/Settings/AdminSettings.php:1116
 msgid "Tải ngầm dữ liệu trang khi người xem rê chuột lên liên kết. Nhấp chuột trang sẽ hiện gần như tức thì."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1135
+#: app/src/Settings/AdminSettings.php:1118
 msgid "Cuộn trang mượt mà (Smooth Scroll)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1139
+#: app/src/Settings/AdminSettings.php:1122
 msgid "Tạo hiệu ứng cuộn trang mượt mà khi người dùng điều hướng trên website."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1142
+#: app/src/Settings/AdminSettings.php:1125
 msgid "Tối ưu HTML & Hình ảnh"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1143
+#: app/src/Settings/AdminSettings.php:1126
 msgid "Xoá chú thích (comment) trong HTML, JS và CSS"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1144
+#: app/src/Settings/AdminSettings.php:1127
 msgid "Bỏ thẻ đóng XHTML ở phần tử rỗng (HTML5 chuẩn)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1145
+#: app/src/Settings/AdminSettings.php:1128
 msgid "Chuyển URL nội bộ thành đường dẫn tương đối (bỏ domain)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1146
+#: app/src/Settings/AdminSettings.php:1129
 msgid "Dùng URL trung lập giao thức (bỏ http: và https:)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1147
+#: app/src/Settings/AdminSettings.php:1130
 msgid "Hỗ trợ mã hoá UTF-8 nhiều byte (khi thấy ký tự lạ)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1149
+#: app/src/Settings/AdminSettings.php:1132
 msgid "Tối ưu nạp trước tài nguyên (Resource Hints)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1153
+#: app/src/Settings/AdminSettings.php:1136
 msgid "Thêm các chỉ dẫn dns-prefetch và preconnect giúp trình duyệt kết nối sớm tới các tài nguyên bên thứ ba."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1155
+#: app/src/Settings/AdminSettings.php:1138
 msgid "Tải ảnh chậm (Lazy Load) cho ảnh đại diện"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1159
+#: app/src/Settings/AdminSettings.php:1142
 msgid "Chỉ tải ảnh khi người xem cuộn tới. Trang hiện nhanh hơn, tiết kiệm băng thông đáng kể."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1161
+#: app/src/Settings/AdminSettings.php:1144
 msgid "Tải ảnh chậm cho ảnh trong bài viết"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1165
+#: app/src/Settings/AdminSettings.php:1148
 msgid "Tự động tải chậm (lazy load) toàn bộ hình ảnh nằm trong nội dung bài viết."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1167
+#: app/src/Settings/AdminSettings.php:1150
 msgid "Bật Service Worker Cache"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1171
+#: app/src/Settings/AdminSettings.php:1154
 msgid "Lưu bộ nhớ đệm offline qua trình duyệt giúp tải lại trang cực nhanh. Yêu cầu website hoạt động trên giao thức HTTPS."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1174
+#: app/src/Settings/AdminSettings.php:1157
 msgid "Tối ưu hóa Database & Bộ nhớ"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1175
+#: app/src/Settings/AdminSettings.php:1158
 msgid "Tối ưu hóa truy vấn Database"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1179
+#: app/src/Settings/AdminSettings.php:1162
 msgid "Tự động giãn cách thời gian lưu nháp tự động và tối ưu hoá bộ đệm đối tượng (object cache)."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1181
+#: app/src/Settings/AdminSettings.php:1164
 msgid "Ghi nhật ký (log) truy vấn SQL chậm"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1185
+#: app/src/Settings/AdminSettings.php:1168
 msgid "Ghi nhận các truy vấn cơ sở dữ liệu chạy lâu bất thường vào log để hỗ trợ chẩn đoán hiệu năng."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1187
+#: app/src/Settings/AdminSettings.php:1170
 msgid "Tối ưu hóa phân bổ bộ nhớ PHP"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1191
+#: app/src/Settings/AdminSettings.php:1174
 msgid "Tự động kích hoạt bộ thu gom rác (garbage collection) và tối ưu hoá giới hạn bộ nhớ PHP khi xử lý dữ liệu lớn."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1193
+#: app/src/Settings/AdminSettings.php:1176
 msgid "Giải phóng bộ nhớ cuối request"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1197
+#: app/src/Settings/AdminSettings.php:1180
 msgid "Giải phóng các biến tạm cuối chu trình tạo trang để giảm thiểu tối đa hiện tượng rò rỉ bộ nhớ (memory leak)."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1199
+#: app/src/Settings/AdminSettings.php:1182
 msgid "Theo dõi hiệu năng thực thi (Server-Timing)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1203
+#: app/src/Settings/AdminSettings.php:1186
 msgid "Đo lường thời gian thực thi PHP và truy vấn DB, xuất ra HTTP header Server-Timing để dễ kiểm tra."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1205
+#: app/src/Settings/AdminSettings.php:1188
 msgid "Số bản sửa (revision) giữ lại"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1207
+#: app/src/Settings/AdminSettings.php:1190
 msgid "Mặc định WordPress"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1208
+#: app/src/Settings/AdminSettings.php:1191
 msgid "Không lưu"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1217
+#: app/src/Settings/AdminSettings.php:1200
 msgid "Kiểm soát WordPress Heartbeat"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1219
+#: app/src/Settings/AdminSettings.php:1202
 msgid "Mặc định (15–60 giây)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1220
+#: app/src/Settings/AdminSettings.php:1203
 msgid "Chậm (60 giây)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1221
+#: app/src/Settings/AdminSettings.php:1204
 msgid "Chỉ trong trình soạn bài"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1226
+#: app/src/Settings/AdminSettings.php:1209
 msgid "Đếm lượt xem bài viết"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1230
+#: app/src/Settings/AdminSettings.php:1213
 msgid "Đếm lượt xem bất đồng bộ bằng Beacon/REST API và gom bộ đệm ghi theo lô mỗi 5 phút, không làm chậm trang và hoàn toàn tương thích bộ nhớ đệm (cache)."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1235
+#: app/src/Settings/AdminSettings.php:1218
 msgid "Đồng bộ Block"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1237
+#: app/src/Settings/AdminSettings.php:1220
 msgid "laca-block-sync"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1239
+#: app/src/Settings/AdminSettings.php:1222
 msgid "Block Sync — Nhận blocks từ lacadev.com"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1241
-msgid "API Key"
-msgstr ""
-
-#: app/src/Settings/AdminSettings.php:1261
+#: app/src/Settings/AdminSettings.php:1244
 msgid "Block Catalog — nguồn chia sẻ từ xa (tuỳ chọn)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1263
+#: app/src/Settings/AdminSettings.php:1246
 msgid "Catalog Key"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1267
+#: app/src/Settings/AdminSettings.php:1250
 msgid "Catalog Key của site này:"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1269
+#: app/src/Settings/AdminSettings.php:1252
 msgid "Chỉ dùng nếu muốn <strong>lacadev.com</strong> (hub) đọc danh mục block từ site này thay cho thư viện block nội bộ của hub — không liên quan tới project của khách hàng."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1286
+#: app/src/Settings/AdminSettings.php:1269
 msgid "Site Tracker"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1288
+#: app/src/Settings/AdminSettings.php:1271
 msgid "laca-tracker"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1308
+#: app/src/Settings/AdminSettings.php:1291
 msgid "⚡ Dán cấu hình nhanh từ Hub (Laca CMS)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1310
+#: app/src/Settings/AdminSettings.php:1293
 msgid "Dán cấu hình JSON từ Hub"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1315
+#: app/src/Settings/AdminSettings.php:1298
 msgid "Chi tiết kết nối & Khóa bảo mật (HMAC)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1317
+#: app/src/Settings/AdminSettings.php:1300
 msgid "Tracker Endpoint URL"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1327
+#: app/src/Settings/AdminSettings.php:1310
 msgid "Tracker Key"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1333
+#: app/src/Settings/AdminSettings.php:1316
 msgid "Block Catalog Key"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1339
+#: app/src/Settings/AdminSettings.php:1322
 msgid "Remote Update Key"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1345
+#: app/src/Settings/AdminSettings.php:1328
 msgid "Secret Key dự phòng (Legacy)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1351
+#: app/src/Settings/AdminSettings.php:1334
 msgid "Kiểm tra sâu (nâng cao)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1353
+#: app/src/Settings/AdminSettings.php:1336
 msgid "Bật kiểm tra sâu mã nguồn (FIM)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1366
+#: app/src/Settings/AdminSettings.php:1349
 msgid "Cron hệ thống thật (site ít traffic)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1374
+#: app/src/Settings/AdminSettings.php:1357
 msgid "Cron URL"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1381
+#: app/src/Settings/AdminSettings.php:1364
 msgid "Google reCAPTCHA"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1383
+#: app/src/Settings/AdminSettings.php:1366
 msgid "laca-recaptcha"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1388
+#: app/src/Settings/AdminSettings.php:1371
 msgid "Site Key"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1392
+#: app/src/Settings/AdminSettings.php:1375
 msgid "Secret Key"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1397
+#: app/src/Settings/AdminSettings.php:1380
 msgid "Cấu hình hiển thị"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1399
+#: app/src/Settings/AdminSettings.php:1382
 msgid "Kích hoạt cho Đăng nhập"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1403
+#: app/src/Settings/AdminSettings.php:1386
 msgid "Kích hoạt cho Đăng ký"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1407
+#: app/src/Settings/AdminSettings.php:1390
 msgid "Kích hoạt cho Bình luận"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1411
+#: app/src/Settings/AdminSettings.php:1394
 msgid "Kích hoạt cho Form liên hệ"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1416
+#: app/src/Settings/AdminSettings.php:1399
 msgid "Điểm tối thiểu (0.0 - 1.0)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1427
-msgid "LacaDev PM & Bots"
+#: app/src/Settings/AdminSettings.php:1412
+#: app/src/Settings/AdminSettings.php:1415
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:210
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:308
+msgid "AI & API Key"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1429
-msgid "laca-project-notifications"
+#: app/src/Settings/AdminSettings.php:1418
+msgid "Key ở đây dùng chung cho: dịch nội dung bằng AI, AI chat trong admin, dịch email form liên hệ và chatbot ngoài trang. Có thể nhập nhiều key — nếu nhà cung cấp đang dùng lỗi hoặc hết quota, hệ thống tự chuyển sang nhà cung cấp kế tiếp (theo \"Bộ xử lý ưu tiên\" bên dưới)."
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1420
+msgid "Gemini API Key"
+msgstr ""
+
+#. translators: %s: link to Google AI Studio
+#: app/src/Settings/AdminSettings.php:1424
+#, php-format
+msgid "Model mặc định: gemini-flash-latest → gemini-2.5-flash (v1beta). Lấy tại: %s"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1428
+msgid "Gemini Model (tuỳ chọn)"
 msgstr ""
 
 #: app/src/Settings/AdminSettings.php:1430
-msgid "Zalo OA (Project Manager)"
+msgid "Để trống = thử lần lượt gemini-flash-latest → gemini-2.5-flash. Nhập tên model cụ thể để thử TRƯỚC (vd: gemini-2.5-flash-lite)."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1434
-msgid "Bật thông báo Zalo"
+#: app/src/Settings/AdminSettings.php:1432
+msgid "Kira AI API Key"
 msgstr ""
 
+#. translators: %s: link to Kira AI dashboard
 #: app/src/Settings/AdminSettings.php:1436
-msgid "Access Token"
+#, php-format
+msgid "Gateway Việt Nam, tương thích OpenAI, 1 key dùng được Kira + GPT/Claude/Gemini/DeepSeek/Qwen… Mặc định chỉ dùng model miễn phí (hy4-flash-free, qwen4-max-free — trừ vào \"Free Model Tokens\", không trừ ví). Tạo key tại: %s → API Keys &amp; Dev."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1439
-msgid "Refresh Token"
+#: app/src/Settings/AdminSettings.php:1440
+msgid "Kira Model (tuỳ chọn)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1442
-msgid "Zalo User ID nhận mặc định"
-msgstr ""
-
-#: app/src/Settings/AdminSettings.php:1445
-msgid "Email (Project Manager)"
-msgstr ""
-
-#: app/src/Settings/AdminSettings.php:1446
-msgid "Bật thông báo qua Email"
+#. translators: %s: link to Kira AI models list
+#: app/src/Settings/AdminSettings.php:1444
+#, php-format
+msgid "Để trống = chỉ dùng model miễn phí. Nhập 1 model ID để thử TRƯỚC, lỗi thì quay về model miễn phí: model \"kira-*\" (vd kira-chatbox, kira-translate) trừ token gói; model đối tác (vd gpt-5.4-nano, claude-haiku-5-5) trừ tiền ví. Xem danh sách: %s"
 msgstr ""
 
 #: app/src/Settings/AdminSettings.php:1448
-msgid "Email nhận thông báo"
+msgid "Groq API Key"
 msgstr ""
 
+#. translators: %s: link to Groq Console
 #: app/src/Settings/AdminSettings.php:1452
-msgid "Telegram (Project Manager)"
-msgstr ""
-
-#: app/src/Settings/AdminSettings.php:1453
-msgid "Bật thông báo Telegram"
-msgstr ""
-
-#: app/src/Settings/AdminSettings.php:1454
-msgid "Bot Token"
+#, php-format
+msgid "Model: Llama 3.1 / 3.3. Nhanh nhất (hàng trăm-nghìn token/giây), 30 request/phút, 1.000 request/ngày miễn phí. Lấy tại: %s"
 msgstr ""
 
 #: app/src/Settings/AdminSettings.php:1456
-msgid "Chat ID"
+msgid "OpenRouter API Key"
 msgstr ""
 
+#. translators: %s: link to OpenRouter Keys
 #: app/src/Settings/AdminSettings.php:1460
-msgid "Slack (Project Manager)"
+#, php-format
+msgid "1 key dùng được rất nhiều model free (DeepSeek, Qwen, Llama, Gemma…). 20 request/phút, 50 request/ngày (lên 1.000/ngày nếu nạp $10 một lần). Lấy tại: %s"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1461
-msgid "Bật thông báo Slack"
-msgstr ""
-
-#: app/src/Settings/AdminSettings.php:1462
-msgid "Webhook URL"
+#: app/src/Settings/AdminSettings.php:1464
+msgid "Cloudflare Account ID"
 msgstr ""
 
 #: app/src/Settings/AdminSettings.php:1465
-msgid "Định tuyến thông báo"
+msgid "Lấy tại Cloudflare Dashboard, nằm ở URL hoặc sidebar phải trang chủ Dashboard. Cần nhập CÙNG với API Token bên dưới mới dùng được."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1468
-msgid "📡 Bảng ma trận định tuyến thông báo (Notification Bus)"
+#: app/src/Settings/AdminSettings.php:1467
+msgid "Cloudflare API Token"
 msgstr ""
 
 #: app/src/Settings/AdminSettings.php:1469
-msgid "Tuỳ biến các kênh nhận thông báo (Email, Zalo, Telegram, Slack, Discord) cho từng loại sự kiện hệ thống. Hệ thống tự động khử trùng lặp (dedup) theo loại sự kiện."
+msgid "Model: Llama 3.1/Mistral/DeepSeek chạy trên edge, 10.000 Neurons/ngày miễn phí. Tạo token tại Cloudflare Dashboard > My Profile > API Tokens (quyền \"Workers AI\")."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1472
-msgid "Cảnh báo dự án (project_alert)"
+#: app/src/Settings/AdminSettings.php:1471
+msgid "Mistral API Key"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1482
-msgid "Website không truy cập được (uptime_down)"
+#. translators: %s: link to Mistral Console
+#: app/src/Settings/AdminSettings.php:1475
+#, php-format
+msgid "Model: Mistral Small/Codestral. Rate-limit theo gói Experiment (miễn phí). Lấy tại: %s"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1492
-msgid "Website hoạt động trở lại (uptime_up)"
+#: app/src/Settings/AdminSettings.php:1479
+msgid "Cohere API Key"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1502
-msgid "Cron hệ thống bị trễ (cron_late)"
+#. translators: %s: link to Cohere Dashboard
+#: app/src/Settings/AdminSettings.php:1483
+#, php-format
+msgid "Model: Command R, tốt cho dịch/RAG. ~1.000 call/tháng (trial). Lấy tại: %s"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1512
-msgid "Sao lưu quá hạn (backup_outdated)"
+#: app/src/Settings/AdminSettings.php:1487
+msgid "NVIDIA NIM API Key"
+msgstr ""
+
+#. translators: %s: link to NVIDIA Build
+#: app/src/Settings/AdminSettings.php:1491
+#, php-format
+msgid "Nhiều model open-source mạnh (Llama 3.1…), rate-limit + cần xác minh số điện thoại. Lấy tại: %s"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1495
+msgid "DeepSeek API Key"
+msgstr ""
+
+#. translators: %s: link to DeepSeek Platform
+#: app/src/Settings/AdminSettings.php:1499
+#, php-format
+msgid "Model: DeepSeek Chat. Lấy tại: %s"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1503
+msgid "OpenAI API Key"
+msgstr ""
+
+#. translators: %s: link to OpenAI Platform
+#: app/src/Settings/AdminSettings.php:1507
+#, php-format
+msgid "Model: GPT-4o, GPT-4o-mini. Lấy tại: %s"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1511
+msgid "Anthropic API Key"
+msgstr ""
+
+#. translators: %s: link to Anthropic Console
+#: app/src/Settings/AdminSettings.php:1515
+#, php-format
+msgid "Model: Claude 3.5 Sonnet/Haiku. Lấy tại: %s"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1519
+msgid "Bộ xử lý ưu tiên"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1520
+msgid "Nhà cung cấp được thử ĐẦU TIÊN. Nếu lỗi/hết quota, hệ thống tự động chuyển qua các nhà cung cấp khác (đã nhập key) theo thứ tự: Gemini → Kira AI → Groq → OpenRouter → Cloudflare Workers AI → Mistral → Cohere → NVIDIA NIM → DeepSeek → OpenAI → Anthropic."
 msgstr ""
 
 #: app/src/Settings/AdminSettings.php:1522
-msgid "Cập nhật từ xa thành công (deployment)"
+msgid "Google Gemini (Khuyên dùng)"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1523
+msgid "Kira AI (Việt Nam, nhiều model)"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1524
+msgid "Groq (Llama 3 - Tốc độ cực nhanh)"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1525
+msgid "OpenRouter (Nhiều model free)"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1526
+msgid "Cloudflare Workers AI"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1527
+msgid "Mistral"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1528
+msgid "Cohere"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1529
+msgid "NVIDIA NIM"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1530
+msgid "DeepSeek (Giá rẻ/Chất lượng cao)"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1531
+msgid "OpenAI GPT"
 msgstr ""
 
 #: app/src/Settings/AdminSettings.php:1532
-msgid "Yêu cầu hỗ trợ từ khách hàng (client_request)"
+msgid "Anthropic Claude"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1548
-msgid "🗂️ Block Catalog Source"
+#: app/src/Settings/AdminSettings.php:1538
+msgid "LacaDev PM & Bots"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1540
+msgid "laca-project-notifications"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1541
+msgid "Zalo OA (Project Manager)"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1545
+msgid "Bật thông báo Zalo"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1547
+msgid "Access Token"
 msgstr ""
 
 #: app/src/Settings/AdminSettings.php:1550
-msgid "laca-block-catalog-source"
+msgid "Refresh Token"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1553
+msgid "Zalo User ID nhận mặc định"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1556
+msgid "Email (Project Manager)"
 msgstr ""
 
 #: app/src/Settings/AdminSettings.php:1557
-msgid "Nguồn danh mục Block"
+msgid "Bật thông báo qua Email"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1558
-msgid "Nguồn mặc định là thư viện block nội bộ ngay trên Hub (wp-content/laca-block-library trên production hoặc themes/lacadev-client*/block-gutenberg ở local). Hai ô URL và Catalog Key bên dưới chỉ dùng khi muốn lấy danh mục từ một site khác (dự phòng)."
+#: app/src/Settings/AdminSettings.php:1559
+msgid "Email nhận thông báo"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1562
-msgid "Catalog Endpoint URL (chỉ dùng khi lấy từ site khác)"
+#: app/src/Settings/AdminSettings.php:1563
+msgid "Telegram (Project Manager)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1565
-#: app/src/Settings/AdminSettings.php:1570
-msgid "Chỉ dùng khi muốn lấy danh mục từ site khác (bỏ trống để dùng thư viện block nội bộ)."
+#: app/src/Settings/AdminSettings.php:1564
+msgid "Bật thông báo Telegram"
 msgstr ""
 
 #: app/src/Settings/AdminSettings.php:1567
-msgid "Catalog Key (chỉ dùng khi lấy từ site khác)"
+msgid "Chat ID"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1571
+msgid "Slack (Project Manager)"
 msgstr ""
 
 #: app/src/Settings/AdminSettings.php:1572
-msgid "Cho phép xác thực legacy (key tĩnh)"
+msgid "Bật thông báo Slack"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1575
-msgid "Tắt khi Fleet cho thấy mọi site đều 'signed'."
+#: app/src/Settings/AdminSettings.php:1573
+msgid "Webhook URL"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1576
+msgid "Định tuyến thông báo"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1579
+msgid "📡 Bảng ma trận định tuyến thông báo (Notification Bus)"
 msgstr ""
 
 #: app/src/Settings/AdminSettings.php:1580
+msgid "Tuỳ biến các kênh nhận thông báo (Email, Zalo, Telegram, Slack, Discord) cho từng loại sự kiện hệ thống. Hệ thống tự động khử trùng lặp (dedup) theo loại sự kiện."
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1583
+msgid "Cảnh báo dự án (project_alert)"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1593
+msgid "Website không truy cập được (uptime_down)"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1603
+msgid "Website hoạt động trở lại (uptime_up)"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1613
+msgid "Cron hệ thống bị trễ (cron_late)"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1623
+msgid "Sao lưu quá hạn (backup_outdated)"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1633
+msgid "Cập nhật từ xa thành công (deployment)"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1643
+msgid "Yêu cầu hỗ trợ từ khách hàng (client_request)"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1659
+msgid "🗂️ Block Catalog Source"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1661
+msgid "laca-block-catalog-source"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1668
+msgid "Nguồn danh mục Block"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1669
+msgid "Nguồn mặc định là thư viện block nội bộ ngay trên Hub (wp-content/laca-block-library trên production hoặc themes/lacadev-client*/block-gutenberg ở local). Hai ô URL và Catalog Key bên dưới chỉ dùng khi muốn lấy danh mục từ một site khác (dự phòng)."
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1673
+msgid "Catalog Endpoint URL (chỉ dùng khi lấy từ site khác)"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1676
+#: app/src/Settings/AdminSettings.php:1681
+msgid "Chỉ dùng khi muốn lấy danh mục từ site khác (bỏ trống để dùng thư viện block nội bộ)."
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1678
+msgid "Catalog Key (chỉ dùng khi lấy từ site khác)"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1683
+msgid "Cho phép xác thực legacy (key tĩnh)"
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1686
+msgid "Tắt khi Fleet cho thấy mọi site đều 'signed'."
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1691
 msgid "Làm mới danh mục ngay"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1582
+#: app/src/Settings/AdminSettings.php:1693
 msgid "Danh mục được cache 6 tiếng — bấm nút này nếu vừa cập nhật block trong thư viện nội bộ và muốn site khách thấy ngay, không cần chờ."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1604
+#: app/src/Settings/AdminSettings.php:1715
 msgid "Login Socials"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1606
+#: app/src/Settings/AdminSettings.php:1717
 msgid "laca-login-socials"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1607
+#: app/src/Settings/AdminSettings.php:1718
 msgid "Google"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1611
+#: app/src/Settings/AdminSettings.php:1722
 msgid "Bật Login Google"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1612
+#: app/src/Settings/AdminSettings.php:1723
 msgid "Client ID"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1614
+#: app/src/Settings/AdminSettings.php:1725
 msgid "Client Secret"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1616
+#: app/src/Settings/AdminSettings.php:1727
 msgid "Redirect URI"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1672
+#: app/src/Settings/AdminSettings.php:1783
 msgid "Quản trị & HD Sử dụng"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1674
+#: app/src/Settings/AdminSettings.php:1785
 msgid "laca-management-settings"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1675
+#: app/src/Settings/AdminSettings.php:1786
 msgid "Dashboard Widget"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1679
+#: app/src/Settings/AdminSettings.php:1790
 msgid "Các Post Type hiển thị"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1690
+#: app/src/Settings/AdminSettings.php:1801
 msgid "Để trống để tự động hiển thị tất cả các loại nội dung quan trọng (Posts, Services, Projects, Properties...)."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1693
+#: app/src/Settings/AdminSettings.php:1804
 msgid "Số lượng bài hiển thị"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1698
+#: app/src/Settings/AdminSettings.php:1809
 msgid "Nội dung HD Sử dụng"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1702
+#: app/src/Settings/AdminSettings.php:1813
 msgid "Tiêu đề trang"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1705
+#: app/src/Settings/AdminSettings.php:1816
 msgid "Đoạn giới thiệu"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1708
+#: app/src/Settings/AdminSettings.php:1819
 msgid "Các khối hướng dẫn (Blog, WooCommerce...)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1711
+#: app/src/Settings/AdminSettings.php:1822
 msgid "Tiêu đề khối"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1712
+#: app/src/Settings/AdminSettings.php:1823
 msgid "Màu viền (Border top)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1713
+#: app/src/Settings/AdminSettings.php:1824
 msgid "Nội dung hướng dẫn (Link, Video, Text)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1716
+#: app/src/Settings/AdminSettings.php:1827
 msgid "Thông tin hỗ trợ kỹ thuật"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1717
+#: app/src/Settings/AdminSettings.php:1828
 msgid "Điện thoại/Zalo"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1721
+#: app/src/Settings/AdminSettings.php:1832
 msgid "Vai trò Khách hàng"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1725
+#: app/src/Settings/AdminSettings.php:1836
 msgid "Gán vai trò Khách hàng cho người dùng"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1738
+#: app/src/Settings/AdminSettings.php:1849
 msgid "Chọn các tài khoản thuộc nhóm khách hàng để áp dụng phân quyền an toàn."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:25
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:26
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:36
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:37
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:372
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:295
+msgid "Hướng dẫn cấu hình"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:56
+msgid "Bật chế độ bảo trì trong lúc dựng site"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:56
+msgid "Khách vào chỉ thấy trang bảo trì. Nhớ tắt khi bàn giao."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:57
+msgid "Nhập logo, thông tin liên hệ, footer"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:57
+msgid "Menu Laca Theme (Branding, Contact, Footer). Footer và trang Liên hệ tự lấy từ đây."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:58
+msgid "Cấu hình Email (SMTP) và gửi thử"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:58
+msgid "Không có SMTP, mail form liên hệ dễ vào spam hoặc mất."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:59
+msgid "Bảo vệ đăng nhập"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:59
+msgid "URL đăng nhập riêng, giới hạn đăng nhập sai, 2FA cho admin."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:60
+msgid "Gia cố WordPress"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:60
+msgid "Tắt XML-RPC, WP-Embed, X-Pingback; giữ bật HTTP Security Headers."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:61
+msgid "Kết nối Google"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:61
+msgid "reCAPTCHA cho form, Google Analytics / GTM, Search Console."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:62
+msgid "Kết nối thông báo"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:62
+msgid "Email / Zalo / Telegram cho sự kiện của site; Discord Hub (Super User) nhận lead và cảnh báo bảo mật."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:63
+msgid "Thiết lập Laca SEO"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:63
+msgid "Tiêu đề & mô tả trang chủ, thông tin doanh nghiệp, ảnh chia sẻ, sitemap."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:64
+msgid "Bật các tối ưu hiệu năng an toàn"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:64
+msgid "Tắt Emoji, Lazy Load ảnh, giới hạn revision, dọn database tự động."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:65
+msgid "Hoàn thành Checklist phát hành"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:65
+msgid "Mọi mục \"quan trọng\" phải đạt trước khi chạy thật."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:66
+msgid "Tạo baseline giám sát file và tắt bảo trì"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:66
+msgid "Sau lần deploy cuối: Bảo mật → Giám sát file → Tạo baseline, rồi tắt chế độ bảo trì."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:80
+msgid "Cấu hình nền tảng: bảo trì, đăng nhập, gửi email, khu quản trị cho khách."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:83
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:296
+msgid "Bảo trì & Khu quản trị"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:86
+msgid "\"Bật chế độ bảo trì\": bật khi đang dựng hoặc sửa lớn; khách chỉ thấy trang bảo trì, admin vẫn xem được site."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:87
+msgid "\"Tắt chức năng chỉnh sửa code\": nên bật — chặn sửa file theme/plugin ngay trong admin."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:88
+msgid "\"Tắt chức năng sử dụng mật khẩu yếu\": nên bật."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:89
+msgid "\"Ẩn menu bài viết / bình luận mặc định\": bật nếu site không dùng Bài viết hoặc Bình luận của WordPress."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:96
+msgid "Tải \"Login logo\" (để trống sẽ dùng logo website)."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:97
+msgid "Sửa lời chào và nhãn ô nhập cho 2 ngôn ngữ nếu cần; để trống dùng câu mặc định."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:101
+msgid "Email (SMTP) & Nhật ký Email"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:104
+msgid "Bật \"Sử dụng SMTP để gửi mail\", nhập máy chủ, cổng, mã hoá (587 + TLS hoặc 465 + SSL), email và mật khẩu."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:105
+msgid "Dùng hộp thư theo tên miền (vd info@tenmien.com) thay vì Gmail cá nhân — Gmail miễn phí hay bị chấm spam và giới hạn khoảng 500 mail/ngày."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:106
+msgid "Gửi thử một form liên hệ, rồi mở tab \"Nhật ký Email\": dòng mới phải ghi \"Đã gửi\"."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:107
+msgid "Tên miền nên có bản ghi SPF và DMARC (nhờ nhà cung cấp email/hosting) để mail không vào spam."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:111
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:299
+msgid "Giao diện admin cho khách"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:114
+msgid "Tab \"Nội dung HD Sử dụng\": viết hướng dẫn riêng cho khách của site này (hiện trong menu HD Sử dụng), điền số Zalo / email / website hỗ trợ."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:115
+msgid "Tab \"Vai trò Khách hàng\": gán vai trò Khách hàng cho tài khoản của khách — sửa được nội dung và SEO nhưng ẩn Plugin, Giao diện, Người dùng, Cài đặt và Laca Admin."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:116
+msgid "Tab \"Dashboard Widget\": chọn loại nội dung và số bài hiện trên Bảng tin."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:122
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:281
+msgid "Bảo mật & tài khoản"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:123
+msgid "Làm đủ nhóm này trước khi site chạy thật."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:126
+msgid "Tường lửa & Gia cố → tab Đăng nhập"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:129
+msgid "Bật \"URL đăng nhập tùy chỉnh\", đặt slug khó đoán và LƯU LẠI ở nơi an toàn. Đường dẫn cũ sẽ trả 404."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:130
+msgid "\"Giới hạn đăng nhập sai\": giữ mặc định 5 lần / 15 phút, khoá 30 phút; bấm \"Thêm IP của tôi\" để không tự khoá mình."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:131
+msgid "\"Honeypot form đăng nhập\": giữ bật."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:132
+msgid "\"Bắt buộc xác thực 2 bước theo vai trò\": chọn Administrator (sau khi đã bật 2FA toàn site)."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:133
+msgid "\"Cảnh báo khi admin đăng nhập từ IP mới\": giữ bật (gửi qua Discord)."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:137
+msgid "Tường lửa & Gia cố → tab Gia cố"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:140
+msgid "Bật \"Tắt hoàn toàn XML-RPC\", \"Tắt WP-Embed\", \"Tắt Header X-Pingback\", \"Loại bỏ thành phần thừa\"."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:141
+msgid "\"Tắt REST API đối với khách vãng lai\": chỉ bật khi đã thử lại form liên hệ, giỏ hàng/thanh toán và mọi tính năng dùng AJAX."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:142
+msgid "HTTP Security Headers: giữ mặc định (tất cả bật). HSTS chỉ gửi khi site đã chạy HTTPS."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:143
+msgid "Tab \"Kiểm tra bảo mật\": bấm \"Chạy kiểm tra\" và xử lý các mục chưa đạt."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:144
+msgid "Tab \"Giám sát file\": \"Tạo baseline\" sau lần deploy cuối; mỗi tháng \"So sánh với baseline\"."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:148
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:301
+#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:42
+#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:43
+#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:146
+msgid "Giám sát truy cập"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:151
+msgid "Tab \"Tường lửa request\": để chế độ \"Chỉ ghi cảnh báo\" 1–2 tuần, xem không chặn nhầm khách thật rồi mới chuyển \"Chặn bằng HTTP 403\"."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:152
+msgid "Tab \"Cài đặt\": thêm IP văn phòng vào \"Danh sách IP tin cậy\"; bật \"ghi nhận lượt truy cập công khai\" nếu muốn xem thống kê IP."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:153
+msgid "Tab \"IP đã chặn\": chặn IP / dải IP tấn công nhiều lần."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:157
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:302
+#: app/src/Settings/Security/SecurityManager.php:90
+#: app/src/Settings/Security/SecurityManager.php:91
+#: app/src/Settings/Security/SecurityManager.php:125
+msgid "Xác thực 2 bước (2FA)"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:160
+msgid "Bật \"2FA toàn site\", rồi mỗi admin vào Hồ sơ của mình để quét mã QR bằng ứng dụng xác thực."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:161
+msgid "Bảng bên dưới cho biết tài khoản nào chưa bật — nhắc họ bật trước khi bắt buộc theo vai trò."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:165
+msgid "Super User & Nhật ký đăng nhập"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:168
+msgid "Super User bị ẩn khỏi danh sách người dùng và không bị giới hạn — chỉ cấp cho kỹ thuật viên."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:169
+msgid "Nhật ký đăng nhập liệt kê các lần đăng nhập sai; xem khi nghi bị dò mật khẩu."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:176
+msgid "Loại nội dung riêng và form liên hệ."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:182
+msgid "Tạo loại nội dung riêng (dự án, dịch vụ…) không cần code. Đổi slug sau khi đã có bài sẽ làm đổi đường dẫn — cần tạo chuyển hướng 301."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:186
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:306
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:496
+msgid "Form liên hệ"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:189
+msgid "Tạo form, kiểm tra email nhận; bật reCAPTCHA cho form (Dịch vụ Google) để chặn spam."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:190
+msgid "Lead còn được gửi về kênh Discord \"Leads\" nếu đã kết nối."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:196
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:283
+msgid "Kết nối"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:197
+msgid "Google, AI, thông báo và LacaDev."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:200
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:307
+msgid "Dịch vụ Google"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:203
+msgid "reCAPTCHA: tạo khoá v3 tại google.com/recaptcha, dán \"Site Key\" và \"Secret Key\"; giữ bật cho Đăng nhập, Đăng ký, Bình luận, Form liên hệ; \"Điểm tối thiểu\" 0.5."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:204
+msgid "Google Analytics & GTM: nhập Client ID / Secret (OAuth), chọn property GA4 và điền Measurement ID hoặc GTM Container ID; giữ bật \"Ẩn danh địa chỉ IP\" và \"Bỏ qua người dùng đăng nhập\"."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:205
+msgid "Google Search Console: chọn đúng property của site để xem báo cáo ngay trong admin."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:206
+msgid "Đăng nhập Google: chỉ bật khi đã có Client ID / Secret; dùng đúng \"Redirect URI\" hiển thị sẵn."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:213
+msgid "Key ở đây dùng chung cho dịch nội dung, AI chat trong admin, dịch email form liên hệ và chatbot ngoài trang."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:214
+msgid "Nhập ít nhất 1 key miễn phí (Gemini, Kira AI, Groq hoặc OpenRouter); nhập thêm key khác làm dự phòng — lỗi hoặc hết quota thì tự chuyển nhà cung cấp."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:215
+msgid "\"Bộ xử lý ưu tiên\": chọn nhà cung cấp thử đầu tiên. Kira AI để trống \"Kira Model\" thì chỉ dùng model miễn phí, không trừ tiền ví."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:216
+msgid "Sau khi lưu, vào Exit Popup & Chatbot → Chatbot bấm \"Kiểm tra kết nối AI\" để chắc key hoạt động."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:220
+msgid "Thông báo (Zalo, Discord…)"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:223
+msgid "Discord Hub (tab bên cạnh, chỉ Super User mở được): dán webhook cho các kênh Leads (form liên hệ), Audit (thay đổi nội dung), Security (cảnh báo bảo mật), Updates; bấm \"Gửi thử\"."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:224
+msgid "Giữ bật \"Quét file code mỗi 15 phút\" — cần kênh Security để nhận cảnh báo file bị sửa."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:225
+msgid "Tab Zalo OA / Email / Telegram / Slack: chỉ bật kênh thật sự có người đọc; \"Định tuyến thông báo\" quyết định sự kiện nào gửi kênh nào."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:229
+msgid "Nguồn khối giao diện (Hub)"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:232
+msgid "Hub đóng vai trò máy chủ gửi block từ thư viện nội bộ xuống các site khách và nhận báo cáo tracker tại mục Dự án — chỉ cấu hình URL/Key ở đây nếu muốn đọc danh mục block từ một site khác."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:239
+msgid "Hiệu năng, thông tin máy chủ, sao chép cấu hình sang site khác."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:242
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:313
+msgid "Hiệu năng & Dọn dẹp"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:245
+msgid "An toàn nên bật: \"Tắt Emoji của WordPress\", \"Tải ảnh chậm\" cho ảnh đại diện và ảnh trong bài, \"Số bản sửa (revision) giữ lại\" = 5, \"Kiểm soát Heartbeat\" = Chậm (60 giây)."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:246
+msgid "\"Bỏ jQuery Migrate\": bật rồi thử lại menu, slider, form — tắt lại nếu có lỗi JavaScript."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:247
+msgid "Không bật trùng tính năng mà LiteSpeed Cache đã làm (xoá chú thích HTML, nén CSS/JS, tối ưu ảnh) — bật 2 nơi dễ gây lỗi hiển thị."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:248
+msgid "Tab \"Dọn dẹp Database\": bật \"Dọn tự động\" hằng tuần, giữ lại 5 revision mới nhất mỗi bài."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:252
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:314
+#: app/src/Settings/LacaAdmin/UiKitPage.php:235
+msgid "Thông tin hệ thống"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:255
+msgid "Xem phiên bản PHP (nên từ 8.1), giới hạn bộ nhớ và các extension còn thiếu (fileinfo, sodium, intl…)."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:259
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:315
+msgid "Xuất / nhập cấu hình"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:262
+msgid "Xuất cấu hình từ site đã chuẩn rồi nhập vào site mới để không phải cấu hình lại từ đầu."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:263
+msgid "Chỉ chọn \"Kèm mật khẩu và khoá API\" khi tải về máy cá nhân an toàn — file chứa mật khẩu dạng rõ."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:270
+msgid "Làm theo thứ tự trong menu Laca SEO: Thiết lập → Công cụ → Sao lưu."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:276
+msgid "Tab Trang chủ: viết \"Mô tả tóm tắt SEO Trang chủ\" (khoảng 150–160 ký tự) và kiểm tra tiêu đề."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:277
+msgid "Tab Toàn site: tải \"Ảnh đại diện mặc định khi chia sẻ\" (1200×630px) — dùng khi bài không có ảnh."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:278
+msgid "Tab Local SEO: điền tên doanh nghiệp, logo, email, điện thoại, địa chỉ (để Google hiển thị thông tin doanh nghiệp)."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:279
+msgid "Tab Mạng xã hội: Fanpage và các trang mạng xã hội khác (sameAs)."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:280
+msgid "Giữ mặc định noindex cho lưu trữ theo ngày, kết quả tìm kiếm nội bộ, trang tác giả và thẻ (tag)."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:284
+msgid "Cài đặt chung"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:287
+msgid "Xác minh Google / Bing: dán mã meta của Search Console và Bing Webmaster (bỏ qua nếu đã xác minh bằng DNS)."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:288
+msgid "Hình ảnh: bật tự thêm ALT cho ảnh thiếu nếu nội dung cũ chưa có alt."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:289
+msgid "Breadcrumbs: bật nếu giao diện có hiển thị đường dẫn breadcrumb."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:290
+msgid "Đường dẫn: giữ bật \"Chuyển hướng trang đính kèm\". robots.txt: để trống để dùng mặc định."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:294
+msgid "Sitemap"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:297
+msgid "Sitemap nằm ở /sitemap_index.xml — gửi đường dẫn này trong Google Search Console."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:298
+msgid "Bật thêm danh mục cần lên Google (vd danh mục sản phẩm); mặc định chỉ có danh mục bài viết."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:299
+msgid "Nếu trang tác giả đang noindex, tắt \"Bao gồm trang tác giả trong Sitemap\" để không mâu thuẫn."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:303
+msgid "Công cụ"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:306
+msgid "Chuyển hướng và Theo dõi 404 tắt sẵn — bật module ở Bảng điều khiển Laca SEO khi cần."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:307
+msgid "Trong Chuyển hướng → \"Cài đặt\": bật \"Tự động tạo chuyển hướng khi đổi slug\", giữ mã 301."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:308
+msgid "Mỗi tuần xem Theo dõi lỗi 404 và tạo chuyển hướng 301 cho đường dẫn cũ còn được truy cập."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:309
+msgid "Báo Google/Bing index ngay: tạo IndexNow API Key; bài và trang mới sẽ tự được gửi."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:313
+msgid "Sao lưu & Hướng dẫn tối ưu SEO"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:316
+msgid "Làm cho tới khi checklist trong \"Hướng dẫn tối ưu SEO\" đạt hết."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:317
+msgid "Xuất bản sao lưu SEO trước khi đổi cấu hình lớn; nhập từ Rank Math khi chuyển site cũ sang."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:332
+#: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:155
+msgid "Hằng tuần"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:334
+msgid "Nhật ký Email: mail form liên hệ vẫn \"Đã gửi\"."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:335
+msgid "Laca SEO → Theo dõi lỗi 404: tạo chuyển hướng cho link hỏng."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:336
+msgid "Giám sát truy cập: xem IP lạ, chặn nếu tấn công nhiều lần."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:340
+msgid "Hằng tháng"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:342
+msgid "Bảo mật → \"Chạy kiểm tra\", \"So sánh với baseline\", \"Quét mã độc\"."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:343
+msgid "Cập nhật WordPress, plugin; không để bản cập nhật chờ quá 30 ngày."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:344
+msgid "Xuất cấu hình (Nâng cao → Xuất / nhập cấu hình) để có bản sao lưu cài đặt."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:356
+msgid "Bị khoá, không đăng nhập được"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:356
+msgid "Thêm dòng define('LACA_SECURITY_BYPASS', true); vào wp-config.php, đăng nhập, mở khoá IP rồi xoá dòng đó. Quên đường dẫn đăng nhập riêng: xoá option laca_login_slug trong database."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:357
+msgid "Mail form liên hệ không tới"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:357
+msgid "Xem Nhật ký Email: báo lỗi thì kiểm tra lại SMTP; \"Đã gửi\" mà khách không nhận thì kiểm tra thư rác và bản ghi SPF/DMARC của tên miền."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:358
+msgid "Footer / thông tin liên hệ bị trống"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:358
+msgid "Mở Laca Theme, bấm Lưu một lần, rồi LiteSpeed Cache → Purge All."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:359
+msgid "Hosting báo mã độc và tự xoá file của theme"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:359
+msgid "Không tải bản theme trên hosting về dùng lại; báo kỹ thuật viên để khôi phục từ git và thêm file vào danh sách bỏ qua của trình quét."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:373
+msgid "Cách cấu hình Laca Admin và Laca SEO để website chạy ổn định, an toàn và chuẩn SEO. Áp dụng cho mọi site dùng theme Laca — làm theo thứ tự từ trên xuống."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:379
+msgid "Bắt đầu nhanh: các bước khi dựng site mới"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:389
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:416
+msgid "(mở tab mới)"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:414
+msgid "Mở trang cài đặt"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:427
+msgid "Bảo trì định kỳ"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:445
+msgid "Xử lý sự cố thường gặp"
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/GoogleServicesPage.php:39
@@ -7799,44 +9751,56 @@ msgstr ""
 msgid "Chưa sẵn sàng"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:198
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:209
 msgid "Menu Laca Admin"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:268
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:279
+msgid "Bắt đầu"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:284
+msgid "Marketing"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:294
+msgid "Tổng quan & Checklist"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:300
+msgid "Tường lửa & Gia cố"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:303
+#: app/src/Settings/Security/SecurityManager.php:99
+#: app/src/Settings/Security/SecurityManager.php:100
+#: app/src/Settings/Security/SecurityManager.php:134
+msgid "Super User"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:304
+msgid "Nhật ký đăng nhập"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:309
+msgid "Dự án & Thông báo (Zalo, Telegram…)"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:310
+msgid "Đồng bộ Block & Tracker"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:311
+msgid "Exit Popup & Chatbot"
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:316
+msgid "Nguồn khối giao diện"
+msgstr ""
+
 #: app/src/Settings/LacaAdmin/LacaDashboard.php:33
 #: app/src/Settings/LacaAdmin/LacaDashboard.php:34
 msgid "Tổng quan"
-msgstr ""
-
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:269
-#: app/src/Settings/LacaTools/Management/ConfigPage.php:1044
-#: app/src/Settings/LacaTools/Management/SystemInfoPage.php:37
-#: app/src/Settings/LacaTools/Management/SystemInfoPage.php:38
-msgid "Hệ thống"
-msgstr ""
-
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:270
-msgid "Người dùng & đăng nhập"
-msgstr ""
-
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:271
-msgid "Nội dung & Form"
-msgstr ""
-
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:272
-msgid "Kết nối & dịch vụ"
-msgstr ""
-
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:273
-msgid "Marketing & AI"
-msgstr ""
-
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:288
-#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:42
-#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:43
-#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:146
-msgid "Giám sát truy cập"
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/LacaDashboard.php:61
@@ -7849,7 +9813,7 @@ msgid "Đang tính…"
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/LacaDashboard.php:64
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:380
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:386
 #: app/src/Settings/LacaTools/Management/StorageHealth.php:410
 #: app/src/Settings/LacaTools/Management/SystemInfoPage.php:686
 msgid "Tính ngay"
@@ -7863,273 +9827,269 @@ msgstr ""
 msgid "Tổng quan Laca Admin"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:109
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:115
 msgid "Việc nên làm"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:113
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:119
 msgid "Các khuyến nghị bảo mật và tối ưu cần xử lý để website hoạt động an toàn, trơn tru."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:126
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:132
 msgid "Dung lượng website"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:127
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:133
 msgid "Phân bổ dữ liệu giữa mã nguồn, media và cơ sở dữ liệu."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:130
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:136
 #: app/src/Settings/LacaTools/Management/StorageHealth.php:490
 msgid "Chi tiết →"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:142
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:148
 msgid "Chức năng quản trị"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:143
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:149
 msgid "Truy cập nhanh các công cụ cấu hình, bảo mật và vận hành hệ thống."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:154
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:160
 #: app/src/Settings/LacaTools/Management/SystemInfoPage.php:231
 msgid "Môi trường máy chủ"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:155
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:161
 msgid "Thông số cấu hình môi trường hosting đang chạy website."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:158
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:164
 msgid "Xem chi tiết →"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:180
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:186
 msgid "Website đang ổn định"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:185
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:191
 msgid "Website cần chú ý"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:190
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:196
 msgid "Website cần xử lý ngay"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:191
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:197
 msgid "Nguy hiểm"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:196
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:202
 msgid "Website chưa được kiểm tra sức khoẻ"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:197
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:203
 msgid "Chưa kiểm tra"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:206
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:212
 #, php-format
 msgid "Còn %d việc nên làm để website an toàn và chạy nhanh hơn."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:207
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:213
 msgid "Không còn việc nào cần xử lý. Website đang ở trạng thái tốt."
 msgstr ""
 
 #. translators: %s: user email
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:224
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:230
 #: theme/setup/users/auth.php:84
 #, php-format
 msgid "Xin chào, %s"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:231
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:237
 msgid "Xem việc nên làm ↓"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:242
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:248
 #, php-format
 msgid "Điểm sức khoẻ %s trên 100"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:252
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:258
 msgid "Điểm sức khoẻ"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:266
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:272
 msgid "Lớp bảo mật"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:285
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:291
 msgid "Gửi email"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:297
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:303
 msgid "Dọn dẹp tự động"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:309
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:315
 msgid "Cập nhật hệ thống"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:330
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:336
 msgid "Chưa có kết quả kiểm tra sức khoẻ hệ thống."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:332
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:338
 msgid "Kiểm tra ngay"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:340
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:346
 msgid "Không còn việc nào cần làm. Website đang ở trạng thái tốt!"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:359
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:365
 #: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1621
 msgid "Xử lý"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:378
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:384
 msgid "Chưa có số liệu dung lượng lưu trữ."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:397
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:403
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:354
 #: app/src/Settings/LacaTools/Management/SystemInfoPage.php:930
 msgid "Tổng dung lượng"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:402
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:408
 msgid "Phân bổ dung lượng"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:403
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:409
 #, php-format
 msgid "Mã nguồn: %s%%"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:404
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:410
 #, php-format
 msgid "Media: %s%%"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:405
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:411
 #, php-format
 msgid "Database: %s%%"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:413
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:419
 msgid "Mã nguồn (Plugins + Themes)"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:420
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:426
 msgid "Media (Uploads)"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:427
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:433
 msgid "Cơ sở dữ liệu (MySQL)"
 msgstr ""
 
 #. translators: %s: timestamp
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:435
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:441
 #: app/src/Settings/LacaTools/Management/StorageHealth.php:478
 #, php-format
 msgid "Cập nhật lúc %s"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:439
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:445
 #: app/src/Settings/LacaTools/Management/StorageHealth.php:485
 msgid "Tính lại"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:454
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:460
 #: app/src/Settings/Security/SecurityManager.php:192
 #: theme/comments.php:62
 msgid "Bảo mật"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:455
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:461
 msgid "Khoá IP, URL đăng nhập riêng, 2FA, honeypot, security headers, quét mã độc."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:460
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:466
 msgid "Tối ưu tốc độ"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:461
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:467
 msgid "Tải ảnh chậm, giảm Heartbeat, gỡ Emoji/oEmbed/jQuery Migrate, giới hạn revision."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:466
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:472
 #: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:62
 #: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:115
 msgid "Dọn dẹp Database"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:467
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:473
 msgid "Dọn revision, bản nháp tự động, thùng rác, spam và lịch dọn tự động."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:472
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:478
 msgid "Hệ thống & dung lượng"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:473
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:479
 msgid "Thông số máy chủ, giới hạn PHP, dung lượng từng phần, file lớn."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:478
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:484
 msgid "Gửi mail & Nhật ký"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:479
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:485
 msgid "Cấu hình SMTP và xem danh sách email hệ thống đã gửi."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:484
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:490
 msgid "Sao lưu cấu hình"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:485
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:491
 msgid "Xuất/nhập toàn bộ cấu hình (Laca Admin + SEO) để dựng site mới nhanh."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:490
-msgid "Form liên hệ"
-msgstr ""
-
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:491
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:497
 msgid "Tạo form liên hệ, tuỳ chỉnh các trường và xem tin nhắn khách gửi."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:497
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:503
 msgid "Tối ưu thẻ meta, sitemap XML, kiểm tra điểm SEO bài viết và chuyển hướng."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:502
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:508
 msgid "Bảo trì website"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:503
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:509
 msgid "Bật chế độ bảo trì, tuỳ biến trang thông báo và giới hạn IP xem site."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:520
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:526
 msgid "Mở →"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:567
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:573
 #: app/src/Settings/LacaTools/Management/SystemInfoPage.php:169
 msgid "Đã bật"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:567
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:573
 msgid "Chưa bật"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:573
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:579
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:324
 #: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:426
 #: app/src/Settings/LacaTools/Management/SystemInfoPage.php:173
@@ -8137,119 +10097,119 @@ msgstr ""
 msgid "Bật"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:632
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:638
 msgid "Lịch dọn dẹp Database tự động đang tắt"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:633
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:639
 msgid "Nên bật lịch dọn dẹp tự động hằng ngày hoặc hằng tuần để tránh DB phình to do revisions và spam."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:645
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:651
 msgid "Chưa cấu hình gửi email qua SMTP"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:646
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:652
 msgid "Website đang dùng hàm gửi mail mặc định, dễ bị rơi vào thư rác hoặc bị chặn gửi."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:715
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:721
 msgid "Trung bình"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:718
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:724
 msgid "Yếu"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:738
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:744
 msgid "Đã cấu hình SMTP"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:745
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:751
 msgid "Dùng mail mặc định máy chủ"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:753
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:759
 msgid "hằng tuần"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:753
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:759
 msgid "hằng ngày"
 msgstr ""
 
 #. translators: %s: thời gian chạy kế tiếp
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:757
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:763
 #: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:109
 #: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:204
 #, php-format
 msgid "Lần chạy tới: %s"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:757
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:763
 msgid "Đang hoạt động"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:759
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:765
 #, php-format
 msgid "Đang bật · %s"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:765
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:771
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:187
 msgid "Đang tắt"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:766
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:772
 msgid "Chưa có lịch chạy tự động"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:790
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:796
 #, php-format
 msgid "%d bản cập nhật"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:791
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:797
 #, php-format
 msgid "Core: %d · Plugin: %d · Theme: %d"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:796
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:802
 msgid "Đã cập nhật đủ"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaDashboard.php:797
+#: app/src/Settings/LacaAdmin/LacaDashboard.php:803
 msgid "Mọi thành phần đều mới nhất"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ReleaseChecklist.php:1028
+#: app/src/Settings/LacaAdmin/ReleaseChecklist.php:1033
 msgid "Mọi mục đã đạt. Mục tự kiểm sẽ tự báo lại nếu cấu hình bị đổi."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ReleaseChecklist.php:1031
+#: app/src/Settings/LacaAdmin/ReleaseChecklist.php:1036
 #, php-format
 msgid "%d mục quan trọng chưa xong"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ReleaseChecklist.php:1033
+#: app/src/Settings/LacaAdmin/ReleaseChecklist.php:1038
 #, php-format
 msgid "%d tự kiểm chưa đạt · %d chưa tick"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ReleaseChecklist.php:1035
+#: app/src/Settings/LacaAdmin/ReleaseChecklist.php:1040
 #, php-format
 msgid " · %d không áp dụng"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ReleaseChecklist.php:1048
+#: app/src/Settings/LacaAdmin/ReleaseChecklist.php:1053
 msgid "Sẵn sàng production"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ReleaseChecklist.php:1048
+#: app/src/Settings/LacaAdmin/ReleaseChecklist.php:1053
 msgid "Checklist phát hành production"
 msgstr ""
 
 #. translators: %d: số nhóm trong checklist phát hành
-#: app/src/Settings/LacaAdmin/ReleaseChecklist.php:1115
+#: app/src/Settings/LacaAdmin/ReleaseChecklist.php:1120
 #, php-format
 msgid "Xem chi tiết %d nhóm"
 msgstr ""
@@ -8444,11 +10404,6 @@ msgstr ""
 msgid "Máy tính bảng"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/UiKitPage.php:210
-#: theme/page_templates/template-contact.php:64
-msgid "Điện thoại"
-msgstr ""
-
 #: app/src/Settings/LacaAdmin/UiKitPage.php:220
 msgid "4. Badges & Alerts"
 msgstr ""
@@ -8467,10 +10422,6 @@ msgstr ""
 
 #: app/src/Settings/LacaAdmin/UiKitPage.php:227
 msgid "Warning"
-msgstr ""
-
-#: app/src/Settings/LacaAdmin/UiKitPage.php:235
-msgid "Thông tin hệ thống"
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/UiKitPage.php:236
@@ -8565,21 +10516,6 @@ msgstr ""
 
 #: app/src/Settings/LacaAdmin/UiKitPage.php:352
 msgid "Huỷ bỏ"
-msgstr ""
-
-#: app/src/Settings/LacaDevTrackerClient.php:157
-#: app/src/Settings/LacaTools/ProjectNotificationHandler.php:127
-msgid "Cron có thể đang trễ:"
-msgstr ""
-
-#: app/src/Settings/LacaDevTrackerClient.php:158
-#, php-format
-msgid "Cron %s (%s) chưa chạy lại trong %d giờ qua."
-msgstr ""
-
-#: app/src/Settings/LacaDevTrackerClient.php:159
-#: app/src/Settings/LacaTools/ProjectNotificationHandler.php:129
-msgid "Site ít traffic thì WordPress pseudo-cron không tự chạy đều — xem hướng dẫn cài cron hệ thống thật trong doc/TRACKER_HUB_CLIENT_SYNC.md."
 msgstr ""
 
 #: app/src/Settings/LacaTools/AITranslationManager.php:79
@@ -9014,15 +10950,6 @@ msgstr ""
 msgid "Bản sao lưu sẽ được tự động tạo khi bạn áp dụng một bộ cấu hình mới."
 msgstr ""
 
-#: app/src/Settings/LacaTools/Management/ConfigPage.php:365
-#: app/src/Settings/LacaTools/Management/ConfigPage.php:1033
-#: app/src/Settings/Security/AdminLoginAlert.php:84
-#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:842
-#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1616
-#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1876
-msgid "Thời gian"
-msgstr ""
-
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:366
 msgid "Người thực hiện"
 msgstr ""
@@ -9102,6 +11029,12 @@ msgstr ""
 
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:1037
 msgid "Cũ → Mới"
+msgstr ""
+
+#: app/src/Settings/LacaTools/Management/ConfigPage.php:1044
+#: app/src/Settings/LacaTools/Management/SystemInfoPage.php:37
+#: app/src/Settings/LacaTools/Management/SystemInfoPage.php:38
+msgid "Hệ thống"
 msgstr ""
 
 #. translators: %d: user ID
@@ -9466,15 +11399,6 @@ msgstr ""
 msgid "Đang lưu…"
 msgstr ""
 
-#: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:102
-#: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:217
-#: app/src/Settings/Security/SecurityManager.php:155
-#: app/src/Settings/Security/SecurityManager.php:515
-#: app/src/Settings/Security/SecurityManager.php:534
-#: app/src/Settings/Security/SecurityManager.php:931
-msgid "Lưu"
-msgstr ""
-
 #: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:103
 msgid "✓ Sạch"
 msgstr ""
@@ -9519,10 +11443,6 @@ msgstr ""
 
 #: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:149
 msgid "Hằng ngày"
-msgstr ""
-
-#: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:155
-msgid "Hằng tuần"
 msgstr ""
 
 #: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:163
@@ -10324,19 +12244,21 @@ msgstr ""
 msgid "lần cuối lúc %s."
 msgstr ""
 
-#: app/src/Settings/LacaTools/ProjectNotificationHandler.php:71
-#: app/src/Settings/Security/LoginHoneypot.php:66
-#: app/src/Settings/Security/TwoFactorAuth.php:217
-msgid "Lỗi:"
-msgstr ""
-
 #: app/src/Settings/LacaTools/ProjectNotificationHandler.php:73
 msgid "Kiểm tra cấu hình tại Laca Admin → LacaDev PM & Bots."
+msgstr ""
+
+#: app/src/Settings/LacaTools/ProjectNotificationHandler.php:127
+msgid "Cron có thể đang trễ:"
 msgstr ""
 
 #: app/src/Settings/LacaTools/ProjectNotificationHandler.php:128
 #, php-format
 msgid "Cronjob kiểm tra hết hạn dịch vụ (laca_project_manager_daily_cron) chưa chạy lại trong %d giờ qua."
+msgstr ""
+
+#: app/src/Settings/LacaTools/ProjectNotificationHandler.php:129
+msgid "Site ít traffic thì WordPress pseudo-cron không tự chạy đều — xem hướng dẫn cài cron hệ thống thật trong doc/TRACKER_HUB_CLIENT_SYNC.md."
 msgstr ""
 
 #: app/src/Settings/LacaTools/ProjectPdfExporter.php:22
@@ -11030,24 +12952,6 @@ msgstr ""
 
 #: app/src/Settings/Security/SecurityAudit.php:322
 msgid "Mật khẩu ứng dụng đang bật nhưng không có tài khoản nào sử dụng — nên tắt trong Chính sách đăng nhập để giảm bề mặt tấn công."
-msgstr ""
-
-#: app/src/Settings/Security/SecurityManager.php:90
-#: app/src/Settings/Security/SecurityManager.php:91
-#: app/src/Settings/Security/SecurityManager.php:125
-msgid "Xác thực 2 bước (2FA)"
-msgstr ""
-
-#: app/src/Settings/Security/SecurityManager.php:99
-#: app/src/Settings/Security/SecurityManager.php:100
-#: app/src/Settings/Security/SecurityManager.php:134
-msgid "Super User"
-msgstr ""
-
-#: app/src/Settings/Security/SecurityManager.php:156
-#: app/src/Settings/Security/SecurityManager.php:448
-#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1836
-msgid "Lưu cài đặt"
 msgstr ""
 
 #: app/src/Settings/Security/SecurityManager.php:157
@@ -12080,11 +13984,6 @@ msgstr ""
 msgid "Method"
 msgstr ""
 
-#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:844
-#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1619
-msgid "Đường dẫn"
-msgstr ""
-
 #: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:845
 msgid "Status"
 msgstr ""
@@ -12431,10 +14330,6 @@ msgstr ""
 msgid "Chưa có cảnh báo loại mạng RDAP nào."
 msgstr ""
 
-#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:2313
-msgid "Đã lưu cấu hình thành công."
-msgstr ""
-
 #. translators: %d: số quy tắc chặn mới được thêm
 #: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:2320
 #, php-format
@@ -12671,7 +14566,7 @@ msgstr ""
 
 #: block-gutenberg/blog-block/render.php:95
 #: theme/archive.php:65
-#: theme/functions.php:577
+#: theme/functions.php:580
 #: theme/index.php:36
 #: theme/template-parts/comment-single.php:35
 #, php-format
@@ -12817,45 +14712,45 @@ msgstr ""
 msgid "Điều khoản sử dụng"
 msgstr ""
 
-#: theme/functions.php:584
+#: theme/functions.php:587
 #: theme/loop_templates/comment_single.php:18
 #: theme/template-parts/comment-single.php:42
 msgid "Your comment is awaiting moderation."
 msgstr ""
 
-#: theme/header.php:112
+#: theme/header.php:107
 msgid "Skip to content"
 msgstr ""
 
-#: theme/header.php:129
+#: theme/header.php:124
 msgid "Main menu"
 msgstr ""
 
-#: theme/header.php:173
+#: theme/header.php:168
 msgid "Tìm kiếm"
 msgstr ""
 
-#: theme/header.php:174
+#: theme/header.php:169
 msgid "Từ khóa tìm kiếm"
 msgstr ""
 
-#: theme/header.php:179
+#: theme/header.php:174
 msgid "Tìm kiếm ..."
 msgstr ""
 
-#: theme/header.php:180
+#: theme/header.php:175
 msgid "Nhập từ khóa tìm kiếm"
 msgstr ""
 
-#: theme/header.php:181
+#: theme/header.php:176
 msgid "Xóa tìm kiếm"
 msgstr ""
 
-#: theme/header.php:199
+#: theme/header.php:194
 msgid "Chuyển chế độ tối/sáng"
 msgstr ""
 
-#: theme/header.php:215
+#: theme/header.php:210
 msgid "NAVIGATION"
 msgstr ""
 
@@ -13166,7 +15061,7 @@ msgstr ""
 msgid "Staggered Layout (So le)"
 msgstr ""
 
-#: theme/setup/gutenberg-blocks.php:156
+#: theme/setup/gutenberg-blocks.php:302
 msgid "La Cà Blocks"
 msgstr ""
 
@@ -13306,90 +15201,44 @@ msgstr ""
 msgid "Branding | Thương hiệu"
 msgstr ""
 
+#: theme/setup/theme-options.php:20
+msgid "Thương hiệu"
+msgstr ""
+
+#: theme/setup/theme-options.php:20
+msgid "Logo và hình ảnh mặc định dùng chung cho toàn bộ website (cả giao diện sáng và tối)."
+msgstr ""
+
 #: theme/setup/theme-options.php:21
-msgid "Primary color"
-msgstr ""
-
-#: theme/setup/theme-options.php:23
-msgid "Secondary color"
-msgstr ""
-
-#: theme/setup/theme-options.php:25
-#: block-gutenberg/workflow-block/build/index.js:1
-#: block-gutenberg/workflow-block/edit.js:188
-msgid "Background color"
-msgstr ""
-
-#: theme/setup/theme-options.php:28
-msgid "Primary color dark"
-msgstr ""
-
-#: theme/setup/theme-options.php:30
-msgid "Secondary color dark"
-msgstr ""
-
-#: theme/setup/theme-options.php:32
-msgid "Background color dark"
-msgstr ""
-
-#: theme/setup/theme-options.php:35
 msgid "Logo"
 msgstr ""
 
-#: theme/setup/theme-options.php:37
+#: theme/setup/theme-options.php:23
 msgid "Logo Dark"
 msgstr ""
 
-#: theme/setup/theme-options.php:39
+#: theme/setup/theme-options.php:25
 msgid "Default image | Hình ảnh mặc định"
 msgstr ""
 
-#: theme/setup/theme-options.php:43
+#: theme/setup/theme-options.php:29
 msgid "Contact | Liên hệ"
 msgstr ""
 
-#: theme/setup/theme-options.php:76
+#: theme/setup/theme-options.php:62
 msgid "Archive pages | List bài viết CPT"
 msgstr ""
 
-#: theme/setup/theme-options.php:94
+#: theme/setup/theme-options.php:80
 msgid "Scripts"
 msgstr ""
 
-#: theme/setup/theme-options.php:97
+#: theme/setup/theme-options.php:83
 msgid "Header Script"
 msgstr ""
 
-#: theme/setup/theme-options.php:98
+#: theme/setup/theme-options.php:84
 msgid "Footer Script"
-msgstr ""
-
-#: theme/setup/theme-options.php:101
-msgid "AI Translation | Dịch thuật AI"
-msgstr ""
-
-#: theme/setup/theme-options.php:105
-msgid "Gemini API Key"
-msgstr ""
-
-#: theme/setup/theme-options.php:108
-msgid "Groq API Key"
-msgstr ""
-
-#: theme/setup/theme-options.php:111
-msgid "DeepSeek API Key"
-msgstr ""
-
-#: theme/setup/theme-options.php:114
-msgid "OpenAI API Key"
-msgstr ""
-
-#: theme/setup/theme-options.php:117
-msgid "Anthropic API Key"
-msgstr ""
-
-#: theme/setup/theme-options.php:120
-msgid "Bô xử lý ưu tiên"
 msgstr ""
 
 #: theme/setup/theme-support.php:92
@@ -13523,10 +15372,6 @@ msgstr ""
 msgid "Báo giá dự án"
 msgstr ""
 
-#: theme/single-project.php:131
-msgid "Nhà cung cấp"
-msgstr ""
-
 #: theme/single-project.php:144
 msgid "Thông tin khách hàng"
 msgstr ""
@@ -13640,18 +15485,22 @@ msgid "Nhập nội dung giới thiệu…"
 msgstr ""
 
 #: block-gutenberg/ai-translate-plugin/index.js:109
+#: resources/scripts/editor/ai-translate-block.js:90
 msgid "Lỗi không xác định."
 msgstr ""
 
 #: block-gutenberg/ai-translate-plugin/index.js:120
+#: resources/scripts/editor/ai-translate-block.js:99
 msgid "✅ Đã dịch thành công!"
 msgstr ""
 
 #: block-gutenberg/ai-translate-plugin/index.js:125
+#: resources/scripts/editor/ai-translate-block.js:105
 msgid "Lỗi kết nối. Vui lòng thử lại."
 msgstr ""
 
 #: block-gutenberg/ai-translate-plugin/index.js:132
+#: resources/scripts/editor/ai-translate-block.js:118
 msgid "✨ Dịch bằng AI"
 msgstr ""
 
@@ -13660,14 +15509,17 @@ msgid "Ngôn ngữ gốc"
 msgstr ""
 
 #: block-gutenberg/ai-translate-plugin/index.js:149
+#: resources/scripts/editor/ai-translate-block.js:124
 msgid "Ngôn ngữ đích"
 msgstr ""
 
 #: block-gutenberg/ai-translate-plugin/index.js:185
+#: resources/scripts/editor/ai-translate-block.js:171
 msgid "Đang dịch…"
 msgstr ""
 
 #: block-gutenberg/ai-translate-plugin/index.js:188
+#: resources/scripts/editor/ai-translate-block.js:181
 msgid "✨ Dịch ngay"
 msgstr ""
 
@@ -14431,6 +16283,11 @@ msgid "Màu nền"
 msgstr ""
 
 #: block-gutenberg/workflow-block/build/index.js:1
+#: block-gutenberg/workflow-block/edit.js:188
+msgid "Background color"
+msgstr ""
+
+#: block-gutenberg/workflow-block/build/index.js:1
 #: block-gutenberg/workflow-block/edit.js:194
 msgid "Sub tiêu đề (nhỏ phía trên)"
 msgstr ""
@@ -14458,6 +16315,12 @@ msgstr ""
 #: block-gutenberg/workflow-block/build/index.js:1
 #: block-gutenberg/workflow-block/edit.js:362
 msgid "Mô tả…"
+msgstr ""
+
+#. translators: %s: target language label
+#: resources/scripts/editor/ai-translate-block.js:177
+#, js-format
+msgid "✨ Dịch sang %s"
 msgstr ""
 
 #: block-gutenberg/about-laca-block/block.json
