@@ -146,7 +146,7 @@ final class DeployReceiver
             $this->notifyMismatch($mismatched, $commit, $author);
         }
 
-        // Lượt quét định kỳ kế tiếp (≤ 15 phút) sẽ bắt thay đổi ngoài luồng xen vào trong lúc deploy.
+        // Lượt quét định kỳ kế tiếp (mỗi giờ, đổi được qua filter `laca_fim_scan_schedule`) sẽ bắt thay đổi ngoài luồng xen vào trong lúc deploy.
         return ['matched' => $matched, 'removed' => $removed, 'mismatched' => array_column(array_slice($mismatched, 0, 50), 'path')];
     }
 

@@ -378,7 +378,7 @@ final class AdminPage
                     <tr>
                         <th scope="row">Giám sát file</th>
                         <td>
-                            <label><input type="checkbox" name="file_watch" value="1" <?php checked($settings['file_watch']); ?>> Quét file code mỗi 15 phút</label>
+                            <label><input type="checkbox" name="file_watch" value="1" <?php checked($settings['file_watch']); ?>> <?php esc_html_e('Quét file code định kỳ mỗi giờ (đổi qua filter)', 'laca'); ?></label>
                             <p class="description">Phát hiện file theme/plugin/file gốc bị thêm, sửa, xoá <strong>ngoài luồng</strong> (cPanel File Manager, FTP, SSH, mã độc) và file thực thi trong uploads → báo về kênh Security. Thay đổi từ Git deploy, Theme/Plugin File Editor và cập nhật trong WP được tự nhận diện, không báo nhầm.</p>
                             <p>
                                 <?php if (!empty($fimState['at'])) : ?>
