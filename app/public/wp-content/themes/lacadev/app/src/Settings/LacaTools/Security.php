@@ -91,7 +91,10 @@ class Security
         }
         $route = '/' . trim($route, '/');
 
-        $prefixes = (array) apply_filters('laca_rest_public_route_prefixes', ['/laca/v1/theme-package/']);
+        $prefixes = (array) apply_filters('laca_rest_public_route_prefixes', [
+            '/laca/v1/theme-package/',
+            '/laca/v1/chatbot/',
+        ]);
         foreach ($prefixes as $p) {
             if ($p !== '' && str_starts_with($route, '/' . trim($p, '/') . '/')) {
                 return true;
@@ -105,7 +108,6 @@ class Security
             '/laca/v1/remote-update',
             '/laca/v1/tracker/log',
             '/laca/v1/blocks-catalog',
-            '/laca/v1/client-report',
             '/laca/v1/client/requests',
             '/laca/v1/client/monthly-summary',
             '/laca/v1/portal/project',
