@@ -146,9 +146,12 @@ module.exports = {
             })
         ],
         splitChunks: {
-            chunks: (chunk) => !chunk.name.startsWith('laca-seo'),
+            chunks: (chunk) => !(chunk.name && chunk.name.startsWith('laca-seo')),
             minSize: 20000,
             cacheGroups: {
+                // Tắt cacheGroup mặc định của webpack để CSS trong node_modules (normalize, swiper) ở lại trong theme.css
+                default: false,
+                defaultVendors: false,
                 // GSAP — animation library (~200KB) — tách riêng để cache lâu dài
                 gsap: {
                     test: /[\\/]node_modules[\\/]gsap[\\/]/,
@@ -157,17 +160,17 @@ module.exports = {
                     priority: 30,
                     enforce: true,
                 },
-                // Swiper — slider library — tách riêng
+                // Swiper — slider library (chỉ khớp JS, không kéo CSS vào chunk động)
                 swiper: {
-                    test: /[\\/]node_modules[\\/]swiper[\\/]/,
+                    test: /[\\/]node_modules[\\/]swiper[\\/].*\.m?js$/,
                     name: 'vendor-swiper',
                     chunks: 'all',
                     priority: 25,
                     enforce: true,
                 },
-                // SweetAlert2 — chỉ dùng trong admin
+                // SweetAlert2 — chỉ khớp JS, để CSS (nếu có) nằm trong CSS bundle
                 sweetalert2: {
-                    test: /[\\/]node_modules[\\/]sweetalert2[\\/]/,
+                    test: /[\\/]node_modules[\\/]sweetalert2[\\/].*\.m?js$/,
                     name: 'vendor-swal',
                     chunks: 'all',
                     priority: 25,
@@ -181,9 +184,9 @@ module.exports = {
                     priority: 25,
                     enforce: true,
                 },
-                // Các vendor còn lại vào 1 chunk chung
+                // Các vendor JS còn lại vào 1 chunk chung (không tách CSS từ node_modules ra khỏi theme.css)
                 vendor: {
-                    test: /[\\/]node_modules[\\/]/,
+                    test: /[\\/]node_modules[\\/].*\.m?js$/,
                     name: 'vendors',
                     chunks: 'all',
                     priority: 10,

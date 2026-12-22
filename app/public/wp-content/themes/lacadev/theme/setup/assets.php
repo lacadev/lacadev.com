@@ -35,14 +35,13 @@ function app_action_theme_enqueue_assets()
     }
 
     /**
-     * Vendors bundle
+     * Vendors bundle — chỉ nạp sẵn chunk dùng ngay ở mọi trang (vendors + gsap).
+     * vendor-swiper và vendor-swal được webpack tải động (dynamic import) khi cần.
      */
     $vendor_chunks = [
-        'theme-vendors-js'      => 'vendors.js',
-        'theme-vendor-gsap-js'  => 'vendor-gsap.js',
-        'theme-vendor-swiper-js'=> 'vendor-swiper.js',
-        'theme-vendor-swal-js'  => 'vendor-swal.js',
-        'theme-vendor-836-js'   => '836.js',
+        'theme-vendors-js'     => 'vendors.js',
+        'theme-vendor-gsap-js' => 'vendor-gsap.js',
+        'theme-vendor-836-js'  => '836.js',
     ];
     $vendors_deps = [];
     foreach ($vendor_chunks as $handle => $file) {
@@ -95,11 +94,12 @@ function app_action_theme_enqueue_assets()
      * Localize script with minimal data
      */
     wp_localize_script('theme-js-bundle', 'themeData', [
-        'ajaxurl' => admin_url('admin-ajax.php'),
-        'nonce' => wp_create_nonce('theme_nonce'),
-        'isHome' => is_home(),
-        'isMobile' => wp_is_mobile(),
+        'ajaxurl'    => admin_url('admin-ajax.php'),
+        'nonce'      => wp_create_nonce('theme_nonce'),
+        'isHome'     => is_home(),
+        'isMobile'   => wp_is_mobile(),
         'currentUrl' => get_permalink(),
+        'distUrl'    => trailingslashit($dist_url),
     ]);
 }
 
@@ -120,27 +120,32 @@ function app_action_admin_enqueue_assets()
         'theme-admin-css-bundle',
         $template_dir . '/dist/styles/admin.css'
     );
-    Assets::enqueueStyle(
-        'theme-editor-css-bundle',
-        $template_dir . '/dist/styles/editor.css'
-    );
+    $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+    if ($screen && method_exists($screen, 'is_block_editor') && $screen->is_block_editor()) {
+        Assets::enqueueStyle(
+            'theme-editor-css-bundle',
+            $template_dir . '/dist/styles/editor.css'
+        );
+    }
 
     /**
-     * Enqueue vendors.js if exists (same fix as frontend)
-     * CRITICAL: Load in head (false) to ensure it's available before admin.js
+     * Enqueue các vendor chunk mà admin.js phụ thuộc (webpack splitChunks):
+     * vendors.js, vendor-swal.js, vendor-chart.js — tất cả ở footer trước admin.js.
      */
     $admin_deps = [];
     $theme_root = dirname(get_stylesheet_directory());
-    $vendors_path = $theme_root . '/dist/vendors.js';
-    
-    if (file_exists($vendors_path)) {
-        $base_uri = get_stylesheet_directory_uri();
-        $theme_uri = dirname($base_uri);
-        $vendors_url = $theme_uri . '/dist/vendors.js';
-        
-        // Load in <head> without defer to ensure Swal is available
-        wp_enqueue_script('theme-vendors-js', $vendors_url, [], wp_get_theme()->get('Version'), false);
-        $admin_deps = ['theme-vendors-js'];
+    $theme_uri  = dirname(get_stylesheet_directory_uri());
+    $theme_ver  = wp_get_theme()->get('Version');
+    $admin_vendor_chunks = [
+        'theme-vendors-js'      => 'dist/vendors.js',
+        'theme-vendor-swal-js'  => 'dist/vendor-swal.js',
+        'theme-vendor-chart-js' => 'dist/vendor-chart.js',
+    ];
+    foreach ($admin_vendor_chunks as $handle => $rel_path) {
+        if (file_exists($theme_root . '/' . $rel_path)) {
+            wp_enqueue_script($handle, $theme_uri . '/' . $rel_path, [], $theme_ver, true);
+            $admin_deps[] = $handle;
+        }
     }
 
     /**
@@ -186,71 +191,79 @@ function app_action_admin_enqueue_assets()
      */
     $current_screen = get_current_screen();
     if ($current_screen && $current_screen->id === 'dashboard' && post_type_exists('project')) {
-        global $wpdb;
+        $chart_cache_key = 'laca_dashboard_project_charts';
+        $chart_data      = get_transient($chart_cache_key);
 
-        // byStatus: đếm project theo meta _project_status (Carbon Fields)
-        $status_labels = [
-            'pending'     => '🕐 Chờ làm',
-            'in_progress' => '🔨 Đang làm',
-            'done'        => '✅ Đã xong',
-            'maintenance' => '🔧 Đang bảo trì',
-            'paused'      => '⏸️ Tạm dừng',
-        ];
+        if (false === $chart_data) {
+            global $wpdb;
 
-        $status_rows = $wpdb->get_results("
-            SELECT
-                COALESCE(pm.meta_value, 'pending') AS `key`,
-                COUNT(*) AS `count`
-            FROM {$wpdb->posts} p
-            LEFT JOIN {$wpdb->postmeta} pm
-                ON p.ID = pm.post_id AND pm.meta_key = '_project_status'
-            WHERE p.post_type = 'project'
-              AND p.post_status NOT IN ('trash','auto-draft','inherit')
-            GROUP BY `key`
-        ");
-
-        $by_status = [];
-        foreach ($status_rows as $row) {
-            $by_status[] = [
-                'key'   => $row->key,
-                'label' => $status_labels[$row->key] ?? ucfirst($row->key),
-                'count' => (int) $row->count,
+            // byStatus: đếm project theo meta _project_status (Carbon Fields)
+            $status_labels = [
+                'pending'     => '🕐 Chờ làm',
+                'in_progress' => '🔨 Đang làm',
+                'done'        => '✅ Đã xong',
+                'maintenance' => '🔧 Đang bảo trì',
+                'paused'      => '⏸️ Tạm dừng',
             ];
-        }
 
-        // byMonth: đếm project tạo mới trong 12 tháng gần nhất
-        $month_rows = $wpdb->get_results("
-            SELECT
-                DATE_FORMAT(post_date, '%Y-%m') AS ym,
-                COUNT(*) AS cnt
-            FROM {$wpdb->posts}
-            WHERE post_type = 'project'
-              AND post_status NOT IN ('trash','auto-draft','inherit')
-              AND post_date >= DATE_SUB(NOW(), INTERVAL 12 MONTH)
-            GROUP BY ym
-            ORDER BY ym ASC
-        ");
+            $status_rows = $wpdb->get_results("
+                SELECT
+                    COALESCE(pm.meta_value, 'pending') AS `key`,
+                    COUNT(*) AS `count`
+                FROM {$wpdb->posts} p
+                LEFT JOIN {$wpdb->postmeta} pm
+                    ON p.ID = pm.post_id AND pm.meta_key = '_project_status'
+                WHERE p.post_type = 'project'
+                  AND p.post_status NOT IN ('trash','auto-draft','inherit')
+                GROUP BY `key`
+            ");
 
-        // Lấp đầy các tháng còn thiếu
-        $month_map = [];
-        foreach ($month_rows as $r) {
-            $month_map[$r->ym] = (int) $r->cnt;
-        }
-        $by_month = [];
-        for ($i = 11; $i >= 0; $i--) {
-            $ym    = date('Y-m', strtotime("-{$i} months"));
-            $label = 'T' . (int) date('n', strtotime("-{$i} months"));
-            $by_month[] = [
-                'month' => $label,
-                'count' => $month_map[$ym] ?? 0,
+            $by_status = [];
+            foreach ($status_rows as $row) {
+                $by_status[] = [
+                    'key'   => $row->key,
+                    'label' => $status_labels[$row->key] ?? ucfirst($row->key),
+                    'count' => (int) $row->count,
+                ];
+            }
+
+            // byMonth: đếm project tạo mới trong 12 tháng gần nhất
+            $month_rows = $wpdb->get_results("
+                SELECT
+                    DATE_FORMAT(post_date, '%Y-%m') AS ym,
+                    COUNT(*) AS cnt
+                FROM {$wpdb->posts}
+                WHERE post_type = 'project'
+                  AND post_status NOT IN ('trash','auto-draft','inherit')
+                  AND post_date >= DATE_SUB(NOW(), INTERVAL 12 MONTH)
+                GROUP BY ym
+                ORDER BY ym ASC
+            ");
+
+            // Lấp đầy các tháng còn thiếu
+            $month_map = [];
+            foreach ($month_rows as $r) {
+                $month_map[$r->ym] = (int) $r->cnt;
+            }
+            $by_month = [];
+            for ($i = 11; $i >= 0; $i--) {
+                $ym    = date('Y-m', strtotime("-{$i} months"));
+                $label = 'T' . (int) date('n', strtotime("-{$i} months"));
+                $by_month[] = [
+                    'month' => $label,
+                    'count' => $month_map[$ym] ?? 0,
+                ];
+            }
+
+            $chart_data = [
+                'primary'  => '#18181b', // Token --laca-accent đơn sắc
+                'byStatus' => $by_status,
+                'byMonth'  => $by_month,
             ];
+            set_transient($chart_cache_key, $chart_data, 15 * MINUTE_IN_SECONDS);
         }
 
-        wp_localize_script('theme-admin-js-bundle', 'lacaProjectCharts', [
-            'primary'  => '#18181b', // Token --laca-accent đơn sắc
-            'byStatus' => $by_status,
-            'byMonth'  => $by_month,
-        ]);
+        wp_localize_script('theme-admin-js-bundle', 'lacaProjectCharts', $chart_data);
     }
 }
 
@@ -465,7 +478,9 @@ function app_action_add_favicon()
  */
 add_filter('script_loader_tag', function ($tag, $handle, $src) {
     // Scripts to defer (non-critical)
-    // NOTE: theme-vendors-js is NOT deferred - it must load blocking to ensure Swal/dependencies are available
+    // NOTE: Ở admin các vendor chunk (vendors, vendor-swal, vendor-chart) tải ở footer
+    // theo thứ tự phụ thuộc trước theme-admin-js-bundle (không cần thêm defer);
+    // ở frontend defer các vendor chunk (giữ đúng thứ tự thực thi theo DOM).
     $default_defer = [
         'theme-js-bundle',
         'theme-admin-js-bundle',
@@ -477,6 +492,11 @@ add_filter('script_loader_tag', function ($tag, $handle, $src) {
         'sourcebuster-js',
         'wc-order-attribution',
     ];
+    if (!is_admin()) {
+        $default_defer[] = 'theme-vendors-js';
+        $default_defer[] = 'theme-vendor-gsap-js';
+        $default_defer[] = 'theme-vendor-836-js';
+    }
     $defer_scripts = apply_filters('lacadev_defer_scripts', $default_defer);
 
     // Scripts to async (tracking, analytics)
@@ -598,7 +618,14 @@ add_action('wp_head', function() {
     }
 
     // 4. Preload important fonts (qua filter lacadev_preload_fonts)
-    $fonts = apply_filters('lacadev_preload_fonts', []);
+    $default_preload_fonts = [];
+    foreach (['BeVietnamPro-Regular*.ttf', 'BeVietnamPro-SemiBold*.ttf'] as $pattern) {
+        $matches = glob($dist_path . 'fonts/' . $pattern);
+        if (!empty($matches) && is_file($matches[0])) {
+            $default_preload_fonts[] = 'fonts/' . basename($matches[0]);
+        }
+    }
+    $fonts = apply_filters('lacadev_preload_fonts', $default_preload_fonts);
 
     foreach ($fonts as $font_rel) {
         $font_path = $dist_path . ltrim($font_rel, '/');
@@ -620,13 +647,15 @@ add_filter('wp_resource_hints', function ($hints, $relation_type) {
     }
 
     if ('preconnect' === $relation_type) {
-        $hints[] = 'https://fonts.gstatic.com';
-        $hints[] = 'https://ajax.googleapis.com';
+        if (is_singular('project')) {
+            $hints[] = 'https://fonts.gstatic.com';
+        }
     }
 
     if ('dns-prefetch' === $relation_type) {
-        $hints[] = '//fonts.googleapis.com';
-        $hints[] = '//cdnjs.cloudflare.com';
+        if (is_singular('project')) {
+            $hints[] = '//fonts.googleapis.com';
+        }
     }
 
     if ('prefetch' === $relation_type && (is_home() || is_front_page())) {

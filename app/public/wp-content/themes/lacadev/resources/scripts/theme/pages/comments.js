@@ -1,4 +1,4 @@
-import Swal from 'sweetalert2';
+import { loadSwal } from '../utils/swal.js';
 
 export const initCommentForm = () => {
 	const form = document.getElementById( 'commentform' );
@@ -20,7 +20,7 @@ export const initCommentForm = () => {
 				: '#000',
 	} );
 
-	form.addEventListener( 'submit', function ( e ) {
+	form.addEventListener( 'submit', async function ( e ) {
 		let isValid = true;
 		let errorMessage = '';
 
@@ -57,6 +57,7 @@ export const initCommentForm = () => {
 
 		if ( ! isValid ) {
 			e.preventDefault();
+			const Swal = await loadSwal();
 			Swal.fire( {
 				title: 'Lỗi',
 				text: errorMessage,
@@ -82,8 +83,9 @@ export const initCommentForm = () => {
 			method: 'POST',
 			body: formData,
 		} )
-			.then( ( response ) => {
+			.then( async ( response ) => {
 				if ( response.ok ) {
+					const Swal = await loadSwal();
 					Swal.fire( {
 						title: 'Thành công!',
 						text: 'Bình luận của bạn đã được gửi.',
@@ -102,7 +104,7 @@ export const initCommentForm = () => {
 					} );
 				} else {
 					// If WP rejects comment (e.g. spam, duplicate) it usually returns 409 Conflict or 500 error page
-					response.text().then( ( text ) => {
+					response.text().then( async ( text ) => {
 						let errText =
 							'Có lỗi xảy ra khi gửi bình luận. Vui lòng thử lại sau.';
 						// Basic parsing of WP error page for actual reason if possible, otherwise generic generic
@@ -117,6 +119,7 @@ export const initCommentForm = () => {
 							}
 						}
 
+						const Swal = await loadSwal();
 						Swal.fire( {
 							title: '✕ Thất bại',
 							text: errText,
@@ -130,8 +133,9 @@ export const initCommentForm = () => {
 					} );
 				}
 			} )
-			.catch( ( err ) => {
+			.catch( async ( err ) => {
 				console.error( 'Comment submission error:', err );
+				const Swal = await loadSwal();
 				Swal.fire( {
 					title: '✕ Lỗi kết nối',
 					text: 'Không thể kết nối đến máy chủ. Vui lòng kiểm tra internet.',

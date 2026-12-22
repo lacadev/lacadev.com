@@ -2,7 +2,7 @@
  * Contact Page Logic - Enhanced UX/UI
  */
 
-import Swal from 'sweetalert2';
+import { loadSwal } from '../utils/swal.js';
 
 export const initContactPage = () => {
 	try {
@@ -143,8 +143,9 @@ export const initContactPage = () => {
 		// 1. Initial Status Check (returning users)
 		fetch( themeData.ajaxurl + '?action=laca_check_submission_status' )
 			.then( ( response ) => response.json() )
-			.then( ( res ) => {
+			.then( async ( res ) => {
 				if ( res.success && res.data.submitted ) {
+					const Swal = await loadSwal();
 					Swal.fire( {
 						title: 'Chào bạn quay lại!',
 						text: res.data.message,
@@ -196,7 +197,7 @@ export const initContactPage = () => {
 					body: formData,
 				} )
 					.then( ( response ) => response.json() )
-					.then( ( res ) => {
+					.then( async ( res ) => {
 						// UI: Stop loading
 						submitBtn.classList.remove( 'loading' );
 						submitBtn.disabled = false;
@@ -205,6 +206,7 @@ export const initContactPage = () => {
 							formStatus.textContent = '';
 						}
 
+						const Swal = await loadSwal();
 						if ( res.success ) {
 							// Success
 							Swal.fire( {
@@ -256,7 +258,7 @@ export const initContactPage = () => {
 							} );
 						}
 					} )
-					.catch( ( err ) => {
+					.catch( async ( err ) => {
 						submitBtn.classList.remove( 'loading' );
 						submitBtn.disabled = false;
 						submitBtn.setAttribute( 'aria-busy', 'false' );
@@ -265,6 +267,7 @@ export const initContactPage = () => {
 						}
 
 						console.error( 'Network error:', err );
+						const Swal = await loadSwal();
 						Swal.fire( {
 							title: '✕ Lỗi kết nối',
 							text: 'Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối internet.',
@@ -294,22 +297,24 @@ export const initContactPage = () => {
 		console.error( 'Critical error in contact page:', err );
 
 		// Safe alert fallback if Swal is not available
-		if ( typeof Swal !== 'undefined' ) {
-			Swal.fire( {
-				title: 'Lỗi JavaScript',
-				html:
-					'Đã xảy ra lỗi: <code>' +
-					err.message +
-					'</code><br><small>Vui lòng thử hard reload (Cmd+Shift+R)</small>',
-				icon: 'error',
-				confirmButtonText: 'Đã hiểu',
+		loadSwal()
+			.then( ( Swal ) => {
+				Swal.fire( {
+					title: 'Lỗi JavaScript',
+					html:
+						'Đã xảy ra lỗi: <code>' +
+						err.message +
+						'</code><br><small>Vui lòng thử hard reload (Cmd+Shift+R)</small>',
+					icon: 'error',
+					confirmButtonText: 'Đã hiểu',
+				} );
+			} )
+			.catch( () => {
+				alert(
+					'Lỗi JavaScript: ' +
+						err.message +
+						'\n\nVui lòng hard reload trang (Cmd+Shift+R hoặc Ctrl+Shift+F5)'
+				);
 			} );
-		} else {
-			alert(
-				'Lỗi JavaScript: ' +
-					err.message +
-					'\n\nVui lòng hard reload trang (Cmd+Shift+R hoặc Ctrl+Shift+F5)'
-			);
-		}
 	}
 };

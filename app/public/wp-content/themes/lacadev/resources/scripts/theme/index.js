@@ -1,4 +1,5 @@
 /* eslint-disable no-unused-vars */
+import './public-path.js';
 import '@images/favicon.ico';
 import '@styles/tailwind.css'; // Tailwind v3: PostCSS only, no sass-loader
 import '@styles/theme';
@@ -8,8 +9,8 @@ import './ajax-search.js';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-import Swal from 'sweetalert2';
-window.Swal = Swal; // Expose globally for shortcode inline JS
+import { loadSwal } from './utils/swal.js';
+window.loadSwal = loadSwal;
 
 import {
 	initAnimations,

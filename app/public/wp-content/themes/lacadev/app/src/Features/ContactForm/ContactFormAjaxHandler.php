@@ -483,14 +483,14 @@ class ContactFormAjaxHandler
                 });
 
                 const showSwal = (opts) => {
-                    if (typeof window.Swal !== 'undefined') {
-                        window.Swal.fire({
+                    const fireSwal = (SwalInstance) => {
+                        SwalInstance.fire({
                             ...opts,
                             ...getThemeColors(),
                             customClass: { popup: SWAL_CLASS, ...(opts.customClass || {}) },
                         });
-                    } else {
-                        // Fallback khi Swal chưa load (SSR/cache edge cases)
+                    };
+                    const showFallback = () => {
                         if (opts.icon === 'success') {
                             const banner = formEl.querySelector('.laca-cf-fallback-msg');
                             if (banner) {
@@ -501,6 +501,15 @@ class ContactFormAjaxHandler
                         } else {
                             alert((opts.title ? opts.title + '\n' : '') + (opts.text || ''));
                         }
+                    };
+
+                    if (typeof window.Swal !== 'undefined') {
+                        fireSwal(window.Swal);
+                    } else if (typeof window.loadSwal === 'function') {
+                        window.loadSwal().then(fireSwal).catch(showFallback);
+                    } else {
+                        // Fallback khi Swal chưa load (SSR/cache edge cases)
+                        showFallback();
                     }
                 };
 

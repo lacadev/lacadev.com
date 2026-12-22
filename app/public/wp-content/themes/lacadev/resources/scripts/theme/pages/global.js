@@ -1,9 +1,8 @@
 /* eslint-disable no-console, no-unused-vars, no-alert */
-import Swiper from 'swiper/bundle';
-// import { Navigation, Pagination, Autoplay } from 'swiper/modules';
-
-// Configure Swiper to use modules
-// Swiper.use([Navigation, Pagination, Autoplay]);
+const loadSwiper = () =>
+	import( /* webpackChunkName: "vendor-swiper" */ 'swiper/bundle' ).then(
+		( mod ) => mod.default || mod
+	);
 
 window.globalFunctions = {
 	init() {
@@ -31,31 +30,74 @@ window.globalFunctions = {
 		// For now, I will comment it out if it breaks, or try to use vanilla initialization if possible.
 		// Let's assume for this step we focus on Sliders and Pjax removal.
 
-		// Job Slider
-		const jobSlider = new Swiper( '#js-job-slider', {
-			loop: true,
-			slidesPerView: 1,
-			pagination: {
-				el: '.swiper-pagination',
-				clickable: true,
-			},
-			navigation: false,
-		} );
+		// Sliders — chỉ tải Swiper chunk khi trang có phần tử slider
+		const hasJobSlider = !! document.querySelector( '#js-job-slider' );
+		const hasMvSlider = !! document.querySelector( '#js-mv-slider' );
+		const hasProfileSlider =
+			!! document.querySelector( '#js-profile-slider' );
+		if (
+			hasJobSlider ||
+			hasMvSlider ||
+			hasProfileSlider ||
+			document.querySelector( '.swiper' )
+		) {
+			loadSwiper().then( ( Swiper ) => {
+				if ( hasJobSlider ) {
+					new Swiper( '#js-job-slider', {
+						loop: true,
+						slidesPerView: 1,
+						pagination: {
+							el: '.swiper-pagination',
+							clickable: true,
+						},
+						navigation: false,
+					} );
+				}
 
-		// MV Slider
-		const mvSlider = new Swiper( '#js-mv-slider', {
-			loop: true,
-			autoplay: {
-				delay: 3000,
-				disableOnInteraction: false,
-			},
-			slidesPerView: 1,
-			pagination: {
-				el: '.swiper-pagination',
-				clickable: true,
-			},
-			navigation: false,
-		} );
+				if ( hasMvSlider ) {
+					new Swiper( '#js-mv-slider', {
+						loop: true,
+						autoplay: {
+							delay: 3000,
+							disableOnInteraction: false,
+						},
+						slidesPerView: 1,
+						pagination: {
+							el: '.swiper-pagination',
+							clickable: true,
+						},
+						navigation: false,
+					} );
+				}
+
+				if ( hasProfileSlider ) {
+					new Swiper( '#js-profile-slider', {
+						loop: true,
+						speed: 300,
+						slidesPerView: 5,
+						spaceBetween: 10,
+						pagination: {
+							el: '.swiper-pagination',
+							clickable: true,
+						},
+						breakpoints: {
+							1200: {
+								slidesPerView: 4,
+							},
+							940: {
+								slidesPerView: 3,
+							},
+							730: {
+								slidesPerView: 2,
+							},
+							490: {
+								slidesPerView: 1,
+							},
+						},
+					} );
+				}
+			} );
+		}
 
 		// Video Modal
 		const videoLinks = document.querySelectorAll( '.p-video-item__link' );
@@ -121,32 +163,6 @@ window.globalFunctions = {
 					} );
 				}
 			} );
-		} );
-
-		// Profile Slider
-		const profileSlider = new Swiper( '#js-profile-slider', {
-			loop: true,
-			speed: 300,
-			slidesPerView: 5,
-			spaceBetween: 10, // Add space between slides if needed
-			pagination: {
-				el: '.swiper-pagination',
-				clickable: true,
-			},
-			breakpoints: {
-				1200: {
-					slidesPerView: 4,
-				},
-				940: {
-					slidesPerView: 3,
-				},
-				730: {
-					slidesPerView: 2,
-				},
-				490: {
-					slidesPerView: 1,
-				},
-			},
 		} );
 	},
 };

@@ -498,38 +498,35 @@ add_filter('login_message', function ($message) {
 });
 
 /**
- * Enqueue Toastr CSS & JS cho admin
- */
-add_action('admin_enqueue_scripts', function () {
-    wp_enqueue_style('toastr-css', 'https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css', [], '2.1.4');
-    wp_enqueue_script('toastr-js', 'https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js', ['jquery'], '2.1.4', true);
-});
-
-/**
- * Helper function để trigger toastr notification từ PHP
+ * Helper function để trigger toast notification từ PHP (dùng SweetAlert2 đã đóng gói trong admin.js)
  * Sử dụng: laca_show_admin_notice('Thành công!', 'success', 'Tiêu đề');
  */
 function laca_show_admin_notice($message, $type = 'success', $title = '') {
-    add_action('admin_footer', function () use ($message, $type, $title) {
+    $allowed_icons = ['success', 'error', 'warning', 'info', 'question'];
+    $icon = in_array($type, $allowed_icons, true) ? $type : 'info';
+
+    add_action('admin_footer', function () use ($message, $icon, $title) {
         ?>
         <script>
-            jQuery(document).ready(function($) {
-                if (typeof toastr !== 'undefined') {
-                    toastr.options = {
-                        "closeButton": true,
-                        "progressBar": true,
-                        "positionClass": "toast-top-right",
-                        "timeOut": "4000"
-                    };
-                    toastr['<?php echo esc_js($type); ?>'](
-                        '<?php echo esc_js($message); ?>',
-                        '<?php echo esc_js($title); ?>'
-                    );
+            jQuery(document).ready(function() {
+                if (typeof window.Swal !== 'undefined') {
+                    var Toast = window.Swal.mixin({
+                        toast: true,
+                        position: 'top-end',
+                        showConfirmButton: false,
+                        timer: 4000,
+                        timerProgressBar: true
+                    });
+                    Toast.fire({
+                        icon: '<?php echo esc_js($icon); ?>',
+                        title: '<?php echo esc_js($title ?: $message); ?>',
+                        text: '<?php echo esc_js($title ? $message : ''); ?>'
+                    });
                 }
             });
         </script>
         <?php
-    });
+    }, 99);
 }
 
 function sendToastNotification($message, $icon = 'success')

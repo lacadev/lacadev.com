@@ -1,5 +1,5 @@
 /* eslint-disable no-console, no-unused-vars, no-alert */
-import Swal from 'sweetalert2/dist/sweetalert2';
+import { loadSwal } from '../utils/swal.js';
 
 window.registerFunction = {
 	form: null,
@@ -154,8 +154,9 @@ window.registerFunction = {
 			body: searchParams,
 		} )
 			.then( ( response ) => response.json() )
-			.then( ( response ) => {
+			.then( async ( response ) => {
 				hidePageLoader();
+				const Swal = await loadSwal();
 				if ( response.success !== true ) {
 					let msg = 'Đăng ký tài khoản không thành công!';
 					if ( typeof response.data === 'string' ) {
@@ -172,8 +173,9 @@ window.registerFunction = {
 					} );
 				}
 			} )
-			.catch( ( error ) => {
+			.catch( async ( error ) => {
 				console.error( error );
+				const Swal = await loadSwal();
 				Swal.fire(
 					'Lỗi!',
 					'Đã có lỗi xảy ra, vui lòng thử lại.',
