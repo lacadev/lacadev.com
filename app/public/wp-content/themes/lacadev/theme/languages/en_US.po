@@ -11399,14 +11399,8 @@ msgstr ""
 msgid "Không thể giải mã mật khẩu SMTP. Vui lòng vào Laca Admin → Email để nhập lại."
 msgstr ""
 
-#. translators: 1: author name, 2: author URL
-#: theme/setup/admin-ui.php:58
-#, php-format
-msgid "Website được phát triển bởi <a href=\"%s\" target=\"_blank\" rel=\"noopener\">%s</a>"
-msgstr ""
-
 #. translators: %s: WordPress version
-#: theme/setup/admin-ui.php:70
+#: theme/setup/admin-ui.php:58
 #, php-format
 msgid "Phiên bản %s"
 msgstr ""
