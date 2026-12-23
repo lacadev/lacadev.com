@@ -86,15 +86,14 @@ function getResponsiveImage($image_id, $size = 'mobile', $attr = []) {
         return wp_get_attachment_image($image_id, $size, false, $attr);
     }
 
-    // Extract attributes: honor explicit 'alt' => '' for decorative images; otherwise read media library alt.
+    // Extract attributes: honor data-decorative / explicit 'alt' => '' for decorative images; otherwise read media library alt.
     $class = isset($attr['class']) ? $attr['class'] : '';
-    if (array_key_exists('alt', $attr)) {
+    if (!empty($attr['data-decorative'])) {
+        $alt = '';
+    } elseif (array_key_exists('alt', $attr)) {
         $alt = (string) $attr['alt'];
     } else {
-        $alt = (string) get_post_meta($image_id, '_wp_attachment_image_alt', true);
-        if ($alt === '') {
-            $alt = (string) get_the_title($image_id);
-        }
+        $alt = trim((string) get_post_meta($image_id, '_wp_attachment_image_alt', true));
     }
     $loading = isset($attr['loading']) ? $attr['loading'] : 'lazy';
     $decoding = isset($attr['decoding']) ? $attr['decoding'] : 'async';

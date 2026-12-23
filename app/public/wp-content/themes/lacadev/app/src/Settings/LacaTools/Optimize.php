@@ -177,6 +177,10 @@ class Optimize
             if (!isset($attr['loading'])) {
                 $attr['loading'] = 'lazy';
             }
+            if (!empty($attr['data-decorative'])) {
+                $attr['alt'] = '';
+                return $attr;
+            }
             if (!isset($attr['alt']) || $attr['alt'] === '') {
                 $attr['alt'] = get_post_meta($attachment->ID, '_wp_attachment_image_alt', true) ?: '';
             }

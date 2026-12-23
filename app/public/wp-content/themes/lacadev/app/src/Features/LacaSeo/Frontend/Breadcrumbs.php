@@ -36,9 +36,14 @@ class Breadcrumbs
             'show_pagination' => true,
         ];
 
+        $home_label = trim((string) Settings::get('general.breadcrumbs_home_label', ''));
+        if ($home_label === '') {
+            $home_label = __('Trang chủ', 'laca');
+        }
+
         $this->strings = [
             'prefix'         => (string) Settings::get('general.breadcrumbs_prefix', ''),
-            'home'           => (string) Settings::get('general.breadcrumbs_home_label', 'Home'),
+            'home'           => $home_label,
             'home_link'      => (string) Settings::get('general.breadcrumbs_home_link', home_url()),
             'error404'       => (string) Settings::get('general.breadcrumbs_404_label', '404 Error: page not found'),
             'search_format'  => (string) Settings::get('general.breadcrumbs_search_format', 'Results for %s'),
@@ -115,11 +120,17 @@ class Breadcrumbs
         return apply_filters('laca_seo/frontend/breadcrumb/items', $this->crumbs, $this);
     }
 
-    private function addCrumb(string $name, string $link = '', bool $hide_in_schema = false): void
+    private function addCrumb(?string $name, mixed $link = '', bool $hide_in_schema = false): void
     {
+        $cleanName = wp_strip_all_tags((string) $name);
+        if ($cleanName === '') {
+            return;
+        }
+        $cleanLink = is_string($link) ? $link : '';
+
         $this->crumbs[] = [
-            wp_strip_all_tags($name),
-            $link,
+            $cleanName,
+            $cleanLink,
             'hide_in_schema' => $hide_in_schema,
         ];
     }
@@ -177,7 +188,15 @@ class Breadcrumbs
 
     private function addCrumbsHome(): void
     {
-        $this->addCrumb(single_post_title('', false));
+        $title = single_post_title('', false);
+        if (!is_string($title) || trim($title) === '') {
+            $title = !empty($this->strings['home'])
+                ? (string) $this->strings['home']
+                : (string) get_bloginfo('name');
+        }
+        if ($title !== '') {
+            $this->addCrumb($title);
+        }
     }
 
     private function addCrumbs404(): void
@@ -293,7 +312,10 @@ class Breadcrumbs
 
         $type_object = get_post_type_object($post_type);
         if (!empty($type_object->has_archive)) {
-            $this->addCrumb($type_object->labels->name, get_post_type_archive_link($post_type));
+            $archive_name = (string) ($type_object->labels->name ?? '');
+            if ($archive_name !== '') {
+                $this->addCrumb($archive_name, get_post_type_archive_link($post_type));
+            }
         }
     }
 
@@ -329,8 +351,8 @@ class Breadcrumbs
 
         if (!$this->settings['hide_tax_name']) {
             $taxonomy = get_taxonomy($term->taxonomy);
-            if ($taxonomy) {
-                $this->addCrumb($taxonomy->labels->name);
+            if ($taxonomy && !empty($taxonomy->labels->name)) {
+                $this->addCrumb((string) $taxonomy->labels->name);
             }
         }
 
@@ -482,8 +504,9 @@ class Breadcrumbs
         $this->addCrumb($this->getBreadcrumbTitle('post', $blog_id, get_the_title($blog_id)), get_permalink($blog_id));
     }
 
-    private function getBreadcrumbTitle(string $object_type, int $object_id, string $default_value): string
+    private function getBreadcrumbTitle(string $object_type, int $object_id, mixed $default_value): string
     {
+        $default_str = (string) $default_value;
         $cacheKey = "{$object_type}_{$object_id}";
         if (isset(self::$titleCache[$cacheKey])) {
             return self::$titleCache[$cacheKey];
@@ -498,7 +521,7 @@ class Breadcrumbs
             $title = (string) get_user_meta($object_id, '_laca_seo_breadcrumb_title', true);
         }
 
-        $finalTitle = !empty($title) ? $title : $default_value;
+        $finalTitle = !empty($title) ? $title : $default_str;
         self::$titleCache[$cacheKey] = $finalTitle;
         return $finalTitle;
     }

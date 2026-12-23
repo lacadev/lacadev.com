@@ -308,7 +308,7 @@ class GeneralFields
                 ),
 
             Field::make('breadcrumbs_home_label', 'text', 'Nhãn Trang chủ')
-                ->default('Home')
+                ->default('')
                 ->tab('breadcrumbs')
                 ->group('general')
                 ->showIf('breadcrumbs_home', 'on')

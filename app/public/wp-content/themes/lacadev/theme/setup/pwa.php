@@ -150,13 +150,13 @@ class ThemePWA
             return;
         }
 
-        $siteUrl   = home_url();
-        $siteName  = get_bloginfo('name');
-        $iconUrl   = lacaResourceUrl('images/favicon/android-icon-192x192.png');
+        $rootUrl    = untrailingslashit((string) get_option('home'));
+        $siteName   = get_bloginfo('name');
+        $iconUrl    = lacaResourceUrl('images/favicon/android-icon-192x192.png');
         $themeColor = '#2563eb';
         ?>
         <!-- PWA Manifest -->
-        <link rel="manifest" href="<?php echo esc_url($siteUrl . '/manifest.json'); ?>">
+        <link rel="manifest" href="<?php echo esc_url($rootUrl . '/manifest.json'); ?>">
 
         <!-- PWA Meta Tags -->
         <meta name="mobile-web-app-capable" content="yes">

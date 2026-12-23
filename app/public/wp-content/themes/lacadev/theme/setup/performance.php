@@ -33,6 +33,7 @@ class ThemePerformance
 
         // Image optimizations
         add_filter('wp_get_attachment_image_attributes', [self::class, 'optimize_images'], 10, 3);
+        add_filter('wp_get_attachment_image_attributes', [self::class, 'strip_decorative_flag'], 999, 1);
         add_filter('the_content', [self::class, 'optimize_content_images']);
 
         // Service Worker
@@ -141,9 +142,12 @@ class ThemePerformance
             $attr['decoding'] = 'async';
         }
 
-        // Add better alt text if missing
-        if (empty($attr['alt'])) {
-            $attr['alt'] = get_the_title($attachment->ID) ?: 'Image';
+        // Giữ alt="" cho ảnh trang trí có cờ data-decorative (cờ được gỡ ở priority 999 sau các filter khác)
+        if (!empty($attr['data-decorative'])) {
+            $attr['alt'] = '';
+        } elseif (!isset($attr['alt']) || $attr['alt'] === '') {
+            // Chỉ dùng alt trong Media Library; không có thì để rỗng, không fallback sang tên file/tiêu đề
+            $attr['alt'] = trim((string) get_post_meta($attachment->ID, '_wp_attachment_image_alt', true));
         }
 
         // Add dimensions if missing
@@ -155,6 +159,18 @@ class ThemePerformance
             }
         }
 
+        return $attr;
+    }
+
+    /**
+     * Gỡ cờ nội bộ data-decorative trước khi in HTML để giữ markup sạch.
+     */
+    public static function strip_decorative_flag(array $attr): array
+    {
+        if (array_key_exists('data-decorative', $attr)) {
+            $attr['alt'] = '';
+            unset($attr['data-decorative']);
+        }
         return $attr;
     }
 
