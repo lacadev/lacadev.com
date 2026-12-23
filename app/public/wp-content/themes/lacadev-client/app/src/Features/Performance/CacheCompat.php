@@ -22,8 +22,9 @@ class CacheCompat
         add_action('deleted_post', [self::class, 'purgeAll']);
         add_action('transition_post_status', [self::class, 'onPostStatusTransition'], 10, 3);
 
-        // 2. Tự động xoá cache toàn trang khi đổi cấu hình theme hoặc menu
+        // 2. Tự động xoá cache toàn trang khi đổi cấu hình theme, Laca Admin hoặc menu
         add_action('carbon_fields_theme_options_container_saved', [self::class, 'purgeAll']);
+        add_action('laca_admin_settings_saved', [self::class, 'purgeAll']);
         add_action('after_switch_theme', [self::class, 'purgeAll']);
         add_action('wp_update_nav_menu', [self::class, 'purgeAll']);
 
@@ -120,7 +121,7 @@ class CacheCompat
     }
 
     /**
-     * Thiết lập HTTP headers phù hợp cho môi trường cache.
+     * Thiết lập HTTP headers phù hợp cho môi trường cache (LiteSpeed Cache, Nginx FastCGI, CDN).
      */
     public static function setCacheHeaders(): void
     {
@@ -128,15 +129,57 @@ class CacheCompat
             return;
         }
 
-        // Trang có thông tin riêng tư / đăng nhập: cấm cache
-        if (is_user_logged_in() || (function_exists('is_cart') && is_cart()) || (function_exists('is_checkout') && is_checkout())) {
+        $reason = self::noCacheReason();
+        if ($reason !== '') {
             nocache_headers();
+            if (has_action('litespeed_control_set_nocache')) {
+                do_action('litespeed_control_set_nocache', $reason);
+            }
             return;
         }
 
         // Trang công khai cho khách:
         // Đảm bảo không phát sinh header Set-Cookie vô nghĩa (nếu không dùng session)
-        // để Reverse Proxy / CDN / Nginx có thể cache toàn bộ HTML.
+        // để Reverse Proxy / CDN / LiteSpeed / Nginx có thể cache toàn bộ HTML.
+    }
+
+    /**
+     * Trả về lý do không được cache cho request hiện tại ('' nếu được phép cache).
+     */
+    public static function noCacheReason(): string
+    {
+        if (is_user_logged_in()) {
+            return 'logged_in_user';
+        }
+
+        if (function_exists('is_preview') && is_preview()) {
+            return 'post_preview';
+        }
+
+        // Trang đăng nhập tuỳ biến (CustomLoginManager)
+        if ((bool) get_option('laca_enable_custom_login', 0)) {
+            $loginSlug = trim((string) get_option('laca_login_slug', ''), '/');
+            $reqPath   = trim((string) wp_parse_url(wp_unslash($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH), '/');
+            if ($loginSlug !== '' && $reqPath === $loginSlug) {
+                return 'custom_login_page';
+            }
+        }
+
+        // Client Portal (truy cập qua ?key= hoặc template-client-portal.php)
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        if (!empty($_GET['key']) || (function_exists('is_page_template') && is_page_template('page_templates/template-client-portal.php'))) {
+            return 'client_portal';
+        }
+
+        // WooCommerce / Shop động (giỏ hàng, thanh toán, tài khoản)
+        if ((function_exists('is_cart') && is_cart())
+            || (function_exists('is_checkout') && is_checkout())
+            || (function_exists('is_account_page') && is_account_page())
+        ) {
+            return 'shop_dynamic_page';
+        }
+
+        return (string) apply_filters('laca_cache_nocache_reason', '');
     }
 
     /**

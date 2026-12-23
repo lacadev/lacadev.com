@@ -147,21 +147,24 @@ define('FORCE_SSL_ADMIN', true);
 
 ## 5. Page Cache (LiteSpeed Cache / Nginx FastCGI)
 
-- [ ] **Với hosting LiteSpeed (khuyên dùng)**: cài plugin **LiteSpeed Cache**, bật Cache. Theme hỗ trợ sẵn `litespeed_purge_all` / `litespeed_purge_post`.
-- [ ] **TTL khuyến nghị**:
-  - Public Cache TTL: **`36000` giây (10 giờ)** (< 12 giờ để đảm bảo `themeData.nonce` luôn hợp lệ). Form liên hệ tự lấy nonce tươi qua `GET /wp-json/laca/v1/nonce`.
-- [ ] **Danh sách URL BẮT BUỘC loại trừ khỏi Page Cache (Do Not Cache URIs)**:
-  - `/wp-json/laca/v1/` (gồm `/view`, `/nonce`, `/chatbot*`, `/remote-update`, `/block-sync*`, `/blocks-catalog*`, `/ai/chat`, webhook thanh toán/vận chuyển Shop)
-  - `/wp-admin/`
-  - `/wp-login.php` và **slug đăng nhập ẩn** (`laca_login_slug`)
-  - **Nếu có WooCommerce / Shop**: `/gio-hang`, `/cart`, `/thanh-toan`, `/checkout`, `/tai-khoan`, `/my-account` (và các trang động tương ứng theo ngôn ngữ).
-- [ ] **Danh sách Cookie BẮT BUỘC bỏ qua cache (Do Not Cache Cookies)**:
-  - `wordpress_logged_in_`
-  - `wp-postpass_`
-  - `comment_author_`
-  - `wordpress_no_cache`
-  - **Nếu có WooCommerce**: `woocommerce_cart_hash`, `woocommerce_items_in_cart`, `wp_woocommerce_session_`
-- [ ] **Sau mỗi lần cập nhật parent/child theme**: Purge All Cache ngay để tránh HTML cũ gọi file JS/CSS đã đổi hash.
+Theme đã sẵn sàng cho Full-Page Cache:
+- Request xem trang bài viết **0 lần ghi DB**, đếm view qua beacon `POST /wp-json/laca/v1/view`, làm tươi nonce khi tương tác form qua `GET /wp-json/laca/v1/nonce` (`FreshNonceHandler`).
+- `CacheCompat::setCacheHeaders()` tự gửi `nocache_headers()` + `litespeed_control_set_nocache` cho user đăng nhập, preview, trang đăng nhập tuỳ biến (`laca_login_slug`), và các trang WooCommerce/Shop động (`is_cart()`, `is_checkout()`, `is_account_page()`).
+- `CacheCompat::purgeAll()` tự chạy sau deploy (`DeployReceiver::finish()`) và khi lưu Theme Options / Laca Admin.
+
+### Cấu hình từng bước trong plugin LiteSpeed Cache (khuyên dùng)
+- [ ] **Cache → Cache**: Enable Cache **ON**, Cache Logged-in Users **OFF**, Cache REST API **OFF**.
+- [ ] **Cache → TTL**: Default Public Cache TTL **`86400`** (1 ngày), Default Front Page TTL **`3600`** (1 giờ).
+- [ ] **Cache → Purge**: Purge All On Upgrade **ON**, giữ Auto Purge mặc định.
+- [ ] **Cache → Excludes**:
+  - **Do Not Cache URIs**: `/wp-json/`, `/wp-admin/`, `/wp-login.php`, `/<laca_login_slug>`, và nếu có WooCommerce: `/gio-hang`, `/cart`, `/thanh-toan`, `/checkout`, `/tai-khoan`, `/my-account`.
+  - **Do Not Cache Query Strings**: `preview`, `lacadev_no_critical`
+  - **Do Not Cache Cookies**: `wordpress_logged_in_`, `wp-postpass_`, `comment_author_`, `wordpress_no_cache`, và nếu có WooCommerce: `woocommerce_cart_hash`, `woocommerce_items_in_cart`, `wp_woocommerce_session_`.
+- [ ] **Cache → ESI**: **OFF**.
+- [ ] **Page Optimization**: tắt CSS/JS Minify, Combine và Load JS Deferred của plugin (tránh xung đột với Webpack build & WOFF2 của theme).
+- [ ] **Image Optimization**: tắt WebP Replacement của plugin nếu đã dùng tính năng WebP của theme.
+- [ ] **Lưu ý về `TrafficTracker`**: khi bật Page Cache, lượt truy cập HIT cache không đi qua PHP `init` nên `TrafficTracker` chỉ ghi nhận request động/MISS.
+- [ ] **Kiểm tra sau khi bật**: `curl -sI https://domain-khach.com/ | grep -i x-litespeed-cache` — lần 2 phải trả `x-litespeed-cache: hit`.
 
 ---
 

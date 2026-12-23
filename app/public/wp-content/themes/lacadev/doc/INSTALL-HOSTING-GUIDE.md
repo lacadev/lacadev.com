@@ -149,22 +149,32 @@ define('FORCE_SSL_ADMIN', true);
 
 ## 5. Page Cache (LiteSpeed Cache / Nginx FastCGI)
 
-Theme đã sẵn sàng cho Full-Page Cache (trang xem bài viết 0 lần ghi DB, đếm view qua beacon `POST /wp-json/laca/v1/view`, lấy nonce tươi qua `GET /wp-json/laca/v1/nonce`).
+Theme đã sẵn sàng cho Full-Page Cache:
+- Request xem trang bài viết **0 lần ghi DB**, đếm view qua beacon `POST /wp-json/laca/v1/view`, tự làm tươi nonce khi tương tác form qua `GET /wp-json/laca/v1/nonce` (`FreshNonceHandler`).
+- `CacheCompat::setCacheHeaders()` tự gửi `nocache_headers()` + `litespeed_control_set_nocache` cho user đăng nhập, preview, trang đăng nhập tuỳ biến (`laca_login_slug`), Client Portal (`?key=` / `template-client-portal.php`).
+- `CacheCompat::purgeAll()` tự chạy sau khi deploy (`DeployReceiver::finish()`), khi lưu Theme Options (`carbon_fields_theme_options_container_saved`) và Laca Admin (`laca_admin_settings_saved`).
 
-- [ ] **Với hosting LiteSpeed (khuyên dùng)**: cài plugin **LiteSpeed Cache**, bật Cache. Theme đã có hook tự gọi `litespeed_purge_all` / `litespeed_purge_post`.
-- [ ] **TTL khuyến nghị**:
-  - Public Cache TTL: **`36000` giây (10 giờ)** — bắt buộc **< 12 giờ** để `themeData.nonce` trong HTML không bị hết hạn với các thao tác AJAX chưa dùng FreshNonce. (Nếu chỉ dùng trang tĩnh hoàn toàn, có thể nâng lên 24–48h vì Form liên hệ tự lấy nonce tươi qua `/wp-json/laca/v1/nonce`.)
-- [ ] **Danh sách URL BẮT BUỘC loại trừ khỏi Page Cache (Do Not Cache URIs)**:
-  - `/wp-json/laca/v1/` (toàn bộ REST API của theme: `/view`, `/nonce`, `/chatbot*`, `/theme-package/*`, `/blocks-catalog`, `/portal/*`, `/client/*`, `/tracker/log`, `/ai/chat`)
-  - `/wp-admin/`
-  - `/wp-login.php` và **slug đăng nhập ẩn** đã cấu hình ở `laca_login_slug` (vd `/<slug-dang-nhap>`)
-  - Trang **Client Portal** (vd `/client-portal` hoặc slug trang portal bạn gán template)
-- [ ] **Danh sách Cookie BẮT BUỘC bỏ qua cache (Do Not Cache Cookies)**:
-  - `wordpress_logged_in_`
-  - `wp-postpass_`
-  - `comment_author_`
-  - `wordpress_no_cache`
-- [ ] **Sau mỗi lần deploy**: luôn Purge All Cache (LiteSpeed Cache / Nginx FastCGI / Cloudflare) để tránh HTML cũ trỏ tới asset/chunk cũ.
+### Cấu hình từng bước trong plugin LiteSpeed Cache (khuyên dùng)
+- [ ] **Cache → Cache**:
+  - Enable Cache: **ON**
+  - Cache Logged-in Users: **OFF**
+  - Cache REST API: **OFF** (hoặc loại trừ `/wp-json/`)
+- [ ] **Cache → TTL**:
+  - Default Public Cache TTL: **`86400`** (1 ngày)
+  - Default Front Page TTL: **`3600`** (1 giờ)
+- [ ] **Cache → Purge**:
+  - Purge All On Upgrade: **ON**
+  - Auto Purge Rules For Publish/Update: giữ mặc định (theme đã gọi `litespeed_purge_post` / `litespeed_purge_all`).
+- [ ] **Cache → Excludes**:
+  - **Do Not Cache URIs**: `/wp-json/`, `/wp-admin/`, `/wp-login.php`, `/<laca_login_slug>`, `/client-portal`
+  - **Do Not Cache Query Strings**: `key`, `preview`, `lacadev_no_critical`
+  - **Do Not Cache Cookies**: `wordpress_logged_in_`, `wp-postpass_`, `comment_author_`, `wordpress_no_cache`
+- [ ] **Cache → ESI**: **OFF**.
+- [ ] **Page Optimization**:
+  - CSS Minify / JS Minify / CSS Combine / JS Combine / Load JS Deferred: **OFF** (theme đã minify + code-split + `defer` bằng Webpack và dùng WOFF2 subset; bật lại ở plugin dễ gây xung đột chunk động).
+- [ ] **Image Optimization**: WebP Replacement **OFF** nếu đã dùng tính năng chuyển WebP của theme.
+- [ ] **Lưu ý về `TrafficTracker`**: khi bật Page Cache, các request HIT cache không chạy PHP `init` nên `TrafficTracker` chỉ ghi nhận request MISS/động (nếu cần đếm mọi lượt truy cập, dùng Google Analytics/Plausible hoặc xem mục đề xuất beacon REST).
+- [ ] **Kiểm tra sau khi bật**: `curl -sI https://lacadev.com/ | grep -i x-litespeed-cache` — lần 2 phải trả `x-litespeed-cache: hit`.
 
 ---
 
