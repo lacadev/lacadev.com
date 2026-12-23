@@ -18,6 +18,12 @@ jQuery(
 		$( '#doaction, #doaction2' ).on(
 			'click',
 			function ( e ) {
+				$itemsSelected = $( '#posts-filter .check-column input[type="checkbox"]:checked' );
+
+				if ( $itemsSelected.length < 1 ) {
+					return;
+				}
+
 				t.whichBulkButtonId = $( this ).attr( 'id' );
 				var n = t.whichBulkButtonId.substr( 2 );
 
@@ -31,7 +37,7 @@ jQuery(
 					$( '#pll-translate td' ).attr( 'colspan', $( 'th:visible, td:visible', '.widefat:first thead' ).length );
 					// The hidden tr allows to keep the background color.
 					// HTML prepended is hardcoded. So prepend is safe and as no need to be escaped.
-					$( 'table.widefat tbody' ).prepend( $( '#pll-translate' ) ).prepend( '<tr class="hidden"></tr>' ); // phpcs:ignore WordPressVIPMinimum.JS.HTMLExecutingFunctions.prepend
+					$( 'table.widefat tbody' ).prepend( $( '#pll-translate' ) ).prepend( '<tr class="hidden"></tr>' );
 					// Set initial focus on the Bulk translate region.
 					$( '#pll-translate .inline-edit-wrapper' ).attr( 'tabindex', '-1' ).focus();
 					// Scrolls to the top of the table where the editor is rendered.
@@ -50,7 +56,7 @@ jQuery(
 				// Close the form on any other bulk action
 				$( '#pll-translate' ).siblings( '.hidden' ).remove();
 				// #pll-translate is built and come from server side and is well escaped when necessary
-				$( '#pll-bulk-translate' ).append( $( '#pll-translate' ) ); //phpcs:ignore WordPressVIPMinimum.JS.HTMLExecutingFunctions.append
+				$( '#pll-bulk-translate' ).append( $( '#pll-translate' ) );
 
 				// Move focus back to the Bulk Action button that was activated.
 				$( '#' + t.whichBulkButtonId ).trigger( 'focus' );

@@ -64,8 +64,8 @@ jQuery(
 											$.each(
 												terms,
 												function ( i ) {
-													id = '#' + tax + '-' + pll_term_languages[ lg ][ tax ][ i ];
-													lang == lg ? $( id ).show() : $( id ).hide();
+													const termId = pll_term_languages[ lg ][ tax ][ i ];
+													$( `[id^="in-${tax}-${termId}-"]` ).toggle( lang === lg );
 												}
 											);
 										}
@@ -151,7 +151,7 @@ jQuery(
 											// data is built with a call to WP_Posts_List_Table::single_row method
 											// which uses internally other WordPress methods which escape correctly values.
 											// For Polylang language columns the HTML code is correctly escaped in PLL_Admin_Filters_Columns::post_column method.
-											$( "#post-" + this.supplemental.post_id ).replaceWith( this.data ); // phpcs:ignore WordPressVIPMinimum.JS.HTMLExecutingFunctions.replaceWith
+											$( "#post-" + this.supplemental.post_id ).replaceWith( this.data );
 										}
 									}
 								);

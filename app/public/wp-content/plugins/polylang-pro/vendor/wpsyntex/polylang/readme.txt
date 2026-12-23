@@ -2,10 +2,10 @@
 Contributors: Chouby, manooweb, raaaahman, marianne38, sebastienserre, greglone, hugod
 Donate link: https://polylang.pro
 Tags: multilingual, translate, translation, language, localization
-Requires at least: 6.2
-Tested up to: 6.8
-Requires PHP: 7.2
-Stable tag: 3.7.5
+Requires at least: 6.8
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 3.9.3
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -28,7 +28,7 @@ Polylang and [Polylang Pro](https://polylang.pro) share the same core providing 
 * The language is either set by the language code in URL, or you can use a different sub-domain or domain per language.
 * Automatic copy of categories, post tags and other metas when creating a new post or page translation.
 * Translating classic menus and classic widgets. Also accessible with [Site Editor Classic Features](https://wordpress.org/plugins/fse-classic/) in block themes.
-* Customizable language switcher available as a classic widget or a classic navigation menu item.
+* Customizable language switchers available as blocks, classic widget or classic navigation menu item.
 * Compatibility with Yoast SEO.
 
 ### Polylang Pro
@@ -36,7 +36,6 @@ Polylang and [Polylang Pro](https://polylang.pro) share the same core providing 
 Helps optimizing the time spent translating your site with some very useful extra features such as:
 
 * Better integration in the new Block Editor.
-* Language switcher available as a block.
 * Language options available in the widget block editor.
 * Template parts translatable in the site editor (FSE).
 * Duplicate and/or synchronize content across post translations.
@@ -59,21 +58,19 @@ Helps optimizing the time spent translating your site with some very useful extr
 * Ability to use the WooCommerce REST API (available with Polylang Pro).
 * **Access to a Premium Support for personalized assistance.**
 
-= Our other free plugins =
+= Switching from WPML? =
 
-* [WPML to Polylang](https://wordpress.org/plugins/wpml-to-polylang/) allows migrating from WPML to Polylang.
-* [Site Editor Classic Features](https://wordpress.org/plugins/fse-classic/) allows to use classic widgets (including the Polylang language switcher) and menus in the site editor (FSE).
+* [WPML to Polylang](https://wordpress.org/plugins/wpml-to-polylang/) allows migrating from WPML to Polylang in a few clicks.
 
 = Credits =
 
 Thanks a lot to all translators who [help translating Polylang](https://translate.wordpress.org/projects/wp-plugins/polylang).
 Thanks a lot to [Alex Lopez](http://www.alexlopez.rocks/) for the design of the logo.
-Most of the flags included with Polylang are coming from [famfamfam](http://famfamfam.com/) and are public domain.
 Wherever third party code has been used, credit has been given in the code’s comments.
 
 == Installation ==
 
-1. Make sure you are using WordPress 6.2 or later and that your server is running PHP 7.2 or later (same requirement as WordPress itself).
+1. Make sure you are using WordPress 6.8 or later and that your server is running PHP 7.4 or later (same requirement as WordPress itself).
 1. If you tried other multilingual plugins, deactivate them before activating Polylang, otherwise, you may get unexpected results!
 1. Install and activate the plugin as usual from the 'Plugins' menu in WordPress.
 1. The [setup wizard](https://polylang.pro/documentation/support/getting-started/setup-wizard/) is automatically launched to help you get started more easily with Polylang by configuring the main features.
@@ -106,97 +103,52 @@ Wherever third party code has been used, credit has been given in the code’s c
 
 == Changelog ==
 
-= 3.7.5 (2025-11-10)
+= 3.9.3 (2026-12-08) =
 
-* Pro: Updated DeepL supported languages list
-* Pro: Fix a regression in cross domain login
-* Pro: Fix post object field not correctly translated
-* Pro: Fix a fatal error in EDD plugin updater when the request to the server fails
-* Pro: Fix locale fallback in WP 6.8+
-* Pro: Add `pll_enable_acf_labels_translation` filter allowing to disable the translation of ACF labels
-* Pro: Fix ACF image field not correctly translated when media translation is active
-* Pro: Fix ACF image field in reapeater not copied
-* Pro: Fix ACF ajax request unexpectedly filtered by language when editing a field group
-* Pro: Fix ACF blocks not translated when included inside a non-ACF block
-* Pro: Add compatibility of the duplicate tool with Divi
-* Fix Undefined array key "terms" in canonical.php #1691
-* Fix some regressions in the WPML API used by YITH WooCommerce Wishlist #1684
-* Fix LinkedIn site title preview with Yoast SEO #1686
-* Fix HTML language attribute on login page #1601
-* Fix conflict with WP Job Manager Application #1749
+* Security: Fix shortcode injection in language switcher. Reported by Santh via Patchstack.
+* Security: Fix a stored XSS in the search block exploitable by a contributor. Reported by Santh via Patchstack.
+* Security: Fix a broken access control allowing a contributor to create broken languages. Reported by dzaku via Patchstack.
+* Add compatibility with WordPress 7.2 #3207, #3208
+* Pro: Fix login redirect for deactivated languages when using multiple domains #3201
+* Pro: Fix plugin sidebar in block editor for WP 6.8 and WP 6.9 #3211
+* Pro: Fix machine translated strings registered through WPML API not saved #3229
+* Fix flags incorrectly displayed for some themes in Safari #2048
+* Fix fatal error when saving translations of deleted or modified source strings #2060
 
-= 3.7.4 (2025-10-28) =
+= 3.9.2 (2026-11-09) =
 
-* Pro: Security: Fix a ReDoS vulnerability reported by Janine Moreira.
-* Security: Fix deserialization of untrusted data reported by Phat RiO – BlueRock via Patchstack.
+* Security: Fix exposure of some private posts metadata to non-authorized users. Reported by Oly Hossen via Patchstack.
+* Allow using language code in the `select` layout of the language switcher, via the API #2044
+* Fix a possible fatal error in the wizard #2045
+* Fix a fatal error when a language is corrupted in DB #2046
+* Fix 404 on pages created right after setting up languages with the Wizard #2039
+* Fix no nav menu displayed before a language location is applied #2040
 
-= 3.7.3 (2025-06-16) =
+= 3.9.1 (2026-10-21) =
 
-* Pro: Always display ACF translation settings for field groups formerly translated in versions older than 3.7
-* Pro: Fix translation displayed in child fields of ACF layout fields when they should not
-* Pro: Fix translation of the ACF field "Choice" when the translation is set to "Copy once" or "Synchronize"
-* Pro: Fix a PHP warning when translating some blocks
-* Pro: Fix impossibility to change the language of an empty post in the block editor
-* Fix duplicate values in options #1672
-* Fix JS error in media library (grid view) #1674
-* Fix language dropdown not present in the media modal accessible from the media library grid view #1675
-* Fix DB error introduce by WooCommerce 9.9 #1681
+* Fix flags of Central African Republic, Honduras and Ukraine.
 
-= 3.7.2 (2025-05-27) =
+= 3.9 (2026-10-19) =
 
-* Pro: Require ACF 6.0+ to activate the integration to avoid fatal errors with older versions
-* Pro: Add a new ACF field group setting to decide if translations instructions must be displayed
-* Pro: Fix a fatal error when using ACF blocks with ACF < 6.3.0
-* Pro: Fix regression preventing to translate Oembed, URL and Email ACF fields
-* Pro: Fix ACF fields not translated when they have a default value
-* Pro: Fix empty ACF fields values not copied when the field has a default value
-* Pro: Fix ACF field default values not translated when copying a post
-* Pro: Fix possible fatal error if invalid types of data are sent for machine translation
-* Pro: Fix term meta removed when a term is machine translated
-* Fix nav menu locations not saved if invalid data are stored in database #1659
-* Fix parent relationship removed when a new translated term is created without parent #1671
-
-= 3.7.1 (2025-05-05) =
-
-* Pro: Do not display ACF fields translations settings when language location is set.
-* Pro: Fix ACF taxonomy field terms not synchronized when "Save Terms" and "load terms" settings are activated.
-* Pro: Fix duplicate options when using numeric keys for ACF choice fields.
-
-= 3.7 (2025-04-22) =
-
-* Requires PHP 7.2 as minimum version
-* Pro: Add DeepL machine translation for strings
-* Pro: Consider Polylang Pro as equivalent to Polylang for plugin dependencies
-* Pro: Add the details block and several labels in other blocks to XLIFF files and machine translation
-* Pro: Allow to translate metas stored as objects
-* Pro: Enhanced multilingual support of archive template hierarchy
-* Pro: Wrap the language switcher block in a nav tag
-* Pro: Support automatic IDs translation in blocks with new filters `pll_sync_block_rules_for_attributes` and `pll_sync_blocks_xpath_rules`
-* Pro: Complete rewrite of ACF integration
-* Pro: Add support for ACF blocks, post types and taxonomies.
-* Pro: Remove the possibility to translate ACF field groups
-* Pro: Add languages in ACF locations
-* Pro: Add translation of ACF labels in the strings translations page
-* Pro: Fix incorrect count of translated strings when importing strings translations
-* Pro: Fix incorrect translation when an XLIFF import updates a term sharing its slug
-* Pro: Fix term hierarchy with machine translation
-* Pro: Fix indented items of a list block not translated with machine translation
-* Pro: Fix navigation block inserted in the wrong language
-* Update plugin updater to 1.9.4
-* Add translation of widgets custom html in strings translations #1423
-* Refactor core to manage the plugin options in an object #1451
-* Refactor core to give access to languages management in all contexts #1503
-* Remove the language set from the content option for new installs #1517
-* Allow numbers in language codes #1546
-* Display empty fields in the translations table for untranslated strings (instead of duplicating the original) #1574
-* Add REST API endpoints to manage options and languages #1505 #1569
-* Improve performance by registering the language taxonomy only once #1359
-* Add new API functions to insert and update posts and terms in a given language #1500 #1520
-* Add compatibility with jQuery 4 (planned in core for WP 6.8) #1612
-* Fix translations not loaded when the language is set from the content #1395
-* Fix possible term duplication #1490
-* Fix sanitization of translated options that may impact other strings #1571
-* Fix home link block not translated #1647
-* Fix a conflict with WooCommerce Price Based on Country #1638
+* Require WP 6.8 as minimum version
+* Pro: Allow to manage all Business Pack plugins with a single field for the license key
+* Pro: Allow to manage fallbacks and active languages with the REST API #2947
+* Pro: Allow to manage locale fallbacks and active status of languages with WP CLI #3007
+* Pro: Display DeepL billed characters after machine translation #3041
+* Pro: Fix inconsistency in translation setting displayed when an ACF field was created before the activation of Polylang Pro #2968
+* Pro: Fix bulk copy separating synchronized posts #2949
+* Pro: Fix XLIFF files with SVG images not imported #3118
+* Pro: Fix synchronized posts deleted when using "Rewrite & Republish" in Yoast Duplicate Post. Props @krokodok #1536
+* Add a dropdown language switcher with optional flags, available as a classic widget or block
+* Allow to customize the shape and size of the flags in all language switchers
+* Replace PNG 16x11 images by SVG 18x12 images for default flags #1864
+* Change the code of some flags to use ISO 3166 for countries or regions, ISO 639 for languages #1865
+* Remove the filter `pll_flag_title`, inoperative since v3.0 #1828
+* Harmonize flags across the administration area and improve their accessibility #1857 #2992
+* Translate taxonomy filter in post list table when switching the language filter #1891
+* Allow to filter untranslated posts in the posts list table #1892
+* Add views for languages in the posts list table #1899
+* Fix the synchronization of meta values when updating a meta with multiple values #1826
+* Fix orphan translation group after the language of a term is changed #2015
 
 See [changelog.txt](https://plugins.svn.wordpress.org/polylang/trunk/changelog.txt) for older changelog
