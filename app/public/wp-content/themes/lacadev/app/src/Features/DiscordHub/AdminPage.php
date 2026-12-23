@@ -36,8 +36,8 @@ final class AdminPage
      */
     public function handleDownloadAdoptedCsv(): void
     {
-        if (!current_user_can(self::CAP)) {
-            wp_die(esc_html__('Không có quyền.', 'laca'));
+        if (!self::currentUserCanManage()) {
+            wp_die(esc_html__('Không có quyền.', 'laca'), '', ['response' => 403]);
         }
         check_admin_referer(self::ACTION_ADOPTED_CSV);
 
@@ -438,7 +438,7 @@ final class AdminPage
                             <button type="submit" name="fim_scan" value="1" class="button">Lưu &amp; quét ngay</button>
                             <?php
                             $adoptedList = get_option(Scanner::ADOPTED_LIST_OPTION, []);
-                            if (is_array($adoptedList) && !empty($adoptedList)) :
+                            if (self::currentUserCanManage() && is_array($adoptedList) && !empty($adoptedList)) :
                                 $csvUrl = wp_nonce_url(
                                     admin_url('admin-post.php?action=' . self::ACTION_ADOPTED_CSV),
                                     self::ACTION_ADOPTED_CSV

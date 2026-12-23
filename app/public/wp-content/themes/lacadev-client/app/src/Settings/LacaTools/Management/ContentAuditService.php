@@ -318,15 +318,52 @@ class ContentAuditService
 
     // ─── Check 14: Thu thập URL nội bộ ───────────────────────────────────────
 
+    /**
+     * Chỉ chấp nhận URL HTTP(S) trỏ đúng host + cổng của site (chống SSRF qua prefix/userinfo/scheme lạ).
+     */
+    private static function isInternalUrl(string $url): bool
+    {
+        if ($url === '' || preg_match('/[\s\x00-\x1F\x7F\\\\]/', $url)) {
+            return false;
+        }
+
+        $u = wp_parse_url($url);
+        $h = wp_parse_url(home_url());
+        if (!is_array($u) || !is_array($h)) {
+            return false;
+        }
+        if (empty($u['scheme']) || empty($u['host']) || empty($h['scheme']) || empty($h['host'])) {
+            return false;
+        }
+        if (isset($u['user']) || isset($u['pass'])) {
+            return false;
+        }
+
+        $uScheme = strtolower((string) $u['scheme']);
+        if (!in_array($uScheme, ['http', 'https'], true)) {
+            return false;
+        }
+
+        if (strtolower((string) $u['host']) !== strtolower((string) $h['host'])) {
+            return false;
+        }
+
+        $hScheme = strtolower((string) $h['scheme']);
+        $uPort   = isset($u['port']) ? (int) $u['port'] : ($uScheme === 'https' ? 443 : 80);
+        $hPort   = isset($h['port']) ? (int) $h['port'] : ($hScheme === 'https' ? 443 : 80);
+
+        return $uPort === $hPort;
+    }
+
     private function collectInternalUrls(string $content, array &$urls): void
     {
-        $home = home_url();
-        if (!preg_match_all('/href=["\'](' . preg_quote($home, '/') . '[^"\']*)["\']/', $content, $m)) {
+        if (!preg_match_all('/href=["\']([^"\']+)["\']/i', $content, $m)) {
             return;
         }
-        foreach ($m[1] as $url) {
-            $clean = strtok($url, '#'); // bỏ fragment
-            if ($clean && !isset($urls[$clean])) {
+        foreach ($m[1] as $raw) {
+            $decoded = html_entity_decode($raw, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $clean   = strtok($decoded, '#'); // bỏ fragment
+            if ($clean && self::isInternalUrl($clean) && !isset($urls[$clean])) {
                 $urls[$clean] = null;
             }
         }
@@ -336,21 +373,21 @@ class ContentAuditService
     {
         if (empty($internal_urls)) return;
 
-        $home    = home_url();
-        $checked = get_transient('lacadev_link_check_cache') ?: [];
+        $checked = get_transient('lacadev_link_check_cache_v2') ?: [];
         $count   = 0;
 
         foreach ($internal_urls as $url => $_) {
             if ($count >= self::MAX_LINK_CHECKS) break;
+            if (!self::isInternalUrl((string) $url)) continue;
 
             // Dùng cache nếu đã check trong 24h
             if (isset($checked[$url])) {
-                $status = $checked[$url];
+                $status = (int) $checked[$url];
             } else {
-                $response = wp_remote_head($url, [
-                    'timeout'    => 5,
-                    'sslverify'  => false,
-                    'user-agent' => 'LacaDevAudit/1.0',
+                $response = wp_safe_remote_head($url, [
+                    'timeout'     => 5,
+                    'redirection' => 0,
+                    'user-agent'  => 'LacaDevAudit/1.0',
                 ]);
                 $status = is_wp_error($response)
                     ? 0
@@ -359,12 +396,14 @@ class ContentAuditService
                 $count++;
             }
 
-            if ($status === 404) {
+            // 3xx coi là không hỏng; chỉ 404/410 mới báo hỏng.
+            if (in_array($status, [404, 410], true)) {
                 // Tìm bài nào chứa link này
                 foreach ($posts as $p) {
                     if (strpos($p->post_content, $url) !== false) {
                         $this->addError($results, $p, sprintf(
-                            '🔗 Link nội bộ hỏng (404): %s',
+                            '🔗 Link nội bộ hỏng (%d): %s',
+                            $status,
                             esc_url($url)
                         ));
                     }
@@ -372,7 +411,7 @@ class ContentAuditService
             }
         }
 
-        set_transient('lacadev_link_check_cache', $checked, DAY_IN_SECONDS);
+        set_transient('lacadev_link_check_cache_v2', $checked, DAY_IN_SECONDS);
     }
 
     // ─── Public API ──────────────────────────────────────────────────────────

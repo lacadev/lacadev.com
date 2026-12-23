@@ -22,6 +22,7 @@ class ChatbotLead
     private const RATE_LIMIT_MAX    = 5;
     private const RATE_LIMIT_TTL    = HOUR_IN_SECONDS;
     private const DAILY_CAP_DEFAULT = 100;
+    private const STORE_CAP_DEFAULT = 500;
     public const HONEYPOT           = 'website';
 
     public static function register(): void
@@ -92,7 +93,14 @@ class ChatbotLead
 
         try {
             if ($form) {
+                if (self::storeCapReached()) {
+                    self::notifyDailyCapOnce();
+                    return new \WP_Error('daily_cap', __('Hệ thống đã đạt giới hạn tiếp nhận hôm nay. Vui lòng gọi trực tiếp cho chúng tôi.', 'laca'), ['status' => 429]);
+                }
                 $subId = ContactFormTable::insertSubmission((int) $form['id'], $data, $ip);
+                if ($subId > 0) {
+                    self::bumpStoreCap();
+                }
                 if (!$capReached) {
                     // Lead từ chatbot CHỈ gửi thông báo cho admin, không gửi email xác nhận cho khách (tránh lợi dụng spam mail).
                     $sent = ContactFormEmailService::sendAll($form, $data, $ip, $lang, false);
@@ -219,9 +227,31 @@ class ChatbotLead
         return implode("\n", $lines);
     }
 
+    /**
+     * Chuẩn hoá IP thành khoá rate-limit: gom IPv6 theo subnet /64, giữ nguyên IPv4.
+     */
+    private static function rateKey(string $ip): string
+    {
+        $ip = trim($ip);
+        if ($ip === '') {
+            return 'unknown';
+        }
+        if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) {
+            $bin = @inet_pton($ip);
+            if (is_string($bin) && strlen($bin) === 16) {
+                $masked = substr($bin, 0, 8) . "\0\0\0\0\0\0\0\0";
+                $ntop   = @inet_ntop($masked);
+                if (is_string($ntop)) {
+                    return $ntop . '/64';
+                }
+            }
+        }
+        return $ip;
+    }
+
     private static function rateLimited(string $ip): bool
     {
-        $key   = 'laca_cbot_lead_' . substr(hash('sha256', $ip !== '' ? $ip : 'unknown'), 0, 32);
+        $key   = 'laca_cbot_lead_' . substr(hash('sha256', self::rateKey($ip)), 0, 32);
         $now   = time();
         $state = get_transient($key);
         if (!is_array($state) || (int) ($state['expires'] ?? 0) <= $now) {
@@ -233,6 +263,22 @@ class ChatbotLead
         $state['count']++;
         set_transient($key, $state, max(1, (int) $state['expires'] - $now));
         return false;
+    }
+
+    private static function storeCapReached(): bool
+    {
+        $notifyCap = max(1, (int) apply_filters('laca_chatbot_lead_daily_cap', self::DAILY_CAP_DEFAULT));
+        $storeCap  = max($notifyCap, (int) apply_filters('laca_chatbot_lead_store_cap', self::STORE_CAP_DEFAULT));
+        $key       = 'laca_cbot_lead_store_' . gmdate('Ymd');
+        $count     = (int) get_transient($key);
+        return $count >= $storeCap;
+    }
+
+    private static function bumpStoreCap(): void
+    {
+        $key   = 'laca_cbot_lead_store_' . gmdate('Ymd');
+        $count = (int) get_transient($key);
+        set_transient($key, $count + 1, DAY_IN_SECONDS);
     }
 
     private static function dailyCapReached(): bool

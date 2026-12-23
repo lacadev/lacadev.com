@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T12:46:21+00:00\n"
+"POT-Creation-Date: 2026-12-23T02:51:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -235,19 +235,19 @@ msgstr ""
 msgid "Đã tự động lưu cài đặt thành công."
 msgstr ""
 
-#: app/hooks.php:401
+#: app/hooks.php:400
 msgid "Bạn có chắc muốn xoá?"
 msgstr ""
 
-#: app/hooks.php:402
+#: app/hooks.php:401
 msgid "Đang xử lý..."
 msgstr ""
 
-#: app/hooks.php:403
+#: app/hooks.php:402
 msgid "Đã xoá"
 msgstr ""
 
-#: app/hooks.php:404
+#: app/hooks.php:403
 msgid "Đã đánh dấu xử lý"
 msgstr ""
 
@@ -973,7 +973,7 @@ msgstr ""
 #: app/src/Databases/ContactFormTable.php:148
 #: app/src/Databases/ContactFormTable.php:157
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:354
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:104
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:112
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:635
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:1048
 #: app/src/Features/ProjectManagement/Views/meta-box-col2.php:27
@@ -1004,7 +1004,7 @@ msgstr ""
 
 #: app/src/Features/ContactForm/ContactFormAjaxHandler.php:88
 #: app/src/Features/ContactForm/FooterContactHandler.php:51
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:54
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:55
 #: app/src/Features/FrontendChatbot/ChatbotLive.php:261
 msgid "Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau ít phút."
 msgstr ""
@@ -1051,7 +1051,7 @@ msgid "Form Liên Hệ"
 msgstr ""
 
 #: app/src/Features/ContactForm/ContactFormManager.php:116
-#: app/src/Features/DiscordHub/AdminPage.php:251
+#: app/src/Features/DiscordHub/AdminPage.php:258
 #: app/src/Features/LacaSeo/Admin/AdminPage.php:149
 #: app/src/Features/PostAudio/PostAudioManager.php:156
 #: app/src/Features/ProjectManagement/FleetPage.php:20
@@ -1209,21 +1209,21 @@ msgstr ""
 msgid "Đang proxy ảnh chưa tải từ %s"
 msgstr ""
 
-#: app/src/Features/DiscordHub/AdminPage.php:95
+#: app/src/Features/DiscordHub/AdminPage.php:102
 msgid "✅ Discord Hub — kết nối thành công"
 msgstr ""
 
-#: app/src/Features/DiscordHub/AdminPage.php:96
+#: app/src/Features/DiscordHub/AdminPage.php:103
 #, php-format
 msgid "Kênh **%1$s** đã nhận được thông báo từ website."
 msgstr ""
 
-#: app/src/Features/DiscordHub/AdminPage.php:97
+#: app/src/Features/DiscordHub/AdminPage.php:104
 #: app/src/Settings/Security/SecurityManager.php:1569
 msgid "Người gửi thử"
 msgstr ""
 
-#: app/src/Features/DiscordHub/AdminPage.php:107
+#: app/src/Features/DiscordHub/AdminPage.php:114
 #: app/src/Features/GoogleServices/GoogleServices.php:524
 #: app/src/Features/GoogleServices/GoogleServices.php:569
 #: app/src/Features/GoogleServices/GoogleServices.php:611
@@ -1250,17 +1250,17 @@ msgstr ""
 msgid "Bạn không có quyền thực hiện thao tác này."
 msgstr ""
 
-#: app/src/Features/DiscordHub/AdminPage.php:422
+#: app/src/Features/DiscordHub/AdminPage.php:429
 msgid "Quét file code định kỳ mỗi giờ (đổi qua filter)"
 msgstr ""
 
 #. translators: %d: số file vendor đã nhận khi chuyển tiếp phạm vi v2
-#: app/src/Features/DiscordHub/AdminPage.php:443
+#: app/src/Features/DiscordHub/AdminPage.php:450
 #, php-format
 msgid "Chuyển tiếp phạm vi v2 đã ghi nhận %d file vendor/."
 msgstr ""
 
-#: app/src/Features/DiscordHub/AdminPage.php:445
+#: app/src/Features/DiscordHub/AdminPage.php:452
 msgid "Tải CSV danh sách đã nhận"
 msgstr ""
 
@@ -1505,7 +1505,7 @@ msgstr ""
 #: app/src/Features/DiscordHub/Monitors/UserMonitor.php:108
 #: app/src/Features/DiscordHub/Monitors/UserMonitor.php:130
 #: app/src/Features/DiscordHub/Monitors/UserMonitor.php:224
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:105
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:113
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:996
 msgid "Nguồn"
 msgstr ""
@@ -1916,8 +1916,8 @@ msgid "🗑️ Xoá theme"
 msgstr ""
 
 #: app/src/Features/DiscordHub/Monitors/UpdateMonitor.php:134
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:101
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:113
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:109
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:121
 msgid "Tên"
 msgstr ""
 
@@ -2273,58 +2273,63 @@ msgstr ""
 msgid "Tạo file mới"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:64
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:65
 msgid "Xác minh bảo mật thất bại. Vui lòng thử lại."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:78
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:79
 msgid "Vui lòng nhập tên và số điện thoại hoặc email hợp lệ."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:84
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:85
 #, php-format
 msgid "Trang đang xem: %s"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:85
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:86
 msgid "Tóm tắt cuộc chat:"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:102
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:98
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:126
+msgid "Hệ thống đã đạt giới hạn tiếp nhận hôm nay. Vui lòng gọi trực tiếp cho chúng tôi."
+msgstr ""
+
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:110
 #: app/src/Settings/LacaAdmin/UiKitPage.php:210
 #: theme/page_templates/template-contact.php:64
 msgid "Điện thoại"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:113
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:121
 #: app/src/Features/GoogleServices/GoogleDashboardService.php:729
 msgid "Liên hệ"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:114
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:122
 #, php-format
 msgid "[Chatbot] Liên hệ mới từ %s"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:120
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:124
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:130
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:134
 msgid "Chưa gửi được thông tin. Vui lòng thử lại hoặc gọi trực tiếp cho chúng tôi."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:136
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:146
 msgid "Cảm ơn bạn! Chúng tôi đã nhận thông tin và sẽ liên hệ lại sớm."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:211
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:221
 msgid "Khách"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:265
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:313
 msgid "⚠️ Chatbot Lead đã đạt trần gửi thông báo hôm nay"
 msgstr ""
 
 #. translators: %d: giới hạn số lead thông báo mỗi ngày
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:269
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:317
 #, php-format
 msgid "Đã đạt ngưỡng %d lead/ngày. Các lead mới vẫn được lưu trong quản trị nhưng tạm dừng gửi email/Discord tới hết ngày."
 msgstr ""
