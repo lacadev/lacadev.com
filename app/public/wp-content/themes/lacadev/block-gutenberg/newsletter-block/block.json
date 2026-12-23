@@ -1,0 +1,63 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/newsletter-block",
+	"title": "Editorial: Đăng ký nhận tin (Newsletter)",
+	"description": "Khối đăng ký nhận bài viết mới qua email (tiêu đề trái + form phải dùng chung partial newsletter-form.php).",
+	"category": "lacadev-blocks",
+	"icon": "email",
+	"editorScript": "lacadev-block-newsletter-block-editor",
+	"editorStyle": "lacadev-block-newsletter-block-editor",
+	"style": "lacadev-block-newsletter-block",
+	"keywords": [
+		"newsletter",
+		"email",
+		"subscribe",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"description": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"buttonText": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"note": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"surface": {
+			"type": "string",
+			"default": "alt"
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

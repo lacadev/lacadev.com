@@ -14,7 +14,8 @@ import {
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { __unstableIsPreviewMode } = useBlockEditContext();
-	const { brands } = attributes;
+	const { brands, className = '' } = attributes;
+	const isEditorial = className.includes( 'is-style-editorial' );
 	const blockProps = useBlockProps( { className: 'block-marquee-editor' } );
 
 	if (
@@ -185,42 +186,77 @@ export default function Edit( { attributes, setAttributes } ) {
 			<div { ...blockProps }>
 				<div
 					className="marquee-preview-box"
-					style={ {
-						padding: '2rem',
-						background: '#000',
-						color: '#fff',
-						borderRadius: '0.5rem',
-						textAlign: 'center',
-					} }
+					style={
+						isEditorial
+							? {
+									padding: '1.25rem 1.5rem',
+									background: 'var(--ed-paper, #ffffff)',
+									color: 'var(--ed-ink, #1f1f1f)',
+									borderTop:
+										'1px solid var(--ed-line, #e6e3dd)',
+									borderBottom:
+										'1px solid var(--ed-line, #e6e3dd)',
+									textAlign: 'center',
+							  }
+							: {
+									padding: '2rem',
+									background: '#000',
+									color: '#fff',
+									borderRadius: '0.5rem',
+									textAlign: 'center',
+							  }
+					}
 				>
 					<div
 						style={ {
 							fontWeight: 'bold',
 							textTransform: 'uppercase',
-							marginBottom: '1rem',
-							opacity: 0.5,
+							marginBottom: '0.75rem',
+							fontSize: '11px',
+							opacity: 0.55,
 						} }
 					>
-						{ __( 'MARQUEE PREVIEW', 'laca' ) }
+						{ isEditorial
+							? __( 'MARQUEE EDITORIAL PREVIEW', 'laca' )
+							: __( 'MARQUEE PREVIEW', 'laca' ) }
 					</div>
 					<div
 						style={ {
 							display: 'flex',
 							flexWrap: 'wrap',
-							gap: '1rem',
+							gap: '0.75rem',
 							justifyContent: 'center',
+							alignItems: 'center',
 						} }
 					>
 						{ brands.map( ( brand, index ) => (
 							<span
 								key={ index }
-								style={ {
-									border: '1px solid rgba(255,255,255,0.2)',
-									padding: '0.5rem 1rem',
-									borderRadius: '2rem',
-								} }
+								style={
+									isEditorial
+										? {
+												fontWeight: 500,
+												display: 'inline-flex',
+												alignItems: 'center',
+												gap: '0.75rem',
+										  }
+										: {
+												border: '1px solid rgba(255,255,255,0.2)',
+												padding: '0.5rem 1rem',
+												borderRadius: '2rem',
+										  }
+								}
 							>
 								{ brand.name || __( '(Trống)', 'laca' ) }
+								{ isEditorial && (
+									<span
+										style={ {
+											color: 'var(--ed-accent, #e8792b)',
+										} }
+									>
+										✦
+									</span>
+								) }
 								{ brand.url && (
 									<Dashicon
 										icon="admin-links"

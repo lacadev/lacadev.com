@@ -1,0 +1,19 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+
+.product-grid-inspector-cats {
+  margin-top: rem(16);
+}
+
+.product-grid-inspector-label {
+  font-size: rem(12);
+  font-weight: $semiBold;
+  color: $edInk;
+  margin-bottom: rem(8);
+}
+
+.product-grid-inspector-help {
+  font-size: rem(12);
+  line-height: 1.5;
+  color: $edMuted;
+  margin-top: rem(12);
+}

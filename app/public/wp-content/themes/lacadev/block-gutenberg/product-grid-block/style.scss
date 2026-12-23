@@ -1,0 +1,122 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
+
+.block-product-grid {
+  .product-grid__head {
+    max-width: rem(680);
+    margin-bottom: clamp(28px, 4vw, 48px);
+  }
+
+  .product-grid__desc {
+    margin: rem(14) 0 0;
+    font-family: $primaryFont;
+    font-size: rem(17);
+    line-height: 1.65;
+    color: $edInkSoft;
+  }
+
+  .product-grid__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, #{rem(260)}), 1fr));
+    gap: clamp(24px, 3vw, 36px) clamp(20px, 2.5vw, 28px);
+  }
+
+  .product-grid__card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-grid__link {
+    display: flex;
+    flex-direction: column;
+    gap: rem(14);
+    text-decoration: none;
+    color: inherit;
+
+    @include ed-focus-ring;
+
+    &:hover .product-grid__title {
+      color: $edAccentText;
+    }
+  }
+
+  .product-grid__media-wrap {
+    position: relative;
+  }
+
+  .product-grid__media {
+    aspect-ratio: 1 / 1;
+  }
+
+  .product-grid__badge {
+    position: absolute;
+    top: rem(12);
+    left: rem(12);
+    min-height: rem(30);
+    padding: rem(4) rem(12);
+    background-color: $edPaper;
+    border-color: $edLine;
+    color: $edMuted;
+    font-size: rem(12);
+    font-weight: $semiBold;
+    pointer-events: none;
+  }
+
+  .product-grid__body {
+    display: flex;
+    flex-direction: column;
+    gap: rem(6);
+  }
+
+  .product-grid__title {
+    margin: 0;
+    font-family: $primaryFont;
+    font-size: rem(18);
+    font-weight: $semiBold;
+    line-height: 1.35;
+    color: $edInk;
+    transition: color 0.2s ease;
+  }
+
+  .product-grid__price {
+    font-family: $primaryFont;
+    font-size: rem(15);
+    font-weight: $medium;
+    line-height: 1.4;
+    color: $edInkSoft;
+
+    del {
+      color: $edMuted;
+      margin-right: rem(6);
+    }
+
+    ins {
+      text-decoration: none;
+      color: $edInk;
+      font-weight: $semiBold;
+    }
+  }
+
+  .product-grid__card--out {
+    .product-grid__media img {
+      opacity: 0.65;
+    }
+
+    .product-grid__title,
+    .product-grid__price,
+    .product-grid__price ins {
+      color: $edMuted;
+    }
+
+    .product-grid__link:hover .product-grid__title {
+      color: $edMuted;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block-product-grid .product-grid__title {
+    transition: none;
+  }
+}

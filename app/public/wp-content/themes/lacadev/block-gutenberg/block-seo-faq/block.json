@@ -11,6 +11,17 @@
     "html": false,
     "align": ["wide", "full"]
   },
+  "styles": [
+    {
+      "name": "default",
+      "label": "Mặc định",
+      "isDefault": true
+    },
+    {
+      "name": "editorial",
+      "label": "Editorial"
+    }
+  ],
   "attributes": {
     "title": {
       "type": "string",

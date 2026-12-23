@@ -32,6 +32,7 @@ import {
 import { initReadingProgress } from './components/reading-progress.js';
 import { initContactFormMultiSteps } from './components/contact-form-multistep.js';
 import { initPostAudio } from './components/post-audio.js';
+import { initNewsletterForms } from './components/newsletter-form.js';
 import {
 	initBackToTop,
 	initCopyCode,
@@ -82,6 +83,7 @@ function initPageFeatures() {
 	initCopyCode();
 	initImageLightbox();
 	initPostAudio();
+	initNewsletterForms();
 
 	setTimeout( () => ScrollTrigger.refresh(), 500 );
 }

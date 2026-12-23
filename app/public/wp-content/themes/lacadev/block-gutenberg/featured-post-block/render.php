@@ -1,0 +1,148 @@
+<?php
+/**
+ * Editorial Featured Post Block Render Template.
+ *
+ * Frame `--ed-paper-alt` with `rem(28)` border-radius, 16:10 image left + meta/title/excerpt/date right.
+ * Decorative image uses `alt=""` because the whole card is a single link with a visible title.
+ *
+ * @param array  $attributes Block attributes.
+ * @param string $content    Inner block content (unused).
+ */
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+$mode      = isset($attributes['mode']) && $attributes['mode'] === 'manual' ? 'manual' : 'latest-in-term';
+$post_id   = !empty($attributes['postId']) ? absint($attributes['postId']) : 0;
+$term_slug = !empty($attributes['termSlug']) ? sanitize_title((string) $attributes['termSlug']) : '';
+$label     = isset($attributes['label']) ? trim((string) $attributes['label']) : '';
+
+$post_type = function_exists('laca_ed_blog_post_type') ? laca_ed_blog_post_type() : 'post';
+$taxonomy  = function_exists('laca_ed_blog_taxonomy') ? laca_ed_blog_taxonomy() : 'category';
+
+$target_post = null;
+
+if ($mode === 'manual' && $post_id > 0) {
+    $candidate = get_post($post_id);
+    if ($candidate instanceof \WP_Post && $candidate->post_status === 'publish') {
+        $target_post = $candidate;
+    }
+} else {
+    $query_args = [
+        'post_type'              => $post_type,
+        'post_status'            => 'publish',
+        'posts_per_page'         => 1,
+        'ignore_sticky_posts'    => true,
+        'no_found_rows'          => true,
+        'update_post_meta_cache' => true,
+        'update_post_term_cache' => true,
+    ];
+
+    if ($term_slug !== '') {
+        $query_args['tax_query'] = [
+            [
+                'taxonomy'         => $taxonomy,
+                'field'            => 'slug',
+                'terms'            => [$term_slug],
+                'include_children' => true,
+            ],
+        ];
+    }
+
+    $q = new \WP_Query($query_args);
+    if (!empty($q->posts) && $q->posts[0] instanceof \WP_Post) {
+        $target_post = $q->posts[0];
+    }
+}
+
+if (!$target_post instanceof \WP_Post) {
+    if (defined('REST_REQUEST') && REST_REQUEST && current_user_can('edit_posts')) {
+        echo '<div class="ed-editor-notice">' . esc_html__('Chưa có bài viết phù hợp để hiển thị nổi bật. Khối này sẽ tự ẩn ngoài trang.', 'laca') . '</div>';
+    }
+    return;
+}
+
+$pid          = (int) $target_post->ID;
+$permalink    = get_permalink($pid);
+$post_title   = get_the_title($pid);
+$excerpt      = wp_trim_words(wp_strip_all_tags((string) get_the_excerpt($pid)), 30, '…');
+$date_iso     = get_the_date('c', $pid);
+$date_display = get_the_date(get_option('date_format'), $pid);
+
+$reading_min = function_exists('laca_ed_reading_time') ? laca_ed_reading_time($pid) : 1;
+/* translators: %d: estimated reading time in minutes */
+$reading_label = sprintf(_n('%d phút đọc', '%d phút đọc', $reading_min, 'laca'), $reading_min);
+
+$term_name = '';
+$terms     = get_the_terms($pid, $taxonomy);
+if (is_array($terms) && !empty($terms)) {
+    $first = reset($terms);
+    if ($first instanceof \WP_Term) {
+        $term_name = $first->name;
+    }
+}
+
+$trip_line = function_exists('laca_ed_trip_line') ? laca_ed_trip_line($pid) : '';
+$meta_line = $trip_line !== ''
+    ? $trip_line
+    : implode(' · ', array_filter([$term_name, $reading_label], static fn($v) => $v !== ''));
+
+$thumb_id = (int) get_post_thumbnail_id($pid);
+
+$classes = ['ed-section', 'block-featured-post'];
+if (!empty($attributes['className'])) {
+    $classes[] = sanitize_text_field((string) $attributes['className']);
+}
+if (!empty($attributes['align'])) {
+    $classes[] = 'align' . sanitize_key((string) $attributes['align']);
+}
+
+$anchor_attr = !empty($attributes['anchor'])
+    ? ' id="' . esc_attr(sanitize_title((string) $attributes['anchor'])) . '"'
+    : '';
+?>
+
+<section<?php echo $anchor_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="<?php echo esc_attr(implode(' ', $classes)); ?>">
+    <div class="ed-wrap">
+        <article class="featured-post__card">
+            <a class="featured-post__link" href="<?php echo esc_url($permalink); ?>">
+                <?php if ($thumb_id > 0 && function_exists('getResponsivePostThumbnail')) : ?>
+                    <div class="ed-media ed-media--16x10 featured-post__media">
+                        <?php
+                        echo getResponsivePostThumbnail($pid, 'desktop', [
+                            'alt'      => '',
+                            'loading'  => 'lazy',
+                            'decoding' => 'async',
+                        ]);
+                        ?>
+                    </div>
+                <?php else : ?>
+                    <div class="ed-media ed-media--empty ed-media--16x10 featured-post__media">
+                        <span><?php esc_html_e('Chưa có ảnh', 'laca'); ?></span>
+                    </div>
+                <?php endif; ?>
+
+                <div class="featured-post__body">
+                    <?php if ($label !== '') : ?>
+                        <span class="featured-post__label"><?php echo esc_html($label); ?></span>
+                    <?php endif; ?>
+
+                    <?php if ($meta_line !== '') : ?>
+                        <div class="featured-post__meta ed-meta"><?php echo esc_html($meta_line); ?></div>
+                    <?php endif; ?>
+
+                    <h2 class="featured-post__title"><?php echo esc_html($post_title); ?></h2>
+
+                    <?php if ($excerpt !== '') : ?>
+                        <p class="featured-post__excerpt"><?php echo esc_html($excerpt); ?></p>
+                    <?php endif; ?>
+
+                    <time class="featured-post__date ed-meta" datetime="<?php echo esc_attr($date_iso); ?>">
+                        <?php echo esc_html($date_display); ?>
+                    </time>
+                </div>
+            </a>
+        </article>
+    </div>
+</section>

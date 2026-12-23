@@ -1,0 +1,194 @@
+<?php
+/**
+ * Editorial Journal Split Block ("Hai cuốn sổ") Render Template.
+ *
+ * Uses `laca_ed_post_card()` for all cards — no duplicated card markup.
+ *
+ * @param array  $attributes Block attributes.
+ * @param string $content    Inner block content (unused).
+ */
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+$title = !empty($attributes['title'])
+    ? (string) $attributes['title']
+    : __('Hai cuốn sổ ghi chép', 'laca');
+
+$lead = isset($attributes['lead']) ? trim((string) $attributes['lead']) : '';
+
+$left_title = !empty($attributes['leftTitle'])
+    ? (string) $attributes['leftTitle']
+    : __('Ghi chép nghề', 'laca');
+
+$left_slug  = !empty($attributes['leftTermSlug']) ? sanitize_title((string) $attributes['leftTermSlug']) : 'ghi-chep-nghe';
+$left_count = isset($attributes['leftCount']) ? max(1, min(10, absint($attributes['leftCount']))) : 4;
+
+$right_title = !empty($attributes['rightTitle'])
+    ? (string) $attributes['rightTitle']
+    : __('Hành trình', 'laca');
+
+$right_slug = !empty($attributes['rightTermSlug']) ? sanitize_title((string) $attributes['rightTermSlug']) : 'hanh-trinh';
+
+$more_text = !empty($attributes['moreText'])
+    ? (string) $attributes['moreText']
+    : __('Xem tất cả', 'laca');
+
+$post_type = function_exists('laca_ed_blog_post_type') ? laca_ed_blog_post_type() : 'post';
+$taxonomy  = function_exists('laca_ed_blog_taxonomy') ? laca_ed_blog_taxonomy() : 'category';
+
+$left_posts = [];
+$left_url   = '';
+if ($left_slug !== '') {
+    $left_term = get_term_by('slug', $left_slug, $taxonomy);
+    if ($left_term instanceof \WP_Term) {
+        $t_link   = get_term_link($left_term);
+        $left_url = is_wp_error($t_link) ? '' : (string) $t_link;
+
+        $left_q = new \WP_Query([
+            'post_type'              => $post_type,
+            'post_status'            => 'publish',
+            'posts_per_page'         => $left_count,
+            'ignore_sticky_posts'    => true,
+            'no_found_rows'          => true,
+            'update_post_meta_cache' => true,
+            'update_post_term_cache' => true,
+            'tax_query'              => [
+                [
+                    'taxonomy'         => $taxonomy,
+                    'field'            => 'slug',
+                    'terms'            => [$left_slug],
+                    'include_children' => true,
+                ],
+            ],
+        ]);
+        $left_posts = $left_q->posts;
+    }
+}
+
+$right_posts = [];
+$right_url   = '';
+if ($right_slug !== '') {
+    $right_term = get_term_by('slug', $right_slug, $taxonomy);
+    if ($right_term instanceof \WP_Term) {
+        $t_link    = get_term_link($right_term);
+        $right_url = is_wp_error($t_link) ? '' : (string) $t_link;
+
+        $right_q = new \WP_Query([
+            'post_type'              => $post_type,
+            'post_status'            => 'publish',
+            'posts_per_page'         => 3,
+            'ignore_sticky_posts'    => true,
+            'no_found_rows'          => true,
+            'update_post_meta_cache' => true,
+            'update_post_term_cache' => true,
+            'tax_query'              => [
+                [
+                    'taxonomy'         => $taxonomy,
+                    'field'            => 'slug',
+                    'terms'            => [$right_slug],
+                    'include_children' => true,
+                ],
+            ],
+        ]);
+        $right_posts = $right_q->posts;
+    }
+}
+
+$has_left  = !empty($left_posts);
+$has_right = !empty($right_posts);
+
+if (!$has_left && !$has_right) {
+    if (defined('REST_REQUEST') && REST_REQUEST && current_user_can('edit_posts')) {
+        echo '<div class="ed-editor-notice">' . esc_html__('Chưa có bài viết trong các chuyên mục đã chọn. Khối này sẽ tự ẩn ngoài trang.', 'laca') . '</div>';
+    }
+    return;
+}
+
+$classes = ['ed-section', 'block-journal-split'];
+if (!empty($attributes['className'])) {
+    $classes[] = sanitize_text_field((string) $attributes['className']);
+}
+if (!empty($attributes['align'])) {
+    $classes[] = 'align' . sanitize_key((string) $attributes['align']);
+}
+
+$anchor_attr = !empty($attributes['anchor'])
+    ? ' id="' . esc_attr(sanitize_title((string) $attributes['anchor'])) . '"'
+    : '';
+
+$grid_modifier = ($has_left && $has_right) ? '' : ' journal-split__grid--single';
+?>
+
+<section<?php echo $anchor_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="<?php echo esc_attr(implode(' ', $classes)); ?>">
+    <div class="ed-wrap">
+        <div class="journal-split__head">
+            <h2 class="ed-h2"><?php echo esc_html($title); ?></h2>
+            <?php if ($lead !== '') : ?>
+                <p class="journal-split__lead"><?php echo esc_html($lead); ?></p>
+            <?php endif; ?>
+        </div>
+
+        <div class="journal-split__grid<?php echo esc_attr($grid_modifier); ?>">
+            <?php if ($has_left) : ?>
+                <div class="journal-split__col">
+                    <div class="journal-split__col-head">
+                        <h3 class="journal-split__col-title"><?php echo esc_html($left_title); ?></h3>
+                        <?php if ($left_url !== '' && $more_text !== '') : ?>
+                            <a class="ed-link" href="<?php echo esc_url($left_url); ?>">
+                                <?php echo esc_html($more_text); ?>
+                            </a>
+                        <?php endif; ?>
+                    </div>
+
+                    <div class="journal-split__compact-list">
+                        <?php foreach ($left_posts as $post_obj) :
+                            echo laca_ed_post_card((int) $post_obj->ID, 'compact', [
+                                'heading_tag' => 'h4',
+                                'taxonomy'    => $taxonomy,
+                            ]);
+                        endforeach; ?>
+                    </div>
+                </div>
+            <?php endif; ?>
+
+            <?php if ($has_right) : ?>
+                <div class="journal-split__col">
+                    <div class="journal-split__col-head">
+                        <h3 class="journal-split__col-title"><?php echo esc_html($right_title); ?></h3>
+                        <?php if ($right_url !== '' && $more_text !== '') : ?>
+                            <a class="ed-link" href="<?php echo esc_url($right_url); ?>">
+                                <?php echo esc_html($more_text); ?>
+                            </a>
+                        <?php endif; ?>
+                    </div>
+
+                    <div class="journal-split__photos">
+                        <?php
+                        $lead_trip = $right_posts[0];
+                        echo laca_ed_post_card((int) $lead_trip->ID, 'photo', [
+                            'ratio'       => '16x9',
+                            'heading_tag' => 'h4',
+                            'image_size'  => 'desktop',
+                            'taxonomy'    => $taxonomy,
+                        ]);
+
+                        $sub_trips = array_slice($right_posts, 1, 2);
+                        if (!empty($sub_trips)) :
+                        ?>
+                            <div class="journal-split__subgrid">
+                                <?php foreach ($sub_trips as $sub_post) :
+                                    echo laca_ed_post_card((int) $sub_post->ID, 'photo-sm', [
+                                        'heading_tag' => 'h4',
+                                        'taxonomy'    => $taxonomy,
+                                    ]);
+                                endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            <?php endif; ?>
+        </div>
+    </div>
+</section>

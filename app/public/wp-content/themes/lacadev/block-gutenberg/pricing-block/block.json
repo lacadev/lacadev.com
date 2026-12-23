@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/pricing-block",
+	"title": "Editorial: Bảng giá (Pricing)",
+	"description": "Lưới 3 gói dịch vụ cao bằng nhau, gói nổi bật viền 2px mực + chip Nhiều người chọn màu cam. Giá để admin nhập (trống sẽ hiện Liên hệ).",
+	"category": "lacadev-blocks",
+	"icon": "money-alt",
+	"editorScript": "lacadev-block-pricing-block-editor",
+	"editorStyle": "lacadev-block-pricing-block-editor",
+	"style": "lacadev-block-pricing-block",
+	"keywords": [
+		"pricing",
+		"plans",
+		"packages",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"description": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"plans": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

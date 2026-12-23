@@ -1,0 +1,76 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/cta-band-block",
+	"title": "Editorial: Dải kêu gọi hành động (CTA Band)",
+	"description": "Dải CTA nền mực tối cố định (--ed-band) với tiêu đề lớn 2 dòng (dòng 2 màu cam), mô tả và 2 nút. Hỗ trợ bố cục stack hoặc inline.",
+	"category": "lacadev-blocks",
+	"icon": "megaphone",
+	"editorScript": "lacadev-block-cta-band-block-editor",
+	"editorStyle": "lacadev-block-cta-band-block-editor",
+	"style": "lacadev-block-cta-band-block",
+	"keywords": [
+		"cta",
+		"band",
+		"contact",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"titleAccent": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"description": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"primaryText": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"primaryUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"secondaryText": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"secondaryUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"layout": {
+			"type": "string",
+			"default": "stack"
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

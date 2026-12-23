@@ -1,0 +1,73 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+
+.block-cta-band {
+  .cta-band {
+    &__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: clamp(28px, 4vw, 40px);
+    }
+
+    &__content {
+      display: flex;
+      flex-direction: column;
+      gap: rem(18);
+      max-width: rem(760);
+    }
+
+    &__title {
+      font-family: $primaryFont;
+      font-weight: $bold;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: $edOnBand;
+      margin: 0;
+
+      @include mix.resFont(2.25, 4.25);
+    }
+
+    &__title-main {
+      display: block;
+    }
+
+    &__title-accent {
+      display: block;
+      color: $edAccent;
+      margin-top: rem(4);
+    }
+
+    &__desc {
+      font-family: $primaryFont;
+      font-size: rem(17);
+      line-height: 1.65;
+      color: $edOnBandMuted;
+      max-width: rem(560);
+      margin: 0;
+    }
+
+    &__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: rem(12);
+    }
+  }
+
+  &--inline {
+    .cta-band__inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+
+      @include mix.maxWidth($md) {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .cta-band__actions {
+      flex-shrink: 0;
+    }
+  }
+}

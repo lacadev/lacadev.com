@@ -1,0 +1,57 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/featured-post-block",
+	"title": "Editorial: Bài viết nổi bật (Featured Post)",
+	"description": "Hiển thị 1 bài viết nổi bật trong khung giấy phụ bo góc 28px (ảnh 16:10 trái + meta, tiêu đề, sapo, ngày phải).",
+	"category": "lacadev-blocks",
+	"icon": "star-filled",
+	"editorScript": "lacadev-block-featured-post-block-editor",
+	"editorStyle": "lacadev-block-featured-post-block-editor",
+	"style": "lacadev-block-featured-post-block",
+	"keywords": [
+		"featured",
+		"post",
+		"highlight",
+		"blog",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"mode": {
+			"type": "string",
+			"default": "latest-in-term"
+		},
+		"postId": {
+			"type": "number",
+			"default": 0
+		},
+		"termSlug": {
+			"type": "string",
+			"default": ""
+		},
+		"label": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

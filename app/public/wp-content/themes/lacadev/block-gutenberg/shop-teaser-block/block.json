@@ -1,0 +1,69 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/shop-teaser-block",
+	"title": "Editorial: Cửa hàng sắp mở (Shop Teaser)",
+	"description": "Khối giới thiệu cửa hàng sắp mở kèm form đăng ký email dùng chung. Tự động chuyển thành nút Vào cửa hàng khi WooCommerce bật và có shopUrl.",
+	"category": "lacadev-blocks",
+	"icon": "store",
+	"editorScript": "lacadev-block-shop-teaser-block-editor",
+	"editorStyle": "lacadev-block-shop-teaser-block-editor",
+	"style": "lacadev-block-shop-teaser-block",
+	"keywords": [
+		"shop",
+		"teaser",
+		"store",
+		"newsletter",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"badge": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"description": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"buttonText": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"note": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"shopUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

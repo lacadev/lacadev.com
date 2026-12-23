@@ -1,0 +1,49 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+
+.block-shop-teaser {
+  .shop-teaser {
+    &__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(28px, 4vw, 64px);
+      align-items: center;
+
+      @include mix.maxWidth($md) {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+
+    &__content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: rem(16);
+    }
+
+    &__badge {
+      cursor: default;
+      border-color: $edAccent;
+      color: $edAccentText;
+
+      &:hover {
+        border-color: $edAccent;
+        color: $edAccentText;
+      }
+    }
+
+    &__desc {
+      font-family: $primaryFont;
+      font-size: rem(16);
+      line-height: 1.65;
+      color: $edInkSoft;
+      max-width: rem(520);
+      margin: 0;
+    }
+
+    &__action {
+      width: 100%;
+    }
+  }
+}

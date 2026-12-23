@@ -1,0 +1,70 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/about-split-block",
+	"title": "Editorial: Giới thiệu (About Split)",
+	"description": "Khối 2 cột: ảnh chân dung tròn 1:1 (tối đa 460px) và tiêu đề, đoạn văn giới thiệu kèm liên kết.",
+	"category": "lacadev-blocks",
+	"icon": "admin-users",
+	"editorScript": "lacadev-block-about-split-block-editor",
+	"editorStyle": "lacadev-block-about-split-block-editor",
+	"style": "lacadev-block-about-split-block",
+	"keywords": [
+		"about",
+		"bio",
+		"portrait",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"imageId": {
+			"type": "number",
+			"default": 0
+		},
+		"imageUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"content": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"linkText": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"linkUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"imagePosition": {
+			"type": "string",
+			"default": "left"
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

@@ -1,0 +1,124 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
+
+.block-page-intro {
+  padding-top: clamp(32px, 5vw, 64px);
+  padding-bottom: clamp(32px, 4vw, 56px);
+  border-bottom: 1px solid $edLine;
+
+  .page-intro {
+    &__breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: rem(8);
+      margin-bottom: rem(24);
+
+      a {
+        color: $edMuted;
+        transition: color 0.2s ease;
+
+        &:hover {
+          color: $edInk;
+        }
+
+        &:focus-visible {
+          @include ed-focus-ring;
+        }
+      }
+    }
+
+    &__bc-sep {
+      color: $edLine;
+    }
+
+    &__title {
+      font-family: $primaryFont;
+      font-weight: $bold;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: $edInk;
+      max-width: rem(920);
+      margin: 0;
+
+      @include mix.resFont(2.25, 4.25);
+    }
+
+    &__title-main {
+      display: inline;
+    }
+
+    &__title-italic {
+      display: block;
+      font-style: italic;
+      font-weight: $regular;
+      margin-top: rem(6);
+    }
+
+    &__lead {
+      font-family: $primaryFont;
+      font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+      line-height: 1.65;
+      color: $edInkSoft;
+      max-width: rem(680);
+      margin: rem(20) 0 0;
+    }
+
+    &__tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: rem(20) clamp(24px, 4vw, 48px);
+    }
+
+    &__tab {
+      font-family: $primaryFont;
+      font-weight: $bold;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: $edMuted;
+      margin: 0;
+      padding-bottom: rem(10);
+      border-bottom: 4px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+
+      @include mix.resFont(1.75, 3.25);
+
+      &:hover {
+        color: $edInk;
+      }
+
+      &:focus-visible {
+        @include ed-focus-ring;
+      }
+
+      &--active {
+        color: $edInk;
+        border-bottom-color: $edAccent;
+      }
+    }
+
+    &__anchors-bar {
+      margin-top: clamp(28px, 4vw, 44px);
+      padding-top: rem(20);
+      border-top: 1px solid $edLine;
+      background-color: $edPaper;
+    }
+
+    &__anchors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: rem(10);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block-page-intro {
+    .page-intro__breadcrumb a,
+    .page-intro__tab {
+      transition: none;
+    }
+  }
+}

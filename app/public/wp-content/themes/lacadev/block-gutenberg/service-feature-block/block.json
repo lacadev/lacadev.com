@@ -1,0 +1,81 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/service-feature-block",
+	"title": "Editorial: Chi tiết dịch vụ (Service Feature)",
+	"description": "Khối 2 cột trình bày chi tiết 1 dịch vụ: cột trái (eyebrow, H2, mô tả, Phù hợp, link), cột phải (Bạn nhận được + danh sách chấm cam).",
+	"category": "lacadev-blocks",
+	"icon": "yes-alt",
+	"editorScript": "lacadev-block-service-feature-block-editor",
+	"editorStyle": "lacadev-block-service-feature-block-editor",
+	"style": "lacadev-block-service-feature-block",
+	"keywords": [
+		"service",
+		"feature",
+		"deliverables",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"anchorId": {
+			"type": "string",
+			"default": ""
+		},
+		"surface": {
+			"type": "string",
+			"default": "default"
+		},
+		"eyebrow": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"description": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"fitFor": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"linkText": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"linkUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"deliverables": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

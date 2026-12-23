@@ -1,0 +1,134 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
+
+.block-service-index {
+  .service-index {
+    &__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: rem(16) rem(24);
+      margin-bottom: clamp(32px, 4vw, 56px);
+    }
+
+    &__list {
+      border-bottom: 1px solid $edLine;
+    }
+
+    &__row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) auto;
+      gap: rem(24) clamp(20px, 3vw, 48px);
+      align-items: center;
+      padding: clamp(24px, 3vw, 36px) 0;
+      border-top: 1px solid $edLine;
+      color: $edInk;
+      transition: color 0.2s ease, border-color 0.2s ease;
+
+      &:hover {
+        color: $edInk;
+
+        .service-index__name {
+          color: $edAccentText;
+        }
+
+        .service-index__arrow {
+          background-color: $edAccent;
+          border-color: $edAccent;
+          color: $edOnAccent;
+          transform: translate(2px, -2px);
+        }
+      }
+
+      &:focus-visible {
+        @include ed-focus-ring;
+        border-radius: rem(8);
+      }
+
+      @include mix.maxWidth($sm) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: rem(12);
+        align-items: start;
+      }
+    }
+
+    &__name {
+      font-family: $primaryFont;
+      font-weight: $semiBold;
+      line-height: 1.2;
+      color: $edInk;
+      margin: 0;
+      transition: color 0.2s ease;
+
+      @include mix.resFont(1.375, 1.875);
+    }
+
+    &__detail {
+      display: flex;
+      flex-direction: column;
+      gap: rem(12);
+    }
+
+    &__desc {
+      font-family: $primaryFont;
+      font-size: rem(16);
+      line-height: 1.6;
+      color: $edInkSoft;
+      margin: 0;
+    }
+
+    &__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: rem(8);
+    }
+
+    &__tag {
+      display: inline-flex;
+      align-items: center;
+      padding: rem(4) rem(12);
+      font-family: $primaryFont;
+      font-size: rem(12);
+      font-weight: $medium;
+      line-height: 1.3;
+      color: $edInkSoft;
+      border: 1px solid $edLine;
+      border-radius: $rPill;
+    }
+
+    &__arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: rem(48);
+      height: rem(48);
+      border-radius: 50%;
+      border: 1px solid $edLine;
+      font-size: rem(20);
+      line-height: 1;
+      color: $edInk;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+
+      @include mix.maxWidth($sm) {
+        display: none;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block-service-index {
+    .service-index__row,
+    .service-index__name,
+    .service-index__arrow {
+      transition: none;
+    }
+
+    .service-index__row:hover .service-index__arrow {
+      transform: none;
+    }
+  }
+}

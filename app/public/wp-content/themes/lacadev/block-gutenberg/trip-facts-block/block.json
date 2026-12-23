@@ -1,0 +1,44 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/trip-facts-block",
+	"title": "Editorial: Thông tin chuyến đi (Trip Facts)",
+	"description": "Khối động tự đọc meta Thông tin chuyến đi (địa điểm, cung đường, thời gian, quãng đường, phương tiện, chi phí, mùa đẹp) của bài viết hiện tại.",
+	"category": "lacadev-blocks",
+	"icon": "location-alt",
+	"editorScript": "lacadev-block-trip-facts-block-editor",
+	"editorStyle": "lacadev-block-trip-facts-block-editor",
+	"style": "lacadev-block-trip-facts-block",
+	"keywords": [
+		"trip",
+		"facts",
+		"travel",
+		"meta",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"hiddenFields": {
+			"type": "array",
+			"default": []
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

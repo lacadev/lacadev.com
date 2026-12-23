@@ -1,0 +1,99 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/hero-editorial-block",
+	"title": "Editorial: Hero",
+	"description": "Khối mở đầu 2 cột kiểu editorial (chữ trái, ảnh 4:5 phải). Lưu ý SEO/A11y: chỉ dùng tối đa 1 khối H1 trên mỗi trang.",
+	"category": "lacadev-blocks",
+	"icon": "align-pull-right",
+	"editorScript": "lacadev-block-hero-editorial-block-editor",
+	"editorStyle": "lacadev-block-hero-editorial-block-editor",
+	"style": "lacadev-block-hero-editorial-block",
+	"keywords": [
+		"hero",
+		"editorial",
+		"header",
+		"banner"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"titleItalic": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"lead": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"primaryText": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"primaryUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"secondaryText": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"secondaryUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0
+		},
+		"imageUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"imageCaption": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"captionLinkText": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"captionLinkUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

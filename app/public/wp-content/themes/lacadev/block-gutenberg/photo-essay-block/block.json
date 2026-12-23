@@ -1,0 +1,49 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/photo-essay-block",
+	"title": "Editorial: Phóng sự ảnh (Photo Essay)",
+	"description": "Khối trưng bày ảnh khổ rộng hơn cột đọc (wide-2tall: 1 ảnh ngang 21:9 + 2 ảnh dọc 4:5; grid-3; single-wide), lấy alt từ Media Library và lazy-load.",
+	"category": "lacadev-blocks",
+	"icon": "format-gallery",
+	"editorScript": "lacadev-block-photo-essay-block-editor",
+	"editorStyle": "lacadev-block-photo-essay-block-editor",
+	"style": "lacadev-block-photo-essay-block",
+	"keywords": [
+		"photo",
+		"essay",
+		"gallery",
+		"travel",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"layout": {
+			"type": "string",
+			"default": "wide-2tall"
+		},
+		"images": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

@@ -1,0 +1,74 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/page-intro-block",
+	"title": "Editorial: Mở đầu trang (Page Intro)",
+	"description": "Khối mở đầu trang kiểu editorial gồm breadcrumb, H1 + phần in nghiêng, mô tả và hàng chip neo mục (hoặc biến thể journal-tabs cho trang Ghi chép). Lưu ý SEO/A11y: chỉ dùng tối đa 1 khối H1 trên mỗi trang.",
+	"category": "lacadev-blocks",
+	"icon": "heading",
+	"editorScript": "lacadev-block-page-intro-block-editor",
+	"editorStyle": "lacadev-block-page-intro-block-editor",
+	"style": "lacadev-block-page-intro-block",
+	"keywords": [
+		"intro",
+		"header",
+		"breadcrumb",
+		"anchors",
+		"tabs",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"variant": {
+			"type": "string",
+			"default": "default"
+		},
+		"showBreadcrumb": {
+			"type": "boolean",
+			"default": true
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"titleItalic": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"lead": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"anchors": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		},
+		"tabs": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

@@ -1,0 +1,75 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/post-feed-block",
+	"title": "Editorial: Danh sách bài viết (Post Feed)",
+	"description": "Hiển thị danh sách bài viết dạng dòng ngang (list) hoặc lưới ảnh 3:4 (photo-grid), dùng chung helper laca_ed_post_card().",
+	"category": "lacadev-blocks",
+	"icon": "admin-post",
+	"editorScript": "lacadev-block-post-feed-block-editor",
+	"editorStyle": "lacadev-block-post-feed-block-editor",
+	"style": "lacadev-block-post-feed-block",
+	"keywords": [
+		"posts",
+		"feed",
+		"blog",
+		"list",
+		"grid",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"variant": {
+			"type": "string",
+			"default": "list"
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"termSlug": {
+			"type": "string",
+			"default": ""
+		},
+		"count": {
+			"type": "number",
+			"default": 6
+		},
+		"excludeIds": {
+			"type": "array",
+			"default": []
+		},
+		"showPagination": {
+			"type": "boolean",
+			"default": false
+		},
+		"moreText": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"moreUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

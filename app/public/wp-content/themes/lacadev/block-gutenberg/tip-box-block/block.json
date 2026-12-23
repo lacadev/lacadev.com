@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/tip-box-block",
+	"title": "Editorial: Hộp lưu ý (Tip Box)",
+	"description": "Khối ghi chú <aside> nền cam nhạt (--ed-tip-bg) bo góc 20px, dùng được cho cả bài hành trình và bài ghi chép nghề.",
+	"category": "lacadev-blocks",
+	"icon": "lightbulb",
+	"editorScript": "lacadev-block-tip-box-block-editor",
+	"editorStyle": "lacadev-block-tip-box-block-editor",
+	"style": "lacadev-block-tip-box-block",
+	"keywords": [
+		"tip",
+		"note",
+		"callout",
+		"aside",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"content": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true
+	}
+}

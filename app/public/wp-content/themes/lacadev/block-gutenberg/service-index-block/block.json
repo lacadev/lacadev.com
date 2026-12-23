@@ -1,0 +1,58 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/service-index-block",
+	"title": "Editorial: Danh mục dịch vụ",
+	"description": "Danh sách dịch vụ dạng dòng ngang 3 cột (tên | mô tả + thẻ | mũi tên), có liên kết xem tất cả dịch vụ.",
+	"category": "lacadev-blocks",
+	"icon": "list-view",
+	"editorScript": "lacadev-block-service-index-block-editor",
+	"editorStyle": "lacadev-block-service-index-block-editor",
+	"style": "lacadev-block-service-index-block",
+	"keywords": [
+		"service",
+		"services",
+		"index",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"linkText": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"linkUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

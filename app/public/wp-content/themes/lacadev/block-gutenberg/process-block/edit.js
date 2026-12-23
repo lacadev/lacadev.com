@@ -49,7 +49,12 @@ export default function Edit( { attributes, setAttributes } ) {
 		setAttributes( {
 			steps: [
 				...steps,
-				{ num: nextNum, title: 'New Step', desc: 'Description here' },
+				{
+					num: nextNum,
+					time: '',
+					title: __( 'Bước mới', 'laca' ),
+					desc: '',
+				},
 			],
 		} );
 	};
@@ -181,6 +186,17 @@ export default function Edit( { attributes, setAttributes } ) {
 								}
 							/>
 							<TextControl
+								label={ __(
+									'Mốc thời gian (tùy chọn)',
+									'laca'
+								) }
+								value={ step.time || '' }
+								placeholder={ __( 'Ví dụ: Tuần 1', 'laca' ) }
+								onChange={ ( val ) =>
+									updateStep( index, 'time', val )
+								}
+							/>
+							<TextControl
 								label={ __( 'Tiêu đề bước', 'laca' ) }
 								value={ step.title }
 								onChange={ ( val ) =>
@@ -245,6 +261,11 @@ export default function Edit( { attributes, setAttributes } ) {
 									}
 								/>
 								<div className="process-info">
+									{ step.time && (
+										<div className="process-step-time ed-meta">
+											{ step.time }
+										</div>
+									) }
 									<RichText
 										tagName="h3"
 										className="process-step-title"

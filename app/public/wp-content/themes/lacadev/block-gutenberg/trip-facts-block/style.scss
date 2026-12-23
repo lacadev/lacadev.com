@@ -1,0 +1,33 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+
+.block-trip-facts {
+  margin: clamp(28px, 4vw, 44px) 0;
+  font-family: $primaryFont;
+
+  .trip-facts {
+    &__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+      gap: rem(20) rem(24);
+      margin: 0;
+    }
+
+    &__cell {
+      padding-top: rem(14);
+      border-top: 1px solid $edLine;
+    }
+
+    &__label {
+      margin: 0 0 rem(6);
+    }
+
+    &__value {
+      font-family: $primaryFont;
+      font-size: rem(17);
+      font-weight: $semiBold;
+      line-height: 1.35;
+      color: $edInk;
+      margin: 0;
+    }
+  }
+}

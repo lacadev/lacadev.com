@@ -1,0 +1,84 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+
+.block-route-timeline {
+  margin: clamp(32px, 5vw, 56px) 0;
+  font-family: $primaryFont;
+
+  .route-tl {
+    &__heading {
+      font-family: $primaryFont;
+      font-weight: $bold;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: $edInk;
+      margin: 0 0 rem(24);
+
+      @include mix.resFont(1.5, 2);
+    }
+
+    &__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-bottom: 1px solid $edLine;
+    }
+
+    &__row {
+      display: grid;
+      grid-template-columns: rem(72) minmax(0, 1fr);
+      gap: rem(12) rem(24);
+      align-items: baseline;
+      padding: rem(20) 0;
+      border-top: 1px solid $edLine;
+
+      @include mix.maxWidth($xs) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: rem(6);
+      }
+    }
+
+    &__label {
+      font-family: $primaryFont;
+      font-size: rem(14);
+      font-weight: $semiBold;
+      color: $edAccentText;
+      white-space: nowrap;
+    }
+
+    &__body {
+      display: flex;
+      flex-direction: column;
+      gap: rem(8);
+    }
+
+    &__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: rem(8) rem(16);
+    }
+
+    &__title {
+      font-family: $primaryFont;
+      font-size: rem(18);
+      font-weight: $semiBold;
+      line-height: 1.35;
+      color: $edInk;
+      margin: 0;
+    }
+
+    &__distance {
+      white-space: nowrap;
+    }
+
+    &__note {
+      font-family: $primaryFont;
+      font-size: rem(16);
+      line-height: 1.7;
+      color: $edInkSoft;
+      margin: 0;
+    }
+  }
+}

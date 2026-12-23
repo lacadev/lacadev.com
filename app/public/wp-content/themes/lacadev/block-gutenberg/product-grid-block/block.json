@@ -1,0 +1,56 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lacadev/product-grid-block",
+	"version": "1.0.0",
+	"title": "Lưới sản phẩm Editorial (WooCommerce)",
+	"category": "lacadev-blocks",
+	"icon": "products",
+	"description": "Hiển thị lưới sản phẩm WooCommerce theo phong cách editorial (ảnh 1:1, giá, trạng thái hết hàng). Tự ẩn ngoài trang khi chưa bật WooCommerce.",
+	"keywords": [ "shop", "product", "woocommerce", "cửa hàng", "sản phẩm", "editorial" ],
+	"textdomain": "laca",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "full", "wide" ]
+	},
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"description": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"categoryIds": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "number"
+			}
+		},
+		"count": {
+			"type": "number",
+			"default": 8
+		},
+		"orderBy": {
+			"type": "string",
+			"default": "date"
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"editorScript": "lacadev-block-product-grid-block-editor",
+	"editorStyle": "lacadev-block-product-grid-block-editor",
+	"style": "lacadev-block-product-grid-block"
+}

@@ -1,0 +1,65 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/work-showcase-block",
+	"title": "Editorial: Dự án tiêu biểu",
+	"description": "Lưới bất đối xứng (1 card 4:5 + 2 card 16:10) lấy từ CPT template có is_real=yes, kèm chip lọc theo template_cat.",
+	"category": "lacadev-blocks",
+	"icon": "grid-view",
+	"editorScript": "lacadev-block-work-showcase-block-editor",
+	"editorStyle": "lacadev-block-work-showcase-block-editor",
+	"style": "lacadev-block-work-showcase-block",
+	"keywords": [
+		"work",
+		"showcase",
+		"portfolio",
+		"template",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"mode": {
+			"type": "string",
+			"default": "latest"
+		},
+		"postIds": {
+			"type": "array",
+			"default": []
+		},
+		"count": {
+			"type": "number",
+			"default": 3
+		},
+		"showFilter": {
+			"type": "boolean",
+			"default": true
+		},
+		"termIds": {
+			"type": "array",
+			"default": []
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

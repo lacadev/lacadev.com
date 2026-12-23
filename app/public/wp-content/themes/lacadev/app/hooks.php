@@ -445,6 +445,9 @@ add_action('init', function () {
     if (class_exists('\App\Features\ContactForm\FooterContactHandler')) {
         (new \App\Features\ContactForm\FooterContactHandler())->init();
     }
+    if (class_exists('\App\Features\ContactForm\NewsletterHandler')) {
+        (new \App\Features\ContactForm\NewsletterHandler())->init();
+    }
 }, 10);
 
 /**

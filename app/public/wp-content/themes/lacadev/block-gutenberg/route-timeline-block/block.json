@@ -1,0 +1,50 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/route-timeline-block",
+	"title": "Editorial: Lịch trình chặng đường (Route Timeline)",
+	"description": "Hiển thị lịch trình từng ngày của chuyến đi theo lưới 72px | 1fr, nhãn ngày màu cam nhấn, có repeater thu gọn từng chặng.",
+	"category": "lacadev-blocks",
+	"icon": "list-view",
+	"editorScript": "lacadev-block-route-timeline-block-editor",
+	"editorStyle": "lacadev-block-route-timeline-block-editor",
+	"style": "lacadev-block-route-timeline-block",
+	"keywords": [
+		"route",
+		"timeline",
+		"itinerary",
+		"travel",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"days": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

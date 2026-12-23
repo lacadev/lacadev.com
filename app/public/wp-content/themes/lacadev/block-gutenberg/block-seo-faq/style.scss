@@ -1,3 +1,7 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
+
 .lacadev-seo-faq,
 .rank-math-block {
   margin-top: 1.5rem;
@@ -33,5 +37,110 @@
   .lacadev-faq-answer {
     color: #4b5563;
     line-height: 1.6;
+  }
+
+  &.is-style-editorial {
+    font-family: $primaryFont;
+    color: $edInk;
+    max-width: rem(1240);
+    margin: 0 auto;
+    padding: clamp(64px, 8vw, 112px) clamp(16px, 4vw, 40px);
+
+    .lacadev-faq-main-title {
+      font-family: $primaryFont;
+      font-weight: $bold;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: $edInk;
+      margin: 0 0 clamp(28px, 4vw, 44px);
+
+      @include mix.resFont(2, 3);
+    }
+
+    .rank-math-list-item,
+    .lacadev-faq-item {
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid $edLine;
+      border-bottom: none;
+
+      &:last-child {
+        border-bottom: 1px solid $edLine;
+      }
+    }
+
+    .lacadev-faq-details {
+      width: 100%;
+
+      &[open] {
+        .lacadev-faq-icon::before {
+          content: "−";
+          color: $edAccentText;
+        }
+      }
+    }
+
+    summary.lacadev-faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: rem(16);
+      padding: rem(22) 0;
+      margin: 0;
+      font-family: $primaryFont;
+      font-size: rem(18);
+      font-weight: $semiBold;
+      line-height: 1.4;
+      color: $edInk;
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:hover {
+        color: $edAccentText;
+      }
+
+      &:focus-visible {
+        @include ed-focus-ring;
+        border-radius: rem(6);
+      }
+    }
+
+    .lacadev-faq-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: rem(28);
+      height: rem(28);
+      flex-shrink: 0;
+      font-size: rem(22);
+      font-weight: $regular;
+      line-height: 1;
+      color: $edMuted;
+
+      &::before {
+        content: "+";
+      }
+    }
+
+    .rank-math-answer,
+    .lacadev-faq-answer {
+      font-family: $primaryFont;
+      font-size: rem(16);
+      line-height: 1.7;
+      color: $edInkSoft;
+      padding: 0 rem(44) rem(24) 0;
+
+      p {
+        margin: 0;
+      }
+
+      @include mix.maxWidth($sm) {
+        padding-right: 0;
+      }
+    }
   }
 }

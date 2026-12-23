@@ -1,0 +1,77 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/journal-split-block",
+	"title": "Editorial: Hai cuốn sổ (Journal Split)",
+	"description": "Khối 2 cột song song cho 2 dòng nội dung: Ghi chép nghề (danh sách gọn) và Hành trình (1 ảnh 16:9 + 2 ảnh 4:3).",
+	"category": "lacadev-blocks",
+	"icon": "columns",
+	"editorScript": "lacadev-block-journal-split-block-editor",
+	"editorStyle": "lacadev-block-journal-split-block-editor",
+	"style": "lacadev-block-journal-split-block",
+	"keywords": [
+		"journal",
+		"blog",
+		"split",
+		"posts",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"lead": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"leftTitle": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"leftTermSlug": {
+			"type": "string",
+			"default": "ghi-chep-nghe"
+		},
+		"leftCount": {
+			"type": "number",
+			"default": 4
+		},
+		"rightTitle": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"rightTermSlug": {
+			"type": "string",
+			"default": "hanh-trinh"
+		},
+		"moreText": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}
