@@ -96,52 +96,49 @@ class NewsletterHandler
             ? esc_url_raw((string) wp_unslash($_POST['page_url']))
             : '';
 
+        $saveFailed = false;
+
         try {
             ContactFormTable::install();
             $form = $this->ensureNewsletterForm();
             if ($form === null || empty($form['id'])) {
-                wp_send_json_error(
-                    __('Không thể lưu đăng ký lúc này. Vui lòng thử lại sau.', 'laca'),
-                    500
-                );
+                $saveFailed = true;
+            } else {
+                $formId = (int) $form['id'];
+
+                if (!$this->emailAlreadyExists($formId, $email)) {
+                    $userAgent = isset($_SERVER['HTTP_USER_AGENT']) && is_scalar($_SERVER['HTTP_USER_AGENT'])
+                        ? sanitize_text_field(wp_unslash((string) $_SERVER['HTTP_USER_AGENT']))
+                        : '';
+
+                    $data = [
+                        'email'    => $email,
+                        'source'   => $source,
+                        'page_url' => $pageUrl,
+                    ];
+
+                    $submissionId = ContactFormTable::insertSubmission($formId, $data, $ip, $userAgent);
+                    if ($submissionId <= 0) {
+                        $saveFailed = true;
+                    } else {
+                        $fields = json_decode((string) ($form['fields'] ?? '[]'), true) ?: [];
+                        do_action('laca_contact_form_submitted', $form, $fields, $data, $submissionId, false);
+                    }
+                }
             }
-
-            $formId = (int) $form['id'];
-
-            if ($this->emailAlreadyExists($formId, $email)) {
-                wp_send_json_success(
-                    __('Email này đã được đăng ký trước đó. Cảm ơn bạn!', 'laca')
-                );
-            }
-
-            $userAgent = isset($_SERVER['HTTP_USER_AGENT']) && is_scalar($_SERVER['HTTP_USER_AGENT'])
-                ? sanitize_text_field(wp_unslash((string) $_SERVER['HTTP_USER_AGENT']))
-                : '';
-
-            $data = [
-                'email'    => $email,
-                'source'   => $source,
-                'page_url' => $pageUrl,
-            ];
-
-            $submissionId = ContactFormTable::insertSubmission($formId, $data, $ip, $userAgent);
-            if ($submissionId <= 0) {
-                wp_send_json_error(
-                    __('Không thể lưu đăng ký lúc này. Vui lòng thử lại sau.', 'laca'),
-                    500
-                );
-            }
-
-            $fields = json_decode((string) ($form['fields'] ?? '[]'), true) ?: [];
-            do_action('laca_contact_form_submitted', $form, $fields, $data, $submissionId, false);
         } catch (\Throwable $e) {
             error_log('[NewsletterHandler] ' . $e->getMessage());
+            $saveFailed = true;
+        }
+
+        if ($saveFailed) {
             wp_send_json_error(
                 __('Không thể lưu đăng ký lúc này. Vui lòng thử lại sau.', 'laca'),
                 500
             );
         }
 
+        // Same status and message for both new and already-subscribed emails (prevents email enumeration).
         wp_send_json_success(
             __('Đã ghi nhận email của bạn. Cảm ơn bạn đã đăng ký!', 'laca')
         );
