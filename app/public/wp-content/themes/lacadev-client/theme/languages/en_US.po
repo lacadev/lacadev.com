@@ -504,7 +504,7 @@ msgstr ""
 
 #: app/src/Features/ClientSupport/ClientSupportManager.php:319
 #: app/src/Features/ClientSupport/ClientSupportManager.php:364
-#: app/src/Features/DiscordHub/AdminPage.php:66
+#: app/src/Features/DiscordHub/AdminPage.php:107
 #: app/src/Features/GoogleServices/GoogleServices.php:522
 #: app/src/Features/GoogleServices/GoogleServices.php:567
 #: app/src/Features/GoogleServices/GoogleServices.php:609
@@ -579,7 +579,7 @@ msgid "Form Liên Hệ"
 msgstr ""
 
 #: app/src/Features/ContactForm/ContactFormManager.php:116
-#: app/src/Features/DiscordHub/AdminPage.php:210
+#: app/src/Features/DiscordHub/AdminPage.php:251
 #: app/src/Features/LacaSeo/Admin/AdminPage.php:161
 #: app/src/Features/PostAudio/PostAudioManager.php:156
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:366
@@ -604,6 +604,7 @@ msgstr ""
 #: app/src/Features/ContactForm/ContactFormManager.php:1438
 #: app/src/Features/ContactForm/ContactFormManager.php:1455
 #: app/src/Features/ContactForm/SubmissionRetention.php:68
+#: app/src/Features/DiscordHub/AdminPage.php:40
 #: app/src/Features/FrontendChatbot/ChatbotLive.php:666
 #: app/src/Features/FrontendChatbot/ChatbotLive.php:681
 #: app/src/Features/FrontendChatbot/ChatbotLive.php:711
@@ -657,9 +658,11 @@ msgstr ""
 msgid "Meta Fields (chưa cấu hình)"
 msgstr ""
 
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:224
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:231
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:173
 msgid "Sửa"
-msgstr ""
+msgstr "Edited"
 
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:178
 msgid "Xoá post type và file template?"
@@ -753,11 +756,14 @@ msgstr ""
 msgid "Taxonomy"
 msgstr ""
 
+#: app/src/Features/DiscordHub/Monitors/UpdateAvailableMonitor.php:136
+#: app/src/Features/DiscordHub/Monitors/UpdateAvailableMonitor.php:222
+#: app/src/Features/DiscordHub/Monitors/UpdateMonitor.php:83
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:317
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:538
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:576
 msgid "Cập nhật"
-msgstr ""
+msgstr "Updated"
 
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:317
 msgid "Tạo Post Type"
@@ -1233,7 +1239,7 @@ msgstr ""
 msgid "Gửi Form liên hệ"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:109
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:113
 #: app/src/Features/GoogleServices/GoogleDashboardService.php:729
 msgid "Liên hệ"
 msgstr ""
@@ -2075,10 +2081,11 @@ msgstr ""
 msgid "Clicks"
 msgstr ""
 
+#: app/src/Features/DiscordHub/Monitors/FatalErrorMonitor.php:70
 #: app/src/Features/GoogleServices/views/partials/google-report.php:521
 #: app/src/Features/GoogleServices/views/search-console.php:190
 msgid "Vị trí"
-msgstr ""
+msgstr "Location"
 
 #: app/src/Features/GoogleServices/views/partials/google-report.php:534
 msgid "Chưa có dữ liệu từ khóa trong khoảng thời gian này."
@@ -3831,9 +3838,10 @@ msgstr ""
 msgid "GIF icon"
 msgstr ""
 
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:237
 #: app/src/Features/LacaSeo/Modules/Links/Links.php:62
 msgid "Liên kết"
-msgstr ""
+msgstr "Links"
 
 #: app/src/Features/LacaSeo/Modules/Links/Links.php:82
 msgid "Liên kết nội bộ trỏ đi"
@@ -4201,9 +4209,12 @@ msgstr ""
 msgid "Custom Schema"
 msgstr ""
 
+#: app/src/Features/DiscordHub/Monitors/CommentMonitor.php:62
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:362
+#: app/src/Features/DiscordHub/Monitors/PostMonitor.php:59
 #: app/src/Features/LacaSeo/Sitemap/Html/Authors.php:36
 msgid "Tác giả"
-msgstr ""
+msgstr "Author"
 
 #: app/src/Features/LacaSeo/Sitemap/sitemap-xsl.php:108
 msgid "XML Sitemap"
@@ -6130,7 +6141,7 @@ msgstr ""
 msgid "Máy tính bảng"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:101
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:102
 #: app/src/Settings/LacaAdmin/UiKitPage.php:210
 #: theme/page_templates/template-contact.php:64
 msgid "Điện thoại"
@@ -6305,7 +6316,7 @@ msgstr ""
 msgid "Dịch cả bài bằng AI"
 msgstr ""
 
-#: app/src/Settings/LacaTools/Management/ContentAuditService.php:46
+#: app/src/Settings/LacaTools/Management/ContentAuditService.php:51
 msgid "Chủ nhật hàng tuần"
 msgstr ""
 
@@ -6329,7 +6340,7 @@ msgstr ""
 msgid "Bật"
 msgstr ""
 
-#: app/src/Features/Performance/CacheCompat.php:166
+#: app/src/Features/Performance/CacheCompat.php:209
 #: app/src/Features/Shop/Support/ShopHealthPage.php:648
 #: app/src/Features/Shop/Support/ShopSettings.php:508
 #: app/src/Features/Shop/Support/ShopSettings.php:510
@@ -6580,9 +6591,11 @@ msgstr ""
 msgid "🟢 Thấp"
 msgstr ""
 
+#: app/src/Features/DiscordHub/FileWatch/DeployReceiver.php:174
+#: app/src/Features/DiscordHub/FileWatch/Scanner.php:243
 #: app/src/Settings/Security/MalwareScanner.php:587
 msgid "File"
-msgstr ""
+msgstr "Files"
 
 #: app/src/Settings/Security/MalwareScanner.php:588
 msgid "Dòng"
@@ -6736,13 +6749,13 @@ msgstr ""
 msgid "Please check the URL for proper spelling and capitalization. If you're having trouble locating a destination, try visiting the %1$shome page%2$s."
 msgstr ""
 
-#: theme/functions.php:572
+#: theme/functions.php:573
 #: theme/index.php:36
 #, php-format
 msgid "%s ago"
 msgstr ""
 
-#: theme/functions.php:579
+#: theme/functions.php:580
 #: theme/loop_templates/comment_single.php:18
 msgid "Your comment is awaiting moderation."
 msgstr ""
@@ -6837,9 +6850,10 @@ msgstr ""
 
 #: app/src/Databases/ContactFormTable.php:146
 #: app/src/Databases/ContactFormTable.php:155
+#: app/src/Features/DiscordHub/Monitors/FormMonitor.php:95
 #: theme/page_templates/template-contact.php:142
 msgid "Số điện thoại"
-msgstr ""
+msgstr "Phone"
 
 #: theme/page_templates/template-contact.php:147
 msgid "09xx xxx xxx"
@@ -6855,12 +6869,13 @@ msgstr ""
 
 #: app/src/Databases/ContactFormTable.php:148
 #: app/src/Databases/ContactFormTable.php:157
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:103
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:354
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:104
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:175
 #: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:282
 #: theme/page_templates/template-contact.php:167
 msgid "Nội dung"
-msgstr ""
+msgstr "Content"
 
 #: theme/page_templates/template-contact.php:172
 msgid "Nơi bạn viết nên những ý tưởng hoặc lời nhắn gửi..."
@@ -6997,9 +7012,10 @@ msgstr ""
 msgid "Nội dung trang Liên hệ"
 msgstr ""
 
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:344
 #: theme/setup/contact_page_meta.php:23
 msgid "Tiêu đề"
-msgstr ""
+msgstr "Title"
 
 #: theme/setup/contact_page_meta.php:25
 msgid "Mô tả ngắn"
@@ -7051,11 +7067,22 @@ msgstr ""
 msgid "Block"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:104
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:235
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:259
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:273
+#: app/src/Features/DiscordHub/Monitors/PostMonitor.php:61
+#: app/src/Features/DiscordHub/Monitors/SystemMonitor.php:88
+#: app/src/Features/DiscordHub/Monitors/UpdateMonitor.php:88
+#: app/src/Features/DiscordHub/Monitors/UpdateMonitor.php:136
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:78
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:108
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:130
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:224
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:105
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:996
 #: theme/setup/gutenberg-blocks.php:581
 msgid "Nguồn"
-msgstr ""
+msgstr "Origin"
 
 #: theme/setup/gutenberg-blocks.php:582
 #: theme/setup/gutenberg-blocks.php:608
@@ -7522,15 +7549,17 @@ msgstr ""
 msgid "Xem chi tiết %d nhóm"
 msgstr ""
 
+#: app/src/Features/DiscordHub/Monitors/CommentMonitor.php:65
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:138
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:257
 msgid "Bài viết"
-msgstr ""
+msgstr "Post"
 
+#: app/src/Features/DiscordHub/Monitors/SettingsMonitor.php:139
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:139
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:258
 msgid "Trang"
-msgstr ""
+msgstr "Screen"
 
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:142
 msgid "Form liên hệ chưa đọc"
@@ -7554,17 +7583,19 @@ msgstr ""
 msgid "Xem site"
 msgstr ""
 
+#: app/src/Features/DiscordHub/Monitors/PostMonitor.php:76
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:152
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:267
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:328
 msgid "Bản nháp"
-msgstr ""
+msgstr "Draft"
 
+#: app/src/Features/DiscordHub/Monitors/PostMonitor.php:78
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:153
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:268
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:332
 msgid "Đã lên lịch"
-msgstr ""
+msgstr "Scheduled"
 
 #. translators: %s: tên loại nội dung, vd "Dự án"
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:160
@@ -7592,7 +7623,7 @@ msgstr ""
 msgid "Chế độ bảo trì"
 msgstr ""
 
-#: app/src/Features/Performance/CacheCompat.php:166
+#: app/src/Features/Performance/CacheCompat.php:209
 #: app/src/Features/Shop/Support/ShopSettings.php:462
 #: app/src/Features/Shop/Support/ShopSettings.php:507
 #: app/src/Features/Shop/Support/ShopSettings.php:510
@@ -8011,10 +8042,11 @@ msgstr ""
 msgid "File không phải JSON hợp lệ."
 msgstr ""
 
+#: app/src/Features/DiscordHub/Monitors/PostMonitor.php:75
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:99
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:553
 msgid "Mới"
-msgstr ""
+msgstr "New"
 
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:101
 msgid "Giống"
@@ -8103,6 +8135,7 @@ msgstr ""
 msgid "Bỏ lọc"
 msgstr ""
 
+#: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:99
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:994
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:365
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:1033
@@ -8181,15 +8214,17 @@ msgstr ""
 msgid "SSL (HTTPS)"
 msgstr ""
 
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:221
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:329
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:333
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:360
 msgid "Xem"
-msgstr ""
+msgstr "View"
 
+#: app/src/Features/DiscordHub/Monitors/PostMonitor.php:81
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:336
 msgid "Thùng rác"
-msgstr ""
+msgstr "Trash"
 
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:337
 msgid "Dọn"
@@ -8239,13 +8274,14 @@ msgstr ""
 msgid "Cần tối ưu SEO"
 msgstr ""
 
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:213
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:559
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:582
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:611
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:635
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:660
 msgid "Trước"
-msgstr ""
+msgstr "Before"
 
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:560
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:583
@@ -8256,13 +8292,14 @@ msgstr ""
 msgid "Trang %1$d / %2$d"
 msgstr ""
 
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:214
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:561
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:584
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:613
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:637
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:662
 msgid "Sau"
-msgstr ""
+msgstr "After"
 
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:564
 msgid "Chưa có nội dung."
@@ -9025,13 +9062,16 @@ msgstr ""
 msgid "[Thử] Đây là tin nhắn kiểm tra cảnh báo đăng nhập từ trang Bảo mật."
 msgstr ""
 
+#: app/src/Features/DiscordHub/AdminPage.php:97
 #: app/src/Settings/Security/SecurityManager.php:1569
 msgid "Người gửi thử"
-msgstr ""
+msgstr "Sent by"
 
+#: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:52
+#: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:98
 #: app/src/Settings/Security/SecurityManager.php:1571
 msgid "Kênh"
-msgstr ""
+msgstr "Via"
 
 #. translators: %s: chi tiết lỗi từ Discord
 #: app/src/Settings/Security/SecurityManager.php:1579
@@ -10071,6 +10111,7 @@ msgstr ""
 msgid "Không còn việc nào cần làm. Website đang ở trạng thái tốt!"
 msgstr ""
 
+#: app/src/Features/DiscordHub/Monitors/FatalErrorMonitor.php:74
 #: app/src/Settings/LacaAdmin/LacaDashboard.php:365
 #: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1621
 msgid "Xử lý"
@@ -11109,13 +11150,19 @@ msgstr ""
 msgid "Tài khoản quản trị vừa đăng nhập thành công từ một địa chỉ IP chưa từng xuất hiện trước đây."
 msgstr ""
 
+#: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:97
 #: app/src/Settings/Security/AdminLoginAlert.php:83
 msgid "Quốc gia"
-msgstr ""
+msgstr "Country"
 
+#: app/src/Features/DiscordHub/Monitors/CommentMonitor.php:67
+#: app/src/Features/DiscordHub/Monitors/CommentMonitor.php:101
+#: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:132
+#: app/src/Features/DiscordHub/Monitors/PostMonitor.php:66
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:80
 #: app/src/Settings/Security/AdminLoginAlert.php:87
 msgid "Quản trị"
-msgstr ""
+msgstr "Admin"
 
 #: app/src/Settings/Security/AdminLoginAlert.php:88
 msgid "Xem tài khoản"
@@ -12716,39 +12763,40 @@ msgstr ""
 msgid "Chọn Page ở 1 ngôn ngữ — trang archive tự dùng bản dịch của Page theo ngôn ngữ đang xem."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:79
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:78
 msgid "Vui lòng nhập tên và số điện thoại hoặc email hợp lệ."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:85
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:84
 #, php-format
 msgid "Trang đang xem: %s"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:86
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:85
 msgid "Tóm tắt cuộc chat:"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:100
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:109
+#: app/src/Features/DiscordHub/Monitors/UpdateMonitor.php:134
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:101
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:113
 msgid "Tên"
-msgstr ""
+msgstr "Name"
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:110
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:114
 #, php-format
 msgid "[Chatbot] Liên hệ mới từ %s"
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:114
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:118
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:120
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:124
 msgid "Chưa gửi được thông tin. Vui lòng thử lại hoặc gọi trực tiếp cho chúng tôi."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:126
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:136
 msgid "Cảm ơn bạn! Chúng tôi đã nhận thông tin và sẽ liên hệ lại sớm."
 msgstr ""
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:201
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:211
 msgid "Khách"
 msgstr ""
 
@@ -17811,15 +17859,11 @@ msgstr ""
 msgid "Nguồn khối giao diện"
 msgstr ""
 
-#: app/src/Features/DiscordHub/AdminPage.php:381
+#: app/src/Features/DiscordHub/AdminPage.php:422
 msgid "Quét file code định kỳ mỗi giờ (đổi qua filter)"
 msgstr "Scan code files hourly (configurable via filter)"
 
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:58
-msgid "Hệ thống đã đạt giới hạn tiếp nhận hôm nay. Vui lòng gọi trực tiếp cho chúng tôi."
-msgstr "We have reached today's submission limit. Please call us directly."
-
-#: app/src/Features/FrontendChatbot/ChatbotLead.php:66
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:64
 msgid "Xác minh bảo mật thất bại. Vui lòng thử lại."
 msgstr "Security verification failed. Please try again."
 
@@ -17879,3 +17923,594 @@ msgstr "Found %d group(s) — please select your group from the list below to sa
 #: app/src/Features/FrontendChatbot/ChatbotLive.php:769
 msgid "Chưa chọn nhóm: hãy chắc bot đã ở trong nhóm, gửi 1 tin bất kỳ (hoặc lệnh /connect <mã>) trong nhóm rồi chọn nhóm ở danh sách bên dưới."
 msgstr "No group selected yet: make sure the bot is in your group, send any message (or /connect <code>) in the group, then select the group from the list below."
+
+#: app/src/Features/DiscordHub/AdminPage.php:95
+msgid "✅ Discord Hub — kết nối thành công"
+msgstr "✅ Discord Hub — connected"
+
+#: app/src/Features/DiscordHub/AdminPage.php:96
+#, php-format
+msgid "Kênh **%1$s** đã nhận được thông báo từ website."
+msgstr "Channel **%1$s** is receiving notifications from the website."
+
+#. translators: %d: số file vendor đã nhận khi chuyển tiếp phạm vi v2
+#: app/src/Features/DiscordHub/AdminPage.php:443
+#, php-format
+msgid "Chuyển tiếp phạm vi v2 đã ghi nhận %d file vendor/."
+msgstr "Scope v2 transition recorded %d vendor/ file(s)."
+
+#: app/src/Features/DiscordHub/AdminPage.php:445
+msgid "Tải CSV danh sách đã nhận"
+msgstr "Download adopted files CSV"
+
+#: app/src/Features/DiscordHub/Context.php:49
+msgid "Khách (chưa đăng nhập)"
+msgstr "Guest (not logged in)"
+
+#: app/src/Features/DiscordHub/FileWatch/DeployReceiver.php:162
+msgid "không có trên server"
+msgstr "missing on server"
+
+#: app/src/Features/DiscordHub/FileWatch/DeployReceiver.php:165
+#: app/src/Features/DiscordHub/FileWatch/Scanner.php:222
+#: app/src/Features/DiscordHub/FileWatch/Scanner.php:297
+#, php-format
+msgid "… và %1$d file khác"
+msgstr "… and %1$d more"
+
+#: app/src/Features/DiscordHub/FileWatch/DeployReceiver.php:169
+#, php-format
+msgid "⚠️ %1$d file trên server KHÁC bản vừa deploy"
+msgstr "⚠️ %1$d files on server DIFFER from the deployed build"
+
+#: app/src/Features/DiscordHub/FileWatch/DeployReceiver.php:172
+msgid "Nội dung trên hosting không khớp với bản GitHub vừa build. Thường do upload FTP lỗi giữa chừng (chạy lại deploy để sửa); nếu lặp lại → có thể file bị sửa xen vào trong lúc deploy."
+msgstr "Hosting content does not match what GitHub just built. Usually an interrupted FTP upload (re-run the deploy); if it repeats, files may have been tampered with during the deploy."
+
+#: app/src/Features/DiscordHub/FileWatch/Scanner.php:189
+msgid "🛡️ Bắt đầu giám sát file"
+msgstr "🛡️ File monitoring started"
+
+#: app/src/Features/DiscordHub/FileWatch/Scanner.php:190
+#, php-format
+msgid "Đã ghi nhận baseline **%d** file code. Từ giờ mọi thay đổi không đến từ deploy, File Editor hay cập nhật trong WP sẽ được báo tại đây."
+msgstr "Baseline recorded for **%d** code files. Any change not coming from a deploy, the File Editor or a WP update will be reported here."
+
+#: app/src/Features/DiscordHub/FileWatch/Scanner.php:191
+msgid "Thời gian quét"
+msgstr "Scan time"
+
+#: app/src/Features/DiscordHub/FileWatch/Scanner.php:211
+msgid "🛡️ FIM cập nhật phạm vi giám sát (v2)"
+msgstr "🛡️ FIM monitoring scope updated (v2)"
+
+#: app/src/Features/DiscordHub/FileWatch/Scanner.php:213
+#, php-format
+msgid "Đã đưa **%1$d** file trong `vendor/` trở lại baseline giám sát (chuyển tiếp 1 lần). Xem danh sách đầy đủ và tải CSV tại %2$s."
+msgstr "Adopted **%1$d** files under `vendor/` back into the FIM baseline (one-time transition). View full list and download CSV at %2$s."
+
+#: app/src/Features/DiscordHub/FileWatch/Scanner.php:225
+#, php-format
+msgid "⚠️ File vendor/ thay đổi trong 7 ngày gần đây (%1$d)"
+msgstr "⚠️ vendor/ files changed in last 7 days (%1$d)"
+
+#: app/src/Features/DiscordHub/FileWatch/Scanner.php:241
+msgid "🚨 File thực thi xuất hiện trong uploads"
+msgstr "🚨 Executable file found in uploads"
+
+#: app/src/Features/DiscordHub/FileWatch/Scanner.php:242
+msgid "Thư mục uploads chỉ chứa ảnh/tài liệu — file PHP/script ở đây gần như chắc chắn là **webshell/mã độc**. Xoá ngay và kiểm tra log hosting."
+msgstr "The uploads folder should only contain media — a PHP/script file here is almost certainly a **webshell/malware**. Delete it and check hosting logs."
+
+#: app/src/Features/DiscordHub/FileWatch/Scanner.php:251
+#, php-format
+msgid "🚨 %1$d file bị thay đổi ngoài luồng"
+msgstr "🚨 %1$d files changed outside normal workflow"
+
+#: app/src/Features/DiscordHub/FileWatch/Scanner.php:253
+msgid "Thay đổi KHÔNG đến từ Git deploy, File Editor hay cập nhật plugin/theme trong WP — tức là sửa trực tiếp trên hosting (cPanel File Manager, FTP, SSH) hoặc **mã độc**. WordPress không biết ai sửa: xem log hosting (cPanel → Raw Access / FTP) theo thời điểm bên dưới."
+msgstr "These changes did NOT come from a Git deploy, the File Editor or a WP plugin/theme update — i.e. direct edits on the hosting (cPanel File Manager, FTP, SSH) or **malware**. WordPress cannot know who did it: check hosting logs (cPanel → Raw Access / FTP) around the times below."
+
+#: app/src/Features/DiscordHub/FileWatch/Scanner.php:256
+#, php-format
+msgid "➕ Thêm mới (%1$d)"
+msgstr "➕ Added (%1$d)"
+
+#: app/src/Features/DiscordHub/FileWatch/Scanner.php:259
+#, php-format
+msgid "✏️ Bị sửa (%1$d)"
+msgstr "✏️ Modified (%1$d)"
+
+#: app/src/Features/DiscordHub/FileWatch/Scanner.php:262
+#, php-format
+msgid "🗑️ Bị xoá (%1$d)"
+msgstr "🗑️ Deleted (%1$d)"
+
+#. translators: %s: đường dẫn workflow kéo thay đổi từ production
+#: app/src/Features/DiscordHub/FileWatch/Scanner.php:270
+#, php-format
+msgid "💡 Gợi ý: [Chạy workflow \"Kéo thay đổi từ production\"](%s) để tạo PR."
+msgstr "💡 Hint: [Run the \"Pull changes from production\" workflow](%s) to create a PR."
+
+#: app/src/Features/DiscordHub/FileWatch/Scanner.php:273
+msgid "💡 Gợi ý: Chạy workflow \"Kéo thay đổi từ production\" trên GitHub Actions (hoặc \"wp laca pull-files\") để tạo PR."
+msgstr "💡 Hint: Run the \"Pull changes from production\" workflow on GitHub Actions (or \"wp laca pull-files\") to create a PR."
+
+#: app/src/Features/DiscordHub/FileWatch/Scanner.php:275
+msgid "Khắc phục"
+msgstr "Resolution"
+
+#: app/src/Features/DiscordHub/Forms/ContactForm7Adapter.php:45
+msgid "Email thông báo GỬI THẤT BẠI — Discord có thể là nơi duy nhất nhận được lead này. Kiểm tra SMTP."
+msgstr "Notification email FAILED — Discord may be the only place this lead arrived. Check SMTP."
+
+#: app/src/Features/DiscordHub/Forms/LacaContactFormAdapter.php:33
+msgid "Email thông báo GỬI THẤT BẠI — kiểm tra SMTP. Submission vẫn đã lưu trong Laca Admin → Form Liên Hệ."
+msgstr "Notification email FAILED — check SMTP. The submission is still saved in Laca Admin → Contact Forms."
+
+#: app/src/Features/DiscordHub/I18n.php:29
+msgid "Song ngữ (Tiếng Việt + English)"
+msgstr "Bilingual (Vietnamese + English)"
+
+#: app/src/Features/DiscordHub/I18n.php:30
+msgid "Tiếng Việt"
+msgstr "Vietnamese"
+
+#: app/src/Features/DiscordHub/I18n.php:31
+msgid "English"
+msgstr "English"
+
+#: app/src/Features/DiscordHub/Monitors/CommentMonitor.php:57
+msgid "💬 Bình luận mới — chờ duyệt"
+msgstr "💬 New comment — awaiting moderation"
+
+#: app/src/Features/DiscordHub/Monitors/CommentMonitor.php:57
+msgid "💬 Bình luận mới"
+msgstr "💬 New comment"
+
+#: app/src/Features/DiscordHub/Monitors/CommentMonitor.php:68
+msgid "Duyệt / Sửa"
+msgstr "Approve / Edit"
+
+#: app/src/Features/DiscordHub/Monitors/CommentMonitor.php:69
+#: app/src/Features/DiscordHub/Monitors/CommentMonitor.php:101
+msgid "Hàng chờ duyệt"
+msgstr "Moderation queue"
+
+#: app/src/Features/DiscordHub/Monitors/CommentMonitor.php:98
+msgid "🚨 Bình luận spam tăng đột biến"
+msgstr "🚨 Comment spam surge"
+
+#: app/src/Features/DiscordHub/Monitors/CommentMonitor.php:99
+#, php-format
+msgid "Hơn **%1$d** bình luận chờ duyệt/spam trong %2$d phút."
+msgstr "More than **%1$d** pending/spam comments in %2$d minutes."
+
+#: app/src/Features/DiscordHub/Monitors/CommentMonitor.php:100
+msgid "IP gần nhất"
+msgstr "Latest IP"
+
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:44
+msgid "Ảnh đại diện"
+msgstr "Featured image"
+
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:45
+msgid "Template"
+msgstr "Template"
+
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:46
+msgid "Giá"
+msgstr "Price"
+
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:47
+msgid "Giá khuyến mãi"
+msgstr "Sale price"
+
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:48
+msgid "SKU"
+msgstr "SKU"
+
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:49
+msgid "Tồn kho"
+msgstr "Stock"
+
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:50
+msgid "Trạng thái kho"
+msgstr "Stock status"
+
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:219
+#: app/src/Features/DiscordHub/Monitors/PostMonitor.php:54
+msgid "(không tiêu đề)"
+msgstr "(no title)"
+
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:228
+msgid "So sánh bản sửa"
+msgstr "Compare revisions"
+
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:234
+#: app/src/Features/DiscordHub/Monitors/FileEditorMonitor.php:110
+msgid "Người sửa"
+msgstr "Edited by"
+
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:254
+msgid "Xoá vĩnh viễn"
+msgstr "Permanently deleted"
+
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:258
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:272
+#: app/src/Features/DiscordHub/Monitors/PostMonitor.php:60
+#: app/src/Features/DiscordHub/Monitors/SettingsMonitor.php:140
+#: app/src/Features/DiscordHub/Monitors/SystemMonitor.php:87
+#: app/src/Features/DiscordHub/Monitors/UpdateMonitor.php:87
+#: app/src/Features/DiscordHub/Monitors/UpdateMonitor.php:135
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:77
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:107
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:129
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:223
+msgid "Thực hiện bởi"
+msgstr "Performed by"
+
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:270
+msgid "🗑️ Xoá file media"
+msgstr "🗑️ Media file deleted"
+
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:355
+#, php-format
+msgid "đã sửa (%1$s → %2$s ký tự)"
+msgstr "edited (%1$s → %2$s chars)"
+
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:359
+msgid "Tóm tắt"
+msgstr "Excerpt"
+
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:359
+msgid "đã sửa"
+msgstr "edited"
+
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:365
+msgid "Ngày đăng"
+msgstr "Publish date"
+
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:368
+msgid "Trang cha"
+msgstr "Parent"
+
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:371
+msgid "Thứ tự"
+msgstr "Order"
+
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:381
+#: app/src/Features/DiscordHub/Monitors/SettingsMonitor.php:220
+#: app/src/Features/DiscordHub/Monitors/SettingsMonitor.php:249
+msgid "đã đổi"
+msgstr "changed"
+
+#: app/src/Features/DiscordHub/Monitors/CronHealthMonitor.php:88
+#, php-format
+msgid "⏰ Cron không chạy %1$d giờ"
+msgstr "⏰ Cron has not run for %1$d hours"
+
+#: app/src/Features/DiscordHub/Monitors/CronHealthMonitor.php:91
+msgid "Site đang dùng cron thật (DISABLE_WP_CRON) nhưng cron cPanel không chạy → quét file, kiểm tra cập nhật, tin sửa bài, lịch WooCommerce đều đang dừng. Kiểm tra cPanel → Cron Jobs."
+msgstr "The site uses a real cron (DISABLE_WP_CRON) but the cPanel cron is not running → file scans, update checks, delayed edit notices and WooCommerce schedules are stalled. Check cPanel → Cron Jobs."
+
+#: app/src/Features/DiscordHub/Monitors/CronHealthMonitor.php:92
+msgid "Lần chạy cuối"
+msgstr "Last run"
+
+#: app/src/Features/DiscordHub/Monitors/CronHealthMonitor.php:93
+msgid "Sự kiện quá hạn"
+msgstr "Overdue events"
+
+#: app/src/Features/DiscordHub/Monitors/CronHealthMonitor.php:94
+msgid "Lệnh cron cPanel"
+msgstr "cPanel cron command"
+
+#: app/src/Features/DiscordHub/Monitors/FatalErrorMonitor.php:68
+msgid "🔥 Lỗi nghiêm trọng (PHP Fatal Error)"
+msgstr "🔥 Critical error (PHP Fatal Error)"
+
+#: app/src/Features/DiscordHub/Monitors/FatalErrorMonitor.php:71
+msgid "Thủ phạm"
+msgstr "Source"
+
+#: app/src/Features/DiscordHub/Monitors/FatalErrorMonitor.php:72
+msgid "Trang lỗi"
+msgstr "Request"
+
+#: app/src/Features/DiscordHub/Monitors/FatalErrorMonitor.php:75
+msgid "WordPress đã gửi email kèm link Recovery Mode tới email quản trị. Lỗi lặp lại sẽ được gộp vào tin này (×N)."
+msgstr "WordPress emailed a Recovery Mode link to the admin address. Repeats are merged into this message (×N)."
+
+#: app/src/Features/DiscordHub/Monitors/FatalErrorMonitor.php:87
+msgid "🕵️ Hoạt động 15 phút trước lỗi"
+msgstr "🕵️ Activity in the 15 minutes before"
+
+#: app/src/Features/DiscordHub/Monitors/FileEditorMonitor.php:78
+msgid "↩️ Sửa code qua File Editor bị WordPress tự hoàn tác"
+msgstr "↩️ File Editor change was rolled back by WordPress"
+
+#: app/src/Features/DiscordHub/Monitors/FileEditorMonitor.php:81
+msgid "Code mới gây lỗi nên WordPress đã khôi phục bản cũ — file KHÔNG thay đổi."
+msgstr "The new code caused an error so WordPress restored the old version — the file did NOT change."
+
+#: app/src/Features/DiscordHub/Monitors/FileEditorMonitor.php:88
+msgid "✏️ Sửa code qua Theme/Plugin File Editor"
+msgstr "✏️ Code edited via Theme/Plugin File Editor"
+
+#: app/src/Features/DiscordHub/Monitors/FileEditorMonitor.php:91
+msgid "Code trên production bị sửa trực tiếp — thay đổi này KHÔNG có trong Git và sẽ bị ghi đè (hoặc tồn tại âm thầm) ở lần deploy sau."
+msgstr "Production code was edited directly — this change is NOT in Git and will be overwritten (or silently persist) on the next deploy."
+
+#: app/src/Features/DiscordHub/Monitors/FileEditorMonitor.php:112
+msgid "Thay đổi"
+msgstr "Changes"
+
+#: app/src/Features/DiscordHub/Monitors/FileEditorMonitor.php:150
+msgid "dòng"
+msgstr "line"
+
+#: app/src/Features/DiscordHub/Monitors/FileEditorMonitor.php:164
+msgid "… (diff dài, đã cắt bớt)"
+msgstr "… (diff truncated)"
+
+#: app/src/Features/DiscordHub/Monitors/FormMonitor.php:89
+msgid "📬 Lead mới"
+msgstr "📬 New lead"
+
+#: app/src/Features/DiscordHub/Monitors/FormMonitor.php:94
+msgid "Họ tên"
+msgstr "Name"
+
+#: app/src/Features/DiscordHub/Monitors/FormMonitor.php:102
+#, php-format
+msgid "còn %1$d field khác"
+msgstr "%1$d more fields"
+
+#: app/src/Features/DiscordHub/Monitors/FormMonitor.php:106
+msgid "Nguồn trang"
+msgstr "Source page"
+
+#: app/src/Features/DiscordHub/Monitors/FormMonitor.php:114
+msgid "⚠️ Cảnh báo"
+msgstr "⚠️ Warning"
+
+#: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:45
+#, php-format
+msgid "🔒 Đã khoá IP %1$s trong %2$s"
+msgstr "🔒 IP %1$s locked for %2$s"
+
+#: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:48
+msgid "Đăng nhập sai quá nhiều lần → IP bị chặn đăng nhập (kể cả đúng mật khẩu) cho tới khi hết hạn."
+msgstr "Too many failed logins → this IP cannot log in (even with the right password) until the lock expires."
+
+#: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:50
+msgid "Lần bị khoá (24h)"
+msgstr "Lockouts (24h)"
+
+#: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:51
+msgid "Username thử cuối"
+msgstr "Last username tried"
+
+#: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:93
+#, php-format
+msgid "🚨 Brute-force: %1$d lần đăng nhập sai từ 1 IP"
+msgstr "🚨 Brute-force: %1$d failed logins from one IP"
+
+#: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:99
+#, php-format
+msgid "%1$d lần trong %2$d giây"
+msgstr "%1$d attempts in %2$d s"
+
+#: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:100
+msgid "Username bị dò"
+msgstr "Targeted usernames"
+
+#: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:104
+msgid "⚠️ Username TỒN TẠI đang bị dò"
+msgstr "⚠️ EXISTING usernames targeted"
+
+#: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:127
+msgid "🚨 Quản trị viên đăng nhập THÀNH CÔNG từ IP đang brute-force"
+msgstr "🚨 Admin logged in SUCCESSFULLY from a brute-forcing IP"
+
+#: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:128
+msgid "Có thể tài khoản đã bị dò ra mật khẩu. Kiểm tra ngay, đổi mật khẩu và huỷ phiên đăng nhập nếu không phải chính chủ."
+msgstr "The password may have been guessed. Check now, change the password and destroy sessions if this was not the owner."
+
+#: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:131
+msgid "Số lần sai trước đó"
+msgstr "Previous failed attempts"
+
+#: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:132
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:80
+msgid "Xem user"
+msgstr "View user"
+
+#: app/src/Features/DiscordHub/Monitors/PostMonitor.php:66
+msgid "Mở trình sửa"
+msgstr "Open editor"
+
+#: app/src/Features/DiscordHub/Monitors/PostMonitor.php:77
+msgid "Chờ duyệt"
+msgstr "Pending review"
+
+#: app/src/Features/DiscordHub/Monitors/PostMonitor.php:79
+msgid "Riêng tư"
+msgstr "Private"
+
+#: app/src/Features/DiscordHub/Monitors/PostMonitor.php:80
+msgid "Đã xuất bản"
+msgstr "Published"
+
+#: app/src/Features/DiscordHub/Monitors/SettingsMonitor.php:134
+#, php-format
+msgid "… và %1$d cài đặt khác"
+msgstr "… and %1$d more settings"
+
+#: app/src/Features/DiscordHub/Monitors/SettingsMonitor.php:137
+#, php-format
+msgid "⚙️ Lưu cài đặt (%1$d thay đổi)"
+msgstr "⚙️ Settings saved (%1$d changes)"
+
+#: app/src/Features/DiscordHub/Monitors/SettingsMonitor.php:211
+msgid "đã xoá"
+msgstr "deleted"
+
+#: app/src/Features/DiscordHub/Monitors/SettingsMonitor.php:214
+msgid "đã đổi (giá trị bí mật, không hiển thị)"
+msgstr "changed (secret value hidden)"
+
+#: app/src/Features/DiscordHub/Monitors/SystemMonitor.php:35
+msgid "🟢 Bật plugin"
+msgstr "🟢 Plugin activated"
+
+#: app/src/Features/DiscordHub/Monitors/SystemMonitor.php:44
+msgid "🔴 Tắt plugin"
+msgstr "🔴 Plugin deactivated"
+
+#: app/src/Features/DiscordHub/Monitors/SystemMonitor.php:55
+msgid "🎨 Đổi theme"
+msgstr "🎨 Theme switched"
+
+#: app/src/Features/DiscordHub/Monitors/SystemMonitor.php:69
+msgid "🧭 Sửa menu"
+msgstr "🧭 Menu updated"
+
+#: app/src/Features/DiscordHub/Monitors/SystemMonitor.php:79
+msgid "(không rõ)"
+msgstr "(unknown)"
+
+#: app/src/Features/DiscordHub/Monitors/SystemMonitor.php:80
+msgid "🖌️ Lưu Customizer"
+msgstr "🖌️ Customizer saved"
+
+#: app/src/Features/DiscordHub/Monitors/UpdateAvailableMonitor.php:126
+#, php-format
+msgid "chờ %1$d ngày"
+msgstr "waiting %1$d days"
+
+#: app/src/Features/DiscordHub/Monitors/UpdateAvailableMonitor.php:131
+#, php-format
+msgid "📋 Tổng hợp tuần: %1$d bản cập nhật đang chờ"
+msgstr "📋 Weekly summary: %1$d updates pending"
+
+#: app/src/Features/DiscordHub/Monitors/UpdateAvailableMonitor.php:135
+msgid "Lâu nhất"
+msgstr "Oldest"
+
+#: app/src/Features/DiscordHub/Monitors/UpdateAvailableMonitor.php:135
+#, php-format
+msgid "%1$d ngày"
+msgstr "%1$d days"
+
+#: app/src/Features/DiscordHub/Monitors/UpdateAvailableMonitor.php:136
+#: app/src/Features/DiscordHub/Monitors/UpdateAvailableMonitor.php:222
+msgid "Mở trang Cập nhật"
+msgstr "Open Updates"
+
+#: app/src/Features/DiscordHub/Monitors/UpdateAvailableMonitor.php:212
+#, php-format
+msgid "… và %1$d mục khác"
+msgstr "… and %1$d more"
+
+#: app/src/Features/DiscordHub/Monitors/UpdateAvailableMonitor.php:217
+#, php-format
+msgid "🔔 Có %1$d bản cập nhật mới"
+msgstr "🔔 %1$d new updates available"
+
+#: app/src/Features/DiscordHub/Monitors/UpdateAvailableMonitor.php:221
+msgid "Tổng đang chờ"
+msgstr "Total pending"
+
+#: app/src/Features/DiscordHub/Monitors/UpdateAvailableMonitor.php:224
+msgid "Lưu ý"
+msgstr "Note"
+
+#: app/src/Features/DiscordHub/Monitors/UpdateAvailableMonitor.php:225
+msgid "Nên sao lưu trước khi cập nhật trên production."
+msgstr "Back up before updating production."
+
+#: app/src/Features/DiscordHub/Monitors/UpdateMonitor.php:78
+msgid "plugin"
+msgstr "plugin"
+
+#: app/src/Features/DiscordHub/Monitors/UpdateMonitor.php:79
+msgid "theme"
+msgstr "theme"
+
+#: app/src/Features/DiscordHub/Monitors/UpdateMonitor.php:83
+msgid "Cài mới"
+msgstr "Installed"
+
+#: app/src/Features/DiscordHub/Monitors/UpdateMonitor.php:131
+msgid "🗑️ Xoá plugin"
+msgstr "🗑️ Plugin deleted"
+
+#: app/src/Features/DiscordHub/Monitors/UpdateMonitor.php:131
+msgid "🗑️ Xoá theme"
+msgstr "🗑️ Theme deleted"
+
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:71
+msgid "🚨 Tài khoản QUẢN TRỊ mới được tạo"
+msgstr "🚨 New ADMINISTRATOR account created"
+
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:71
+msgid "👤 Tài khoản mới"
+msgstr "👤 New user account"
+
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:76
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:106
+msgid "Vai trò"
+msgstr "Role"
+
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:101
+msgid "🗑️ Tài khoản QUẢN TRỊ bị xoá"
+msgstr "🗑️ ADMINISTRATOR account deleted"
+
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:101
+msgid "🗑️ Tài khoản bị xoá"
+msgstr "🗑️ User account deleted"
+
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:112
+msgid "Chuyển bài cho"
+msgstr "Content reassigned to"
+
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:127
+msgid "🚨 Cấp quyền SUPER ADMIN (Multisite)"
+msgstr "🚨 SUPER ADMIN granted (Multisite)"
+
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:209
+msgid "🚨 Leo thang đặc quyền: user được cấp quyền quản trị"
+msgstr "🚨 Privilege escalation: user granted admin rights"
+
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:209
+msgid "🔑 Thay đổi vai trò người dùng"
+msgstr "🔑 User role changed"
+
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:217
+msgid "Capability cấp trực tiếp"
+msgstr "Directly granted capabilities"
+
+#: app/src/Features/DiscordHub/Monitors/UserMonitor.php:250
+msgid "(không có)"
+msgstr "(none)"
+
+#: app/src/Features/DiscordHub/Queue.php:102
+msgid "⚠️ Hàng đợi quá tải — đang bỏ bớt sự kiện"
+msgstr "⚠️ Queue overloaded — dropping events"
+
+#: app/src/Features/DiscordHub/Queue.php:103
+#, php-format
+msgid "Kênh **%1$s** nhận quá nhiều sự kiện cùng lúc (spam form/brute-force?). Các sự kiện vượt ngưỡng %2$d đã bị bỏ, chỉ đếm số lượng."
+msgstr "Channel **%1$s** is receiving too many events at once (form spam/brute-force?). Events above %2$d were dropped and only counted."
+
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:265
+msgid "⚠️ Chatbot Lead đã đạt trần gửi thông báo hôm nay"
+msgstr "⚠️ Chatbot Lead daily notification cap reached"
+
+#. translators: %d: giới hạn số lead thông báo mỗi ngày
+#: app/src/Features/FrontendChatbot/ChatbotLead.php:269
+#, php-format
+msgid "Đã đạt ngưỡng %d lead/ngày. Các lead mới vẫn được lưu trong quản trị nhưng tạm dừng gửi email/Discord tới hết ngày."
+msgstr "Reached the %d leads/day limit. New leads are still saved in admin, but email/Discord notifications are paused until tomorrow."
