@@ -97,6 +97,22 @@ jobs:
         working-directory: app/public/wp-content/themes/lacadev
         run: yarn build:blocks
 
+      - name: Get Composer cache directory
+        id: composer-cache
+        working-directory: app/public/wp-content/themes/lacadev
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer packages
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-lacadev-${{ hashFiles('app/public/wp-content/themes/lacadev/composer.lock') }}
+          restore-keys: composer-lacadev-
+
+      - name: Install Composer production dependencies (--no-dev)
+        working-directory: app/public/wp-content/themes/lacadev
+        run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+
       - name: Build & stage Block Catalog library (wp-content/laca-block-library)
         run: |
           if [ -f app/public/wp-content/themes/lacadev-client-child/package.json ]; then

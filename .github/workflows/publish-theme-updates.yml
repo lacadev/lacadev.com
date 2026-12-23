@@ -91,6 +91,18 @@ jobs:
           cp "${REL_DIR}/lacadev-client-${VERSION}.json" "${OUT_DIR}/lacadev-client.json"
           cp "${REL_DIR}/lacadev-client-${VERSION}.zip" "${OUT_DIR}/private/lacadev-client.zip"
 
+          cat > "${OUT_DIR}/.htaccess" <<'EOF'
+          Options -Indexes
+          <FilesMatch "^\.ftp-deploy">
+              Require all denied
+          </FilesMatch>
+          EOF
+
+          cat > "${OUT_DIR}/index.php" <<'EOF'
+          <?php
+          // Silence is golden.
+          EOF
+
           cat > "${OUT_DIR}/private/.htaccess" <<'EOF'
           Require all denied
           <IfModule !mod_authz_core.c>
