@@ -67,6 +67,11 @@ if (!defined('ABSPATH')) {
             --secondary-color-dark: <?php echo esc_html($laca_colors['secondary']); ?>;
             --bg-color-dark: <?php echo esc_html($laca_colors['bg']); ?>;
         }
+
+        html[data-theme="light"] .header__logo-img--dark,
+        html[data-theme="dark"] .header__logo-img--light {
+            display: none;
+        }
     </style>
 </head>
 
@@ -103,29 +108,70 @@ if (!defined('ABSPATH')) {
     </div>
 
 	<!-- Skip to content link for accessibility -->
-	<a class="skip-link screen-reader-text" href="#main-content">
-		<?php esc_html_e('Skip to content', 'laca'); ?>
+	<a class="skip-link screen-reader-text" href="#main_content">
+		<?php esc_html_e('Bỏ qua đến nội dung chính', 'laca'); ?>
 	</a>
 
 	<?php
-	if (is_home() || is_front_page()):
+	$has_editorial_h1 = false;
+	if (is_front_page() && is_page() && function_exists('has_block')) {
+		$front_id = get_queried_object_id();
+		$has_editorial_h1 = $front_id > 0 && (
+			has_block('lacadev/hero-editorial-block', $front_id) ||
+			has_block('lacadev/page-intro-block', $front_id)
+		);
+	}
+	if ((is_home() || is_front_page()) && !$has_editorial_h1) :
 		echo '<h1 class="site-name screen-reader-text">' . esc_html(get_bloginfo('name')) . '</h1>';
 	endif;
 	?>
 
 	<div class="wrapper">
-        <?php if (!is_404()) : ?>
+        <?php if (!is_404()) :
+            $logo_data   = function_exists('laca_ed_logo_data') ? laca_ed_logo_data() : ['light_url' => '', 'dark_url' => '', 'width' => 130, 'height' => 44];
+            $contact_url = function_exists('laca_ed_contact_url') ? laca_ed_contact_url() : '';
+            $site_name   = get_bloginfo('name');
+        ?>
 		<header class="header" id="header">
-			<div class="container">
+			<div class="ed-wrap">
                 <div class="header__inner">
+                    <!-- Logo -->
+                    <div class="header__logo">
+                        <a href="<?php echo esc_url(home_url('/')); ?>" class="header__logo-link" aria-label="<?php echo esc_attr($site_name); ?>">
+                            <?php if (!empty($logo_data['light_url'])) : ?>
+                                <img
+                                    src="<?php echo esc_url($logo_data['light_url']); ?>"
+                                    class="header__logo-img header__logo-img--light"
+                                    width="<?php echo esc_attr((string) $logo_data['width']); ?>"
+                                    height="<?php echo esc_attr((string) $logo_data['height']); ?>"
+                                    loading="lazy"
+                                    decoding="async"
+                                    alt="<?php echo esc_attr($site_name); ?>"
+                                >
+                            <?php endif; ?>
+                            <?php if (!empty($logo_data['dark_url'])) : ?>
+                                <img
+                                    src="<?php echo esc_url($logo_data['dark_url']); ?>"
+                                    class="header__logo-img header__logo-img--dark"
+                                    width="<?php echo esc_attr((string) $logo_data['width']); ?>"
+                                    height="<?php echo esc_attr((string) $logo_data['height']); ?>"
+                                    loading="lazy"
+                                    decoding="async"
+                                    alt="<?php echo esc_attr($site_name); ?>"
+                                >
+                            <?php endif; ?>
+                        </a>
+                    </div>
+
                     <!-- Main menu -->
                     <div class="header__menu-desktop">
                         <?php
-                        echo '<nav class="header__nav" aria-label="' . esc_attr__('Main menu', 'laca') . '">';
+                        echo '<nav class="header__nav" aria-label="' . esc_attr__('Menu chính', 'laca') . '">';
                             wp_nav_menu([
                                 'theme_location' => 'main-menu',
                                 'menu_class'     => 'header__menu-list',
                                 'container'      => false,
+                                'fallback_cb'    => false,
                                 'items_wrap'     => '<ul class="%2$s">%3$s</ul>',
                                 'walker'         => new Laca_Menu_Walker(),
                             ]);
@@ -133,122 +179,111 @@ if (!defined('ABSPATH')) {
                         ?>
                     </div>
 
-                    <div class="header__menu-mobile">
-                        <div class="header__hamburger" id="btn-hamburger">
-                            <div class="header__hamburger-icon">
-                                <span></span>
-                                <span></span>
-                                <span></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Logo -->
-                    <?php
-                    $logo_id = function_exists('laca_theme_option') ? laca_theme_option('logo') : (function_exists('carbon_get_theme_option') ? carbon_get_theme_option('logo') : 0);
-                    $logo_dark_id = function_exists('laca_theme_option') ? laca_theme_option('logo_dark') : (function_exists('carbon_get_theme_option') ? carbon_get_theme_option('logo_dark') : 0);
-                    $logo_url = wp_get_attachment_image_url($logo_id, 'full');
-                    $logo_dark_url = wp_get_attachment_image_url($logo_dark_id, 'full');
-                    ?>
-                    <div class="header__logo">
-                        <a href="<?php echo esc_url(home_url('/')); ?>" class="header__logo-link">
-                            <?php if ($logo_url) : ?>
-                                <img src="<?php echo esc_url($logo_url); ?>" class="header__logo-img header__logo-img--light" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
-                            <?php endif; ?>
-                            <?php if ($logo_dark_url) : ?>
-                                <img src="<?php echo esc_url($logo_dark_url); ?>" class="header__logo-img header__logo-img--dark" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
-                            <?php endif; ?>
-                        </a>
-                    </div>
-
                     <div class="header__actions">
-                        <!-- search -->
-                        <!-- <div class="header__search">
-                            <div class="header__search-inner">
-                                <form class="header__search-box" method="get" role="search" aria-label="<?php esc_attr_e('Tìm kiếm', 'laca'); ?>" action="<?php echo esc_url(home_url('/')) ?>">
-                                    <label for="search-input" class="screen-reader-text"><?php esc_html_e('Từ khóa tìm kiếm', 'laca'); ?></label>
-                                    <input type="text" 
-                                            id="search-input"
-                                            name="s"
-                                            class="header__search-input"
-                                            placeholder="<?php echo esc_attr__('Tìm kiếm ...', 'laca'); ?>" 
-                                            aria-label="<?php esc_attr_e('Nhập từ khóa tìm kiếm', 'laca'); ?>"/>
-                                    <button type="reset" class="header__search-reset" aria-label="<?php esc_attr_e('Xóa tìm kiếm', 'laca'); ?>"></button>
-                                    <div class="header__search-results" 
-                                            role="status" 
-                                            aria-live="polite" 
-                                            aria-atomic="true"></div>
-                                </form>
-                            </div>
-                        </div> -->
-
                         <!-- multi language -->
                         <?php theLanguageSwitcher(); ?>
 
                         <!-- dark mode -->
                         <div id="darkmode" class="header__darkmode btn">
-                            <div class="header__darkmode-bg header__darkmode-bg--1"></div>
-                            <div class="header__darkmode-bg header__darkmode-bg--2"></div>
+                            <div class="header__darkmode-bg header__darkmode-bg--1" aria-hidden="true"></div>
+                            <div class="header__darkmode-bg header__darkmode-bg--2" aria-hidden="true"></div>
                             <label class="header__darkmode-toggle">
-                                <input class="header__darkmode-input" type="checkbox" 
-                                    aria-label="<?php esc_attr_e('Chuyển chế độ tối/sáng', 'laca'); ?>" 
-                                    role="switch" 
+                                <input class="header__darkmode-input" type="checkbox"
+                                    aria-label="<?php esc_attr_e('Chuyển chế độ tối/sáng', 'laca'); ?>"
+                                    role="switch"
                                     aria-checked="false"/>
-                                <div class="header__darkmode-slider"></div>
+                                <div class="header__darkmode-slider" aria-hidden="true"></div>
                             </label>
                         </div>
+
+                        <!-- Editorial primary CTA -->
+                        <?php if ($contact_url !== '') : ?>
+                            <a href="<?php echo esc_url($contact_url); ?>" class="header__cta ed-btn ed-btn--dark">
+                                <?php esc_html_e('Bắt đầu dự án', 'laca'); ?>
+                            </a>
+                        <?php endif; ?>
+
+                        <!-- Mobile menu trigger -->
+                        <div class="header__menu-mobile">
+                            <button
+                                type="button"
+                                class="header__hamburger"
+                                id="btn-hamburger"
+                                aria-expanded="false"
+                                aria-controls="header-mobile-menu"
+                                aria-label="<?php esc_attr_e('Mở menu điều hướng', 'laca'); ?>"
+                                data-label-open="<?php esc_attr_e('Mở menu điều hướng', 'laca'); ?>"
+                                data-label-close="<?php esc_attr_e('Đóng menu điều hướng', 'laca'); ?>"
+                            >
+                                <span class="header__hamburger-icon" aria-hidden="true">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </span>
+                            </button>
+                        </div>
                     </div>
-                    <!-- end head-menu -->
                 </div>
 			</div>
 
             <!-- Mobile Overlay Menu -->
-            <div class="header__overlay">
-                <div class="header__overlay-bg"></div>
+            <div class="header__overlay" id="header-mobile-menu" aria-hidden="true">
+                <div class="header__overlay-bg" aria-hidden="true"></div>
                 <div class="header__overlay-inner">
-                    <?php theLanguageSwitcher(); ?>
-                    <div class="header__overlay-label"><?php _e('NAVIGATION', 'laca'); ?></div>
-                    <?php
-                    echo '<nav class="header__overlay-nav">';
-                        wp_nav_menu([
-                            'theme_location' => 'main-menu',
-                            'menu_class'     => 'header__overlay-menu-list',
-                            'container'      => false,
-                            'items_wrap'     => '<ul class="%2$s">%3$s</ul>',
-                            'walker'         => new Laca_Menu_Walker(),
-                        ]);
-                    echo '</nav>';
-                    ?>
-                    
-                    <div class="header__overlay-footer">
+                    <div class="ed-wrap">
+                        <?php theLanguageSwitcher(); ?>
+                        <div class="header__overlay-label"><?php esc_html_e('ĐIỀU HƯỚNG', 'laca'); ?></div>
                         <?php
-                        $overlay_socials = [
-                            'facebook' => 'Facebook',
-                            'instagram' => 'Instagram',
-                            'linkedin' => 'LinkedIn',
-                            'youtube' => 'YouTube',
-                        ];
-                        $overlay_social_links = [];
-                        foreach ($overlay_socials as $social_key => $social_label) {
-                            $social_url = getOption($social_key);
-                            if (!$social_url) {
-                                continue;
-                            }
-                            $overlay_social_links[] = [
-                                'url' => $social_url,
-                                'label' => $social_label,
-                            ];
-                        }
+                        echo '<nav class="header__overlay-nav" aria-label="' . esc_attr__('Menu di động', 'laca') . '">';
+                            wp_nav_menu([
+                                'theme_location' => 'main-menu',
+                                'menu_class'     => 'header__overlay-menu-list',
+                                'container'      => false,
+                                'fallback_cb'    => false,
+                                'items_wrap'     => '<ul class="%2$s">%3$s</ul>',
+                                'walker'         => new Laca_Menu_Walker(),
+                            ]);
+                        echo '</nav>';
                         ?>
-                        <?php if (!empty($overlay_social_links)) : ?>
-                            <div class="header__overlay-socials">
-                                <?php foreach ($overlay_social_links as $social_item) : ?>
-                                    <a href="<?php echo esc_url($social_item['url']); ?>" target="_blank" rel="nofollow noopener" class="header__overlay-social-link">
-                                        <?php echo esc_html($social_item['label']); ?>
-                                    </a>
-                                <?php endforeach; ?>
+
+                        <?php if ($contact_url !== '') : ?>
+                            <div class="header__overlay-cta">
+                                <a href="<?php echo esc_url($contact_url); ?>" class="ed-btn ed-btn--dark">
+                                    <?php esc_html_e('Bắt đầu dự án', 'laca'); ?>
+                                </a>
                             </div>
                         <?php endif; ?>
+
+                        <div class="header__overlay-footer">
+                            <?php
+                            $overlay_socials = [
+                                'facebook'  => 'Facebook',
+                                'instagram' => 'Instagram',
+                                'linkedin'  => 'LinkedIn',
+                                'youtube'   => 'YouTube',
+                            ];
+                            $overlay_social_links = [];
+                            foreach ($overlay_socials as $social_key => $social_label) {
+                                $social_url = getOption($social_key);
+                                if (!$social_url) {
+                                    continue;
+                                }
+                                $overlay_social_links[] = [
+                                    'url'   => $social_url,
+                                    'label' => $social_label,
+                                ];
+                            }
+                            ?>
+                            <?php if (!empty($overlay_social_links)) : ?>
+                                <div class="header__overlay-socials">
+                                    <?php foreach ($overlay_social_links as $social_item) : ?>
+                                        <a href="<?php echo esc_url($social_item['url']); ?>" target="_blank" rel="nofollow noopener" class="header__overlay-social-link">
+                                            <?php echo esc_html($social_item['label']); ?>
+                                        </a>
+                                    <?php endforeach; ?>
+                                </div>
+                            <?php endif; ?>
+                        </div>
                     </div>
                 </div>
             </div>

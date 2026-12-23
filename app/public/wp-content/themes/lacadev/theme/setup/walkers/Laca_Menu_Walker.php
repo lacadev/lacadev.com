@@ -59,7 +59,7 @@ class Laca_Menu_Walker extends Walker_Nav_Menu
     {
         $classes = empty($item->classes) ? [] : (array)$item->classes;
         
-        // Chỉ giữ lại class cần thiết cho trạng thái active/children.
+        // Chỉ giữ lại class cần thiết cho trạng thái active/children và nhãn editorial.
         $allowed_classes = [
             'actived-menu',
             'current-menu-item',
@@ -69,6 +69,7 @@ class Laca_Menu_Walker extends Walker_Nav_Menu
             'current_page_parent',
             'current_page_ancestor',
             'menu-item-has-children',
+            'menu-item-soon',
         ];
 
         $new_classes = array_values(array_intersect($classes, $allowed_classes));
@@ -87,11 +88,12 @@ class Laca_Menu_Walker extends Walker_Nav_Menu
             $new_classes[] = 'actived-menu';
         }
 
-        // Final output keeps only actived state + children state.
+        // Final output keeps only actived state, children state, and editorial badge marker.
         $new_classes = array_values(array_intersect($new_classes, [
             'actived-menu',
             'has-children',
             'menu-item-has-children',
+            'menu-item-soon',
         ]));
         
         // Thêm class nếu có menu con
@@ -131,10 +133,9 @@ class Laca_Menu_Walker extends Walker_Nav_Menu
             }
         }
         $item_output .= $link_before . apply_filters('the_title', $item->title, $item->ID) . $link_after;
-        // Uncomment if you want a caret for dropdowns:
-        // if ($has_children) {
-        //     $item_output .= '<span class="caret"></span>';
-        // }
+        if (in_array('menu-item-soon', $classes, true)) {
+            $item_output .= ' <span class="menu-item-soon__badge">' . esc_html__('sắp mở', 'laca') . '</span>';
+        }
         $item_output .= '</a>';
         $item_output .= $after;
 

@@ -79,6 +79,11 @@ const plugins = [
                 from: utils.srcScriptsPath('lib/lazysizes.min.js'),
                 to: utils.distPath('lazysizes.min.js'),
             },
+            {
+                from: utils.srcImagesPath('logo'),
+                to: utils.distImagesPath('logo'),
+                info: { minimized: true },
+            },
         ],
     }),
 ];

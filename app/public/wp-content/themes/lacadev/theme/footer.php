@@ -12,36 +12,62 @@
         </main>
 
 <!-- footer -->
+<?php
+$contact_url = function_exists('laca_ed_contact_url') ? laca_ed_contact_url() : '';
+$logo_data   = function_exists('laca_ed_logo_data') ? laca_ed_logo_data() : ['light_url' => '', 'dark_url' => '', 'width' => 130, 'height' => 44];
+$site_name   = get_bloginfo('name');
+$site_desc   = trim((string) get_bloginfo('description'));
+if ($site_desc === '') {
+    $site_desc = __('Thiết kế & lập trình WordPress tinh gọn, tối ưu SEO — cùng ghi chép nghề và nhật ký hành trình.', 'laca');
+}
+?>
 <footer class="site-footer">
-    <div class="container">
-        <div class="footer-cta">
-            <p class="cta-label"><?php _e('HÃY CÙNG NHAU LA CÀ VÀ', 'laca'); ?></p>
-            <?php
-            // Lấy động URL của trang đang sử dụng template-contact.php
-            // Thử cả 2 trường hợp có và không có prefix 'theme/' tùy theo cách WP lưu meta
-            $template_path = 'theme/page_templates/template-contact.php';
-            $contact_pages = get_pages([
-                'meta_key' => '_wp_page_template',
-                'meta_value' => $template_path
-            ]);
-
-            // Nếu không tìm thấy, thử tìm bản không có prefix 'theme/'
-            if (empty($contact_pages)) {
-                $contact_pages = get_pages([
-                    'meta_key' => '_wp_page_template',
-                    'meta_value' => 'page_templates/template-contact.php'
-                ]);
-            }
-
-            $contact_url = !empty($contact_pages) ? get_permalink($contact_pages[0]->ID) : home_url('/ghe-tram/');
-            ?>
-            <a href="<?php echo esc_url($contact_url); ?>" class="cta-main-link"><?php _e('viết nên hành trình mới', 'laca'); ?></a>
-        </div>
+    <div class="ed-wrap">
+        <?php if ($contact_url !== '') : ?>
+            <div class="footer-cta">
+                <p class="cta-label"><?php esc_html_e('HÃY CÙNG NHAU LA CÀ VÀ', 'laca'); ?></p>
+                <a href="<?php echo esc_url($contact_url); ?>" class="cta-main-link"><?php esc_html_e('viết nên hành trình mới', 'laca'); ?></a>
+            </div>
+        <?php endif; ?>
 
         <div class="footer-grid">
+            <div class="footer-col footer-col--brand">
+                <a href="<?php echo esc_url(home_url('/')); ?>" class="footer-brand__link" aria-label="<?php echo esc_attr($site_name); ?>">
+                    <?php if (!empty($logo_data['dark_url'])) : ?>
+                        <img
+                            src="<?php echo esc_url($logo_data['dark_url']); ?>"
+                            class="footer-brand__logo"
+                            width="<?php echo esc_attr((string) $logo_data['width']); ?>"
+                            height="<?php echo esc_attr((string) $logo_data['height']); ?>"
+                            loading="lazy"
+                            decoding="async"
+                            alt="<?php echo esc_attr($site_name); ?>"
+                        >
+                    <?php else : ?>
+                        <span class="footer-brand__name"><?php echo esc_html($site_name); ?></span>
+                    <?php endif; ?>
+                </a>
+                <p class="footer-brand__desc"><?php echo esc_html($site_desc); ?></p>
+            </div>
+
             <div class="footer-col">
-                <h4 class="footer-title"><?php _e('Ping tôi', 'laca'); ?></h4>
-                <?php 
+                <h2 class="footer-title"><?php esc_html_e('Điểm dừng', 'laca'); ?></h2>
+                <nav class="footer-nav" aria-label="<?php esc_attr_e('Menu chân trang', 'laca'); ?>">
+                    <?php
+                    wp_nav_menu([
+                        'menu'           => 'footer-menu',
+                        'theme_location' => 'footer-menu',
+                        'container'      => false,
+                        'fallback_cb'    => false,
+                        'menu_class'     => 'footer-links',
+                    ]);
+                    ?>
+                </nav>
+            </div>
+
+            <div class="footer-col">
+                <h2 class="footer-title"><?php esc_html_e('Ping tôi', 'laca'); ?></h2>
+                <?php
                 $phone = getOption('phone_number');
                 $email = getOption('email');
                 ?>
@@ -52,27 +78,15 @@
                     <?php if ($email) : ?>
                         <p><a href="mailto:<?php echo esc_attr($email); ?>"><?php echo esc_html($email); ?></a></p>
                     <?php endif; ?>
+                    <?php if ($contact_url !== '') : ?>
+                        <p><a href="<?php echo esc_url($contact_url); ?>"><?php esc_html_e('Gửi yêu cầu dự án', 'laca'); ?></a></p>
+                    <?php endif; ?>
                 </div>
             </div>
 
             <div class="footer-col">
-                <h4 class="footer-title"><?php _e('Điểm dừng', 'laca'); ?></h4>
-                <nav class="footer-nav">
-                    <?php
-                    wp_nav_menu([
-                        'menu' => 'footer-menu',
-                        'theme_location' => 'footer-menu',
-                        'container' => false,
-                        'fallback_cb' => false,
-                        'menu_class' => 'footer-links',
-                    ]);
-                    ?>
-                </nav>
-            </div>
-
-            <div class="footer-col">
-                <h4 class="footer-title"><?php _e('Gặp tôi tại', 'laca'); ?></h4>
-                <?php 
+                <h2 class="footer-title"><?php esc_html_e('Gặp tôi tại', 'laca'); ?></h2>
+                <?php
                 $socials = [
                     'facebook'  => 'Facebook',
                     'linkedin'  => 'LinkedIn',
@@ -82,10 +96,10 @@
                 ];
                 ?>
                 <div class="footer-socials">
-                    <?php foreach ($socials as $key => $label) : 
+                    <?php foreach ($socials as $key => $label) :
                         $url = getOption($key);
                         if ($url) : ?>
-                            <a href="<?php echo esc_url($url); ?>" target="_blank" rel="nofollow" class="social-link"><?php echo esc_html($label); ?></a>
+                            <a href="<?php echo esc_url($url); ?>" target="_blank" rel="nofollow noopener" class="social-link"><?php echo esc_html($label); ?></a>
                         <?php endif;
                     endforeach; ?>
                 </div>
@@ -94,7 +108,7 @@
 
         <div class="footer-bottom">
             <div class="footer-copyright">
-                &copy; <?php echo date('Y'); ?> La Cà Dev. All rights reserved.
+                &copy; <?php echo esc_html(date_i18n('Y')); ?> <?php echo esc_html($site_name); ?>. <?php esc_html_e('Bảo lưu mọi quyền.', 'laca'); ?>
             </div>
             <div class="footer-legal">
                 <?php
@@ -115,10 +129,10 @@
                 }
                 ?>
                 <?php if ($privacy_policy_url) : ?>
-                    <a href="<?php echo esc_url($privacy_policy_url); ?>"><?php _e('Chính sách bảo mật', 'laca'); ?></a>
+                    <a href="<?php echo esc_url($privacy_policy_url); ?>"><?php esc_html_e('Chính sách bảo mật', 'laca'); ?></a>
                 <?php endif; ?>
                 <?php if ($terms_of_use_url) : ?>
-                    <a href="<?php echo esc_url($terms_of_use_url); ?>"><?php _e('Điều khoản sử dụng', 'laca'); ?></a>
+                    <a href="<?php echo esc_url($terms_of_use_url); ?>"><?php esc_html_e('Điều khoản sử dụng', 'laca'); ?></a>
                 <?php endif; ?>
             </div>
         </div>
