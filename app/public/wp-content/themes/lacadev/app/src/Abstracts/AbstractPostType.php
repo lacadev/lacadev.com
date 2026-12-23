@@ -42,7 +42,7 @@ abstract class AbstractPostType
 	 *
 	 * @var string
 	 */
-	public $description = 'Default description';
+	public $description = '';
 
 	/**
 	 * Whether to exclude posts with this post type from front end search results.

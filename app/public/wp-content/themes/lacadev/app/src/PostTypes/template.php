@@ -25,6 +25,7 @@ class template extends \App\Abstracts\AbstractPostType
         $this->post_type        = 'template';
         $this->singularName     = $this->pluralName = __('Giao diện mẫu', 'laca');
         $this->titlePlaceHolder = __('Giao diện mẫu', 'laca');
+        $this->description      = __('Những mẫu website mình đã dựng và đang chuẩn bị. Bấm vào để xem chi tiết từng mẫu.', 'laca');
         $this->slug             = 'templates';
         parent::__construct();
     }
