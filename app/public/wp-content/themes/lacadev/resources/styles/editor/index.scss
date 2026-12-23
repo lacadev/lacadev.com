@@ -4,8 +4,10 @@
  * Wraps block styles to work within Gutenberg editor context
  */
 
-// Import fonts
+// Import fonts & editorial tokens/shared styles (top-level so :root and .ed-* work cleanly)
 @use "../theme/base/fonts";
+@use "../theme/base/editorial-tokens";
+@use "../../../block-gutenberg/_shared/editorial";
 
 // Import theme utilities
 @use "../theme/abstracts/variables.scss" as *;

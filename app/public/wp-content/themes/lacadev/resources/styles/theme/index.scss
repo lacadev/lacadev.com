@@ -3,6 +3,8 @@
 
 @use "./base/fonts.scss" as *;
 @use "./base/wordpress.scss" as *;
+@use "./base/editorial-tokens.scss" as *;
+@use "../../../block-gutenberg/_shared/editorial";
 
 @use "./components/slider.scss";
 @use "./components/breadcumb.scss";

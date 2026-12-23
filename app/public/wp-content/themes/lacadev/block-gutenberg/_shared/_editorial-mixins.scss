@@ -1,0 +1,17 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+
+// =============================================================================
+// Shared Editorial Mixins (zero CSS output — safe for blocks to @use)
+// =============================================================================
+
+@mixin ed-focus-ring {
+  outline: 2px solid $edAccentText;
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+@mixin ed-focus-ring-on-band {
+  outline: 2px solid $edAccent;
+  outline-offset: 3px;
+  box-shadow: none;
+}

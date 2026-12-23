@@ -37,6 +37,10 @@ function app_bootstrap_carbon_fields_register_fields() {
     if (file_exists(APP_APP_SETUP_DIR . 'contact_page_meta.php')) {
         include_once APP_APP_SETUP_DIR . 'contact_page_meta.php';
     }
+
+    if (file_exists(APP_APP_SETUP_DIR . 'post_trip_meta.php')) {
+        include_once APP_APP_SETUP_DIR . 'post_trip_meta.php';
+    }
 }
 
 /**

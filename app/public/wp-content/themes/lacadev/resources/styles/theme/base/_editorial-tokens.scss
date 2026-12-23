@@ -1,0 +1,30 @@
+// Editorial design tokens (modern editorial system — light & dark modes)
+// Independent from legacy --primary-color tokens so existing blocks remain untouched.
+
+:root {
+  --ed-ink: #1f1f1f;
+  --ed-ink-soft: #4a4a4a;
+  --ed-muted: #6b6b6b;
+  --ed-line: #e6e3dd;
+  --ed-paper: #ffffff;
+  --ed-paper-alt: #f4f2ee;
+  --ed-accent: #e8792b; /* nền nút, chấm, gạch chân */
+  --ed-accent-text: #b85a16; /* chữ cam trên nền sáng (>= 4.5:1 WCAG AA) */
+  --ed-tip-bg: #fdf1e7;
+  --ed-on-accent: #1f1f1f; /* chữ trên nền cam luôn cố định mực tối ở cả sáng & tối */
+  --ed-band: #1f1f1f; /* nền dải tối cố định (CTA band, footer) */
+  --ed-on-band: #ffffff; /* chữ chính trên dải tối */
+  --ed-on-band-muted: #c9c9c9; /* chữ phụ trên dải tối */
+}
+
+html[data-theme="dark"] {
+  --ed-ink: #f2f0ec;
+  --ed-ink-soft: #c9c6c0;
+  --ed-muted: #9d9a94;
+  --ed-line: #34322f;
+  --ed-paper: #141413;
+  --ed-paper-alt: #1d1c1a;
+  --ed-accent-text: #f0a066;
+  --ed-tip-bg: #2a2017;
+  --ed-band: #0b0b0a;
+}

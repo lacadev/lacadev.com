@@ -86,14 +86,21 @@ function getResponsiveImage($image_id, $size = 'mobile', $attr = []) {
         return wp_get_attachment_image($image_id, $size, false, $attr);
     }
 
-    // Extract attributes
+    // Extract attributes: honor explicit 'alt' => '' for decorative images; otherwise read media library alt.
     $class = isset($attr['class']) ? $attr['class'] : '';
-    $alt = isset($attr['alt']) ? $attr['alt'] : get_post_meta($image_id, '_wp_attachment_image_alt', true);
-    if (empty($alt)) {
-        $alt = get_the_title($image_id);
+    if (array_key_exists('alt', $attr)) {
+        $alt = (string) $attr['alt'];
+    } else {
+        $alt = (string) get_post_meta($image_id, '_wp_attachment_image_alt', true);
+        if ($alt === '') {
+            $alt = (string) get_the_title($image_id);
+        }
     }
     $loading = isset($attr['loading']) ? $attr['loading'] : 'lazy';
     $decoding = isset($attr['decoding']) ? $attr['decoding'] : 'async';
+    $fetchpriority = isset($attr['fetchpriority']) && in_array($attr['fetchpriority'], ['high', 'low', 'auto'], true)
+        ? $attr['fetchpriority']
+        : '';
 
     // Get original image URL
     $img_url = wp_get_attachment_url($image_id);
@@ -150,15 +157,18 @@ function getResponsiveImage($image_id, $size = 'mobile', $attr = []) {
     $default_src = wp_get_attachment_image_src($image_id, $size);
     $dimensions = isset($sizes[$size]) ? $sizes[$size] : $sizes['mobile'];
     
+    $fetchpriority_attr = $fetchpriority !== '' ? ' fetchpriority="' . esc_attr($fetchpriority) . '"' : '';
+
     $html .= sprintf(
-        '<img src="%s" class="%s" alt="%s" width="%d" height="%d" loading="%s" decoding="%s">',
+        '<img src="%s" class="%s" alt="%s" width="%d" height="%d" loading="%s" decoding="%s"%s>',
         esc_url($default_src ? $default_src[0] : $img_url),
         esc_attr($class),
         esc_attr($alt),
         $default_src ? $default_src[1] : $dimensions['width'],
         $default_src ? $default_src[2] : $dimensions['height'],
         esc_attr($loading),
-        esc_attr($decoding)
+        esc_attr($decoding),
+        $fetchpriority_attr
     );
 
     $html .= '</picture>';
