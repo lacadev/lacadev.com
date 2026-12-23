@@ -581,7 +581,7 @@ body.laca-projects-dock-active.folded #wpcontent {
 .laca-projects-board {
   display: grid;
   gap: var(--laca-space-3);
-  grid-template-columns: repeat(5, minmax(220px, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   overflow-x: auto;
   padding-bottom: 6px;
 }
@@ -591,7 +591,7 @@ body.laca-projects-dock-active.folded #wpcontent {
   border: 1px solid var(--laca-border);
   border-radius: var(--laca-radius-l3);
   box-shadow: var(--laca-shadow-xs);
-  min-width: 220px;
+  min-width: 0;
   padding: var(--laca-space-3);
 
   &__head {
@@ -754,14 +754,17 @@ body.laca-projects-dock-active.folded #wpcontent {
 }
 
 // Responsive
+@media (max-width: 1200px) {
+  .laca-projects-board {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+}
+
 @media (max-width: 1100px) {
   .laca-projects-overview,
   .laca-projects-stats,
   .laca-projects-report-grid {
     grid-template-columns: repeat(2, minmax(120px, 1fr));
-  }
-  .laca-projects-board {
-    grid-template-columns: repeat(3, minmax(220px, 1fr));
   }
   .laca-projects-grid {
     grid-template-columns: 1fr;
