@@ -177,9 +177,24 @@ add_action('carbon_fields_theme_options_container_saved', static function ($user
 }, 10, 2);
 
 /**
+ * Hub (có LacaProjectsHub) gỡ lacadev-client khỏi update transient ở MỌI request (kể cả WP-Cron auto-update)
+ * để tránh trang Themes hoặc auto-update ghi đè thư mục nguồn parent.
+ */
+if (class_exists(\App\Features\ProjectManagement\LacaProjectsHub::class)) {
+    add_filter('site_transient_update_themes', static function ($transient) {
+        if (!is_object($transient) || empty($transient->response) || !is_array($transient->response)) {
+            return $transient;
+        }
+        foreach (['lacadev-client/theme', 'lacadev-client', 'lacadev-client-child/theme', 'lacadev-client-child'] as $slug) {
+            unset($transient->response[$slug]);
+        }
+        return $transient;
+    }, 99);
+}
+
+/**
  * Theme Updater — tự động check & nhận update parent theme từ lacadev.com cho site khách.
- * Hub (có LacaProjectsHub) KHÔNG boot ThemeUpdater cho lacadev-client và gỡ slug này khỏi
- * update transient để tránh trang Themes trên hub hiện nút cập nhật ghi đè thư mục nguồn.
+ * Hub (có LacaProjectsHub) KHÔNG boot ThemeUpdater cho lacadev-client.
  */
 if (is_admin()) {
     add_action('init', static function () {
@@ -197,18 +212,6 @@ if (is_admin()) {
                 'lacadev-client/theme',
                 $updateJsonUrl
             );
-        }
-
-        if ($isHub) {
-            add_filter('site_transient_update_themes', static function ($transient) {
-                if (!is_object($transient) || empty($transient->response) || !is_array($transient->response)) {
-                    return $transient;
-                }
-                foreach (['lacadev-client/theme', 'lacadev-client', 'lacadev-client-child/theme', 'lacadev-client-child'] as $slug) {
-                    unset($transient->response[$slug]);
-                }
-                return $transient;
-            }, 99);
         }
 
         if (class_exists('\App\Widgets\BlockSyncWidget')) {

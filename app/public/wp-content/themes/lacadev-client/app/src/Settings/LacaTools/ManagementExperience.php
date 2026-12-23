@@ -33,16 +33,16 @@ class ManagementExperience
 {
     public function __construct()
     {
-        // AI Chat — phải khởi tạo trước is_admin() vì REST request không phải admin context.
-        // Constructor chỉ đăng ký hooks (rest_api_init, admin_enqueue_scripts) — an toàn ở mọi context.
+        // AI Chat & ContentAuditService cron — phải đăng ký trước is_admin() vì REST & WP-Cron không chạy trong admin context.
         new AIChatHandler();
+        $auditService = new ContentAuditService();
+        $auditService->register();
 
         if (!is_admin()) {
             return;
         }
 
-        // 1. Shared data services (no WordPress hooks themselves)
-        $auditService = new ContentAuditService();
+        // 1. Shared data services
         $mediaService = new MediaService();
 
         // 2. Dashboard widgets — depends on both data services
@@ -60,9 +60,6 @@ class ManagementExperience
         // 4. Navigation & UX simplification
         $adminUx = new AdminUxService();
         $adminUx->register();
-
-        // 5. Background audit scheduler
-        $auditService->register();
 
         // 6. Media orphan filtering
         $mediaService->register();

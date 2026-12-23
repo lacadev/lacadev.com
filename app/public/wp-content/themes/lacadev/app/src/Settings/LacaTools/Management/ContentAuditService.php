@@ -29,10 +29,15 @@ class ContentAuditService
     /** Số URL nội bộ tối đa kiểm tra mỗi lần audit (tránh timeout). */
     private const MAX_LINK_CHECKS = 30;
 
+    public function __construct()
+    {
+        add_filter('cron_schedules', [$this, 'addWeeklyCronSchedule']);
+    }
+
     public function register(): void
     {
         add_filter('cron_schedules', [$this, 'addWeeklyCronSchedule']);
-        add_action('init', [$this, 'scheduleWeeklyDeepAudit']);
+        add_action('init', [$this, 'scheduleWeeklyDeepAudit'], 20);
         add_action('lacadev_weekly_deep_audit', [$this, 'executeDeepAudit']);
     }
 
@@ -51,8 +56,14 @@ class ContentAuditService
 
     public function scheduleWeeklyDeepAudit(): void
     {
-        if (!wp_next_scheduled('lacadev_weekly_deep_audit')) {
-            wp_schedule_event(strtotime('next sunday 00:00:00'), 'weekly_midnight', 'lacadev_weekly_deep_audit');
+        $hook = 'lacadev_weekly_deep_audit';
+        $currentSchedule = wp_get_schedule($hook);
+        if ($currentSchedule !== 'weekly_midnight') {
+            if (wp_next_scheduled($hook)) {
+                wp_clear_scheduled_hook($hook);
+            }
+            $nextSunday = (new \DateTimeImmutable('next sunday 00:00', wp_timezone()))->getTimestamp();
+            wp_schedule_event($nextSunday, 'weekly_midnight', $hook);
         }
     }
 
