@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: La Cà Dev\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/lacadev\n"
-"POT-Creation-Date: 2026-12-23T06:20:14+00:00\n"
+"POT-Creation-Date: 2026-12-23T06:52:44+00:00\n"
 "PO-Revision-Date: 2026-02-26 18:19+0000\n"
 "Last-Translator: La Cà Dev\n"
 "Language-Team: English (United States)\n"
@@ -1035,7 +1035,7 @@ msgstr ""
 
 #: app/src/Databases/ContactFormTable.php:147
 #: app/src/Databases/ContactFormTable.php:156
-#: app/src/Features/ContactForm/NewsletterHandler.php:208
+#: app/src/Features/ContactForm/NewsletterHandler.php:205
 #: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:28
 #: app/src/Settings/AdminSettings.php:1829
 #: theme/page_templates/template-contact.php:52
@@ -1269,21 +1269,15 @@ msgstr "Your email has been saved. Thank you for your interest!"
 msgid "Vui lòng nhập địa chỉ email hợp lệ."
 msgstr "Please enter a valid email address."
 
-#: app/src/Features/ContactForm/NewsletterHandler.php:104
-#: app/src/Features/ContactForm/NewsletterHandler.php:130
-#: app/src/Features/ContactForm/NewsletterHandler.php:140
+#: app/src/Features/ContactForm/NewsletterHandler.php:136
 msgid "Không thể lưu đăng ký lúc này. Vui lòng thử lại sau."
 msgstr "Unable to save your subscription right now. Please try again later."
 
-#: app/src/Features/ContactForm/NewsletterHandler.php:113
-msgid "Email này đã được đăng ký trước đó. Cảm ơn bạn!"
-msgstr "This email is already subscribed. Thank you!"
-
-#: app/src/Features/ContactForm/NewsletterHandler.php:146
+#: app/src/Features/ContactForm/NewsletterHandler.php:143
 msgid "Đã ghi nhận email của bạn. Cảm ơn bạn đã đăng ký!"
 msgstr "Your email has been saved. Thank you for subscribing!"
 
-#: app/src/Features/ContactForm/NewsletterHandler.php:209
+#: app/src/Features/ContactForm/NewsletterHandler.php:206
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:235
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:259
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:273
@@ -1300,14 +1294,14 @@ msgstr "Your email has been saved. Thank you for subscribing!"
 msgid "Nguồn"
 msgstr "Source"
 
-#: app/src/Features/ContactForm/NewsletterHandler.php:210
+#: app/src/Features/ContactForm/NewsletterHandler.php:207
 #: app/src/Features/DiscordHub/Monitors/SettingsMonitor.php:139
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:151
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:270
 msgid "Trang"
 msgstr "Page"
 
-#: app/src/Features/ContactForm/NewsletterHandler.php:213
+#: app/src/Features/ContactForm/NewsletterHandler.php:210
 msgid "Đăng ký nhận tin mới [$email]"
 msgstr "New newsletter signup [$email]"
 
@@ -16671,7 +16665,7 @@ msgid ""
 "having trouble locating a destination, try visiting the %1$shome page%2$s."
 msgstr ""
 
-#: theme/footer.php:21
+#: theme/footer.php:33
 msgid ""
 "Thiết kế & lập trình WordPress tinh gọn, tối ưu SEO — cùng ghi chép nghề và "
 "nhật ký hành trình."
@@ -16679,43 +16673,43 @@ msgstr ""
 "Minimal, SEO-ready WordPress design & development — alongside craft notes "
 "and travel journals."
 
-#: theme/footer.php:28
-msgid "HÃY CÙNG NHAU LA CÀ VÀ"
-msgstr "LET'S WANDER TOGETHER AND"
-
-#: theme/footer.php:29
-msgid "viết nên hành trình mới"
-msgstr "start a new journey"
-
-#: theme/footer.php:54
+#: theme/footer.php:115
 msgid "Điểm dừng"
 msgstr "Stops"
 
-#: theme/footer.php:55
+#: theme/footer.php:116
 msgid "Menu chân trang"
 msgstr "Footer menu"
 
-#: theme/footer.php:69
+#: theme/footer.php:131
 msgid "Ping tôi"
 msgstr "Ping me"
 
-#: theme/footer.php:82
+#: theme/footer.php:140
 msgid "Gửi yêu cầu dự án"
 msgstr "Send a project inquiry"
 
-#: theme/footer.php:88
+#: theme/footer.php:155
 msgid "Gặp tôi tại"
 msgstr "Find me on"
 
-#: theme/footer.php:111
+#: theme/footer.php:205
+msgid "HÃY CÙNG NHAU LA CÀ VÀ"
+msgstr "LET'S WANDER TOGETHER AND"
+
+#: theme/footer.php:206
+msgid "viết nên hành trình mới"
+msgstr "start a new journey"
+
+#: theme/footer.php:222
 msgid "Bảo lưu mọi quyền."
 msgstr "All rights reserved."
 
-#: theme/footer.php:132 theme/page_templates/template-contact.php:188
+#: theme/footer.php:227 theme/page_templates/template-contact.php:188
 msgid "Chính sách bảo mật"
 msgstr "Privacy Policy"
 
-#: theme/footer.php:135
+#: theme/footer.php:230
 msgid "Điều khoản sử dụng"
 msgstr "Terms of Use"
 
@@ -17252,23 +17246,35 @@ msgstr ""
 msgid "Default image | Hình ảnh mặc định"
 msgstr ""
 
+#: theme/setup/theme-options.php:27
+msgid "Kiểu footer"
+msgstr "Footer style"
+
 #: theme/setup/theme-options.php:29
+msgid "Editorial: nền mực, 4 cột (mặc định)"
+msgstr "Editorial: dark ink band, 4 columns (default)"
+
+#: theme/setup/theme-options.php:30
+msgid "Cổ điển: nền sáng, 3 cột như bản cũ"
+msgstr "Classic: light surface, 3 columns (original layout)"
+
+#: theme/setup/theme-options.php:35
 msgid "Contact | Liên hệ"
 msgstr ""
 
-#: theme/setup/theme-options.php:62
+#: theme/setup/theme-options.php:68
 msgid "Archive pages | List bài viết CPT"
 msgstr ""
 
-#: theme/setup/theme-options.php:80
+#: theme/setup/theme-options.php:86
 msgid "Scripts"
 msgstr ""
 
-#: theme/setup/theme-options.php:83
+#: theme/setup/theme-options.php:89
 msgid "Header Script"
 msgstr ""
 
-#: theme/setup/theme-options.php:84
+#: theme/setup/theme-options.php:90
 msgid "Footer Script"
 msgstr ""
 
@@ -20327,25 +20333,3 @@ msgstr ""
 msgctxt "Space size name"
 msgid "24"
 msgstr ""
-
-#~ msgid "Tìm kiếm"
-#~ msgstr "Search"
-
-#~ msgid "Không tìm thấy bản sao lưu cũ hơn phiên bản đang chạy để khôi phục."
-#~ msgstr ""
-#~ "No snapshot older than the currently running version was found to restore."
-
-#~ msgid "Tên file snapshot không hợp lệ."
-#~ msgstr "Invalid snapshot filename."
-
-#~ msgid "Không tìm thấy file snapshot được yêu cầu."
-#~ msgstr "Requested snapshot file was not found."
-
-#~ msgid "Gửi thành công!"
-#~ msgstr "Submitted successfully!"
-
-#~ msgid "Có lỗi, vui lòng thử lại."
-#~ msgstr "An error occurred, please try again."
-
-#~ msgid "Lỗi kết nối."
-#~ msgstr "Connection error."

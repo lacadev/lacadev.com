@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T06:20:14+00:00\n"
+"POT-Creation-Date: 2026-12-23T06:52:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -1016,7 +1016,7 @@ msgstr ""
 
 #: app/src/Databases/ContactFormTable.php:147
 #: app/src/Databases/ContactFormTable.php:156
-#: app/src/Features/ContactForm/NewsletterHandler.php:208
+#: app/src/Features/ContactForm/NewsletterHandler.php:205
 #: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:28
 #: app/src/Settings/AdminSettings.php:1829
 #: theme/page_templates/template-contact.php:52
@@ -1245,21 +1245,15 @@ msgstr ""
 msgid "Vui lòng nhập địa chỉ email hợp lệ."
 msgstr ""
 
-#: app/src/Features/ContactForm/NewsletterHandler.php:104
-#: app/src/Features/ContactForm/NewsletterHandler.php:130
-#: app/src/Features/ContactForm/NewsletterHandler.php:140
+#: app/src/Features/ContactForm/NewsletterHandler.php:136
 msgid "Không thể lưu đăng ký lúc này. Vui lòng thử lại sau."
 msgstr ""
 
-#: app/src/Features/ContactForm/NewsletterHandler.php:113
-msgid "Email này đã được đăng ký trước đó. Cảm ơn bạn!"
-msgstr ""
-
-#: app/src/Features/ContactForm/NewsletterHandler.php:146
+#: app/src/Features/ContactForm/NewsletterHandler.php:143
 msgid "Đã ghi nhận email của bạn. Cảm ơn bạn đã đăng ký!"
 msgstr ""
 
-#: app/src/Features/ContactForm/NewsletterHandler.php:209
+#: app/src/Features/ContactForm/NewsletterHandler.php:206
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:235
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:259
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:273
@@ -1276,14 +1270,14 @@ msgstr ""
 msgid "Nguồn"
 msgstr ""
 
-#: app/src/Features/ContactForm/NewsletterHandler.php:210
+#: app/src/Features/ContactForm/NewsletterHandler.php:207
 #: app/src/Features/DiscordHub/Monitors/SettingsMonitor.php:139
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:151
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:270
 msgid "Trang"
 msgstr ""
 
-#: app/src/Features/ContactForm/NewsletterHandler.php:213
+#: app/src/Features/ContactForm/NewsletterHandler.php:210
 msgid "Đăng ký nhận tin mới [$email]"
 msgstr ""
 
@@ -15765,48 +15759,48 @@ msgstr ""
 msgid "Please check the URL for proper spelling and capitalization. If you're having trouble locating a destination, try visiting the %1$shome page%2$s."
 msgstr ""
 
-#: theme/footer.php:21
+#: theme/footer.php:33
 msgid "Thiết kế & lập trình WordPress tinh gọn, tối ưu SEO — cùng ghi chép nghề và nhật ký hành trình."
 msgstr ""
 
-#: theme/footer.php:28
-msgid "HÃY CÙNG NHAU LA CÀ VÀ"
-msgstr ""
-
-#: theme/footer.php:29
-msgid "viết nên hành trình mới"
-msgstr ""
-
-#: theme/footer.php:54
+#: theme/footer.php:115
 msgid "Điểm dừng"
 msgstr ""
 
-#: theme/footer.php:55
+#: theme/footer.php:116
 msgid "Menu chân trang"
 msgstr ""
 
-#: theme/footer.php:69
+#: theme/footer.php:131
 msgid "Ping tôi"
 msgstr ""
 
-#: theme/footer.php:82
+#: theme/footer.php:140
 msgid "Gửi yêu cầu dự án"
 msgstr ""
 
-#: theme/footer.php:88
+#: theme/footer.php:155
 msgid "Gặp tôi tại"
 msgstr ""
 
-#: theme/footer.php:111
+#: theme/footer.php:205
+msgid "HÃY CÙNG NHAU LA CÀ VÀ"
+msgstr ""
+
+#: theme/footer.php:206
+msgid "viết nên hành trình mới"
+msgstr ""
+
+#: theme/footer.php:222
 msgid "Bảo lưu mọi quyền."
 msgstr ""
 
-#: theme/footer.php:132
+#: theme/footer.php:227
 #: theme/page_templates/template-contact.php:188
 msgid "Chính sách bảo mật"
 msgstr ""
 
-#: theme/footer.php:135
+#: theme/footer.php:230
 msgid "Điều khoản sử dụng"
 msgstr ""
 
@@ -16338,23 +16332,35 @@ msgstr ""
 msgid "Default image | Hình ảnh mặc định"
 msgstr ""
 
+#: theme/setup/theme-options.php:27
+msgid "Kiểu footer"
+msgstr ""
+
 #: theme/setup/theme-options.php:29
+msgid "Editorial: nền mực, 4 cột (mặc định)"
+msgstr ""
+
+#: theme/setup/theme-options.php:30
+msgid "Cổ điển: nền sáng, 3 cột như bản cũ"
+msgstr ""
+
+#: theme/setup/theme-options.php:35
 msgid "Contact | Liên hệ"
 msgstr ""
 
-#: theme/setup/theme-options.php:62
+#: theme/setup/theme-options.php:68
 msgid "Archive pages | List bài viết CPT"
 msgstr ""
 
-#: theme/setup/theme-options.php:80
+#: theme/setup/theme-options.php:86
 msgid "Scripts"
 msgstr ""
 
-#: theme/setup/theme-options.php:83
+#: theme/setup/theme-options.php:89
 msgid "Header Script"
 msgstr ""
 
-#: theme/setup/theme-options.php:84
+#: theme/setup/theme-options.php:90
 msgid "Footer Script"
 msgstr ""
 
