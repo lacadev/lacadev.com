@@ -1,5 +1,12 @@
 # Nhật ký thay đổi (Changelog)
 
+## [3.10.5] - 2026-12-23
+
+### Bảo mật
+- **Chống SSRF khi kiểm tra link nội bộ (`ContentAuditService.php`)**: Thay kiểm tra tiền tố URL bằng `isInternalUrl()` xác thực chặt scheme `http`/`https`, đúng host + cổng của `home_url()`, cấm userinfo/ký tự điều khiển; chuyển sang `wp_safe_remote_head()` với `redirection => 0`, bỏ `sslverify => false`, chỉ báo hỏng `404`/`410`, đổi key cache sang `lacadev_link_check_cache_v2`.
+- **Siết quyền tải CSV danh sách FIM (`AdminPage.php`)**: `handleDownloadAdoptedCsv()` và nút tải CSV kiểm tra `self::currentUserCanManage()` (Super User) và trả HTTP 403 trước `check_admin_referer`.
+- **Giới hạn cứng lưu lead & gom IPv6 `/64` (`ChatbotLead.php`)**: Bổ sung trần lưu DB 500 lead/ngày (`laca_chatbot_lead_store_cap`, trả `429` khi chạm trần mà không chèn thêm submission) và chuẩn hoá IPv6 theo subnet `/64` cho rate-limit (`rateKey()`).
+
 ## [3.10.4] - 2026-12-22
 
 ### Bảo mật
