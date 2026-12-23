@@ -3,22 +3,34 @@
 add_filter('woocommerce_empty_price_html', fn() => __('<span>Liên hệ</span>', 'laca'));
 
 /**
- * Ajax thêm vào giỏ hàng
+ * Ajax thêm vào giỏ hàng (giữ lại cho tương thích ngược, đã bổ sung nonce + sanitize).
  */
 add_action('wp_ajax_nopriv_gm_add_to_cart', 'ajaxAddToCart');
 add_action('wp_ajax_gm_add_to_cart', 'ajaxAddToCart');
 function ajaxAddToCart()
 {
+	check_ajax_referer('laca_wc_add_to_cart', 'nonce');
+
 	if (empty($_POST['product_id'])) {
 		wp_send_json_error(__('ID sản phẩm không hợp lệ', 'laca'));
 	}
 
-	$product_id = apply_filters('woocommerce_add_to_cart_product_id', absint(wp_unslash($_POST['product_id'])));
-	$quantity = empty($_POST['quantity']) ? 1 : apply_filters('woocommerce_stock_amount', absint(wp_unslash($_POST['quantity'])));
+	$product_id   = apply_filters('woocommerce_add_to_cart_product_id', absint(wp_unslash($_POST['product_id'])));
+	$quantity     = empty($_POST['quantity']) ? 1 : apply_filters('woocommerce_stock_amount', absint(wp_unslash($_POST['quantity'])));
 	$variation_id = isset($_POST['variation_id']) ? absint(wp_unslash($_POST['variation_id'])) : 0;
-	$variation = isset($_POST['variation']) ? (array) $_POST['variation'] : [];
 
-	if (wc()->cart->add_to_cart($product_id, $quantity, $variation_id, $variation)) {
+	$raw_variation = isset($_POST['variation']) && is_array($_POST['variation'])
+		? wp_unslash($_POST['variation'])
+		: [];
+	$variation = [];
+	foreach ($raw_variation as $attr_key => $attr_val) {
+		$clean_key = sanitize_title((string) $attr_key);
+		if ($clean_key !== '') {
+			$variation[$clean_key] = sanitize_text_field((string) $attr_val);
+		}
+	}
+
+	if (wc()->cart && wc()->cart->add_to_cart($product_id, $quantity, $variation_id, $variation)) {
 		WC_AJAX::get_refreshed_fragments(); // this calls wp_die() internally
 	} else {
 		wp_send_json_error(__('Thêm vào giỏ thất bại', 'laca'));
