@@ -33,6 +33,11 @@ import { initReadingProgress } from './components/reading-progress.js';
 import { initContactFormMultiSteps } from './components/contact-form-multistep.js';
 import { initPostAudio } from './components/post-audio.js';
 import { initNewsletterForms } from './components/newsletter-form.js';
+import { initArchiveInstantNav } from './components/archive-instant-nav.js';
+import {
+	initShopQuantityButtons,
+	initHeaderCartSync,
+} from './components/shop-qty.js';
 import {
 	initBackToTop,
 	initCopyCode,
@@ -88,15 +93,56 @@ function initPageFeatures() {
 	setTimeout( () => ScrollTrigger.refresh(), 500 );
 }
 
+/**
+ * Re-initialize idempotent UI features inside a swapped DOM region
+ * (e.g. instant archive navigation). Never re-binds document/window listeners.
+ *
+ * @param {Document|Element} root Swapped container element.
+ */
+export function initSwappedRegion( root = document ) {
+	if ( ! root ) {
+		return;
+	}
+
+	initScrollReveal( root );
+	initCounters( root );
+	initCopyCode( root );
+	initImageLightbox( root );
+	initNewsletterForms();
+
+	// Ensure swapped images trigger a debounced layout refresh once decoded.
+	let refreshTimer = null;
+	const scheduleRefresh = () => {
+		if ( refreshTimer ) {
+			window.clearTimeout( refreshTimer );
+		}
+		refreshTimer = window.setTimeout( () => {
+			refreshTimer = null;
+			ScrollTrigger.refresh();
+		}, 120 );
+	};
+
+	const imgs = root.querySelectorAll( 'img' );
+	imgs.forEach( ( imgEl ) => {
+		if ( ! imgEl.complete ) {
+			imgEl.addEventListener( 'load', scheduleRefresh, { once: true } );
+		}
+	} );
+
+	ScrollTrigger.refresh();
+}
+
 // ─── Bootstrap ───────────────────────────────────────────────────────────────
 document.addEventListener( 'DOMContentLoaded', () => {
-	// Persistent features: bind to header/nav elements that survive Barba navigations.
+	// Persistent features: bind to header/nav elements that survive in-page swaps.
 	// Called ONCE — safe to call again if needed.
 	initHeaderScroll();
 	initMobileMenu();
 	initToggleDarkMode();
-	initRippleEffect(); // document-level delegation — must only run once
 	initBackToTop(); // single fixed button — must only run once
+	initArchiveInstantNav( initSwappedRegion ); // document-level delegation — must only run once
+	initShopQuantityButtons(); // document-level delegation — must only run once
+	initHeaderCartSync(); // page-cache-safe cart badge sync
 
 	initPageFeatures();
 	initPageLoader( isMobile );

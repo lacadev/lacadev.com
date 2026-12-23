@@ -122,12 +122,20 @@ $anchor_attr = !empty($attributes['anchor'])
 
 <section<?php echo $anchor_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="<?php echo esc_attr(implode(' ', $classes)); ?>">
     <div class="ed-wrap">
-        <div class="product-grid__head">
+        <div class="product-grid__head ed-section-head">
             <h2 class="ed-h2"><?php echo esc_html($title); ?></h2>
-            <?php if ($description !== '') : ?>
-                <p class="product-grid__desc"><?php echo esc_html($description); ?></p>
+            <?php
+            $shop_page_url = function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop') : '';
+            if ($shop_page_url !== '') :
+            ?>
+                <a class="ed-section-head__link" href="<?php echo esc_url($shop_page_url); ?>">
+                    <?php esc_html_e('Xem tất cả', 'laca'); ?>
+                </a>
             <?php endif; ?>
         </div>
+        <?php if ($description !== '') : ?>
+            <p class="product-grid__desc"><?php echo esc_html($description); ?></p>
+        <?php endif; ?>
 
         <div class="product-grid__list">
             <?php foreach ($query->posts as $post_obj) :
@@ -152,7 +160,12 @@ $anchor_attr = !empty($attributes['anchor'])
                         }
                     }
                 }
-                $cat_line = implode(', ', $cat_names);
+                $is_on_sale = $product->is_on_sale();
+                $meta_parts = array_filter([
+                    implode(', ', $cat_names),
+                    !$is_in_stock ? __('Hết hàng', 'laca') : ($is_on_sale ? __('Giảm giá', 'laca') : ''),
+                ], static fn($v) => $v !== '');
+                $cat_line = implode(' | ', $meta_parts);
 
                 $card_cls = 'product-grid__card';
                 if (!$is_in_stock) {
@@ -163,25 +176,20 @@ $anchor_attr = !empty($attributes['anchor'])
                     <a class="product-grid__link" href="<?php echo esc_url($permalink); ?>">
                         <div class="product-grid__media-wrap">
                             <?php if ($thumb_id > 0 && function_exists('getResponsivePostThumbnail')) : ?>
-                                <div class="ed-media product-grid__media">
+                                <div class="ed-media ed-media--1x1 product-grid__media">
                                     <?php
                                     echo getResponsivePostThumbnail($pid, 'tablet', [
-                                        'alt'      => '',
-                                        'loading'  => 'lazy',
-                                        'decoding' => 'async',
+                                        'alt'             => '',
+                                        'data-decorative' => '1',
+                                        'loading'         => 'lazy',
+                                        'decoding'        => 'async',
                                     ]);
                                     ?>
                                 </div>
                             <?php else : ?>
-                                <div class="ed-media ed-media--empty product-grid__media">
+                                <div class="ed-media ed-media--empty ed-media--1x1 product-grid__media">
                                     <span><?php esc_html_e('Chưa có ảnh', 'laca'); ?></span>
                                 </div>
-                            <?php endif; ?>
-
-                            <?php if (!$is_in_stock) : ?>
-                                <span class="ed-chip product-grid__badge">
-                                    <?php esc_html_e('Hết hàng', 'laca'); ?>
-                                </span>
                             <?php endif; ?>
                         </div>
 

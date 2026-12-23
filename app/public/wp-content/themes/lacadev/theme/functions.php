@@ -436,6 +436,11 @@ add_action('after_setup_theme', function () {
     // Load ReactJS Gutenberg blocks
     require_once APP_APP_SETUP_DIR . 'gutenberg-blocks.php';
 
+    // Load WooCommerce editorial hooks (only runs when WooCommerce is active)
+    if (file_exists(APP_APP_SETUP_DIR . 'woocommerce.php')) {
+        require_once APP_APP_SETUP_DIR . 'woocommerce.php';
+    }
+
 });
 
 // =============================================================================

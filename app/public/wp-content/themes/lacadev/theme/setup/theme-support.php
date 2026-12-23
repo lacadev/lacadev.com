@@ -122,6 +122,19 @@ add_theme_support(
 );
 
 /**
- * Support WooCommerce.
+ * Support WooCommerce & product gallery features.
  */
-add_theme_support('woocommerce');
+add_theme_support('woocommerce', [
+    'thumbnail_image_width' => 600,
+    'single_image_width'    => 1000,
+    'product_grid'          => [
+        'default_rows'    => 4,
+        'min_rows'        => 1,
+        'default_columns' => 3,
+        'min_columns'     => 2,
+        'max_columns'     => 4,
+    ],
+]);
+add_theme_support('wc-product-gallery-zoom');
+add_theme_support('wc-product-gallery-lightbox');
+add_theme_support('wc-product-gallery-slider');

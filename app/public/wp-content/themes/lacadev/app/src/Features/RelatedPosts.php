@@ -21,7 +21,7 @@ class RelatedPosts
 
     public function appendToContent(string $content): string
     {
-        if (!is_single() || !in_the_loop() || !is_main_query()) {
+        if (!is_singular('post') || !in_the_loop() || !is_main_query()) {
             return $content;
         }
         return $content . $this->render(get_the_ID());
@@ -42,7 +42,7 @@ class RelatedPosts
         ob_start();
         ?>
         <div class="laca-related-posts">
-            <h3 class="laca-related-posts__title">Bài viết liên quan</h3>
+            <h3 class="laca-related-posts__title"><?php echo esc_html__('Bài viết liên quan', 'laca'); ?></h3>
             <div class="laca-related-posts__grid">
                 <?php foreach ($posts as $post): setup_postdata($post); ?>
                 <article class="laca-related-posts__item">

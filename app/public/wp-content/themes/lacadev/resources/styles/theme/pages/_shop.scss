@@ -1,0 +1,1663 @@
+@use "../abstracts/variables.scss" as *;
+@use "../abstracts/mixin.scss" as mix;
+
+// =============================================================================
+// WooCommerce Editorial Shop Styles (Minimal Monochrome — Oswald + Quicksand)
+// Covers: Shop & Product Category Archive, Single Product, Notices,
+//         Cart & Checkout Blocks, Order Received, My Account, Coming Soon.
+// =============================================================================
+
+.ed-shop-page,
+.ed-shop-coming-soon {
+  background-color: $edPaper;
+  color: $edInkSoft;
+  font-family: $edFontText;
+
+  & > section {
+    margin: 0;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 1. WooCommerce Notices (2px left rule, zero colored fill, zero round icons)
+// -----------------------------------------------------------------------------
+
+.woocommerce-notices-wrapper,
+.woocommerce-NoticeGroup {
+  margin-bottom: rem(28);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.woocommerce-message,
+.woocommerce-info,
+.woocommerce-error,
+.wc-block-components-notice-banner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: rem(12) rem(20);
+  margin: 0 0 rem(20);
+  padding: rem(14) rem(20);
+  list-style: none;
+  background-color: $edPaperAlt !important;
+  color: $edInk !important;
+  border: 0 !important;
+  border-left: 2px solid $edInk !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: $edFontText;
+  font-size: rem(15);
+  line-height: 1.6;
+
+  &::before,
+  &::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  > svg {
+    display: none !important;
+  }
+
+  li {
+    margin: 0;
+    list-style: none;
+  }
+
+  a.button,
+  .wc-forward {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: rem(44);
+    padding: rem(8) rem(18);
+    border: 1px solid $edInk;
+    border-radius: 0;
+    background-color: transparent;
+    color: $edInk !important;
+    font-family: $edFontDisplay;
+    font-size: rem(13);
+    font-weight: $regular;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      background-color: $edInk;
+      color: $edPaper !important;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $edAccent;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.woocommerce-error,
+.wc-block-components-notice-banner.is-error {
+  border-left-color: $edAccentText !important;
+}
+
+// -----------------------------------------------------------------------------
+// 2. Shop & Product Category Archive (`/cua-hang/`, `/product-category/...`)
+// -----------------------------------------------------------------------------
+
+.ed-shop-catalog {
+  padding-top: rem(40);
+  padding-bottom: rem(96);
+
+  @include mix.maxWidth($md) {
+    padding-top: rem(28);
+    padding-bottom: rem(64);
+  }
+}
+
+.ed-shop-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: rem(16) rem(24);
+  margin-bottom: rem(36);
+  padding-bottom: rem(16);
+  border-bottom: 1px solid $edLine;
+
+  .woocommerce-result-count {
+    margin: 0;
+    float: none;
+    font-family: $edFontDisplay;
+    font-size: rem(12);
+    font-weight: $regular;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $edMuted;
+  }
+
+  .woocommerce-ordering {
+    margin: 0;
+    float: none;
+
+    select.orderby {
+      min-height: rem(44);
+      padding: rem(8) rem(28) rem(8) 0;
+      font-family: $edFontDisplay;
+      font-size: rem(12);
+      font-weight: $regular;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: $edInk;
+      background-color: transparent;
+      border: 0;
+      border-bottom: 1px solid $edInk;
+      border-radius: 0;
+      cursor: pointer;
+
+      &:focus-visible {
+        outline: 2px solid $edAccent;
+        outline-offset: 2px;
+      }
+
+      option {
+        background-color: $edPaper;
+        color: $edInk;
+      }
+    }
+  }
+}
+
+// Override WooCommerce float grid with clean CSS Grid
+.woocommerce ul.products,
+.ed-shop-page ul.products {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: rem(40) rem(28);
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+
+  &::before,
+  &::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  @include mix.maxWidth($lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: rem(28) rem(16);
+  }
+
+  li.product {
+    float: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    clear: none !important;
+    display: flex;
+    flex-direction: column;
+
+    > a.woocommerce-LoopProduct-link {
+      display: flex;
+      flex-direction: column;
+      gap: rem(14);
+      color: inherit !important;
+      text-decoration: none !important;
+      text-decoration-color: transparent !important;
+
+      &:focus-visible {
+        outline: 2px solid $edAccent;
+        outline-offset: 3px;
+      }
+
+      &:hover {
+        text-decoration: none !important;
+
+        .woocommerce-loop-product__title {
+          color: $edAccentText;
+        }
+      }
+    }
+
+    .ed-shop-card__media {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 0;
+      background-color: $edPaperAlt;
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        object-fit: cover;
+        border-radius: 0;
+      }
+    }
+
+    .ed-shop-card__body {
+      display: flex;
+      flex-direction: column;
+      gap: rem(6);
+    }
+
+    .ed-shop-card__meta {
+      font-size: rem(11);
+      line-height: 1.4;
+    }
+
+    .woocommerce-loop-product__title {
+      margin: 0;
+      padding: 0;
+      font-family: $edFontDisplay;
+      font-size: rem(18);
+      font-weight: $regular;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: $edInk;
+      transition: color 0.15s ease;
+
+      @include mix.limitLine(2);
+    }
+
+    .price {
+      display: block;
+      margin: 0;
+      font-family: $edFontText;
+      font-size: rem(16);
+      font-weight: $regular;
+      line-height: 1.4;
+      color: $edInkSoft;
+
+      del {
+        color: $edMuted;
+        opacity: 1;
+        margin-right: rem(8);
+      }
+
+      ins {
+        text-decoration: none;
+        color: $edInk;
+        font-weight: $semiBold;
+        background: transparent;
+      }
+    }
+
+    &.outofstock {
+      .ed-shop-card__media img {
+        opacity: 0.6;
+      }
+
+      .woocommerce-loop-product__title,
+      .price,
+      .price ins {
+        color: $edMuted;
+      }
+
+      > a.woocommerce-LoopProduct-link:hover .woocommerce-loop-product__title {
+        color: $edMuted;
+      }
+    }
+  }
+}
+
+.ed-shop-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: rem(16);
+  padding: rem(48) 0;
+  border-top: 1px solid $edLine;
+  border-bottom: 1px solid $edLine;
+
+  &__text {
+    margin: 0;
+    font-family: $edFontText;
+    font-size: rem(17);
+    color: $edInkSoft;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 3. Single Product Page (`/san-pham/<slug>/`)
+// -----------------------------------------------------------------------------
+
+.ed-shop-single {
+  padding-top: rem(40);
+  padding-bottom: rem(96);
+
+  @include mix.maxWidth($md) {
+    padding-top: rem(24);
+    padding-bottom: rem(64);
+  }
+}
+
+.ed-single-product__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: rem(56);
+  align-items: start;
+  margin-bottom: rem(80);
+
+  @include mix.maxWidth($lg) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: rem(32);
+    margin-bottom: rem(56);
+  }
+
+  .woocommerce-product-gallery {
+    float: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    position: relative;
+
+    .woocommerce-product-gallery__wrapper {
+      margin: 0;
+    }
+
+    .woocommerce-product-gallery__image {
+      background-color: $edPaperAlt;
+
+      a {
+        display: block;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 0;
+      }
+    }
+
+    .woocommerce-product-gallery__trigger {
+      position: absolute;
+      top: rem(12);
+      right: rem(12);
+      z-index: 9;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: rem(44);
+      height: rem(44);
+      background-color: $edPaper;
+      color: $edInk;
+      border: 1px solid $edLine;
+      border-radius: 0;
+      font-size: 0;
+      text-decoration: none !important;
+      overflow: hidden;
+
+      img {
+        display: none !important;
+      }
+
+      &::after {
+        content: "+";
+        font-family: $edFontDisplay;
+        font-size: rem(22);
+        font-weight: $light;
+        line-height: 1;
+        color: $edInk;
+      }
+
+      &:hover {
+        border-color: $edInk;
+      }
+    }
+
+    .flex-control-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: rem(12);
+      margin: rem(12) 0 0;
+      padding: 0;
+      list-style: none;
+
+      li {
+        float: none !important;
+        width: 100% !important;
+        margin: 0;
+
+        img {
+          display: block;
+          width: 100%;
+          aspect-ratio: 1 / 1;
+          object-fit: cover;
+          border: 1px solid transparent;
+          border-radius: 0;
+          opacity: 0.7;
+          cursor: pointer;
+          transition: opacity 0.15s ease, border-color 0.15s ease;
+
+          &:hover {
+            opacity: 1;
+          }
+
+          &.flex-active {
+            opacity: 1;
+            border-color: $edInk;
+          }
+        }
+      }
+    }
+  }
+
+  .summary.entry-summary {
+    float: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: rem(16);
+  }
+}
+
+.ed-single-product__bc {
+  .laca-seo-breadcrumb,
+  .rank-math-breadcrumb {
+    p {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: rem(6);
+      margin: 0;
+      font-family: $edFontDisplay;
+      font-size: rem(12);
+      font-weight: $regular;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: $edMuted;
+    }
+
+    a {
+      color: $edMuted !important;
+      text-decoration: none !important;
+      transition: color 0.15s ease;
+
+      &:hover {
+        color: $edInk !important;
+      }
+    }
+
+    .separator {
+      color: $edMuted;
+    }
+
+    .last {
+      color: $edInkSoft;
+    }
+  }
+}
+
+.ed-single-product__status {
+  margin: 0;
+  color: $edInk;
+  font-weight: $medium;
+}
+
+.ed-shop-page.ed-shop-single {
+  .product_title.entry-title {
+    margin: 0;
+    font-family: $edFontDisplay;
+    font-weight: $regular;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    color: $edInk;
+
+    @include mix.resFont(1.75, 2.25);
+  }
+
+  .summary .price {
+    margin: 0;
+    font-family: $edFontText;
+    font-size: rem(20);
+    font-weight: $semiBold;
+    line-height: 1.4;
+    color: $edInk;
+
+    del {
+      font-weight: $regular;
+      color: $edMuted;
+      margin-right: rem(10);
+    }
+
+    ins {
+      text-decoration: none;
+      color: $edInk;
+      background: transparent;
+    }
+  }
+
+  .woocommerce-product-details__short-description {
+    font-family: $edFontText;
+    font-size: rem(16);
+    line-height: 1.75;
+    color: $edInkSoft;
+
+    p {
+      margin: 0 0 rem(12);
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .stock {
+    margin: 0;
+    font-family: $edFontDisplay;
+    font-size: rem(12);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $edMuted;
+
+    &.out-of-stock {
+      color: $edAccentText;
+    }
+  }
+
+  // Variations form
+  form.variations_form {
+    display: flex;
+    flex-direction: column;
+    gap: rem(20);
+
+    table.variations {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0;
+
+      tr {
+        display: flex;
+        flex-direction: column;
+        gap: rem(6);
+        margin-bottom: rem(16);
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+
+      th.label,
+      td.label {
+        padding: 0;
+        text-align: left;
+
+        label {
+          font-family: $edFontDisplay;
+          font-size: rem(12);
+          font-weight: $regular;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: $edMuted;
+        }
+      }
+
+      td.value {
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: rem(12);
+
+        select {
+          flex: 1 1 rem(200);
+          width: 100%;
+          min-height: rem(44);
+          padding: rem(8) rem(28) rem(8) 0;
+          font-family: $edFontText;
+          font-size: rem(15);
+          color: $edInk;
+          background-color: transparent;
+          border: 0;
+          border-bottom: 1px solid $edInk;
+          border-radius: 0;
+          cursor: pointer;
+
+          &:focus-visible {
+            outline: 2px solid $edAccent;
+            outline-offset: 2px;
+          }
+
+          option {
+            background-color: $edPaper;
+            color: $edInk;
+          }
+        }
+
+        .reset_variations {
+          font-family: $edFontDisplay;
+          font-size: rem(12);
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: $edMuted;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+
+          &:hover {
+            color: $edInk;
+          }
+        }
+      }
+    }
+
+    .woocommerce-variation-price {
+      margin-bottom: rem(8);
+    }
+
+    .woocommerce-variation-add-to-cart {
+      display: flex;
+      flex-direction: column;
+      gap: rem(16);
+    }
+  }
+
+  // Simple add to cart form
+  form.cart:not(.variations_form) {
+    display: flex;
+    flex-direction: column;
+    gap: rem(16);
+  }
+
+  // Square quantity control with 44px − / + buttons
+  .quantity {
+    display: inline-flex;
+    align-items: stretch;
+    align-self: flex-start;
+    border: 1px solid $edLine;
+    background-color: $edPaper;
+
+    &.hidden {
+      display: none;
+    }
+
+    .ed-qty-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: rem(44);
+      height: rem(44);
+      padding: 0;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      background-color: transparent;
+      color: $edInk;
+      font-family: $edFontDisplay;
+      font-size: rem(18);
+      font-weight: $light;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+
+      &:hover {
+        background-color: $edPaperAlt;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $edAccent;
+        outline-offset: -2px;
+      }
+    }
+
+    input.qty {
+      width: rem(56);
+      min-height: rem(44);
+      padding: 0 rem(4);
+      margin: 0;
+      border: 0;
+      border-left: 1px solid $edLine;
+      border-right: 1px solid $edLine;
+      border-radius: 0;
+      background-color: transparent;
+      color: $edInk;
+      font-family: $edFontDisplay;
+      font-size: rem(15);
+      text-align: center;
+      appearance: textfield;
+
+      &::-webkit-outer-spin-button,
+      &::-webkit-inner-spin-button {
+        appearance: none;
+        margin: 0;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $edAccent;
+        outline-offset: -2px;
+      }
+    }
+  }
+
+  // Full-width editorial primary CTA button
+  button.single_add_to_cart_button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: rem(48);
+    padding: rem(12) rem(28);
+    border: 1px solid $edInk;
+    border-radius: 0;
+    background-color: $edInk;
+    color: $edPaper;
+    font-family: $edFontDisplay;
+    font-size: rem(14);
+    font-weight: $regular;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover:not(:disabled) {
+      background-color: transparent;
+      color: $edInk;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $edAccent;
+      outline-offset: 2px;
+    }
+
+    &:disabled,
+    &.disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .ed-single-product__digital {
+    margin: rem(4) 0 0;
+    padding: rem(10) 0 rem(10) rem(14);
+    border-left: 2px solid $edLine;
+    color: $edInkSoft;
+  }
+
+  .product_meta {
+    display: flex;
+    flex-direction: column;
+    gap: rem(6);
+    margin-top: rem(8);
+    padding-top: rem(16);
+    border-top: 1px solid $edLine;
+    font-family: $edFontDisplay;
+    font-size: rem(12);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $edMuted;
+
+    a {
+      color: $edInkSoft;
+      text-decoration: underline;
+      text-decoration-color: currentColor;
+      text-underline-offset: 3px;
+
+      &:hover {
+        color: $edInk;
+        text-decoration-color: $edAccent;
+      }
+    }
+  }
+}
+
+// Stacked sections (Mô tả / Thông tin thêm / Đánh giá)
+.ed-single-product__sections {
+  display: flex;
+  flex-direction: column;
+  gap: rem(64);
+  margin-bottom: rem(80);
+}
+
+.ed-single-product__section {
+  margin: 0;
+  padding: 0;
+
+  .ed-section-head {
+    margin-bottom: rem(32);
+  }
+}
+
+.ed-single-product__attributes {
+  table.woocommerce-product-attributes {
+    width: 100%;
+    max-width: rem(760);
+    border-collapse: collapse;
+    border-top: 1px solid $edLine;
+
+    th,
+    td {
+      padding: rem(14) 0;
+      border-bottom: 1px solid $edLine;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      width: 36%;
+      padding-right: rem(24);
+      font-family: $edFontDisplay;
+      font-size: rem(12);
+      font-weight: $regular;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: $edMuted;
+    }
+
+    td {
+      font-family: $edFontText;
+      font-size: rem(15);
+      color: $edInkSoft;
+
+      p {
+        margin: 0;
+      }
+    }
+  }
+}
+
+.ed-single-product__reviews {
+  #reviews {
+    max-width: rem(760);
+
+    .woocommerce-Reviews-title {
+      display: none;
+    }
+
+    .commentlist {
+      list-style: none;
+      margin: 0 0 rem(32);
+      padding: 0;
+      border-top: 1px solid $edLine;
+
+      li {
+        padding: rem(24) 0;
+        border-bottom: 1px solid $edLine;
+      }
+
+      .comment_container {
+        display: flex;
+        align-items: flex-start;
+        gap: rem(16);
+      }
+
+      img.avatar {
+        width: rem(48);
+        height: rem(48);
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+
+      .comment-text {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: rem(8);
+      }
+
+      .meta {
+        margin: 0;
+        font-family: $edFontDisplay;
+        font-size: rem(12);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: $edMuted;
+
+        .woocommerce-review__author {
+          font-weight: $medium;
+          color: $edInk;
+        }
+      }
+
+      .description {
+        font-family: $edFontText;
+        font-size: rem(16);
+        line-height: 1.7;
+        color: $edInkSoft;
+
+        p {
+          margin: 0 0 rem(8);
+
+          &:last-child {
+            margin-bottom: 0;
+          }
+        }
+      }
+    }
+
+    // Star rating display in posted reviews (pure Unicode overlay, zero WC icon font)
+    .star-rating {
+      position: relative;
+      display: inline-block;
+      align-self: flex-start;
+      overflow: hidden;
+      height: 1.2em;
+      font-family: $edFontText;
+      font-size: rem(16);
+      line-height: 1.2;
+      letter-spacing: 0.12em;
+      vertical-align: middle;
+
+      &::before {
+        content: "★★★★★";
+        display: block;
+        white-space: nowrap;
+        color: $edLine;
+      }
+
+      span {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        overflow: hidden;
+        padding-top: 1.6em;
+        color: $edInk;
+
+        &::before {
+          content: "★★★★★";
+          position: absolute;
+          top: 0;
+          left: 0;
+          white-space: nowrap;
+          color: $edInk;
+        }
+      }
+    }
+
+    .woocommerce-noreviews {
+      font-family: $edFontText;
+      font-size: rem(15);
+      color: $edMuted;
+      margin: 0 0 rem(24);
+    }
+
+    .comment-reply-title {
+      display: block;
+      margin-bottom: rem(16);
+      font-family: $edFontDisplay;
+      font-size: rem(16);
+      font-weight: $regular;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: $edInk;
+    }
+
+    form.comment-form {
+      display: flex;
+      flex-direction: column;
+      gap: rem(16);
+
+      .comment-form-rating {
+        p.stars {
+          margin: 0;
+
+          span {
+            display: inline-flex;
+            align-items: center;
+            gap: rem(2);
+          }
+
+          a {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: rem(44);
+            height: rem(44);
+            padding: 0;
+            border: 0;
+            background-color: transparent;
+            color: transparent !important;
+            overflow: hidden;
+            text-indent: -999em;
+            text-decoration: none !important;
+            cursor: pointer;
+
+            &::before {
+              content: "★";
+              position: absolute;
+              inset: 0;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              text-indent: 0;
+              font-family: $edFontText;
+              font-size: rem(22);
+              line-height: 1;
+              color: $edLine;
+              transition: color 0.15s ease;
+            }
+
+            &:focus-visible {
+              outline: 2px solid $edAccent;
+              outline-offset: 2px;
+            }
+          }
+
+          &.selected {
+            a::before {
+              color: $edInk;
+            }
+
+            a.active ~ a::before {
+              color: $edLine;
+            }
+          }
+
+          &:hover {
+            a::before {
+              color: $edInk;
+            }
+
+            a:hover ~ a::before {
+              color: $edLine;
+            }
+          }
+        }
+      }
+
+      label {
+        display: block;
+        margin-bottom: rem(6);
+        font-family: $edFontDisplay;
+        font-size: rem(12);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: $edMuted;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      textarea,
+      select {
+        width: 100%;
+        padding: rem(10) rem(14);
+        border: 1px solid $edLine;
+        border-radius: 0;
+        background-color: $edPaper;
+        color: $edInk;
+        font-family: $edFontText;
+        font-size: rem(15);
+
+        &:focus {
+          border-color: $edInk;
+          outline: 2px solid $edAccent;
+          outline-offset: 2px;
+        }
+      }
+
+      input[type="submit"],
+      button[type="submit"] {
+        min-height: rem(44);
+        padding: rem(10) rem(28);
+        border: 1px solid $edInk;
+        border-radius: 0;
+        background-color: $edInk;
+        color: $edPaper;
+        font-family: $edFontDisplay;
+        font-size: rem(14);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        cursor: pointer;
+
+        &:hover {
+          background-color: transparent;
+          color: $edInk;
+        }
+      }
+    }
+  }
+}
+
+// Related products: 4-col grid matching archive cards
+.ed-shop-single .related.products {
+  margin: 0;
+  padding: 0;
+
+  > h2 {
+    font-family: $edFontDisplay;
+    font-weight: $regular;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: $edInk;
+    padding-bottom: rem(16);
+    border-bottom: 2px solid $edRule;
+    margin: 0 0 rem(40);
+
+    @include mix.resFont(1.5, 2);
+  }
+
+  ul.products {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+
+    @include mix.maxWidth($lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 4. Cart & Checkout Blocks (Pages 167, 168) + Order Received
+//    Strictly styled via CSS tokens — fields & checkout flow untouched.
+// -----------------------------------------------------------------------------
+
+.woocommerce-cart,
+.woocommerce-checkout,
+.wp-block-woocommerce-cart,
+.wp-block-woocommerce-checkout {
+  --wp--preset--color--contrast: var(--ed-ink);
+  --wp--preset--color--base: var(--ed-paper);
+
+  font-family: $edFontText;
+  color: $edInkSoft;
+
+  .wc-block-components-main,
+  .wc-block-components-sidebar {
+    background-color: transparent;
+    color: $edInkSoft;
+  }
+
+  .wc-block-components-sidebar {
+    border: 1px solid $edLine;
+    border-radius: 0;
+    padding: rem(28);
+    background-color: $edPaper;
+
+    @include mix.maxWidth($sm) {
+      padding: rem(20);
+    }
+  }
+
+  h2,
+  h3,
+  .wc-block-components-title,
+  .wc-block-cart__totals-title,
+  .wc-block-components-checkout-step__title,
+  .wc-block-components-order-summary__button-text {
+    font-family: $edFontDisplay !important;
+    font-weight: $regular !important;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: $edInk !important;
+  }
+
+  .wc-block-cart-items,
+  .wc-block-cart-items th,
+  .wc-block-cart-items td {
+    border-color: $edLine !important;
+    color: $edInkSoft;
+  }
+
+  .wc-block-cart-items__header {
+    font-family: $edFontDisplay;
+    font-size: rem(12);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $edMuted;
+  }
+
+  .wc-block-components-product-name,
+  a.wc-block-components-product-name {
+    font-family: $edFontDisplay;
+    font-size: rem(16);
+    font-weight: $regular;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: $edInk !important;
+    text-decoration: none !important;
+
+    &:hover {
+      color: $edAccentText !important;
+    }
+  }
+
+  .wc-block-cart-item__image img,
+  .wc-block-components-order-summary-item__image img {
+    border-radius: 0 !important;
+  }
+
+  .wc-block-components-totals-wrapper {
+    border-top: 1px solid $edLine;
+    padding-top: rem(16);
+  }
+
+  .wc-block-components-totals-item__label,
+  .wc-block-components-totals-item__value {
+    color: $edInk;
+    font-family: $edFontText;
+  }
+
+  .wc-block-components-quantity-selector {
+    border: 1px solid $edLine !important;
+    border-radius: 0 !important;
+    background-color: $edPaper;
+
+    &::after {
+      border-radius: 0 !important;
+      border-color: $edLine !important;
+    }
+
+    input,
+    button {
+      color: $edInk !important;
+      background: transparent !important;
+      border-radius: 0 !important;
+    }
+  }
+
+  .wc-block-components-text-input input,
+  .wc-block-components-textarea,
+  .wc-block-components-combobox input,
+  .wc-blocks-components-select__select,
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea {
+    background-color: $edPaper !important;
+    color: $edInk !important;
+    border: 1px solid $edLine !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-family: $edFontText !important;
+
+    &:focus {
+      border-color: $edInk !important;
+      outline: 2px solid $edAccent !important;
+      outline-offset: 1px;
+    }
+  }
+
+  .wc-block-components-text-input label,
+  .wc-blocks-components-select__label,
+  .wc-block-components-combobox-control label {
+    font-family: $edFontDisplay !important;
+    font-size: rem(12) !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $edMuted !important;
+  }
+
+  .wc-block-components-radio-control__option,
+  .wc-block-components-radio-control-accordion-option,
+  .wc-block-components-panel {
+    border-color: $edLine !important;
+    border-radius: 0 !important;
+    background-color: $edPaper !important;
+    color: $edInkSoft;
+  }
+
+  .wc-block-components-button,
+  .wc-block-cart__submit-button,
+  .wc-block-components-checkout-place-order-button,
+  button.wc-block-components-button.contained {
+    min-height: rem(48);
+    border: 1px solid $edInk !important;
+    border-radius: 0 !important;
+    background-color: $edInk !important;
+    color: $edPaper !important;
+    box-shadow: none !important;
+    font-family: $edFontDisplay !important;
+    font-size: rem(14) !important;
+    font-weight: $regular !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover:not(:disabled) {
+      background-color: transparent !important;
+      color: $edInk !important;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $edAccent !important;
+      outline-offset: 2px;
+    }
+  }
+
+  .wc-block-cart__empty-cart__title {
+    font-family: $edFontDisplay;
+    text-transform: uppercase;
+    color: $edInk;
+  }
+}
+
+// Order Received / Classic WC tables
+.woocommerce-order {
+  font-family: $edFontText;
+  color: $edInkSoft;
+
+  h2,
+  h3 {
+    font-family: $edFontDisplay;
+    font-weight: $regular;
+    text-transform: uppercase;
+    color: $edInk;
+    padding-bottom: rem(12);
+    border-bottom: 2px solid $edRule;
+    margin: rem(36) 0 rem(20);
+  }
+
+  ul.woocommerce-order-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(rem(160), 1fr));
+    gap: rem(16);
+    list-style: none;
+    margin: rem(24) 0;
+    padding: rem(20) 0;
+    border-top: 1px solid $edLine;
+    border-bottom: 1px solid $edLine;
+
+    li {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      font-family: $edFontDisplay;
+      font-size: rem(12);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: $edMuted;
+
+      strong {
+        display: block;
+        margin-top: rem(4);
+        font-family: $edFontText;
+        font-size: rem(15);
+        letter-spacing: 0;
+        text-transform: none;
+        color: $edInk;
+      }
+    }
+  }
+
+  table.shop_table {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 1px solid $edLine;
+
+    th,
+    td {
+      padding: rem(14) 0;
+      border-bottom: 1px solid $edLine;
+      text-align: left;
+    }
+
+    th {
+      font-family: $edFontDisplay;
+      font-size: rem(12);
+      font-weight: $regular;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: $edMuted;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 5. My Account Page (Page 169)
+// -----------------------------------------------------------------------------
+
+.woocommerce-account .woocommerce {
+  display: grid;
+  grid-template-columns: rem(220) minmax(0, 1fr);
+  gap: rem(56);
+  align-items: start;
+
+  @include mix.maxWidth($md) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: rem(32);
+  }
+
+  .woocommerce-MyAccount-navigation {
+    float: none !important;
+    width: 100% !important;
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid $edLine;
+    }
+
+    li {
+      margin: 0;
+      border-bottom: 1px solid $edLine;
+
+      a {
+        display: flex;
+        align-items: center;
+        min-height: rem(44);
+        padding: rem(10) 0;
+        font-family: $edFontDisplay;
+        font-size: rem(14);
+        font-weight: $regular;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: $edMuted;
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition: color 0.15s ease;
+
+        &:hover {
+          color: $edInk;
+        }
+
+        &:focus-visible {
+          outline: 2px solid $edAccent;
+          outline-offset: 2px;
+        }
+      }
+
+      &.is-active a {
+        color: $edInk;
+        font-weight: $medium;
+        text-decoration: underline;
+        text-decoration-color: $edAccent;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 6px;
+      }
+    }
+  }
+
+  .woocommerce-MyAccount-content {
+    float: none !important;
+    width: 100% !important;
+    font-family: $edFontText;
+    font-size: rem(16);
+    line-height: 1.75;
+    color: $edInkSoft;
+
+    p {
+      margin: 0 0 rem(16);
+    }
+
+    a:not(.button) {
+      color: $edInk;
+      text-decoration: underline;
+      text-decoration-color: currentColor;
+      text-underline-offset: 3px;
+
+      &:hover {
+        text-decoration-color: $edAccent;
+      }
+    }
+
+    h2,
+    h3 {
+      font-family: $edFontDisplay;
+      font-weight: $regular;
+      text-transform: uppercase;
+      color: $edInk;
+      margin: 0 0 rem(20);
+    }
+
+    table.shop_table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid $edLine;
+
+      th,
+      td {
+        padding: rem(14) rem(12) rem(14) 0;
+        border-bottom: 1px solid $edLine;
+        text-align: left;
+      }
+
+      th {
+        font-family: $edFontDisplay;
+        font-size: rem(12);
+        font-weight: $regular;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: $edMuted;
+      }
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: rem(44);
+      padding: rem(10) rem(14);
+      border: 1px solid $edLine;
+      border-radius: 0;
+      background-color: $edPaper;
+      color: $edInk;
+      font-family: $edFontText;
+      font-size: rem(15);
+
+      &:focus {
+        border-color: $edInk;
+        outline: 2px solid $edAccent;
+        outline-offset: 2px;
+      }
+    }
+
+    label {
+      display: block;
+      margin-bottom: rem(6);
+      font-family: $edFontDisplay;
+      font-size: rem(12);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: $edMuted;
+    }
+
+    .button,
+    button[type="submit"] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: rem(44);
+      padding: rem(10) rem(24);
+      border: 1px solid $edInk;
+      border-radius: 0;
+      background-color: $edInk;
+      color: $edPaper;
+      font-family: $edFontDisplay;
+      font-size: rem(14);
+      font-weight: $regular;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+
+      &:hover {
+        background-color: transparent;
+        color: $edInk;
+      }
+    }
+  }
+}
+
+// Logged-out My Account login/register form (single column when no nav)
+.woocommerce-account .woocommerce:not(:has(.woocommerce-MyAccount-navigation)) {
+  display: block;
+  max-width: rem(560);
+
+  form.woocommerce-form-login,
+  form.woocommerce-form-register {
+    border: 1px solid $edLine;
+    border-radius: 0;
+    padding: rem(32);
+
+    label {
+      display: block;
+      margin-bottom: rem(6);
+      font-family: $edFontDisplay;
+      font-size: rem(12);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: $edMuted;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      min-height: rem(44);
+      padding: rem(10) rem(14);
+      border: 1px solid $edLine;
+      border-radius: 0;
+      background-color: $edPaper;
+      color: $edInk;
+      font-family: $edFontText;
+      font-size: rem(15);
+
+      &:focus {
+        border-color: $edInk;
+        outline: 2px solid $edAccent;
+        outline-offset: 2px;
+      }
+    }
+
+    button[type="submit"] {
+      min-height: rem(44);
+      padding: rem(10) rem(28);
+      border: 1px solid $edInk;
+      border-radius: 0;
+      background-color: $edInk;
+      color: $edPaper;
+      font-family: $edFontDisplay;
+      font-size: rem(14);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+
+      &:hover {
+        background-color: transparent;
+        color: $edInk;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .woocommerce ul.products li.product .woocommerce-loop-product__title,
+  .ed-shop-single button.single_add_to_cart_button,
+  .ed-shop-single .quantity .ed-qty-btn,
+  .ed-single-product__grid .woocommerce-product-gallery .flex-control-thumbs li img,
+  .ed-single-product__reviews #reviews form.comment-form .comment-form-rating p.stars a::before,
+  .woocommerce-account .woocommerce .woocommerce-MyAccount-navigation li a,
+  .woocommerce-account .woocommerce .woocommerce-MyAccount-content .button {
+    transition: none;
+  }
+}
