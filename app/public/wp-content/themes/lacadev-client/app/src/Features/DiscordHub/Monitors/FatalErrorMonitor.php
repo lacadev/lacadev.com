@@ -65,17 +65,14 @@ final class FatalErrorMonitor
             $line = (int) ($error['line'] ?? 0);
             $message = $this->cleanMessage((string) ($error['message'] ?? ''));
 
-            $embed = Embed::make(I18n::t('🔥 Lỗi nghiêm trọng (PHP Fatal Error)', '🔥 Critical error (PHP Fatal Error)'), Embed::COLOR_DANGER)
+            $embed = Embed::make(I18n::t(static fn (): string => __('🔥 Lỗi nghiêm trọng (PHP Fatal Error)', 'laca')), Embed::COLOR_DANGER)
                 ->description("```\n" . Embed::truncate(str_replace('```', "'''", $message), 1500) . "\n```", true)
-                ->codeField(I18n::t('Vị trí', 'Location'), $file . ':' . $line, false)
-                ->field(I18n::t('Thủ phạm', 'Source'), $this->culprit($file))
-                ->codeField(I18n::t('Trang lỗi', 'Request'), $this->requestPath())
+                ->codeField(I18n::t(static fn (): string => __('Vị trí', 'laca')), $file . ':' . $line, false)
+                ->field(I18n::t(static fn (): string => __('Thủ phạm', 'laca')), $this->culprit($file))
+                ->codeField(I18n::t(static fn (): string => __('Trang lỗi', 'laca')), $this->requestPath())
                 ->field(
-                    I18n::t('Xử lý', 'Next steps'),
-                    I18n::block(
-                        'WordPress đã gửi email kèm link Recovery Mode tới email quản trị. Lỗi lặp lại sẽ được gộp vào tin này (×N).',
-                        'WordPress emailed a Recovery Mode link to the admin address. Repeats are merged into this message (×N).'
-                    ),
+                    I18n::t(static fn (): string => __('Xử lý', 'laca')),
+                    I18n::block(static fn (): string => __('WordPress đã gửi email kèm link Recovery Mode tới email quản trị. Lỗi lặp lại sẽ được gộp vào tin này (×N).', 'laca')),
                     false,
                     true
                 );
@@ -87,7 +84,7 @@ final class FatalErrorMonitor
                 foreach (array_slice($recent, 0, 8) as $item) {
                     $lines[] = wp_date('H:i', (int) $item['t']) . ' · ' . Embed::escape($item['actor']) . ' · ' . Embed::escape($item['title']);
                 }
-                $embed->field(I18n::t('🕵️ Hoạt động 15 phút trước lỗi', '🕵️ Activity in the 15 minutes before'), Embed::truncate(implode("\n", $lines), Embed::LIMIT_FIELD_VALUE), false, true);
+                $embed->field(I18n::t(static fn (): string => __('🕵️ Hoạt động 15 phút trước lỗi', 'laca')), Embed::truncate(implode("\n", $lines), Embed::LIMIT_FIELD_VALUE), false, true);
             }
 
             Notifier::send(Settings::CHANNEL_SECURITY, 'php.fatal', $embed, 'fatal:' . md5($file . ':' . $line . ':' . $message));

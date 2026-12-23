@@ -123,17 +123,17 @@ final class UpdateAvailableMonitor
                 Embed::escape($item['name']),
                 Embed::code($item['from']),
                 Embed::code($item['to']),
-                sprintf(I18n::t('chờ %1$d ngày', 'waiting %1$d days'), $days)
+                sprintf(I18n::t(static fn (): string => __('chờ %1$d ngày', 'laca')), $days)
             );
         }
 
         $embed = Embed::make(
-            sprintf(I18n::t('📋 Tổng hợp tuần: %1$d bản cập nhật đang chờ', '📋 Weekly summary: %1$d updates pending'), count($lines)),
+            sprintf(I18n::t(static fn (): string => __('📋 Tổng hợp tuần: %1$d bản cập nhật đang chờ', 'laca')), count($lines)),
             isset($pending['core']) ? Embed::COLOR_WARNING : Embed::COLOR_INFO
         )
             ->description(Embed::truncate(implode("\n", $lines), Embed::LIMIT_DESCRIPTION), true)
-            ->field(I18n::t('Lâu nhất', 'Oldest'), sprintf(I18n::t('%1$d ngày', '%1$d days'), $oldest))
-            ->field(I18n::t('Cập nhật', 'Update'), Embed::link(I18n::t('Mở trang Cập nhật', 'Open Updates'), admin_url('update-core.php')), true, true);
+            ->field(I18n::t(static fn (): string => __('Lâu nhất', 'laca')), sprintf(I18n::t(static fn (): string => __('%1$d ngày', 'laca')), $oldest))
+            ->field(I18n::t(static fn (): string => __('Cập nhật', 'laca')), Embed::link(I18n::t(static fn (): string => __('Mở trang Cập nhật', 'laca')), admin_url('update-core.php')), true, true);
 
         Notifier::send(Settings::updatesChannel(), 'update.digest', $embed);
     }
@@ -209,20 +209,20 @@ final class UpdateAvailableMonitor
             $lines[] = sprintf('%s **%s** %s → %s', $icons[$item['type']], Embed::escape($item['name']), Embed::code($item['from']), Embed::code($item['to']));
         }
         if (count($new) > 20) {
-            $lines[] = sprintf(I18n::t('… và %1$d mục khác', '… and %1$d more'), count($new) - 20);
+            $lines[] = sprintf(I18n::t(static fn (): string => __('… và %1$d mục khác', 'laca')), count($new) - 20);
         }
 
         $hasCore = isset($new['core']);
         $embed = Embed::make(
-            sprintf(I18n::t('🔔 Có %1$d bản cập nhật mới', '🔔 %1$d new updates available'), count($new)),
+            sprintf(I18n::t(static fn (): string => __('🔔 Có %1$d bản cập nhật mới', 'laca')), count($new)),
             $hasCore ? Embed::COLOR_WARNING : Embed::COLOR_INFO
         )
             ->description(implode("\n", $lines), true)
-            ->field(I18n::t('Tổng đang chờ', 'Total pending'), (string) $totalPending)
-            ->field(I18n::t('Cập nhật', 'Update'), Embed::link(I18n::t('Mở trang Cập nhật', 'Open Updates'), admin_url('update-core.php')), true, true)
+            ->field(I18n::t(static fn (): string => __('Tổng đang chờ', 'laca')), (string) $totalPending)
+            ->field(I18n::t(static fn (): string => __('Cập nhật', 'laca')), Embed::link(I18n::t(static fn (): string => __('Mở trang Cập nhật', 'laca')), admin_url('update-core.php')), true, true)
             ->field(
-                I18n::t('Lưu ý', 'Note'),
-                I18n::block('Nên sao lưu trước khi cập nhật trên production.', 'Back up before updating production.'),
+                I18n::t(static fn (): string => __('Lưu ý', 'laca')),
+                I18n::block(static fn (): string => __('Nên sao lưu trước khi cập nhật trên production.', 'laca')),
                 false,
                 true
             );

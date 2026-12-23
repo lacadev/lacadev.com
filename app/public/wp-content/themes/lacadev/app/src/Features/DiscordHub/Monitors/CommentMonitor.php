@@ -54,19 +54,19 @@ final class CommentMonitor
         $postTitle = $post ? get_the_title($post) : '#' . $comment->comment_post_ID;
 
         $embed = Embed::make(
-            $isPending ? I18n::t('💬 Bình luận mới — chờ duyệt', '💬 New comment — awaiting moderation') : I18n::t('💬 Bình luận mới', '💬 New comment'),
+            $isPending ? I18n::t(static fn (): string => __('💬 Bình luận mới — chờ duyệt', 'laca')) : I18n::t(static fn (): string => __('💬 Bình luận mới', 'laca')),
             $isPending ? Embed::COLOR_WARNING : Embed::COLOR_INFO
         )
             ->description(wp_trim_words((string) $comment->comment_content, 80, '…'))
             ->url((string) get_comment_link($comment))
-            ->field(I18n::t('Tác giả', 'Author'), (string) $comment->comment_author)
+            ->field(I18n::t(static fn (): string => __('Tác giả', 'laca')), (string) $comment->comment_author)
             ->codeField('Email', (string) $comment->comment_author_email)
             ->codeField('IP', (string) $comment->comment_author_IP)
-            ->field(I18n::t('Bài viết', 'Post'), $post ? Embed::link($postTitle, (string) get_permalink($post)) : Embed::escape($postTitle), false, true)
+            ->field(I18n::t(static fn (): string => __('Bài viết', 'laca')), $post ? Embed::link($postTitle, (string) get_permalink($post)) : Embed::escape($postTitle), false, true)
             ->field(
-                I18n::t('Quản trị', 'Admin'),
-                Embed::link(I18n::t('Duyệt / Sửa', 'Approve / Edit'), admin_url('comment.php?action=editcomment&c=' . (int) $comment->comment_ID))
-                    . ' · ' . Embed::link(I18n::t('Hàng chờ duyệt', 'Moderation queue'), admin_url('edit-comments.php?comment_status=moderated')),
+                I18n::t(static fn (): string => __('Quản trị', 'laca')),
+                Embed::link(I18n::t(static fn (): string => __('Duyệt / Sửa', 'laca')), admin_url('comment.php?action=editcomment&c=' . (int) $comment->comment_ID))
+                    . ' · ' . Embed::link(I18n::t(static fn (): string => __('Hàng chờ duyệt', 'laca')), admin_url('edit-comments.php?comment_status=moderated')),
                 false,
                 true
             );
@@ -95,10 +95,10 @@ final class CommentMonitor
             return;
         }
 
-        $embed = Embed::make(I18n::t('🚨 Bình luận spam tăng đột biến', '🚨 Comment spam surge'), Embed::COLOR_DANGER)
-            ->description(sprintf(I18n::block('Hơn **%1$d** bình luận chờ duyệt/spam trong %2$d phút.', 'More than **%1$d** pending/spam comments in %2$d minutes.'), $threshold, (int) ($window / 60)), true)
-            ->codeField(I18n::t('IP gần nhất', 'Latest IP'), Context::clientIp())
-            ->field(I18n::t('Quản trị', 'Admin'), Embed::link(I18n::t('Hàng chờ duyệt', 'Moderation queue'), admin_url('edit-comments.php?comment_status=moderated')), true, true);
+        $embed = Embed::make(I18n::t(static fn (): string => __('🚨 Bình luận spam tăng đột biến', 'laca')), Embed::COLOR_DANGER)
+            ->description(sprintf(I18n::block(static fn (): string => __('Hơn **%1$d** bình luận chờ duyệt/spam trong %2$d phút.', 'laca')), $threshold, (int) ($window / 60)), true)
+            ->codeField(I18n::t(static fn (): string => __('IP gần nhất', 'laca')), Context::clientIp())
+            ->field(I18n::t(static fn (): string => __('Quản trị', 'laca')), Embed::link(I18n::t(static fn (): string => __('Hàng chờ duyệt', 'laca')), admin_url('edit-comments.php?comment_status=moderated')), true, true);
 
         Notifier::send(Settings::CHANNEL_SECURITY, 'comment.surge', $embed, 'comment-surge:' . $state['start']);
     }

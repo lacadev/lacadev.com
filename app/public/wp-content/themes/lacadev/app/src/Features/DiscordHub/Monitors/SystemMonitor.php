@@ -32,7 +32,7 @@ final class SystemMonitor
      */
     public function onActivated($plugin, $network = false): void
     {
-        $this->send('plugin.activate', I18n::t('🟢 Bật plugin', '🟢 Plugin activated'), Embed::COLOR_WARNING, $this->pluginName((string) $plugin));
+        $this->send('plugin.activate', I18n::t(static fn (): string => __('🟢 Bật plugin', 'laca')), Embed::COLOR_WARNING, $this->pluginName((string) $plugin));
     }
 
     /**
@@ -41,7 +41,7 @@ final class SystemMonitor
      */
     public function onDeactivated($plugin, $network = false): void
     {
-        $this->send('plugin.deactivate', I18n::t('🔴 Tắt plugin', '🔴 Plugin deactivated'), Embed::COLOR_WARNING, $this->pluginName((string) $plugin));
+        $this->send('plugin.deactivate', I18n::t(static fn (): string => __('🔴 Tắt plugin', 'laca')), Embed::COLOR_WARNING, $this->pluginName((string) $plugin));
     }
 
     /**
@@ -52,7 +52,7 @@ final class SystemMonitor
     public function onSwitchTheme($newName, $newTheme = null, $oldTheme = null): void
     {
         $old = $oldTheme instanceof \WP_Theme ? $oldTheme->get('Name') : '—';
-        $this->send('theme.switch', I18n::t('🎨 Đổi theme', '🎨 Theme switched'), Embed::COLOR_DANGER, $old . ' → ' . (string) $newName);
+        $this->send('theme.switch', I18n::t(static fn (): string => __('🎨 Đổi theme', 'laca')), Embed::COLOR_DANGER, $old . ' → ' . (string) $newName);
     }
 
     /**
@@ -66,7 +66,7 @@ final class SystemMonitor
         }
         $this->menus[$menuId] = true;
         $menu = wp_get_nav_menu_object($menuId);
-        $this->send('menu.update', I18n::t('🧭 Sửa menu', '🧭 Menu updated'), Embed::COLOR_INFO, $menu ? $menu->name : '#' . $menuId);
+        $this->send('menu.update', I18n::t(static fn (): string => __('🧭 Sửa menu', 'laca')), Embed::COLOR_INFO, $menu ? $menu->name : '#' . $menuId);
     }
 
     /**
@@ -76,16 +76,16 @@ final class SystemMonitor
     {
         $ids = is_object($manager) && method_exists($manager, 'unsanitized_post_values') ? array_keys((array) $manager->unsanitized_post_values()) : [];
         $list = array_slice($ids, 0, 15);
-        $detail = $list ? implode(', ', $list) . (count($ids) > 15 ? ' …' : '') : I18n::t('(không rõ)', '(unknown)');
-        $this->send('customizer.save', I18n::t('🖌️ Lưu Customizer', '🖌️ Customizer saved'), Embed::COLOR_INFO, $detail);
+        $detail = $list ? implode(', ', $list) . (count($ids) > 15 ? ' …' : '') : I18n::t(static fn (): string => __('(không rõ)', 'laca'));
+        $this->send('customizer.save', I18n::t(static fn (): string => __('🖌️ Lưu Customizer', 'laca')), Embed::COLOR_INFO, $detail);
     }
 
     private function send(string $event, string $title, int $color, string $detail): void
     {
         $embed = Embed::make($title, $color)
             ->description(Embed::code($detail), true)
-            ->field(I18n::t('Thực hiện bởi', 'Performed by'), Context::actor())
-            ->field(I18n::t('Nguồn', 'Origin'), Context::origin())
+            ->field(I18n::t(static fn (): string => __('Thực hiện bởi', 'laca')), Context::actor())
+            ->field(I18n::t(static fn (): string => __('Nguồn', 'laca')), Context::origin())
             ->codeField('IP', Context::clientIp());
         Notifier::send(Settings::CHANNEL_AUDIT, $event, $embed);
     }

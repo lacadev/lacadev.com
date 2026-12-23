@@ -42,17 +42,14 @@ final class LoginMonitor
     {
         $minutes = (int) round((int) $duration / MINUTE_IN_SECONDS);
         $embed = Embed::make(
-            sprintf(I18n::t('🔒 Đã khoá IP %1$s trong %2$s', '🔒 IP %1$s locked for %2$s'), (string) $ip, $minutes >= 60 ? (int) round($minutes / 60) . 'h' : $minutes . "'"),
+            sprintf(I18n::t(static fn (): string => __('🔒 Đã khoá IP %1$s trong %2$s', 'laca')), (string) $ip, $minutes >= 60 ? (int) round($minutes / 60) . 'h' : $minutes . "'"),
             Embed::COLOR_DANGER
         )
-            ->description(I18n::block(
-                'Đăng nhập sai quá nhiều lần → IP bị chặn đăng nhập (kể cả đúng mật khẩu) cho tới khi hết hạn.',
-                'Too many failed logins → this IP cannot log in (even with the right password) until the lock expires.'
-            ), true)
+            ->description(I18n::block(static fn (): string => __('Đăng nhập sai quá nhiều lần → IP bị chặn đăng nhập (kể cả đúng mật khẩu) cho tới khi hết hạn.', 'laca')), true)
             ->codeField('IP', (string) $ip)
-            ->field(I18n::t('Lần bị khoá (24h)', 'Lockouts (24h)'), (string) (int) $strikes)
-            ->codeField(I18n::t('Username thử cuối', 'Last username tried'), (string) $username)
-            ->field(I18n::t('Kênh', 'Via'), Context::origin());
+            ->field(I18n::t(static fn (): string => __('Lần bị khoá (24h)', 'laca')), (string) (int) $strikes)
+            ->codeField(I18n::t(static fn (): string => __('Username thử cuối', 'laca')), (string) $username)
+            ->field(I18n::t(static fn (): string => __('Kênh', 'laca')), Context::origin());
         Notifier::send(Settings::CHANNEL_SECURITY, 'login.lockout', $embed);
     }
 
@@ -93,18 +90,18 @@ final class LoginMonitor
 
         $valid = array_values(array_filter($state['users'], 'username_exists'));
         $embed = Embed::make(
-            sprintf(I18n::t('🚨 Brute-force: %1$d lần đăng nhập sai từ 1 IP', '🚨 Brute-force: %1$d failed logins from one IP'), $count),
+            sprintf(I18n::t(static fn (): string => __('🚨 Brute-force: %1$d lần đăng nhập sai từ 1 IP', 'laca')), $count),
             Embed::COLOR_DANGER
         )
             ->codeField('IP', $ip)
-            ->field(I18n::t('Quốc gia', 'Country'), Context::country() ?? 'N/A')
-            ->field(I18n::t('Kênh', 'Via'), Context::origin())
-            ->field(I18n::t('Thời gian', 'Window'), sprintf(I18n::t('%1$d lần trong %2$d giây', '%1$d attempts in %2$d s'), $count, max(1, $now - (int) $state['start'])))
-            ->field(I18n::t('Username bị dò', 'Targeted usernames'), Embed::code(implode(', ', $state['users'])), false, true)
+            ->field(I18n::t(static fn (): string => __('Quốc gia', 'laca')), Context::country() ?? 'N/A')
+            ->field(I18n::t(static fn (): string => __('Kênh', 'laca')), Context::origin())
+            ->field(I18n::t(static fn (): string => __('Thời gian', 'laca')), sprintf(I18n::t(static fn (): string => __('%1$d lần trong %2$d giây', 'laca')), $count, max(1, $now - (int) $state['start'])))
+            ->field(I18n::t(static fn (): string => __('Username bị dò', 'laca')), Embed::code(implode(', ', $state['users'])), false, true)
             ->codeField('User-Agent', Context::userAgent(), false);
 
         if ($valid) {
-            $embed->field(I18n::t('⚠️ Username TỒN TẠI đang bị dò', '⚠️ EXISTING usernames targeted'), Embed::code(implode(', ', $valid)), false, true);
+            $embed->field(I18n::t(static fn (): string => __('⚠️ Username TỒN TẠI đang bị dò', 'laca')), Embed::code(implode(', ', $valid)), false, true);
         }
 
         Notifier::send(Settings::CHANNEL_SECURITY, 'login.bruteforce', $embed, 'bf:' . md5($ip) . ':' . $count);
@@ -127,12 +124,12 @@ final class LoginMonitor
             return;
         }
 
-        $embed = Embed::make(I18n::t('🚨 Quản trị viên đăng nhập THÀNH CÔNG từ IP đang brute-force', '🚨 Admin logged in SUCCESSFULLY from a brute-forcing IP'), Embed::COLOR_DANGER)
-            ->description(I18n::block('Có thể tài khoản đã bị dò ra mật khẩu. Kiểm tra ngay, đổi mật khẩu và huỷ phiên đăng nhập nếu không phải chính chủ.', 'The password may have been guessed. Check now, change the password and destroy sessions if this was not the owner.'), true)
+        $embed = Embed::make(I18n::t(static fn (): string => __('🚨 Quản trị viên đăng nhập THÀNH CÔNG từ IP đang brute-force', 'laca')), Embed::COLOR_DANGER)
+            ->description(I18n::block(static fn (): string => __('Có thể tài khoản đã bị dò ra mật khẩu. Kiểm tra ngay, đổi mật khẩu và huỷ phiên đăng nhập nếu không phải chính chủ.', 'laca')), true)
             ->codeField('Username', $user->user_login)
             ->codeField('IP', $ip)
-            ->field(I18n::t('Số lần sai trước đó', 'Previous failed attempts'), (string) (int) $state['count'])
-            ->field(I18n::t('Quản trị', 'Admin'), Embed::link(I18n::t('Xem user', 'View user'), admin_url('user-edit.php?user_id=' . (int) $user->ID)), true, true);
+            ->field(I18n::t(static fn (): string => __('Số lần sai trước đó', 'laca')), (string) (int) $state['count'])
+            ->field(I18n::t(static fn (): string => __('Quản trị', 'laca')), Embed::link(I18n::t(static fn (): string => __('Xem user', 'laca')), admin_url('user-edit.php?user_id=' . (int) $user->ID)), true, true);
 
         Notifier::send(Settings::CHANNEL_SECURITY, 'login.suspicious_success', $embed);
     }

@@ -68,16 +68,16 @@ final class UserMonitor
 
         $isAdmin = $this->isPrivileged($user->roles, array_keys(array_filter((array) $user->caps)));
         $embed   = Embed::make(
-            $isAdmin ? I18n::t('🚨 Tài khoản QUẢN TRỊ mới được tạo', '🚨 New ADMINISTRATOR account created') : I18n::t('👤 Tài khoản mới', '👤 New user account'),
+            $isAdmin ? I18n::t(static fn (): string => __('🚨 Tài khoản QUẢN TRỊ mới được tạo', 'laca')) : I18n::t(static fn (): string => __('👤 Tài khoản mới', 'laca')),
             $isAdmin ? Embed::COLOR_DANGER : Embed::COLOR_INFO
         )
             ->codeField('Username', $user->user_login)
             ->codeField('Email', $user->user_email)
-            ->field(I18n::t('Vai trò', 'Role'), $this->roleNames($user->roles))
-            ->field(I18n::t('Thực hiện bởi', 'Performed by'), Context::actor())
-            ->field(I18n::t('Nguồn', 'Origin'), Context::origin())
+            ->field(I18n::t(static fn (): string => __('Vai trò', 'laca')), $this->roleNames($user->roles))
+            ->field(I18n::t(static fn (): string => __('Thực hiện bởi', 'laca')), Context::actor())
+            ->field(I18n::t(static fn (): string => __('Nguồn', 'laca')), Context::origin())
             ->codeField('IP', Context::clientIp())
-            ->field(I18n::t('Quản trị', 'Admin'), Embed::link(I18n::t('Xem user', 'View user'), admin_url('user-edit.php?user_id=' . (int) $user->ID)), true, true);
+            ->field(I18n::t(static fn (): string => __('Quản trị', 'laca')), Embed::link(I18n::t(static fn (): string => __('Xem user', 'laca')), admin_url('user-edit.php?user_id=' . (int) $user->ID)), true, true);
 
         Notifier::send($isAdmin ? Settings::CHANNEL_SECURITY : Settings::CHANNEL_AUDIT, 'user.register', $embed);
     }
@@ -98,18 +98,18 @@ final class UserMonitor
 
         $wasAdmin = $this->isPrivileged($user->roles, []);
         $embed    = Embed::make(
-            $wasAdmin ? I18n::t('🗑️ Tài khoản QUẢN TRỊ bị xoá', '🗑️ ADMINISTRATOR account deleted') : I18n::t('🗑️ Tài khoản bị xoá', '🗑️ User account deleted'),
+            $wasAdmin ? I18n::t(static fn (): string => __('🗑️ Tài khoản QUẢN TRỊ bị xoá', 'laca')) : I18n::t(static fn (): string => __('🗑️ Tài khoản bị xoá', 'laca')),
             $wasAdmin ? Embed::COLOR_DANGER : Embed::COLOR_WARNING
         )
             ->codeField('Username', $user->user_login)
             ->codeField('Email', $user->user_email)
-            ->field(I18n::t('Vai trò', 'Role'), $this->roleNames($user->roles))
-            ->field(I18n::t('Thực hiện bởi', 'Performed by'), Context::actor())
-            ->field(I18n::t('Nguồn', 'Origin'), Context::origin());
+            ->field(I18n::t(static fn (): string => __('Vai trò', 'laca')), $this->roleNames($user->roles))
+            ->field(I18n::t(static fn (): string => __('Thực hiện bởi', 'laca')), Context::actor())
+            ->field(I18n::t(static fn (): string => __('Nguồn', 'laca')), Context::origin());
 
         if ($reassign) {
             $target = get_userdata((int) $reassign);
-            $embed->field(I18n::t('Chuyển bài cho', 'Content reassigned to'), $target ? $target->user_login : '#' . (int) $reassign);
+            $embed->field(I18n::t(static fn (): string => __('Chuyển bài cho', 'laca')), $target ? $target->user_login : '#' . (int) $reassign);
         }
 
         Notifier::send($wasAdmin ? Settings::CHANNEL_SECURITY : Settings::CHANNEL_AUDIT, 'user.delete', $embed);
@@ -124,10 +124,10 @@ final class UserMonitor
         if (!$user) {
             return;
         }
-        $embed = Embed::make(I18n::t('🚨 Cấp quyền SUPER ADMIN (Multisite)', '🚨 SUPER ADMIN granted (Multisite)'), Embed::COLOR_DANGER)
+        $embed = Embed::make(I18n::t(static fn (): string => __('🚨 Cấp quyền SUPER ADMIN (Multisite)', 'laca')), Embed::COLOR_DANGER)
             ->codeField('Username', $user->user_login)
-            ->field(I18n::t('Thực hiện bởi', 'Performed by'), Context::actor())
-            ->field(I18n::t('Nguồn', 'Origin'), Context::origin())
+            ->field(I18n::t(static fn (): string => __('Thực hiện bởi', 'laca')), Context::actor())
+            ->field(I18n::t(static fn (): string => __('Nguồn', 'laca')), Context::origin())
             ->codeField('IP', Context::clientIp());
         Notifier::send(Settings::CHANNEL_SECURITY, 'user.super_admin', $embed);
     }
@@ -206,22 +206,22 @@ final class UserMonitor
 
             $user  = get_userdata($snap['user_id']);
             $embed = Embed::make(
-                $escalation ? I18n::t('🚨 Leo thang đặc quyền: user được cấp quyền quản trị', '🚨 Privilege escalation: user granted admin rights') : I18n::t('🔑 Thay đổi vai trò người dùng', '🔑 User role changed'),
+                $escalation ? I18n::t(static fn (): string => __('🚨 Leo thang đặc quyền: user được cấp quyền quản trị', 'laca')) : I18n::t(static fn (): string => __('🔑 Thay đổi vai trò người dùng', 'laca')),
                 $escalation ? Embed::COLOR_DANGER : Embed::COLOR_WARNING
             )
                 ->codeField('Username', $user ? $user->user_login : '#' . $snap['user_id'])
-                ->field(I18n::t('Trước', 'Before'), $this->roleNames(array_values(array_filter($beforeKeys, $isRole))))
-                ->field(I18n::t('Sau', 'After'), $this->roleNames(array_values(array_filter($afterKeys, $isRole))));
+                ->field(I18n::t(static fn (): string => __('Trước', 'laca')), $this->roleNames(array_values(array_filter($beforeKeys, $isRole))))
+                ->field(I18n::t(static fn (): string => __('Sau', 'laca')), $this->roleNames(array_values(array_filter($afterKeys, $isRole))));
 
             if ($addedCaps) {
-                $embed->field(I18n::t('Capability cấp trực tiếp', 'Directly granted capabilities'), Embed::code(implode(', ', $addedCaps)), false, true);
+                $embed->field(I18n::t(static fn (): string => __('Capability cấp trực tiếp', 'laca')), Embed::code(implode(', ', $addedCaps)), false, true);
             }
             if (is_multisite() && preg_match('/(\d+)_capabilities$/', $snap['key'], $m)) {
                 $embed->field('Site ID', $m[1]);
             }
 
-            $embed->field(I18n::t('Thực hiện bởi', 'Performed by'), Context::actor())
-                ->field(I18n::t('Nguồn', 'Origin'), Context::origin())
+            $embed->field(I18n::t(static fn (): string => __('Thực hiện bởi', 'laca')), Context::actor())
+                ->field(I18n::t(static fn (): string => __('Nguồn', 'laca')), Context::origin())
                 ->codeField('IP', Context::clientIp());
 
             Notifier::send($escalation ? Settings::CHANNEL_SECURITY : Settings::CHANNEL_AUDIT, 'user.role_change', $embed);
@@ -247,7 +247,7 @@ final class UserMonitor
     private function roleNames(array $roles): string
     {
         if (!$roles) {
-            return I18n::t('(không có)', '(none)');
+            return I18n::t(static fn (): string => __('(không có)', 'laca'));
         }
         $names = wp_roles()->get_names();
         return implode(

@@ -51,19 +51,19 @@ final class PostMonitor
             $this->color($new)
         );
 
-        $title = '' !== trim($post->post_title) ? $post->post_title : I18n::t('(không tiêu đề)', '(no title)');
+        $title = '' !== trim($post->post_title) ? $post->post_title : I18n::t(static fn (): string => __('(không tiêu đề)', 'laca'));
         $link  = 'publish' === $new ? get_permalink($post) : get_edit_post_link($post->ID, 'raw');
 
         $embed->description('**' . Embed::escape($title) . '**', true)
             ->url((string) $link)
-            ->field(I18n::t('Tác giả', 'Author'), (string) get_the_author_meta('display_name', (int) $post->post_author))
-            ->field(I18n::t('Thực hiện bởi', 'Performed by'), Context::actor())
-            ->field(I18n::t('Nguồn', 'Origin'), Context::origin())
+            ->field(I18n::t(static fn (): string => __('Tác giả', 'laca')), (string) get_the_author_meta('display_name', (int) $post->post_author))
+            ->field(I18n::t(static fn (): string => __('Thực hiện bởi', 'laca')), Context::actor())
+            ->field(I18n::t(static fn (): string => __('Nguồn', 'laca')), Context::origin())
             ->field('ID', (string) $post->ID);
 
         $edit = get_edit_post_link($post->ID, 'raw');
         if ($edit) {
-            $embed->field(I18n::t('Quản trị', 'Admin'), Embed::link(I18n::t('Mở trình sửa', 'Open editor'), $edit), true, true);
+            $embed->field(I18n::t(static fn (): string => __('Quản trị', 'laca')), Embed::link(I18n::t(static fn (): string => __('Mở trình sửa', 'laca')), $edit), true, true);
         }
 
         Notifier::send(Settings::CHANNEL_AUDIT, 'post.transition', $embed);
@@ -72,16 +72,16 @@ final class PostMonitor
     private function statusLabel(string $status): string
     {
         $known = [
-            'new' => ['Mới', 'New'],
-            'draft' => ['Bản nháp', 'Draft'],
-            'pending' => ['Chờ duyệt', 'Pending review'],
-            'future' => ['Đã lên lịch', 'Scheduled'],
-            'private' => ['Riêng tư', 'Private'],
-            'publish' => ['Đã xuất bản', 'Published'],
-            'trash' => ['Thùng rác', 'Trash'],
+            'new'     => static fn (): string => __('Mới', 'laca'),
+            'draft'   => static fn (): string => __('Bản nháp', 'laca'),
+            'pending' => static fn (): string => __('Chờ duyệt', 'laca'),
+            'future'  => static fn (): string => __('Đã lên lịch', 'laca'),
+            'private' => static fn (): string => __('Riêng tư', 'laca'),
+            'publish' => static fn (): string => __('Đã xuất bản', 'laca'),
+            'trash'   => static fn (): string => __('Thùng rác', 'laca'),
         ];
         if (isset($known[$status])) {
-            return I18n::t(...$known[$status]);
+            return I18n::t($known[$status]);
         }
         $object = get_post_status_object($status);
         return $object && !empty($object->label) ? (string) $object->label : $status;

@@ -46,7 +46,7 @@ final class Context
         if (wp_doing_cron()) {
             return 'WP-Cron';
         }
-        return I18n::t('Khách (chưa đăng nhập)', 'Guest (not logged in)');
+        return I18n::t(static fn (): string => __('Khách (chưa đăng nhập)', 'laca'));
     }
 
     /**

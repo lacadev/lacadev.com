@@ -146,6 +146,11 @@ final class DeployReceiver
             $this->notifyMismatch($mismatched, $commit, $author);
         }
 
+        // Xoá toàn bộ page cache sau khi deploy xong để tránh HTML cũ trỏ tới asset/chunk cũ.
+        if (class_exists(\App\Features\Performance\CacheCompat::class)) {
+            \App\Features\Performance\CacheCompat::purgeAll();
+        }
+
         // Lượt quét định kỳ kế tiếp (mỗi giờ, đổi được qua filter `laca_fim_scan_schedule`) sẽ bắt thay đổi ngoài luồng xen vào trong lúc deploy.
         return ['matched' => $matched, 'removed' => $removed, 'mismatched' => array_column(array_slice($mismatched, 0, 50), 'path')];
     }
@@ -154,22 +159,19 @@ final class DeployReceiver
     {
         $lines = [];
         foreach (array_slice($files, 0, self::LIST_LIMIT) as $file) {
-            $lines[] = Embed::code($file['path']) . ($file['missing'] ? ' — ' . I18n::t('không có trên server', 'missing on server') : '');
+            $lines[] = Embed::code($file['path']) . ($file['missing'] ? ' — ' . I18n::t(static fn (): string => __('không có trên server', 'laca')) : '');
         }
         if (count($files) > self::LIST_LIMIT) {
-            $lines[] = sprintf(I18n::t('… và %1$d file khác', '… and %1$d more'), count($files) - self::LIST_LIMIT);
+            $lines[] = sprintf(I18n::t(static fn (): string => __('… và %1$d file khác', 'laca')), count($files) - self::LIST_LIMIT);
         }
 
         $embed = Embed::make(
-            sprintf(I18n::t('⚠️ %1$d file trên server KHÁC bản vừa deploy', '⚠️ %1$d files on server DIFFER from the deployed build'), count($files)),
+            sprintf(I18n::t(static fn (): string => __('⚠️ %1$d file trên server KHÁC bản vừa deploy', 'laca')), count($files)),
             Embed::COLOR_WARNING
         )
-            ->description(I18n::block(
-                'Nội dung trên hosting không khớp với bản GitHub vừa build. Thường do upload FTP lỗi giữa chừng (chạy lại deploy để sửa); nếu lặp lại → có thể file bị sửa xen vào trong lúc deploy.',
-                'Hosting content does not match what GitHub just built. Usually an interrupted FTP upload (re-run the deploy); if it repeats, files may have been tampered with during the deploy.'
-            ), true)
+            ->description(I18n::block(static fn (): string => __('Nội dung trên hosting không khớp với bản GitHub vừa build. Thường do upload FTP lỗi giữa chừng (chạy lại deploy để sửa); nếu lặp lại → có thể file bị sửa xen vào trong lúc deploy.', 'laca')), true)
             ->field('Commit', Embed::code(substr($commit, 0, 7)) . ($author ? ' · ' . Embed::escape($author) : ''), true, true)
-            ->field(I18n::t('File', 'Files'), Embed::truncate(implode("\n", $lines), Embed::LIMIT_FIELD_VALUE), false, true);
+            ->field(I18n::t(static fn (): string => __('File', 'laca')), Embed::truncate(implode("\n", $lines), Embed::LIMIT_FIELD_VALUE), false, true);
 
         Notifier::send(Settings::CHANNEL_SECURITY, 'deploy.mismatch', $embed);
     }

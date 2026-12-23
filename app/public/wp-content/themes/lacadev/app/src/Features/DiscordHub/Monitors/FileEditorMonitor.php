@@ -75,23 +75,20 @@ final class FileEditorMonitor
                 // Không đổi gì, hoặc WP đã tự hoàn tác vì code mới gây lỗi.
                 if (null !== $attempted && $attempted !== str_replace("\r\n", "\n", $this->before)) {
                     $this->send(
-                        I18n::t('↩️ Sửa code qua File Editor bị WordPress tự hoàn tác', '↩️ File Editor change was rolled back by WordPress'),
+                        I18n::t(static fn (): string => __('↩️ Sửa code qua File Editor bị WordPress tự hoàn tác', 'laca')),
                         Embed::COLOR_WARNING,
                         $this->diff($this->before, $attempted),
-                        I18n::block('Code mới gây lỗi nên WordPress đã khôi phục bản cũ — file KHÔNG thay đổi.', 'The new code caused an error so WordPress restored the old version — the file did NOT change.')
+                        I18n::block(static fn (): string => __('Code mới gây lỗi nên WordPress đã khôi phục bản cũ — file KHÔNG thay đổi.', 'laca'))
                     );
                 }
                 return;
             }
 
             $this->send(
-                I18n::t('✏️ Sửa code qua Theme/Plugin File Editor', '✏️ Code edited via Theme/Plugin File Editor'),
+                I18n::t(static fn (): string => __('✏️ Sửa code qua Theme/Plugin File Editor', 'laca')),
                 Embed::COLOR_DANGER,
                 $this->diff($this->before, $after),
-                I18n::block(
-                    'Code trên production bị sửa trực tiếp — thay đổi này KHÔNG có trong Git và sẽ bị ghi đè (hoặc tồn tại âm thầm) ở lần deploy sau.',
-                    'Production code was edited directly — this change is NOT in Git and will be overwritten (or silently persist) on the next deploy.'
-                )
+                I18n::block(static fn (): string => __('Code trên production bị sửa trực tiếp — thay đổi này KHÔNG có trong Git và sẽ bị ghi đè (hoặc tồn tại âm thầm) ở lần deploy sau.', 'laca'))
             );
 
             if (Settings::fileWatchEnabled() && Baseline::ensureSchema()) {
@@ -110,9 +107,9 @@ final class FileEditorMonitor
         $embed = Embed::make($title, $color)
             ->description($note . "\n```diff\n" . str_replace('```', "'''", $diff['text']) . "\n```", true)
             ->codeField('File', (string) $this->relative, false)
-            ->field(I18n::t('Người sửa', 'Edited by'), Context::actor())
+            ->field(I18n::t(static fn (): string => __('Người sửa', 'laca')), Context::actor())
             ->codeField('IP', Context::clientIp())
-            ->field(I18n::t('Thay đổi', 'Changes'), sprintf('+%d / −%d', $diff['added'], $diff['removed']));
+            ->field(I18n::t(static fn (): string => __('Thay đổi', 'laca')), sprintf('+%d / −%d', $diff['added'], $diff['removed']));
 
         Notifier::send(Settings::CHANNEL_SECURITY, 'file.editor', $embed);
     }
@@ -150,7 +147,7 @@ final class FileEditorMonitor
                 continue;
             }
 
-            $out[] = sprintf('@@ %s %d @@', I18n::t('dòng', 'line'), $lineNo);
+            $out[] = sprintf('@@ %s %d @@', I18n::t(static fn (): string => __('dòng', 'laca')), $lineNo);
             foreach ($orig as $line) {
                 $out[] = '- ' . $line;
                 $removed++;
@@ -164,7 +161,7 @@ final class FileEditorMonitor
 
         if (count($out) > self::MAX_DIFF_LINES) {
             $out = array_slice($out, 0, self::MAX_DIFF_LINES);
-            $out[] = I18n::t('… (diff dài, đã cắt bớt)', '… (diff truncated)');
+            $out[] = I18n::t(static fn (): string => __('… (diff dài, đã cắt bớt)', 'laca'));
         }
 
         return ['text' => Embed::truncate(implode("\n", $out), 3000), 'added' => $added, 'removed' => $removed];

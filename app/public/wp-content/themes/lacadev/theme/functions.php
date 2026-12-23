@@ -402,6 +402,7 @@ require_once APP_APP_DIR . 'hooks.php';
 function laca_load_textdomain($locale = ''): void
 {
     $locale = $locale ?: determine_locale();
+    unload_textdomain('laca');
     $mofile = APP_THEME_DIR . 'languages' . DIRECTORY_SEPARATOR . $locale . '.mo';
     if (is_readable($mofile)) {
         load_textdomain('laca', $mofile, $locale);

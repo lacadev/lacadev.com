@@ -30,7 +30,7 @@ final class LacaContactFormAdapter implements FormAdapter
                 $lead->entryId = $submissionId ? (string) (int) $submissionId : '';
                 $lead->pageUrl = (string) wp_get_referer();
                 if (!$emailSent) {
-                    $lead->warning = I18n::block('Email thông báo GỬI THẤT BẠI — kiểm tra SMTP. Submission vẫn đã lưu trong Laca Admin → Form Liên Hệ.', 'Notification email FAILED — check SMTP. The submission is still saved in Laca Admin → Contact Forms.');
+                    $lead->warning = I18n::block(static fn (): string => __('Email thông báo GỬI THẤT BẠI — kiểm tra SMTP. Submission vẫn đã lưu trong Laca Admin → Form Liên Hệ.', 'laca'));
                 }
 
                 $emit($lead);

@@ -75,17 +75,17 @@ final class UpdateMonitor
         }
 
         $labels = [
-            'plugin' => [I18n::t('plugin', 'plugin'), '🔌'],
-            'theme' => [I18n::t('theme', 'theme'), '🎨'],
+            'plugin' => [I18n::t(static fn (): string => __('plugin', 'laca')), '🔌'],
+            'theme' => [I18n::t(static fn (): string => __('theme', 'laca')), '🎨'],
             'core' => ['core', '⚙️'],
         ];
         [$label, $icon] = $labels[$type];
-        $verb = 'install' === $action ? I18n::t('Cài mới', 'Installed') : I18n::t('Cập nhật', 'Updated');
+        $verb = 'install' === $action ? I18n::t(static fn (): string => __('Cài mới', 'laca')) : I18n::t(static fn (): string => __('Cập nhật', 'laca'));
 
         $embed = Embed::make(sprintf('%s %s %s', $icon, $verb, $label), Embed::COLOR_INFO)
             ->description(implode("\n", array_map(static fn ($i) => '• ' . Embed::escape($i), array_slice($items, 0, 15))), true)
-            ->field(I18n::t('Thực hiện bởi', 'Performed by'), Context::actor())
-            ->field(I18n::t('Nguồn', 'Origin'), Context::origin());
+            ->field(I18n::t(static fn (): string => __('Thực hiện bởi', 'laca')), Context::actor())
+            ->field(I18n::t(static fn (): string => __('Nguồn', 'laca')), Context::origin());
 
         Notifier::send(Settings::updatesChannel(), 'update.' . $type, $embed);
     }
@@ -128,12 +128,12 @@ final class UpdateMonitor
     private function notifyDeleted(string $type, string $name): void
     {
         $embed = Embed::make(
-            'plugin' === $type ? I18n::t('🗑️ Xoá plugin', '🗑️ Plugin deleted') : I18n::t('🗑️ Xoá theme', '🗑️ Theme deleted'),
+            'plugin' === $type ? I18n::t(static fn (): string => __('🗑️ Xoá plugin', 'laca')) : I18n::t(static fn (): string => __('🗑️ Xoá theme', 'laca')),
             Embed::COLOR_WARNING
         )
-            ->codeField(I18n::t('Tên', 'Name'), $name)
-            ->field(I18n::t('Thực hiện bởi', 'Performed by'), Context::actor())
-            ->field(I18n::t('Nguồn', 'Origin'), Context::origin());
+            ->codeField(I18n::t(static fn (): string => __('Tên', 'laca')), $name)
+            ->field(I18n::t(static fn (): string => __('Thực hiện bởi', 'laca')), Context::actor())
+            ->field(I18n::t(static fn (): string => __('Nguồn', 'laca')), Context::origin());
         Notifier::send(Settings::CHANNEL_AUDIT, 'delete.' . $type, $embed);
     }
 

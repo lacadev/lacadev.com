@@ -22,16 +22,34 @@ final class ContentMonitor
     private const DEBOUNCE = 5 * MINUTE_IN_SECONDS;
     private const LIVE_STATUSES = ['publish', 'private', 'future'];
 
-    /** meta_key => [nhãn VI, nhãn EN] */
-    private const WATCHED_META = [
-        '_thumbnail_id' => ['Ảnh đại diện', 'Featured image'],
-        '_wp_page_template' => ['Template', 'Template'],
-        '_regular_price' => ['Giá', 'Price'],
-        '_sale_price' => ['Giá khuyến mãi', 'Sale price'],
-        '_sku' => ['SKU', 'SKU'],
-        '_stock' => ['Tồn kho', 'Stock'],
-        '_stock_status' => ['Trạng thái kho', 'Stock status'],
+    /** Danh sách meta theo dõi thay đổi nội dung. */
+    private const WATCHED_META_KEYS = [
+        '_thumbnail_id',
+        '_wp_page_template',
+        '_regular_price',
+        '_sale_price',
+        '_sku',
+        '_stock',
+        '_stock_status',
     ];
+
+    /**
+     * Trả về closure lấy nhãn đã qua gettext cho từng meta_key theo dõi.
+     *
+     * @return array<string, callable(): string>
+     */
+    private static function watchedMetaLabels(): array
+    {
+        return [
+            '_thumbnail_id'     => static fn (): string => __('Ảnh đại diện', 'laca'),
+            '_wp_page_template' => static fn (): string => __('Template', 'laca'),
+            '_regular_price'    => static fn (): string => __('Giá', 'laca'),
+            '_sale_price'       => static fn (): string => __('Giá khuyến mãi', 'laca'),
+            '_sku'              => static fn (): string => __('SKU', 'laca'),
+            '_stock'            => static fn (): string => __('Tồn kho', 'laca'),
+            '_stock_status'     => static fn (): string => __('Trạng thái kho', 'laca'),
+        ];
+    }
 
     /** @var array<int,array> bản chụp post trước khi sửa trong request này */
     private array $before = [];
@@ -92,7 +110,7 @@ final class ContentMonitor
 
     private function rememberMeta(int $postId, string $key): void
     {
-        if (!isset(self::WATCHED_META[$key]) || (isset($this->beforeMeta[$postId]) && array_key_exists($key, $this->beforeMeta[$postId]))) {
+        if (!in_array($key, self::WATCHED_META_KEYS, true) || (isset($this->beforeMeta[$postId]) && array_key_exists($key, $this->beforeMeta[$postId]))) {
             return;
         }
         $post = get_post($postId);
@@ -198,25 +216,25 @@ final class ContentMonitor
 
         $type = get_post_type_object($post->post_type);
         $typeLabel = $type ? $type->labels->singular_name : $post->post_type;
-        $title = '' !== trim($post->post_title) ? $post->post_title : I18n::t('(không tiêu đề)', '(no title)');
+        $title = '' !== trim($post->post_title) ? $post->post_title : I18n::t(static fn (): string => __('(không tiêu đề)', 'laca'));
 
-        $links = [Embed::link(I18n::t('Xem', 'View'), (string) get_permalink($post))];
+        $links = [Embed::link(I18n::t(static fn (): string => __('Xem', 'laca')), (string) get_permalink($post))];
         $edit = get_edit_post_link($postId, 'raw');
         if ($edit) {
-            $links[] = Embed::link(I18n::t('Sửa', 'Edit'), $edit);
+            $links[] = Embed::link(I18n::t(static fn (): string => __('Sửa', 'laca')), $edit);
         }
         $revisions = wp_get_post_revisions($postId, ['numberposts' => 1, 'fields' => 'ids']);
         if ($revisions) {
-            $links[] = Embed::link(I18n::t('So sánh bản sửa', 'Compare revisions'), admin_url('revision.php?revision=' . (int) reset($revisions)));
+            $links[] = Embed::link(I18n::t(static fn (): string => __('So sánh bản sửa', 'laca')), admin_url('revision.php?revision=' . (int) reset($revisions)));
         }
 
-        $embed = Embed::make(sprintf('✏️ %s: %s', I18n::t('Sửa', 'Edited'), $typeLabel) . ' — ' . $title, Embed::COLOR_INFO)
+        $embed = Embed::make(sprintf('✏️ %s: %s', I18n::t(static fn (): string => __('Sửa', 'laca')), $typeLabel) . ' — ' . $title, Embed::COLOR_INFO)
             ->url((string) get_permalink($post))
             ->description(implode("\n", $changes), true)
-            ->field(I18n::t('Người sửa', 'Edited by'), Context::actor())
-            ->field(I18n::t('Nguồn', 'Origin'), Context::origin())
+            ->field(I18n::t(static fn (): string => __('Người sửa', 'laca')), Context::actor())
+            ->field(I18n::t(static fn (): string => __('Nguồn', 'laca')), Context::origin())
             ->field('ID', (string) $postId)
-            ->field(I18n::t('Liên kết', 'Links'), implode(' · ', $links), false, true);
+            ->field(I18n::t(static fn (): string => __('Liên kết', 'laca')), implode(' · ', $links), false, true);
 
         Notifier::send(Settings::CHANNEL_AUDIT, 'content.edit', $embed, 'edit:' . $postId . ':' . $userId, self::DEBOUNCE, true);
     }
@@ -233,12 +251,12 @@ final class ContentMonitor
         }
         $type = get_post_type_object($post->post_type);
         $embed = Embed::make(
-            sprintf('🗑️ %s: %s', I18n::t('Xoá vĩnh viễn', 'Permanently deleted'), $type ? $type->labels->singular_name : $post->post_type),
+            sprintf('🗑️ %s: %s', I18n::t(static fn (): string => __('Xoá vĩnh viễn', 'laca')), $type ? $type->labels->singular_name : $post->post_type),
             Embed::COLOR_WARNING
         )
             ->description('**' . Embed::escape($post->post_title ?: '#' . $post->ID) . '**', true)
-            ->field(I18n::t('Thực hiện bởi', 'Performed by'), Context::actor())
-            ->field(I18n::t('Nguồn', 'Origin'), Context::origin())
+            ->field(I18n::t(static fn (): string => __('Thực hiện bởi', 'laca')), Context::actor())
+            ->field(I18n::t(static fn (): string => __('Nguồn', 'laca')), Context::origin())
             ->field('ID', (string) $post->ID);
         Notifier::send(Settings::CHANNEL_AUDIT, 'content.delete', $embed);
     }
@@ -249,10 +267,10 @@ final class ContentMonitor
     public function onDeleteAttachment($attachmentId): void
     {
         $file = (string) get_post_meta((int) $attachmentId, '_wp_attached_file', true);
-        $embed = Embed::make(I18n::t('🗑️ Xoá file media', '🗑️ Media file deleted'), Embed::COLOR_WARNING)
+        $embed = Embed::make(I18n::t(static fn (): string => __('🗑️ Xoá file media', 'laca')), Embed::COLOR_WARNING)
             ->codeField('File', '' !== $file ? $file : '#' . (int) $attachmentId, false)
-            ->field(I18n::t('Thực hiện bởi', 'Performed by'), Context::actor())
-            ->field(I18n::t('Nguồn', 'Origin'), Context::origin());
+            ->field(I18n::t(static fn (): string => __('Thực hiện bởi', 'laca')), Context::actor())
+            ->field(I18n::t(static fn (): string => __('Nguồn', 'laca')), Context::origin());
         Notifier::send(Settings::CHANNEL_AUDIT, 'media.delete', $embed);
     }
 
@@ -284,7 +302,7 @@ final class ContentMonitor
     private function fullSnapshot(\WP_Post $post): array
     {
         $meta = [];
-        foreach (array_keys(self::WATCHED_META) as $key) {
+        foreach (self::WATCHED_META_KEYS as $key) {
             $meta[$key] = (string) get_post_meta($post->ID, $key, true);
         }
         $terms = [];
@@ -323,7 +341,7 @@ final class ContentMonitor
         $n = $new['post'];
 
         if ($o['title'] !== $n['title']) {
-            $lines[] = $this->line(I18n::t('Tiêu đề', 'Title'), $o['title'], $n['title']);
+            $lines[] = $this->line(I18n::t(static fn (): string => __('Tiêu đề', 'laca')), $o['title'], $n['title']);
         }
         if ($o['slug'] !== $n['slug']) {
             $lines[] = $this->line('Slug', $o['slug'], $n['slug']);
@@ -333,37 +351,37 @@ final class ContentMonitor
             $after = mb_strlen(wp_strip_all_tags($n['content']));
             $lines[] = sprintf(
                 '• **%s**: %s',
-                I18n::t('Nội dung', 'Content'),
-                sprintf(I18n::t('đã sửa (%1$s → %2$s ký tự)', 'edited (%1$s → %2$s chars)'), number_format_i18n($before), number_format_i18n($after))
+                I18n::t(static fn (): string => __('Nội dung', 'laca')),
+                sprintf(I18n::t(static fn (): string => __('đã sửa (%1$s → %2$s ký tự)', 'laca')), number_format_i18n($before), number_format_i18n($after))
             );
         }
         if ($o['excerpt'] !== $n['excerpt']) {
-            $lines[] = sprintf('• **%s**: %s', I18n::t('Tóm tắt', 'Excerpt'), I18n::t('đã sửa', 'edited'));
+            $lines[] = sprintf('• **%s**: %s', I18n::t(static fn (): string => __('Tóm tắt', 'laca')), I18n::t(static fn (): string => __('đã sửa', 'laca')));
         }
         if ($o['author'] !== $n['author']) {
-            $lines[] = $this->line(I18n::t('Tác giả', 'Author'), $this->userName($o['author']), $this->userName($n['author']));
+            $lines[] = $this->line(I18n::t(static fn (): string => __('Tác giả', 'laca')), $this->userName($o['author']), $this->userName($n['author']));
         }
         if ($o['date'] !== $n['date']) {
-            $lines[] = $this->line(I18n::t('Ngày đăng', 'Publish date'), $o['date'], $n['date']);
+            $lines[] = $this->line(I18n::t(static fn (): string => __('Ngày đăng', 'laca')), $o['date'], $n['date']);
         }
         if ($o['parent'] !== $n['parent']) {
-            $lines[] = $this->line(I18n::t('Trang cha', 'Parent'), $o['parent'] ? get_the_title($o['parent']) : '—', $n['parent'] ? get_the_title($n['parent']) : '—');
+            $lines[] = $this->line(I18n::t(static fn (): string => __('Trang cha', 'laca')), $o['parent'] ? get_the_title($o['parent']) : '—', $n['parent'] ? get_the_title($n['parent']) : '—');
         }
         if ($o['menu_order'] !== $n['menu_order']) {
-            $lines[] = $this->line(I18n::t('Thứ tự', 'Order'), (string) $o['menu_order'], (string) $n['menu_order']);
+            $lines[] = $this->line(I18n::t(static fn (): string => __('Thứ tự', 'laca')), (string) $o['menu_order'], (string) $n['menu_order']);
         }
 
-        foreach (self::WATCHED_META as $key => [$vi, $en]) {
+        foreach (self::watchedMetaLabels() as $key => $labelFn) {
             $a = (string) ($old['meta'][$key] ?? '');
             $b = (string) ($new['meta'][$key] ?? '');
             if ($a === $b) {
                 continue;
             }
             if ('_thumbnail_id' === $key) {
-                $lines[] = sprintf('• **%s**: %s', I18n::t($vi, $en), I18n::t('đã đổi', 'changed'));
+                $lines[] = sprintf('• **%s**: %s', I18n::t($labelFn), I18n::t(static fn (): string => __('đã đổi', 'laca')));
                 continue;
             }
-            $lines[] = $this->line(I18n::t($vi, $en), $a, $b);
+            $lines[] = $this->line(I18n::t($labelFn), $a, $b);
         }
 
         foreach ($new['terms'] as $taxonomy => $names) {

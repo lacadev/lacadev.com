@@ -85,16 +85,13 @@ final class CronHealthMonitor
 
         $hours = (int) floor((time() - $last) / HOUR_IN_SECONDS);
         $embed = Embed::make(
-            sprintf(I18n::t('⏰ Cron không chạy %1$d giờ', '⏰ Cron has not run for %1$d hours'), $hours),
+            sprintf(I18n::t(static fn (): string => __('⏰ Cron không chạy %1$d giờ', 'laca')), $hours),
             Embed::COLOR_DANGER
         )
-            ->description(I18n::block(
-                'Site đang dùng cron thật (DISABLE_WP_CRON) nhưng cron cPanel không chạy → quét file, kiểm tra cập nhật, tin sửa bài, lịch WooCommerce đều đang dừng. Kiểm tra cPanel → Cron Jobs.',
-                'The site uses a real cron (DISABLE_WP_CRON) but the cPanel cron is not running → file scans, update checks, delayed edit notices and WooCommerce schedules are stalled. Check cPanel → Cron Jobs.'
-            ), true)
-            ->field(I18n::t('Lần chạy cuối', 'Last run'), wp_date('d/m/Y H:i', $last))
-            ->field(I18n::t('Sự kiện quá hạn', 'Overdue events'), (string) self::overdueCount())
-            ->codeField(I18n::t('Lệnh cron cPanel', 'cPanel cron command'), self::suggestedCommand(), false);
+            ->description(I18n::block(static fn (): string => __('Site đang dùng cron thật (DISABLE_WP_CRON) nhưng cron cPanel không chạy → quét file, kiểm tra cập nhật, tin sửa bài, lịch WooCommerce đều đang dừng. Kiểm tra cPanel → Cron Jobs.', 'laca')), true)
+            ->field(I18n::t(static fn (): string => __('Lần chạy cuối', 'laca')), wp_date('d/m/Y H:i', $last))
+            ->field(I18n::t(static fn (): string => __('Sự kiện quá hạn', 'laca')), (string) self::overdueCount())
+            ->codeField(I18n::t(static fn (): string => __('Lệnh cron cPanel', 'laca')), self::suggestedCommand(), false);
 
         Notifier::send(Settings::CHANNEL_SECURITY, 'cron.stale', $embed);
     }

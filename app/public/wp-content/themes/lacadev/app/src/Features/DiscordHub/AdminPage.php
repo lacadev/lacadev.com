@@ -20,6 +20,7 @@ final class AdminPage
     private const PARENT_SLUG = 'laca-admin';
     private const CAP = 'manage_options';
     private const ACTION = 'laca_discord_hub_save';
+    public const ACTION_ADOPTED_CSV = 'laca_dh_fim_adopted_csv';
     private const NOTICE_KEY = 'laca_dh_notice_';
     private const NEW_KEY = 'laca_dh_newkey_';
 
@@ -27,6 +28,53 @@ final class AdminPage
     {
         add_action('admin_menu', [$this, 'registerMenu'], 20);
         add_action('admin_post_' . self::ACTION, [$this, 'handleSave']);
+        add_action('admin_post_' . self::ACTION_ADOPTED_CSV, [$this, 'handleDownloadAdoptedCsv']);
+    }
+
+    /**
+     * Xuất CSV danh sách đầy đủ các file vendor/ đã được nhận vào baseline khi chuyển tiếp phạm vi v2.
+     */
+    public function handleDownloadAdoptedCsv(): void
+    {
+        if (!current_user_can(self::CAP)) {
+            wp_die(esc_html__('Không có quyền.', 'laca'));
+        }
+        check_admin_referer(self::ACTION_ADOPTED_CSV);
+
+        $rows = get_option(Scanner::ADOPTED_LIST_OPTION, []);
+        if (!is_array($rows)) {
+            $rows = [];
+        }
+
+        nocache_headers();
+        header('Content-Type: text/csv; charset=utf-8');
+        header('Content-Disposition: attachment; filename="laca-fim-scope-v2-adopted.csv"');
+
+        $sanitizeCsvCell = static function (string $val): string {
+            if ($val !== '' && in_array($val[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+                return "'" . $val;
+            }
+            return $val;
+        };
+
+        $out = fopen('php://output', 'w');
+        if ($out) {
+            fputcsv($out, ['path', 'size', 'mtime', 'ctime', 'hash']);
+            foreach ($rows as $row) {
+                if (!is_array($row)) {
+                    continue;
+                }
+                fputcsv($out, [
+                    $sanitizeCsvCell((string) ($row['path'] ?? '')),
+                    (int) ($row['size'] ?? 0),
+                    $sanitizeCsvCell(!empty($row['mtime']) ? wp_date('Y-m-d H:i:s', (int) $row['mtime']) : ''),
+                    $sanitizeCsvCell(!empty($row['ctime']) ? wp_date('Y-m-d H:i:s', (int) $row['ctime']) : ''),
+                    $sanitizeCsvCell((string) ($row['hash'] ?? '')),
+                ]);
+            }
+            fclose($out);
+        }
+        exit;
     }
 
     /**
@@ -51,9 +99,9 @@ final class AdminPage
 
     public static function testEmbed(string $channel): Embed
     {
-        return Embed::make(I18n::t('✅ Discord Hub — kết nối thành công', '✅ Discord Hub — connected'), Embed::COLOR_SUCCESS)
-            ->description(sprintf(I18n::block('Kênh **%1$s** đã nhận được thông báo từ website.', 'Channel **%1$s** is receiving notifications from the website.'), Embed::escape(Settings::CHANNELS[$channel]['label'] ?? $channel)), true)
-            ->field(I18n::t('Người gửi thử', 'Sent by'), Context::actor())
+        return Embed::make(I18n::t(static fn (): string => __('✅ Discord Hub — kết nối thành công', 'laca')), Embed::COLOR_SUCCESS)
+            ->description(sprintf(I18n::block(static fn (): string => __('Kênh **%1$s** đã nhận được thông báo từ website.', 'laca')), Embed::escape(Settings::CHANNELS[$channel]['label'] ?? $channel)), true)
+            ->field(I18n::t(static fn (): string => __('Người gửi thử', 'laca')), Context::actor())
             ->field('WordPress', get_bloginfo('version'))
             ->field('PHP', PHP_VERSION);
     }
@@ -334,7 +382,7 @@ final class AdminPage
                         <th scope="row"><label for="laca-dh-language">Ngôn ngữ thông báo</label></th>
                         <td>
                             <select id="laca-dh-language" name="language">
-                                <?php foreach (I18n::LANGUAGES as $value => $label) : ?>
+                                <?php foreach (I18n::languageLabels() as $value => $label) : ?>
                                     <option value="<?php echo esc_attr($value); ?>" <?php selected(Settings::language(), $value); ?>><?php echo esc_html($label); ?></option>
                                 <?php endforeach; ?>
                             </select>
@@ -388,6 +436,22 @@ final class AdminPage
                                 <?php endif; ?>
                             </p>
                             <button type="submit" name="fim_scan" value="1" class="button">Lưu &amp; quét ngay</button>
+                            <?php
+                            $adoptedList = get_option(Scanner::ADOPTED_LIST_OPTION, []);
+                            if (is_array($adoptedList) && !empty($adoptedList)) :
+                                $csvUrl = wp_nonce_url(
+                                    admin_url('admin-post.php?action=' . self::ACTION_ADOPTED_CSV),
+                                    self::ACTION_ADOPTED_CSV
+                                );
+                            ?>
+                                <p class="description" style="margin-top:8px">
+                                    <?php
+                                    /* translators: %d: số file vendor đã nhận khi chuyển tiếp phạm vi v2 */
+                                    echo esc_html(sprintf(__('Chuyển tiếp phạm vi v2 đã ghi nhận %d file vendor/.', 'laca'), count($adoptedList)));
+                                    ?>
+                                    <a href="<?php echo esc_url($csvUrl); ?>" class="button button-small" style="margin-left:6px"><?php esc_html_e('Tải CSV danh sách đã nhận', 'laca'); ?></a>
+                                </p>
+                            <?php endif; ?>
                         </td>
                     </tr>
                     <tr>

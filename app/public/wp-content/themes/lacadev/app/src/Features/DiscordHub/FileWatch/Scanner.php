@@ -26,7 +26,9 @@ final class Scanner
     public const LEGACY_CRON_SCHEDULE = 'laca_dh_15min';
     public const STATE_OPTION = 'laca_dh_fim_state';
     public const SCOPE_VERSION_OPTION = 'laca_dh_fim_scope_version';
+    public const ADOPTED_LIST_OPTION = 'laca_dh_fim_scope_v2_adopted';
     public const INFLIGHT_OPTION = 'laca_dh_deploy_inflight';
+    private const ADOPTED_LIST_MAX = 20000;
     private const INFLIGHT_TTL = 45 * MINUTE_IN_SECONDS;
     private const LIST_LIMIT = 15;
 
@@ -114,7 +116,14 @@ final class Scanner
                     $source = $firstRun ? 'baseline' : ($isVendorScopeMigration ? 'baseline:scope-v' . Scope::SCOPE_VERSION : 'scan');
                     Baseline::upsert($rel, $size, $mtime, $hash, $source);
                     if ($isVendorScopeMigration) {
-                        $vendorAdopted[] = ['path' => $rel, 'size' => $size, 'mtime' => $mtime];
+                        $ctime = (int) @filectime($abs);
+                        $vendorAdopted[] = [
+                            'path'  => $rel,
+                            'size'  => $size,
+                            'mtime' => $mtime,
+                            'ctime' => $ctime,
+                            'hash'  => substr($hash, 0, 12),
+                        ];
                     } elseif (!$firstRun) {
                         $added[] = ['path' => $rel, 'size' => $size, 'mtime' => $mtime];
                         if (str_starts_with($rel, Scope::UPLOADS_DIR . '/')) {
@@ -155,6 +164,7 @@ final class Scanner
                 self::notifyBaseline($result);
             } else {
                 if ($vendorAdopted) {
+                    update_option(self::ADOPTED_LIST_OPTION, array_slice($vendorAdopted, 0, self::ADOPTED_LIST_MAX), false);
                     self::notifyVendorAdopted($vendorAdopted);
                 }
                 if ($dangerous) {
@@ -176,46 +186,43 @@ final class Scanner
 
     private static function notifyBaseline(array $result): void
     {
-        $embed = Embed::make(I18n::t('🛡️ Bắt đầu giám sát file', '🛡️ File monitoring started'), Embed::COLOR_INFO)
-            ->description(I18n::block(
-                sprintf('Đã ghi nhận baseline **%d** file code. Từ giờ mọi thay đổi không đến từ deploy, File Editor hay cập nhật trong WP sẽ được báo tại đây.', $result['files']),
-                sprintf('Baseline recorded for **%d** code files. Any change not coming from a deploy, the File Editor or a WP update will be reported here.', $result['files'])
-            ), true)
-            ->field(I18n::t('Thời gian quét', 'Scan time'), $result['seconds'] . 's');
+        $embed = Embed::make(I18n::t(static fn (): string => __('🛡️ Bắt đầu giám sát file', 'laca')), Embed::COLOR_INFO)
+            ->description(I18n::block(static fn (): string => sprintf(__('Đã ghi nhận baseline **%d** file code. Từ giờ mọi thay đổi không đến từ deploy, File Editor hay cập nhật trong WP sẽ được báo tại đây.', 'laca'), $result['files'])), true)
+            ->field(I18n::t(static fn (): string => __('Thời gian quét', 'laca')), $result['seconds'] . 's');
         Notifier::send(Settings::CHANNEL_SECURITY, 'files.baseline', $embed);
     }
 
     /**
      * Gửi 1 thông báo tóm tắt về kênh Security khi chuyển tiếp phạm vi v2 nhận thêm các file vendor/.
-     * Liệt kê tối đa 20 file có mtime trong 7 ngày gần nhất để rà soát dấu hiệu bất thường.
+     * Liệt kê tối đa 20 file có max(mtime, ctime) trong 7 ngày gần nhất để rà soát dấu hiệu bất thường.
      *
-     * @param array<int,array{path:string,size:int,mtime:int}> $files
+     * @param array<int,array{path:string,size:int,mtime:int,ctime?:int,hash?:string}> $files
      */
     private static function notifyVendorAdopted(array $files): void
     {
         $cutoff = time() - 7 * DAY_IN_SECONDS;
-        $recent = array_values(array_filter($files, static fn (array $f): bool => ($f['mtime'] ?? 0) >= $cutoff));
-        usort($recent, static fn (array $a, array $b): int => ($b['mtime'] ?? 0) <=> ($a['mtime'] ?? 0));
+        $tsOf   = static fn (array $f): int => max((int) ($f['mtime'] ?? 0), (int) ($f['ctime'] ?? 0));
+        $recent = array_values(array_filter($files, static fn (array $f): bool => $tsOf($f) >= $cutoff));
+        usort($recent, static fn (array $a, array $b): int => $tsOf($b) <=> $tsOf($a));
+
+        $adminUrl = admin_url('admin.php?page=' . \App\Features\DiscordHub\AdminPage::MENU_SLUG);
 
         $embed = Embed::make(
-            I18n::t('🛡️ FIM cập nhật phạm vi giám sát (v2)', '🛡️ FIM monitoring scope updated (v2)'),
+            I18n::t(static fn (): string => __('🛡️ FIM cập nhật phạm vi giám sát (v2)', 'laca')),
             $recent ? Embed::COLOR_WARNING : Embed::COLOR_INFO
-        )->description(I18n::block(
-            sprintf('Đã đưa **%d** file trong `vendor/` trở lại baseline giám sát (chuyển tiếp 1 lần).', count($files)),
-            sprintf('Adopted **%d** files under `vendor/` back into the FIM baseline (one-time transition).', count($files))
-        ), true);
+        )->description(I18n::block(static fn (): string => sprintf(__('Đã đưa **%1$d** file trong `vendor/` trở lại baseline giám sát (chuyển tiếp 1 lần). Xem danh sách đầy đủ và tải CSV tại %2$s.', 'laca'), count($files), $adminUrl)), true);
 
         if ($recent) {
             $shown = array_slice($recent, 0, 20);
             $lines = [];
             foreach ($shown as $f) {
-                $lines[] = Embed::code($f['path']) . ' · ' . size_format($f['size']) . ' · ' . wp_date('d/m H:i', $f['mtime']);
+                $lines[] = Embed::code($f['path']) . ' · ' . size_format($f['size']) . ' · ' . wp_date('d/m H:i', $tsOf($f));
             }
             if (count($recent) > 20) {
-                $lines[] = sprintf(I18n::t('… và %1$d file khác', '… and %1$d more'), count($recent) - 20);
+                $lines[] = sprintf(I18n::t(static fn (): string => __('… và %1$d file khác', 'laca')), count($recent) - 20);
             }
             $embed->field(
-                sprintf(I18n::t('⚠️ File vendor/ sửa trong 7 ngày gần đây (%1$d)', '⚠️ vendor/ files modified in last 7 days (%1$d)'), count($recent)),
+                sprintf(I18n::t(static fn (): string => __('⚠️ File vendor/ thay đổi trong 7 ngày gần đây (%1$d)', 'laca')), count($recent)),
                 Embed::truncate(implode("\n", $lines), Embed::LIMIT_FIELD_VALUE),
                 false,
                 true
@@ -231,12 +238,9 @@ final class Scanner
 
     private static function notifyDangerousUploads(array $files): void
     {
-        $embed = Embed::make(I18n::t('🚨 File thực thi xuất hiện trong uploads', '🚨 Executable file found in uploads'), Embed::COLOR_DANGER)
-            ->description(I18n::block(
-                'Thư mục uploads chỉ chứa ảnh/tài liệu — file PHP/script ở đây gần như chắc chắn là **webshell/mã độc**. Xoá ngay và kiểm tra log hosting.',
-                'The uploads folder should only contain media — a PHP/script file here is almost certainly a **webshell/malware**. Delete it and check hosting logs.'
-            ), true)
-            ->field(I18n::t('File', 'Files'), self::formatList($files), false, true);
+        $embed = Embed::make(I18n::t(static fn (): string => __('🚨 File thực thi xuất hiện trong uploads', 'laca')), Embed::COLOR_DANGER)
+            ->description(I18n::block(static fn (): string => __('Thư mục uploads chỉ chứa ảnh/tài liệu — file PHP/script ở đây gần như chắc chắn là **webshell/mã độc**. Xoá ngay và kiểm tra log hosting.', 'laca')), true)
+            ->field(I18n::t(static fn (): string => __('File', 'laca')), self::formatList($files), false, true);
         Notifier::send(Settings::CHANNEL_SECURITY, 'files.dangerous_upload', $embed);
     }
 
@@ -244,30 +248,31 @@ final class Scanner
     {
         $total = count($added) + count($modified) + count($deleted);
         $embed = Embed::make(
-            sprintf(I18n::t('🚨 %1$d file bị thay đổi ngoài luồng', '🚨 %1$d files changed outside normal workflow'), $total),
+            sprintf(I18n::t(static fn (): string => __('🚨 %1$d file bị thay đổi ngoài luồng', 'laca')), $total),
             Embed::COLOR_DANGER
-        )->description(I18n::block(
-            'Thay đổi KHÔNG đến từ Git deploy, File Editor hay cập nhật plugin/theme trong WP — tức là sửa trực tiếp trên hosting (cPanel File Manager, FTP, SSH) hoặc **mã độc**. WordPress không biết ai sửa: xem log hosting (cPanel → Raw Access / FTP) theo thời điểm bên dưới.',
-            'These changes did NOT come from a Git deploy, the File Editor or a WP plugin/theme update — i.e. direct edits on the hosting (cPanel File Manager, FTP, SSH) or **malware**. WordPress cannot know who did it: check hosting logs (cPanel → Raw Access / FTP) around the times below.'
-        ), true);
+        )->description(I18n::block(static fn (): string => __('Thay đổi KHÔNG đến từ Git deploy, File Editor hay cập nhật plugin/theme trong WP — tức là sửa trực tiếp trên hosting (cPanel File Manager, FTP, SSH) hoặc **mã độc**. WordPress không biết ai sửa: xem log hosting (cPanel → Raw Access / FTP) theo thời điểm bên dưới.', 'laca')), true);
 
         if ($added) {
-            $embed->field(sprintf(I18n::t('➕ Thêm mới (%1$d)', '➕ Added (%1$d)'), count($added)), self::formatList($added), false, true);
+            $embed->field(sprintf(I18n::t(static fn (): string => __('➕ Thêm mới (%1$d)', 'laca')), count($added)), self::formatList($added), false, true);
         }
         if ($modified) {
-            $embed->field(sprintf(I18n::t('✏️ Bị sửa (%1$d)', '✏️ Modified (%1$d)'), count($modified)), self::formatList($modified), false, true);
+            $embed->field(sprintf(I18n::t(static fn (): string => __('✏️ Bị sửa (%1$d)', 'laca')), count($modified)), self::formatList($modified), false, true);
         }
         if ($deleted) {
-            $embed->field(sprintf(I18n::t('🗑️ Bị xoá (%1$d)', '🗑️ Deleted (%1$d)'), count($deleted)), self::formatList($deleted), false, true);
+            $embed->field(sprintf(I18n::t(static fn (): string => __('🗑️ Bị xoá (%1$d)', 'laca')), count($deleted)), self::formatList($deleted), false, true);
         }
 
         $repo = defined('LACA_GITHUB_REPO') ? LACA_GITHUB_REPO : get_option('laca_github_repo', '');
         $pullWorkflowUrl = !empty($repo) ? "https://github.com/{$repo}/actions/workflows/pull-production.yml" : '';
         $hintText = !empty($pullWorkflowUrl)
-            ? sprintf(I18n::t('💡 Gợi ý: [Chạy workflow "Kéo thay đổi từ production"](%s) để tạo PR.', '💡 Hint: [Run the "Pull changes from production" workflow](%s) to create a PR.'), esc_url($pullWorkflowUrl))
-            : I18n::t('💡 Gợi ý: Chạy workflow "Kéo thay đổi từ production" trên GitHub Actions (hoặc "wp laca pull-files") để tạo PR.', '💡 Hint: Run the "Pull changes from production" workflow on GitHub Actions (or "wp laca pull-files") to create a PR.');
+            ? I18n::t(static fn (): string => sprintf(
+                /* translators: %s: đường dẫn workflow kéo thay đổi từ production */
+                __('💡 Gợi ý: [Chạy workflow "Kéo thay đổi từ production"](%s) để tạo PR.', 'laca'),
+                esc_url($pullWorkflowUrl)
+            ))
+            : I18n::t(static fn (): string => __('💡 Gợi ý: Chạy workflow "Kéo thay đổi từ production" trên GitHub Actions (hoặc "wp laca pull-files") để tạo PR.', 'laca'));
 
-        $embed->field(I18n::t('Khắc phục', 'Resolution'), $hintText, false);
+        $embed->field(I18n::t(static fn (): string => __('Khắc phục', 'laca')), $hintText, false);
 
         Notifier::send(Settings::CHANNEL_SECURITY, 'files.changed', $embed);
     }
@@ -289,7 +294,7 @@ final class Scanner
             $lines[] = Embed::code($file['path']) . ($meta ? ' · ' . implode(' · ', $meta) : '');
         }
         if (count($files) > self::LIST_LIMIT) {
-            $lines[] = sprintf(I18n::t('… và %1$d file khác', '… and %1$d more'), count($files) - self::LIST_LIMIT);
+            $lines[] = sprintf(I18n::t(static fn (): string => __('… và %1$d file khác', 'laca')), count($files) - self::LIST_LIMIT);
         }
         return Embed::truncate(implode("\n", $lines), Embed::LIMIT_FIELD_VALUE);
     }

@@ -131,13 +131,13 @@ final class SettingsMonitor
             $total = count($lines);
             if ($total > self::LIST_LIMIT) {
                 $lines = array_slice($lines, 0, self::LIST_LIMIT);
-                $lines[] = sprintf(I18n::t('… và %1$d cài đặt khác', '… and %1$d more settings'), $total - self::LIST_LIMIT);
+                $lines[] = sprintf(I18n::t(static fn (): string => __('… và %1$d cài đặt khác', 'laca')), $total - self::LIST_LIMIT);
             }
 
-            $embed = Embed::make(sprintf(I18n::t('⚙️ Lưu cài đặt (%1$d thay đổi)', '⚙️ Settings saved (%1$d changes)'), $total), Embed::COLOR_WARNING)
+            $embed = Embed::make(sprintf(I18n::t(static fn (): string => __('⚙️ Lưu cài đặt (%1$d thay đổi)', 'laca')), $total), Embed::COLOR_WARNING)
                 ->description(implode("\n", $lines), true)
-                ->field(I18n::t('Trang', 'Screen'), $this->screen(), true, true)
-                ->field(I18n::t('Thực hiện bởi', 'Performed by'), Context::actor())
+                ->field(I18n::t(static fn (): string => __('Trang', 'laca')), $this->screen(), true, true)
+                ->field(I18n::t(static fn (): string => __('Thực hiện bởi', 'laca')), Context::actor())
                 ->codeField('IP', Context::clientIp());
 
             Notifier::send(Settings::CHANNEL_AUDIT, 'settings.saved', $embed);
@@ -208,16 +208,16 @@ final class SettingsMonitor
         $name = Embed::code($this->label($option));
 
         if (!$change['new_exists']) {
-            return sprintf('• %s: %s', $name, I18n::t('đã xoá', 'deleted'));
+            return sprintf('• %s: %s', $name, I18n::t(static fn (): string => __('đã xoá', 'laca')));
         }
         if (preg_match(self::SECRET_PATTERN, $option)) {
-            return sprintf('• %s: 🔒 %s', $name, I18n::t('đã đổi (giá trị bí mật, không hiển thị)', 'changed (secret value hidden)'));
+            return sprintf('• %s: 🔒 %s', $name, I18n::t(static fn (): string => __('đã đổi (giá trị bí mật, không hiển thị)', 'laca')));
         }
         if (is_array($change['old']) && is_array($change['new'])) {
             return sprintf('• %s: %s', $name, $this->arrayDiff($change['old'], $change['new']));
         }
         if (!is_scalar($change['new']) && null !== $change['new']) {
-            return sprintf('• %s: %s', $name, I18n::t('đã đổi', 'changed'));
+            return sprintf('• %s: %s', $name, I18n::t(static fn (): string => __('đã đổi', 'laca')));
         }
         return sprintf('• %s: %s → %s', $name, $this->value($change['old_exists'] ? $change['old'] : null), $this->value($change['new']));
     }
@@ -246,7 +246,7 @@ final class SettingsMonitor
                 break;
             }
         }
-        return $parts ? implode('; ', $parts) : I18n::t('đã đổi', 'changed');
+        return $parts ? implode('; ', $parts) : I18n::t(static fn (): string => __('đã đổi', 'laca'));
     }
 
     /**
