@@ -24,6 +24,12 @@ $optionsPage = Container::make('theme_options', __('Laca Theme', 'laca'))
 			->set_width(33.33),
 		Field::make('image', 'default_image', __('Default image | Hình ảnh mặc định', 'laca'))
 			->set_width(33.33),
+		Field::make('radio', 'footer_style', __('Kiểu footer', 'laca'))
+			->add_options([
+				'editorial' => __('Editorial: nền mực, 4 cột (mặc định)', 'laca'),
+				'classic'   => __('Cổ điển: nền sáng, 3 cột như bản cũ', 'laca'),
+			])
+			->set_default_value('editorial'),
 	])
 
 	->add_tab(__('Contact | Liên hệ', 'laca'), [

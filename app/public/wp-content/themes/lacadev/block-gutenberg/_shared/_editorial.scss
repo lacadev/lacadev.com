@@ -144,6 +144,7 @@
   line-height: 1.2;
   border-radius: $rPill;
   border: 1px solid transparent;
+  text-decoration: none !important;
   cursor: pointer;
   white-space: nowrap;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
@@ -195,6 +196,7 @@
   font-weight: $semiBold;
   line-height: 1.3;
   color: $edInk;
+  text-decoration: none !important;
   border-bottom: 2px solid $edAccent;
   padding-bottom: rem(4);
   transition: color 0.2s ease, border-color 0.2s ease;
@@ -745,6 +747,33 @@
     line-height: 1.3;
     color: $edInk;
     margin: rem(36) 0 rem(14);
+  }
+}
+
+.ed-prose,
+.ed-section {
+  p a:not(.ed-btn):not(.ed-link):not(.ed-chip):not(.page-numbers),
+  li a:not(.ed-btn):not(.ed-link):not(.ed-chip):not(.page-numbers) {
+    color: $edInk;
+    text-decoration: underline !important;
+    text-decoration-color: $edAccent !important;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: $edAccentText;
+    }
+  }
+}
+
+.ed-section.ed-section--ink {
+  p a:not(.ed-btn):not(.ed-link):not(.ed-chip):not(.page-numbers),
+  li a:not(.ed-btn):not(.ed-link):not(.ed-chip):not(.page-numbers) {
+    color: $edOnBand;
+    text-decoration-color: $edAccent !important;
+
+    &:hover {
+      color: $edAccent;
+    }
   }
 }
 

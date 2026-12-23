@@ -4,14 +4,9 @@
 .site-footer {
   padding: clamp(56px, 7vw, 96px) 0 clamp(32px, 4vw, 48px);
   position: relative;
-  background-color: $edBand;
-  color: $edOnBand;
   font-family: $primaryFont;
 
   .footer-cta {
-    margin-bottom: clamp(44px, 6vw, 72px);
-    padding-bottom: clamp(32px, 4vw, 48px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     text-align: left;
 
     .cta-label {
@@ -19,7 +14,6 @@
       font-size: rem(13);
       font-weight: $semiBold;
       letter-spacing: 0.16em;
-      color: $edOnBandMuted;
       margin: 0 0 rem(14);
       text-transform: uppercase;
     }
@@ -27,7 +21,6 @@
     .cta-main-link {
       font-family: $primaryFont;
       font-weight: $bold;
-      color: $edOnBand;
       text-decoration: none;
       line-height: 1.1;
       letter-spacing: -0.02em;
@@ -35,6 +28,99 @@
       display: inline-block;
       position: relative;
       padding-bottom: rem(8);
+    }
+  }
+
+  .footer-title {
+    font-family: $primaryFont;
+    font-size: rem(13);
+    font-weight: $bold;
+    letter-spacing: 0.1em;
+    margin: 0 0 rem(18);
+    text-transform: uppercase;
+  }
+
+  .footer-content,
+  .footer-links,
+  .footer-socials {
+    display: flex;
+    flex-direction: column;
+    gap: rem(10);
+
+    p,
+    a {
+      margin: 0;
+      font-family: $primaryFont;
+      font-size: rem(15);
+      line-height: 1.5;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      min-height: rem(32);
+      text-decoration: none !important;
+    }
+  }
+
+  .footer-links {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .footer-bottom {
+    padding-top: rem(28);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: rem(16);
+
+    .footer-copyright {
+      font-size: rem(13);
+    }
+
+    .footer-legal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: rem(24);
+
+      a {
+        font-size: rem(13);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+    }
+
+    @include mix.maxWidth($sm) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: rem(12);
+    }
+  }
+}
+
+// =============================================================================
+// VARIANT 1: EDITORIAL (dark ink band, 4 columns)
+// =============================================================================
+.site-footer--editorial {
+  background-color: $edBand;
+  color: $edOnBand;
+
+  .footer-cta {
+    margin-bottom: clamp(44px, 6vw, 72px);
+    padding-bottom: clamp(32px, 4vw, 48px);
+    border-bottom: 1px solid color-mix(in srgb, var(--ed-on-band) 12%, transparent);
+
+    .cta-label {
+      color: $edOnBandMuted;
+    }
+
+    .cta-main-link {
+      color: $edOnBand;
 
       @include mix.resFont(1.75, 3.25);
 
@@ -121,39 +207,19 @@
   }
 
   .footer-title {
-    font-family: $primaryFont;
-    font-size: rem(13);
     font-weight: $semiBold;
-    letter-spacing: 0.1em;
     color: $edOnBand;
-    margin: 0 0 rem(18);
-    text-transform: uppercase;
   }
 
   .footer-content,
   .footer-links,
   .footer-socials {
-    display: flex;
-    flex-direction: column;
-    gap: rem(10);
-
     p,
     a {
-      margin: 0;
-      font-family: $primaryFont;
-      font-size: rem(15);
-      line-height: 1.5;
       color: $edOnBandMuted;
-      text-decoration: none;
-      transition: color 0.2s ease;
     }
 
     a {
-      display: inline-flex;
-      align-items: center;
-      width: fit-content;
-      min-height: rem(32);
-
       &:hover {
         color: $edAccent;
       }
@@ -166,52 +232,151 @@
     }
   }
 
-  .footer-links {
-    padding: 0;
-    margin: 0;
-    list-style: none;
-  }
-
   .footer-bottom {
-    padding-top: rem(28);
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: rem(16);
+    border-top: 1px solid color-mix(in srgb, var(--ed-on-band) 12%, transparent);
 
     .footer-copyright {
-      font-size: rem(13);
       color: $edOnBandMuted;
     }
 
-    .footer-legal {
-      display: flex;
-      flex-wrap: wrap;
-      gap: rem(24);
+    .footer-legal a {
+      color: $edOnBandMuted;
 
-      a {
-        font-size: rem(13);
-        color: $edOnBandMuted;
-        text-decoration: none;
-        transition: color 0.2s ease;
+      &:hover {
+        color: $edAccent;
+      }
 
-        &:hover {
-          color: $edAccent;
+      &:focus-visible {
+        outline: 2px solid $edAccent;
+        outline-offset: 3px;
+        border-radius: rem(4);
+      }
+    }
+  }
+}
+
+// =============================================================================
+// VARIANT 2: CLASSIC (light editorial paper, 3 columns, editorial tokens)
+// =============================================================================
+.site-footer--classic {
+  background-color: $edPaper;
+  color: $edInk;
+  border-top: 1px solid $edLine;
+
+  .footer-cta {
+    margin-bottom: clamp(48px, 6vw, 80px);
+
+    .cta-label {
+      letter-spacing: 0.2em;
+      color: $edMuted;
+      margin-bottom: rem(18);
+    }
+
+    .cta-main-link {
+      color: $edInk;
+
+      @include mix.resFont(1.5625, 3.75);
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background-color: $edAccent;
+        transition: background-color 0.25s ease;
+      }
+
+      &:hover {
+        color: $edAccentText;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $edAccentText;
+        outline-offset: 4px;
+        border-radius: rem(4);
+      }
+    }
+  }
+
+  .footer-grid {
+    display: flex;
+    justify-content: flex-start;
+    gap: clamp(40px, 7vw, 120px);
+    margin-bottom: clamp(48px, 6vw, 80px);
+
+    .footer-col:last-child:not(:first-child) {
+      margin-left: auto;
+      text-align: right;
+
+      .footer-content,
+      .footer-links,
+      .footer-socials {
+        align-items: flex-end;
+
+        @include mix.maxWidth($md) {
+          align-items: flex-start;
         }
+      }
 
-        &:focus-visible {
-          outline: 2px solid $edAccent;
-          outline-offset: 3px;
-          border-radius: rem(4);
-        }
+      @include mix.maxWidth($md) {
+        margin-left: 0;
+        text-align: left;
       }
     }
 
-    @include mix.maxWidth($sm) {
+    @include mix.maxWidth($md) {
       flex-direction: column;
-      align-items: flex-start;
-      gap: rem(12);
+      gap: rem(40);
+    }
+  }
+
+  .footer-title {
+    color: $edAccentText;
+    margin-bottom: rem(22);
+  }
+
+  .footer-content,
+  .footer-links,
+  .footer-socials {
+    p,
+    a {
+      color: $edMuted;
+    }
+
+    a {
+      &:hover {
+        color: $edInk;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $edAccentText;
+        outline-offset: 3px;
+        border-radius: rem(4);
+      }
+    }
+  }
+
+  .footer-bottom {
+    border-top: 1px solid $edLine;
+
+    .footer-copyright {
+      color: $edMuted;
+    }
+
+    .footer-legal a {
+      color: $edMuted;
+
+      &:hover {
+        color: $edInk;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $edAccentText;
+        outline-offset: 3px;
+        border-radius: rem(4);
+      }
     }
   }
 }
