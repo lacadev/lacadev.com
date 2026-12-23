@@ -54,16 +54,15 @@ class ChatbotLead
             return new \WP_Error('rate_limited', __('Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau ít phút.', 'laca'), ['status' => 429]);
         }
 
-        if (self::dailyCapReached()) {
-            return new \WP_Error('daily_cap', __('Hệ thống đã đạt giới hạn tiếp nhận hôm nay. Vui lòng gọi trực tiếp cho chúng tôi.', 'laca'), ['status' => 429]);
-        }
-
         // Kiểm tra reCAPTCHA nếu đang bật cho form liên hệ và client có gửi token.
         // Lưu ý: frontend-chatbot.js hiện chưa gửi token nên khi thiếu token vẫn lưu lead & chỉ báo admin (không gửi email cho khách).
         if (class_exists('\Laca_Recaptcha') && \Laca_Recaptcha::isEnabledFor('contact')) {
             $recaptchaToken = sanitize_text_field((string) ($p['recaptcha_token'] ?? $p['g-recaptcha-response'] ?? ''));
-            if ($recaptchaToken !== '' && !apply_filters('laca_verify_recaptcha', true, $recaptchaToken)) {
-                return new \WP_Error('recaptcha_failed', __('Xác minh bảo mật thất bại. Vui lòng thử lại.', 'laca'), ['status' => 403]);
+            if ($recaptchaToken !== '') {
+                $verify = apply_filters('laca_verify_recaptcha', true, $recaptchaToken);
+                if (is_wp_error($verify) || $verify === false) {
+                    return new \WP_Error('recaptcha_failed', __('Xác minh bảo mật thất bại. Vui lòng thử lại.', 'laca'), ['status' => 403]);
+                }
             }
         }
 
@@ -85,40 +84,51 @@ class ChatbotLead
             . ($pageUrl !== '' ? "\n\n" . sprintf(__('Trang đang xem: %s', 'laca'), $pageUrl) : '')
             . ($transcript !== '' ? "\n\n" . __('Tóm tắt cuộc chat:', 'laca') . "\n" . $transcript : ''));
 
-        $form   = self::targetForm();
-        $data   = self::mapToForm($form, $name, $email, (string) $phone, $fullMsg);
-        $sent   = false;
-        $subId  = 0;
+        $form        = self::targetForm();
+        $data        = self::mapToForm($form, $name, $email, (string) $phone, $fullMsg);
+        $sent        = false;
+        $subId       = 0;
+        $capReached  = self::dailyCapReached();
 
         try {
             if ($form) {
                 $subId = ContactFormTable::insertSubmission((int) $form['id'], $data, $ip);
-                // Lead từ chatbot CHỈ gửi thông báo cho admin, không gửi email xác nhận cho khách (tránh lợi dụng spam mail).
-                $sent  = ContactFormEmailService::sendAll($form, $data, $ip, $lang, false);
-                // Discord Hub dựng lead từ $fields (tên/nhãn/kiểu) → khai các khoá chung.
-                $fields = [
-                    ['name' => 'name', 'label' => __('Tên', 'laca'), 'type' => 'text'],
-                    ['name' => 'phone_number', 'label' => __('Điện thoại', 'laca'), 'type' => 'phone'],
-                    ['name' => 'email', 'label' => 'Email', 'type' => 'email'],
-                    ['name' => 'message', 'label' => __('Nội dung', 'laca'), 'type' => 'textarea'],
-                    ['name' => 'source', 'label' => __('Nguồn', 'laca'), 'type' => 'text'],
-                ];
-                do_action('laca_contact_form_submitted', $form, $fields, $data, $subId, $sent);
-            } else {
+                if (!$capReached) {
+                    // Lead từ chatbot CHỈ gửi thông báo cho admin, không gửi email xác nhận cho khách (tránh lợi dụng spam mail).
+                    $sent = ContactFormEmailService::sendAll($form, $data, $ip, $lang, false);
+                    // Discord Hub dựng lead từ $fields (tên/nhãn/kiểu) → khai các khoá chung.
+                    $fields = [
+                        ['name' => 'name', 'label' => __('Tên', 'laca'), 'type' => 'text'],
+                        ['name' => 'phone_number', 'label' => __('Điện thoại', 'laca'), 'type' => 'phone'],
+                        ['name' => 'email', 'label' => 'Email', 'type' => 'email'],
+                        ['name' => 'message', 'label' => __('Nội dung', 'laca'), 'type' => 'textarea'],
+                        ['name' => 'source', 'label' => __('Nguồn', 'laca'), 'type' => 'text'],
+                    ];
+                    do_action('laca_contact_form_submitted', $form, $fields, $data, $subId, $sent);
+                } else {
+                    self::notifyDailyCapOnce();
+                }
+            } elseif (!$capReached) {
                 // Chưa chọn form → vẫn không mất lead: gửi thẳng email admin.
                 $body = sprintf("%s: %s\n%s: %s\n\n%s", __('Tên', 'laca'), $name, __('Liên hệ', 'laca'), $email ?: $phone, $fullMsg);
                 $sent = wp_mail((string) get_option('admin_email'), sprintf(__('[Chatbot] Liên hệ mới từ %s', 'laca'), $name), $body);
+            } else {
+                // Chưa chọn form đích nên không lưu được submission khi chạm trần → báo 429 để khách liên hệ trực tiếp, tránh mất lead im lặng.
+                self::notifyDailyCapOnce();
+                return new \WP_Error('daily_cap', __('Hệ thống đã đạt giới hạn tiếp nhận hôm nay. Vui lòng gọi trực tiếp cho chúng tôi.', 'laca'), ['status' => 429]);
             }
         } catch (\Throwable $e) {
             error_log('[ChatbotLead] ' . $e->getMessage());
             return new \WP_Error('failed', __('Chưa gửi được thông tin. Vui lòng thử lại hoặc gọi trực tiếp cho chúng tôi.', 'laca'), ['status' => 500]);
         }
 
-        if (!$sent && !$subId) {
+        if (!$capReached && !$sent && !$subId) {
             return new \WP_Error('failed', __('Chưa gửi được thông tin. Vui lòng thử lại hoặc gọi trực tiếp cho chúng tôi.', 'laca'), ['status' => 500]);
         }
 
-        self::bumpDailyCap();
+        if (!$capReached) {
+            self::bumpDailyCap();
+        }
 
         return new \WP_REST_Response(['ok' => true, 'message' => self::thanks()], 200);
     }
@@ -238,5 +248,35 @@ class ChatbotLead
         $key   = 'laca_cbot_lead_day_' . gmdate('Ymd');
         $count = (int) get_transient($key);
         set_transient($key, $count + 1, DAY_IN_SECONDS);
+    }
+
+    /**
+     * Gửi đúng 1 cảnh báo/ngày cho admin khi chatbot lead đạt trần ngày (tạm tắt email/Discord, vẫn lưu submission).
+     */
+    private static function notifyDailyCapOnce(): void
+    {
+        $alertKey = 'laca_cbot_lead_cap_alert_' . gmdate('Ymd');
+        if (get_transient($alertKey)) {
+            return;
+        }
+        set_transient($alertKey, 1, DAY_IN_SECONDS);
+
+        $cap = max(1, (int) apply_filters('laca_chatbot_lead_daily_cap', self::DAILY_CAP_DEFAULT));
+        if (class_exists(\App\Features\DiscordHub\Notifier::class) && class_exists(\App\Features\DiscordHub\Embed::class) && class_exists(\App\Features\DiscordHub\Settings::class)) {
+            $embed = \App\Features\DiscordHub\Embed::make(
+                __('⚠️ Chatbot Lead đã đạt trần gửi thông báo hôm nay', 'laca'),
+                \App\Features\DiscordHub\Embed::COLOR_WARNING
+            )->description(sprintf(
+                /* translators: %d: giới hạn số lead thông báo mỗi ngày */
+                __('Đã đạt ngưỡng %d lead/ngày. Các lead mới vẫn được lưu trong quản trị nhưng tạm dừng gửi email/Discord tới hết ngày.', 'laca'),
+                $cap
+            ));
+            if (!apply_filters('laca_cbot_lead_dry_cap_alert', false, $embed, $cap)) {
+                \App\Features\DiscordHub\Notifier::send(\App\Features\DiscordHub\Settings::CHANNEL_SECURITY, 'chatbot.lead_daily_cap', $embed);
+            }
+            return;
+        }
+
+        error_log(sprintf('[ChatbotLead] Daily notification cap (%d) reached; further leads saved without email/Discord until tomorrow.', $cap));
     }
 }
