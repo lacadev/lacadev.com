@@ -1,5 +1,21 @@
 # Nhật ký thay đổi (Changelog)
 
+## [3.10.4] - 2026-12-22
+
+### Bảo mật
+- **ChatbotLead reCAPTCHA & trần ngày an toàn**: Kiểm tra đúng `is_wp_error($verify) || $verify === false` cho filter `laca_verify_recaptcha` (trả 403 khi token sai); khi đạt trần ngày (`laca_chatbot_lead_daily_cap`), vẫn lưu submission và trả 200 cho khách nhưng tạm tắt gửi email/Discord và chỉ gửi 1 cảnh báo/ngày cho admin (tránh kẻ xấu làm cạn trần chặn khách thật).
+- **FIM chuyển tiếp v2 (`Scanner.php` & `AdminPage.php`)**: Dùng `max(mtime, ctime)` để lọc file `vendor/` thay đổi trong 7 ngày gần nhất, lưu toàn bộ danh sách file đã nhận (tối đa 20.000 dòng, kèm hash 12 ký tự) vào option không autoload `laca_dh_fim_scope_v2_adopted` và bổ sung nút tải CSV trên trang Discord Hub.
+
+### Hiệu năng
+- **Font WOFF2 (`_fonts.scss`)**: Chuyển bộ font Quicksand sang WOFF2 subset (latin, latin-ext, vietnamese) kèm fallback TTF và `font-display: swap`, giảm ~71% dung lượng tải font.
+- **Sẵn sàng LiteSpeed Cache (`CacheCompat.php` & `DeployReceiver.php`)**: Gửi `nocache_headers()` + `litespeed_control_set_nocache` cho user đăng nhập, preview, trang đăng nhập tuỳ biến, Client Portal (`?key=`), giỏ hàng/thanh toán/tài khoản WooCommerce; tự gọi `CacheCompat::purgeAll()` sau deploy và khi lưu cấu hình Laca Admin.
+
+### Quốc tế hoá (i18n)
+- **Chuyển toàn bộ Discord Hub `I18n` sang gettext**: Đổi `I18n::t(callable)` / `I18n::block(callable)` dùng `switch_to_locale()` + `__('...', 'laca')` kèm `unload_textdomain('laca')` khi chuyển locale, loại bỏ hoàn toàn chuỗi song ngữ ghi cứng trong code và đồng bộ toàn bộ bản dịch sang `en_US.po`/`.mo`/`.l10n.php`.
+
+### Sửa lỗi
+- **ContentAuditService cron**: Đăng ký lịch `weekly_midnight` sớm ngay trong constructor, lên lịch ở `init` (priority 20) theo múi giờ site (`wp_timezone()`) và tự lên lịch lại nếu gặp `invalid_schedule`.
+
 ## [3.10.3] - 2026-12-22
 
 ### Bảo mật
