@@ -89,7 +89,7 @@ $is_photo   = $is_journey;
 $search_id  = wp_unique_id('ed-archive-search-');
 ?>
 
-<div class="ed-journal-archive">
+<div class="ed-journal-archive" data-ed-swap="archive">
     <?php
     echo render_block([
         'blockName'    => 'lacadev/page-intro-block',
@@ -119,6 +119,7 @@ $search_id  = wp_unique_id('ed-archive-search-');
                             <a
                                 class="ed-chip<?php echo $root_active ? ' is-active' : ''; ?>"
                                 href="<?php echo esc_url($root_link); ?>"
+                                data-ed-nav="chip"
                                 <?php echo $root_active ? 'aria-current="page"' : ''; ?>
                             >
                                 <?php esc_html_e('Tất cả', 'laca'); ?>
@@ -135,6 +136,7 @@ $search_id  = wp_unique_id('ed-archive-search-');
                             <a
                                 class="ed-chip<?php echo $child_active ? ' is-active' : ''; ?>"
                                 href="<?php echo esc_url($child_link); ?>"
+                                data-ed-nav="chip"
                                 <?php echo $child_active ? 'aria-current="page"' : ''; ?>
                             >
                                 <?php echo esc_html($child->name); ?>
@@ -215,14 +217,23 @@ $search_id  = wp_unique_id('ed-archive-search-');
             <?php endif; ?>
         </div>
     </section>
-
-    <?php
-    echo render_block([
-        'blockName'    => 'lacadev/newsletter-block',
-        'attrs'        => [],
-        'innerBlocks'  => [],
-        'innerHTML'    => '',
-        'innerContent' => [],
-    ]);
-    ?>
 </div>
+
+<div
+    class="screen-reader-text"
+    aria-live="polite"
+    data-ed-nav-live
+    data-loading-text="<?php esc_attr_e('Đang tải…', 'laca'); ?>"
+    data-loaded-text="<?php /* translators: %s: tên chuyên mục */ esc_attr_e('Đã hiển thị: %s', 'laca'); ?>"
+    data-error-text="<?php esc_attr_e('Không tải được, đang mở lại trang…', 'laca'); ?>"
+></div>
+
+<?php
+echo render_block([
+    'blockName'    => 'lacadev/newsletter-block',
+    'attrs'        => [],
+    'innerBlocks'  => [],
+    'innerHTML'    => '',
+    'innerContent' => [],
+]);
+?>

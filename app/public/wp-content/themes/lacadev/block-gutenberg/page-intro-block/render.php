@@ -116,14 +116,14 @@ $anchor_attr = !empty($attributes['anchor'])
 
         <?php if ($variant === 'journal-tabs' && !empty($valid_tabs)) : ?>
             <?php if ($is_sub_term_view) : ?>
-                <h1 class="screen-reader-text">
+                <h1 class="screen-reader-text" tabindex="-1">
                     <?php
                     /* translators: 1: sub-category name, 2: notebook name */
                     echo esc_html(sprintf(__('%1$s — %2$s', 'laca'), $title, $active_tab_label));
                     ?>
                 </h1>
             <?php elseif (!$has_active_tab && $title !== '') : ?>
-                <h1 class="page-intro__title">
+                <h1 class="page-intro__title" tabindex="-1">
                     <span class="page-intro__title-main"><?php echo esc_html($title); ?></span>
                 </h1>
             <?php endif; ?>
@@ -131,20 +131,20 @@ $anchor_attr = !empty($attributes['anchor'])
             <nav class="page-intro__tabs" aria-label="<?php esc_attr_e('Chuyển cuốn sổ ghi chép', 'laca'); ?>">
                 <?php foreach ($valid_tabs as $tab) : ?>
                     <?php if ($tab['active'] && !$is_sub_term_view) : ?>
-                        <h1 class="page-intro__tab page-intro__tab--active"><?php echo esc_html($tab['label']); ?></h1>
+                        <h1 class="page-intro__tab page-intro__tab--active" tabindex="-1"><?php echo esc_html($tab['label']); ?></h1>
                     <?php elseif ($tab['active'] && $is_sub_term_view) : ?>
-                        <a class="page-intro__tab page-intro__tab--active" href="<?php echo esc_url($tab['href']); ?>" aria-current="true">
+                        <a class="page-intro__tab page-intro__tab--active" href="<?php echo esc_url($tab['href']); ?>" aria-current="true" data-ed-nav="tab">
                             <?php echo esc_html($tab['label']); ?>
                         </a>
                     <?php else : ?>
-                        <a class="page-intro__tab" href="<?php echo esc_url($tab['href']); ?>">
+                        <a class="page-intro__tab" href="<?php echo esc_url($tab['href']); ?>" data-ed-nav="tab">
                             <?php echo esc_html($tab['label']); ?>
                         </a>
                     <?php endif; ?>
                 <?php endforeach; ?>
             </nav>
         <?php elseif ($title !== '') : ?>
-            <h1 class="page-intro__title">
+            <h1 class="page-intro__title" tabindex="-1">
                 <span class="page-intro__title-main"><?php echo esc_html($title); ?></span>
                 <?php if ($title_italic !== '') : ?>
                     <em class="page-intro__title-italic"><?php echo esc_html($title_italic); ?></em>

@@ -13,12 +13,23 @@
 
 /**
  * Khởi tạo Intersection Observer cho scroll-reveal animations.
+ *
+ * @param {Document|Element} root Phạm vi DOM cần quét (mặc định `document`).
  */
-function initScrollReveal() {
+function initScrollReveal( root = document ) {
+	const targets = Array.from(
+		root.querySelectorAll( '.laca-reveal:not(.is-visible)' )
+	).filter( ( el ) => el.dataset.lacaRevealBound !== '1' );
+
+	if ( targets.length === 0 ) {
+		return;
+	}
+
 	// Browser hỗ trợ Intersection Observer không?
 	if ( ! ( 'IntersectionObserver' in window ) ) {
-		// Fa llback: show tất cả ngay lập tức
-		document.querySelectorAll( '.laca-reveal' ).forEach( ( el ) => {
+		// Fallback: show tất cả ngay lập tức
+		targets.forEach( ( el ) => {
+			el.dataset.lacaRevealBound = '1';
 			el.classList.add( 'is-visible' );
 		} );
 		return;
@@ -40,7 +51,8 @@ function initScrollReveal() {
 		}
 	);
 
-	document.querySelectorAll( '.laca-reveal' ).forEach( ( el ) => {
+	targets.forEach( ( el ) => {
+		el.dataset.lacaRevealBound = '1';
 		observer.observe( el );
 	} );
 }
@@ -49,9 +61,19 @@ function initScrollReveal() {
  * Animated counter khi số xuất hiện trong viewport.
  *
  * HTML: <span class="laca-counter" data-target="1250" data-suffix="+">0</span>
+ *
+ * @param {Document|Element} root Phạm vi DOM cần quét (mặc định `document`).
  */
-function initCounters() {
+function initCounters( root = document ) {
 	if ( ! ( 'IntersectionObserver' in window ) ) {
+		return;
+	}
+
+	const targets = Array.from(
+		root.querySelectorAll( '.laca-counter[data-target]' )
+	).filter( ( el ) => el.dataset.lacaCounterBound !== '1' );
+
+	if ( targets.length === 0 ) {
 		return;
 	}
 
@@ -64,12 +86,13 @@ function initCounters() {
 
 				const el = entry.target;
 				const target = parseInt( el.dataset.target || '0', 10 );
-				const suffix = el.dataset.suffix || '';
-				const duration = parseInt( el.dataset.duration || '1500', 10 );
 
 				if ( ! target ) {
 					return;
 				}
+
+				const suffix = el.dataset.suffix || '';
+				const duration = parseInt( el.dataset.duration || '1500', 10 );
 
 				counterObserver.unobserve( el );
 
@@ -95,11 +118,10 @@ function initCounters() {
 		{ threshold: 0.5 }
 	);
 
-	document
-		.querySelectorAll( '.laca-counter[data-target]' )
-		.forEach( ( el ) => {
-			counterObserver.observe( el );
-		} );
+	targets.forEach( ( el ) => {
+		el.dataset.lacaCounterBound = '1';
+		counterObserver.observe( el );
+	} );
 }
 
 /**

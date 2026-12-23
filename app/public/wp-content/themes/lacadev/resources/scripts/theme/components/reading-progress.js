@@ -30,7 +30,7 @@ export function initReadingProgress() {
 		left: 0;
 		width: 0%;
 		height: 3px;
-		background: var(--primary-color, #2271b1);
+		background: var(--ed-accent, var(--primary-color, #e8792b));
 		z-index: 9999;
 		transition: width 0.1s linear;
 		border-radius: 0 2px 2px 0;
@@ -49,39 +49,6 @@ export function initReadingProgress() {
 	window.addEventListener( 'scroll', updateProgressBar, { passive: true } );
 	updateProgressBar();
 
-	// ── 2. Estimated Read Time ─────────────────────────────────────────────
-	const text = postBody.innerText || postBody.textContent || '';
-	const wordCount = text.trim().split( /\s+/ ).length;
-	const minutes = Math.max( 1, Math.round( wordCount / 200 ) ); // ~200 words/min
-
-	// Tìm vị trí để inject: sau post-hero hoặc trước .post-body
-	const hero = article.querySelector(
-		'.post-hero, .post-hero-content, header.post-header'
-	);
-	const target = hero || postBody;
-	const insertBefore = hero ? target.nextElementSibling : target;
-
-	const badge = document.createElement( 'div' );
-	badge.className = 'laca-read-time';
-	badge.style.cssText = `
-		display: inline-flex;
-		align-items: center;
-		gap: 5px;
-		font-size: 13px;
-		color: #888;
-		margin-bottom: 16px;
-		font-style: italic;
-	`;
-	badge.innerHTML = `
-		<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-			<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-		</svg>
-		${ minutes } phút đọc
-	`;
-
-	if ( insertBefore && insertBefore.parentNode ) {
-		insertBefore.parentNode.insertBefore( badge, insertBefore );
-	} else {
-		postBody.parentNode.insertBefore( badge, postBody );
-	}
+	// Thời gian đọc đã được render từ server bằng `laca_ed_reading_time()` trong post-hero.php
+	// để đồng nhất giữa hero và thẻ bài viết (tránh lệch số và tránh chuỗi cứng tiếng Việt trong JS).
 }
