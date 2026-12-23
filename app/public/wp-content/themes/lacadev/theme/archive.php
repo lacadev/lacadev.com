@@ -20,7 +20,7 @@ if (is_tax() || is_category() || is_tag()) {
 $wrapper_class = ($layout === 'staggered') ? 'block-staggered-blog' : 'block-blog';
 ?>
 
-<main class="archive-post <?php echo esc_attr($wrapper_class); ?>">
+<div class="archive-post <?php echo esc_attr($wrapper_class); ?>">
     <?php get_template_part('template-parts/page-hero'); ?>
 
     <div class="container">
@@ -96,5 +96,5 @@ $wrapper_class = ($layout === 'staggered') ? 'block-staggered-blog' : 'block-blo
             <?php endif; ?>
         </div>
     </div>
-</main>
+</div>
 <?php wp_reset_postdata(); ?>

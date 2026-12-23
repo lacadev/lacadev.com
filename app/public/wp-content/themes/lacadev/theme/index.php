@@ -14,7 +14,7 @@ $layout = 'card';
 $wrapper_class = 'block-blog';
 ?>
 
-<main class="archive-post <?php echo esc_attr($wrapper_class); ?>">
+<div class="archive-post <?php echo esc_attr($wrapper_class); ?>">
     <?php get_template_part('template-parts/page-hero'); ?>
 
     <div class="container">
@@ -63,5 +63,5 @@ $wrapper_class = 'block-blog';
             <?php endif; ?>
         </div>
     </div>
-</main>
+</div>
 <?php wp_reset_postdata(); ?>

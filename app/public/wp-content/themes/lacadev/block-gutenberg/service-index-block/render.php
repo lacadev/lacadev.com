@@ -1,6 +1,6 @@
 <?php
 /**
- * Editorial Service Index Block Render Template.
+ * Editorial Service Index Block Render Template (Minimal Monochrome Rows).
  *
  * @param array  $attributes Block attributes.
  * @param string $content    Inner block content (unused).
@@ -58,10 +58,10 @@ $anchor_attr = !empty($attributes['anchor'])
 
 <section<?php echo $anchor_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="<?php echo esc_attr(implode(' ', $classes)); ?>">
     <div class="ed-wrap">
-        <div class="service-index__head">
+        <div class="ed-section-head">
             <h2 class="ed-h2"><?php echo esc_html($title); ?></h2>
             <?php if ($link_text !== '') : ?>
-                <a class="ed-link" href="<?php echo esc_url($link_url); ?>">
+                <a class="ed-section-head__link" href="<?php echo esc_url($link_url); ?>">
                     <?php echo esc_html($link_text); ?>
                 </a>
             <?php endif; ?>
@@ -82,22 +82,24 @@ $anchor_attr = !empty($attributes['anchor'])
                     continue;
                 }
             ?>
-                <a class="service-index__row" href="<?php echo esc_url($item_url); ?>">
-                    <h3 class="service-index__name"><?php echo esc_html($item_title); ?></h3>
+                <article class="service-index__row">
+                    <h3 class="service-index__name">
+                        <a class="service-index__title-link" href="<?php echo esc_url($item_url); ?>">
+                            <?php echo esc_html($item_title); ?>
+                        </a>
+                    </h3>
                     <div class="service-index__detail">
                         <?php if ($item_desc !== '') : ?>
                             <p class="service-index__desc"><?php echo esc_html($item_desc); ?></p>
                         <?php endif; ?>
                         <?php if (!empty($tags)) : ?>
-                            <div class="service-index__tags">
-                                <?php foreach ($tags as $tag) : ?>
-                                    <span class="service-index__tag"><?php echo esc_html($tag); ?></span>
-                                <?php endforeach; ?>
-                            </div>
+                            <p class="service-index__tags ed-meta"><?php echo esc_html(implode(' | ', $tags)); ?></p>
                         <?php endif; ?>
                     </div>
-                    <span class="service-index__arrow" aria-hidden="true">↗</span>
-                </a>
+                    <a class="ed-link service-index__more" href="<?php echo esc_url($item_url); ?>">
+                        <?php esc_html_e('Chi tiết', 'laca'); ?>
+                    </a>
+                </article>
             <?php endforeach; ?>
         </div>
     </div>

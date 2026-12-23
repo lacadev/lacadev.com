@@ -22,14 +22,15 @@ $contact_page_heading = carbon_get_post_meta(get_the_ID(), 'contact_page_heading
 $contact_page_description = carbon_get_post_meta(get_the_ID(), 'contact_page_description') ?: __('Bạn có ý tưởng mới, một dự án hay ho hay đơn giản là muốn chia sẻ một hành trình? Đừng ngần ngại, trạm luôn mở cửa đón chờ!', 'laca');
 ?>
 
-<main id="main-content" class="contact-page-template">
+<div class="contact-page-template">
+    <?php get_template_part('template-parts/breadcrumb'); ?>
     <?php get_template_part('template-parts/page-hero'); ?>
 
     <section class="contact-section">
-        <div class="container">
+        <div class="ed-wrap">
             <div class="contact-grid">
                 <!-- Contact Info -->
-                <div class="contact-info" data-aos="fade-right">
+                <div class="contact-info">
                     <div class="info-card glass">
                         <h2 class="section-title"><?php echo esc_html($contact_page_heading); ?></h2>
                         <p class="section-desc"><?php echo esc_html($contact_page_description); ?></p>
@@ -85,14 +86,14 @@ $contact_page_description = carbon_get_post_meta(get_the_ID(), 'contact_page_des
                                         </div>
                                     </div>
                                 <?php endforeach; ?>
-                            <?php else : ?>
+                            <?php elseif (trim((string) $address) !== '') : ?>
                                 <div class="info-item">
                                     <div class="icon">
                                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                                     </div>
                                     <div class="text">
-                                        <label><?php _e('Địa điểm', 'laca'); ?></label>
-                                        <span><?php echo esc_html($address ?: 'Hanoi, Vietnam'); ?></span>
+                                        <label><?php esc_html_e('Địa điểm', 'laca'); ?></label>
+                                        <span><?php echo esc_html($address); ?></span>
                                     </div>
                                 </div>
                             <?php endif; ?>
@@ -118,7 +119,7 @@ $contact_page_description = carbon_get_post_meta(get_the_ID(), 'contact_page_des
                 </div>
 
                 <!-- Contact Form -->
-                <div class="contact-form-wrapper" data-aos="fade-left">
+                <div class="contact-form-wrapper">
                     <form id="laca-contact-form" method="POST" action="<?php echo esc_url(admin_url('admin-ajax.php')); ?>" class="glass" data-sitekey="<?php echo esc_attr($site_key); ?>" novalidate>
                         <?php wp_nonce_field('laca_contact_nonce', 'nonce'); ?>
                         <input type="hidden" name="action" value="laca_contact_submit">
@@ -126,12 +127,12 @@ $contact_page_description = carbon_get_post_meta(get_the_ID(), 'contact_page_des
                         
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="form-name"><?php _e('Họ và tên', 'laca'); ?> <span class="required">*</span></label>
+                                <label for="form-name"><?php esc_html_e('Họ và tên', 'laca'); ?> <span class="required">*</span></label>
                                 <input 
                                     type="text" 
                                     id="form-name" 
                                     name="name" 
-                                    placeholder="<?php _e('Họ và tên của bạn', 'laca'); ?>" 
+                                    placeholder="<?php esc_attr_e('Họ và tên của bạn', 'laca'); ?>" 
                                     required
                                     minlength="2"
                                     aria-required="true"
@@ -139,12 +140,12 @@ $contact_page_description = carbon_get_post_meta(get_the_ID(), 'contact_page_des
                                 <span class="error-message" id="name-error" role="alert"></span>
                             </div>
                             <div class="form-group">
-                                <label for="form-phone"><?php _e('Số điện thoại', 'laca'); ?> <span class="required">*</span></label>
+                                <label for="form-phone"><?php esc_html_e('Số điện thoại', 'laca'); ?> <span class="required">*</span></label>
                                 <input 
                                     type="tel" 
                                     id="form-phone" 
                                     name="phone" 
-                                    placeholder="<?php _e('09xx xxx xxx', 'laca'); ?>" 
+                                    placeholder="<?php esc_attr_e('09xx xxx xxx', 'laca'); ?>" 
                                     required
                                     aria-required="true"
                                     aria-describedby="phone-error">
@@ -153,23 +154,23 @@ $contact_page_description = carbon_get_post_meta(get_the_ID(), 'contact_page_des
                         </div>
 
                         <div class="form-group">
-                            <label for="form-email"><?php _e('Email liên hệ', 'laca'); ?></label>
+                            <label for="form-email"><?php esc_html_e('Email liên hệ', 'laca'); ?></label>
                             <input 
                                 type="email" 
                                 id="form-email" 
                                 name="email" 
-                                placeholder="<?php _e('Để tôi có thể gửi phản hồi (Không bắt buộc)', 'laca'); ?>"
+                                placeholder="<?php esc_attr_e('Để tôi có thể gửi phản hồi (Không bắt buộc)', 'laca'); ?>"
                                 aria-describedby="email-error">
                             <span class="error-message" id="email-error" role="alert"></span>
                         </div>
 
                         <div class="form-group">
-                            <label for="form-message"><?php _e('Nội dung', 'laca'); ?> <span class="required">*</span></label>
+                            <label for="form-message"><?php esc_html_e('Nội dung', 'laca'); ?> <span class="required">*</span></label>
                             <textarea 
                                 id="form-message" 
                                 name="message" 
                                 rows="5" 
-                                placeholder="<?php _e('Nơi bạn viết nên những ý tưởng hoặc lời nhắn gửi...', 'laca'); ?>" 
+                                placeholder="<?php esc_attr_e('Nơi bạn viết nên những ý tưởng hoặc lời nhắn gửi...', 'laca'); ?>" 
                                 required
                                 minlength="10"
                                 aria-required="true"
@@ -194,14 +195,14 @@ $contact_page_description = carbon_get_post_meta(get_the_ID(), 'contact_page_des
                         <?php endif; ?>
 
                         <div class="form-submit">
-                            <button type="submit" class="btn btn-primary" id="laca-submit-btn" aria-busy="false">
+                            <button type="submit" class="btn btn-primary ed-btn ed-btn--primary" id="laca-submit-btn" aria-busy="false">
                                 <span class="btn-icon">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                         <line x1="22" y1="2" x2="11" y2="13"/>
                                         <polygon points="22 2 15 22 11 13 2 9 22 2"/>
                                     </svg>
                                 </span>
-                                <span class="btn-text"><?php _e('Gửi lời nhắn', 'laca'); ?></span>
+                                <span class="btn-text"><?php esc_html_e('Gửi lời nhắn', 'laca'); ?></span>
                                 <span class="btn-loader">
                                     <svg class="spinner" width="20" height="20" viewBox="0 0 24 24">
                                         <circle class="path" cx="12" cy="12" r="10" fill="none" stroke-width="3"/>
@@ -215,4 +216,4 @@ $contact_page_description = carbon_get_post_meta(get_the_ID(), 'contact_page_des
             </div>
         </div>
     </section>
-</main>
+</div>

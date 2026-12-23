@@ -22,16 +22,13 @@ html {
     }
 
     .page-loader {
-      background: #000;
+      background: $edPaper;
 
       .right,
-      .left {
-        color: #fff;
-      }
-
+      .left,
       h2,
       h4 {
-        color: #fff;
+        color: $edInk;
       }
     }
   }
@@ -45,18 +42,16 @@ html {
   width: 100%;
   background-color: $edPaper;
   border-bottom: 1px solid $edLine;
-  transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1),
-    background-color 0.25s ease,
-    border-color 0.25s ease;
+  transition: transform 0.25s ease, background-color 0.15s ease, border-color 0.15s ease;
 
   body.admin-bar & {
     top: 32px;
 
-    @media screen and (max-width: 782px) {
+    @include mix.maxWidth($sm) {
       top: 46px;
     }
 
-    @media screen and (max-width: 600px) {
+    @include mix.maxWidth($xs) {
       top: 0;
     }
   }
@@ -66,9 +61,7 @@ html {
   }
 
   &--scrolled {
-    background-color: color-mix(in srgb, var(--ed-paper) 90%, transparent);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background-color: $edPaper;
   }
 
   &__inner {
@@ -76,10 +69,10 @@ html {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: rem(24);
+    gap: rem(20);
     min-height: rem(76);
 
-    @include mix.maxWidth($md) {
+    @include mix.maxWidth($lg) {
       min-height: rem(64);
       gap: rem(12);
     }
@@ -97,25 +90,20 @@ html {
       text-decoration: none;
 
       &:focus-visible {
-        outline: 2px solid $edAccentText;
+        outline: 2px solid $edAccent;
         outline-offset: 3px;
-        border-radius: rem(6);
       }
     }
 
     &-img {
       display: block;
-      height: rem(44);
-      width: auto;
-      max-width: rem(180);
+      height: rem(38) !important;
+      width: auto !important;
+      max-width: rem(148) !important;
       object-fit: contain;
 
       @include mix.maxWidth($xs) {
-        height: rem(36);
-      }
-
-      &--dark {
-        border-radius: rem(6);
+        height: rem(34) !important;
       }
     }
   }
@@ -126,7 +114,7 @@ html {
     justify-content: center;
     min-width: 0;
 
-    @include mix.maxWidth($md) {
+    @include mix.maxWidth($lg) {
       display: none;
     }
   }
@@ -134,7 +122,7 @@ html {
   &__menu-mobile {
     display: none;
 
-    @include mix.maxWidth($md) {
+    @include mix.maxWidth($lg) {
       display: flex;
       align-items: center;
     }
@@ -147,27 +135,22 @@ html {
     width: rem(44);
     height: rem(44);
     padding: 0;
-    border: 1px solid $edLine;
-    border-radius: 50%;
+    border: 0;
+    border-radius: 0;
     background-color: transparent;
     cursor: pointer;
     position: relative;
     z-index: 1100;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
-
-    &:hover {
-      border-color: $edInk;
-    }
 
     &:focus-visible {
-      outline: 2px solid $edAccentText;
+      outline: 2px solid $edAccent;
       outline-offset: 3px;
     }
 
     &-icon {
-      width: rem(20);
+      width: rem(22);
       height: rem(14);
       position: relative;
       display: flex;
@@ -178,15 +161,12 @@ html {
         display: block;
         width: 100%;
         height: 1.5px;
-        border-radius: 2px;
         background-color: $edInk;
-        transition: transform 0.3s ease, opacity 0.2s ease;
+        transition: transform 0.2s ease, opacity 0.15s ease;
       }
     }
 
     &.active {
-      border-color: $edInk;
-
       .header__hamburger-icon {
         span {
           &:nth-child(1) {
@@ -209,17 +189,17 @@ html {
     flex-shrink: 0;
     display: flex;
     align-items: center;
-    gap: rem(12);
+    gap: rem(16);
+
+    @include mix.maxWidth($lg) {
+      gap: rem(8);
+    }
   }
 
   &__cta {
-    min-height: rem(44);
-    padding: rem(10) rem(20);
-    font-size: rem(14);
-    font-weight: $semiBold;
     white-space: nowrap;
 
-    @include mix.maxWidth($md) {
+    @include mix.maxWidth($lg) {
       display: none;
     }
   }
@@ -228,78 +208,94 @@ html {
     margin: 0;
     padding: 0;
     list-style: none;
+    display: inline-flex;
+    align-items: center;
 
-    a {
-      min-height: rem(40);
-      padding: rem(6) rem(12);
+    &__item {
       display: inline-flex;
       align-items: center;
-      column-gap: rem(6);
-      font-family: $primaryFont;
-      font-size: rem(13);
-      font-weight: $semiBold;
-      line-height: 1;
-      color: $edInkSoft;
-      text-transform: uppercase;
-      border: 1px solid $edLine;
-      border-radius: 999px;
-      transition: color 0.2s ease, border-color 0.2s ease;
 
-      &:hover {
-        color: $edInk;
-        border-color: $edInk;
-      }
-
-      &:focus-visible {
-        outline: 2px solid $edAccentText;
-        outline-offset: 3px;
-      }
-
-      svg {
-        font-size: rem(16);
+      & + .language-switcher__item::before {
+        content: "/";
+        color: $edMuted;
+        font-family: $edFontDisplay;
+        font-size: rem(13);
+        margin-inline: rem(6);
       }
     }
 
-    @include mix.maxWidth($md) {
+    &__current,
+    &__link,
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: rem(44);
+      padding: 0 rem(2);
+      font-family: $edFontDisplay;
+      font-size: rem(14);
+      line-height: 1;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    &__current {
+      font-weight: $medium;
+      color: $edInk;
+    }
+
+    &__link,
+    a {
+      font-weight: $regular;
+      color: $edMuted;
+
+      &:hover {
+        color: $edInk;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $edAccent;
+        outline-offset: 3px;
+      }
+    }
+
+    @include mix.maxWidth($lg) {
       display: none;
     }
   }
 
   &__darkmode {
     position: relative;
-    width: rem(44);
-    height: rem(44);
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     z-index: 2;
-    border: 1px solid $edLine;
-    border-radius: 50%;
-    padding: 0;
-    background-color: transparent;
-    transition: border-color 0.2s ease;
-
-    &:hover {
-      border-color: $edInk;
-    }
-
-    &:has(:focus-visible) {
-      outline: 2px solid $edAccentText;
-      outline-offset: 3px;
-    }
-
-    &-bg {
-      display: none;
-    }
   }
 
   &__darkmode-toggle {
-    transform: scale(0.38);
-    cursor: pointer;
-    z-index: 10;
-    display: flex;
+    position: relative;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: rem(44);
+    height: rem(44);
+    cursor: pointer;
+    color: $edInk;
+    background-color: transparent;
+    border: 0;
+    padding: 0;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: $edAccentText;
+    }
+
+    &:has(:focus-visible) {
+      outline: 2px solid $edAccent;
+      outline-offset: 2px;
+    }
 
     .header__darkmode-input {
       position: absolute;
@@ -307,62 +303,72 @@ html {
       height: 1px;
       opacity: 0;
       margin: 0;
+      pointer-events: none;
+    }
 
-      & + div {
-        border-radius: 50%;
-        width: 3.125rem;
-        height: 3.125rem;
-        position: relative;
-        box-shadow: inset 0.8125rem -0.8125rem 0 0 $edInk;
-        transform: scale(1) rotate(-2deg);
-        transition: box-shadow 0.4s ease, transform 0.35s ease;
+    .header__darkmode-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: rem(20);
+      height: rem(20);
 
-        &::before {
-          content: "";
-          width: inherit;
-          height: inherit;
-          border-radius: inherit;
-          position: absolute;
-          left: 0;
-          top: 0;
-          background: transparent;
-          transition: background 0.3s ease;
-        }
-
-        &::after {
-          content: "";
-          width: 8px;
-          height: 8px;
-          border-radius: 50%;
-          margin: -4px 0 0 -4px;
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          box-shadow: 0 -1.875rem 0 $edInk,
-            0 1.875rem 0 $edInk,
-            1.875rem 0 0 $edInk,
-            -1.875rem 0 0 $edInk,
-            1.25rem 1.25rem 0 $edInk,
-            -1.25rem 1.25rem 0 $edInk,
-            1.25rem -1.25rem 0 $edInk,
-            -1.25rem -1.25rem 0 $edInk;
-          transform: scale(0);
-          transition: transform 0.3s ease;
-        }
+      svg {
+        display: block;
+        width: rem(20);
+        height: rem(20);
       }
 
-      &:checked + div {
-        box-shadow: inset 2rem -2rem 0 0 $edPaper;
-        transform: scale(0.5) rotate(0deg);
-
-        &::before {
-          background: $edInk;
-        }
-
-        &::after {
-          transform: scale(1.5);
-        }
+      &--sun {
+        display: none;
       }
+    }
+
+    .header__darkmode-input:checked ~ .header__darkmode-icon--moon {
+      display: none;
+    }
+
+    .header__darkmode-input:checked ~ .header__darkmode-icon--sun {
+      display: inline-flex;
+    }
+  }
+
+  &__cart {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: rem(4);
+    min-width: rem(44);
+    min-height: rem(44);
+    padding: 0 rem(4);
+    color: $edInk;
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: $edAccentText;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $edAccent;
+      outline-offset: 2px;
+    }
+
+    &-icon {
+      display: block;
+      width: rem(20);
+      height: rem(20);
+      flex-shrink: 0;
+    }
+
+    &-count {
+      font-family: $edFontDisplay;
+      font-size: rem(11);
+      font-weight: $medium;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: currentColor;
     }
   }
 
@@ -377,7 +383,7 @@ html {
     display: flex;
     flex-direction: column;
     overflow-y: auto;
-    transition: visibility 0.35s ease;
+    transition: visibility 0.2s ease;
 
     &.active {
       visibility: visible;
@@ -390,7 +396,6 @@ html {
 
       .header__overlay-inner {
         opacity: 1;
-        transform: translateY(0);
       }
     }
 
@@ -401,33 +406,32 @@ html {
       height: 100%;
       background-color: $edPaper;
       opacity: 0;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.2s ease;
     }
 
     &-inner {
       position: relative;
       z-index: 2;
       width: 100%;
-      padding: rem(96) 0 rem(40);
+      padding: rem(88) 0 rem(40);
       opacity: 0;
-      transform: translateY(rem(12));
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      transition: opacity 0.2s ease;
 
       .language-switcher {
-        display: block;
-        margin-bottom: rem(24);
+        display: inline-flex;
+        margin-bottom: rem(20);
       }
     }
 
     &-label {
-      font-family: $primaryFont;
+      font-family: $edFontDisplay;
       font-size: rem(12);
-      font-weight: $semiBold;
+      font-weight: $regular;
       line-height: 1;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: $edMuted;
-      margin-bottom: rem(20);
+      margin-bottom: rem(16);
     }
 
     &-cta {
@@ -447,38 +451,23 @@ html {
     }
 
     &-social-link {
-      font-family: $primaryFont;
+      font-family: $edFontDisplay;
       font-size: rem(14);
-      font-weight: $medium;
+      font-weight: $regular;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: $edInkSoft;
       text-decoration: none;
 
       &:hover {
-        color: $edAccentText;
+        color: $edInk;
       }
 
       &:focus-visible {
-        outline: 2px solid $edAccentText;
+        outline: 2px solid $edAccent;
         outline-offset: 3px;
       }
     }
-  }
-
-  ::view-transition-new(html) {
-    animation: all 1.9s ease-in-out forwards;
-    z-index: 1;
-    mix-blend-mode: normal;
-  }
-
-  ::view-transition-old(html) {
-    animation: all 1.9s ease-in-out forwards;
-    animation-delay: 1.9s;
-    z-index: 0;
-    mix-blend-mode: normal;
-  }
-
-  ::view-transition-image-pair(html) {
-    isolation: isolate;
   }
 }
 
@@ -489,9 +478,7 @@ body.menu-open {
 // Keep Client Portal compatible with sticky editorial header
 .has-client-portal {
   .header {
-    background-color: color-mix(in srgb, var(--ed-paper) 88%, transparent);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background-color: $edPaper;
     border-bottom: 1px solid $edLine;
   }
 
@@ -500,13 +487,8 @@ body.menu-open {
   }
 }
 
-html[data-theme="dark"] .has-client-portal .header {
-  background-color: color-mix(in srgb, var(--ed-paper) 90%, transparent);
-  border-bottom-color: $edLine;
-}
-
 // =============================================================================
-// HEADER NAVIGATION STYLES (EDITORIAL)
+// HEADER NAVIGATION STYLES (MINIMAL EDITORIAL — OSWALD UPPERCASE)
 // =============================================================================
 
 .header__menu-list,
@@ -515,7 +497,7 @@ html[data-theme="dark"] .has-client-portal .header {
   padding: 0;
   position: relative;
   display: flex;
-  column-gap: rem(28);
+  column-gap: rem(24);
   align-items: center;
   list-style: none;
 
@@ -532,19 +514,21 @@ html[data-theme="dark"] .has-client-portal .header {
         position: absolute;
         top: 50%;
         right: 0;
-        width: 6px;
-        height: 6px;
-        border-right: 1.5px solid $edInkSoft;
-        border-bottom: 1.5px solid $edInkSoft;
-        transform: translateY(-65%) rotate(45deg);
-        transition: transform 0.25s ease, border-color 0.2s ease;
+        width: 5px;
+        height: 5px;
+        margin-top: -4px;
+        border-right: 1px solid $edInkSoft;
+        border-bottom: 1px solid $edInkSoft;
+        transform: rotate(45deg);
+        transition: transform 0.2s ease, border-color 0.15s ease;
         pointer-events: none;
       }
 
       &:hover::after,
       &.open::after {
-        border-color: $edAccentText;
-        transform: translateY(-30%) rotate(-135deg);
+        border-color: $edInk;
+        margin-top: -1px;
+        transform: rotate(-135deg);
       }
     }
   }
@@ -553,42 +537,36 @@ html[data-theme="dark"] .has-client-portal .header {
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: rem(6);
-    padding: rem(12) 0;
-    font-family: $primaryFont;
+    gap: rem(4);
+    min-height: rem(44);
+    padding: rem(10) 0;
+    font-family: $edFontDisplay;
     font-size: rem(15);
-    font-weight: $medium;
+    font-weight: $regular;
     line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     color: $edInk;
     white-space: nowrap;
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color 0.15s ease;
 
     &:hover {
       color: $edAccentText;
     }
 
     &:focus-visible {
-      outline: 2px solid $edAccentText;
+      outline: 2px solid $edAccent;
       outline-offset: 4px;
-      border-radius: rem(4);
     }
   }
 
   & > li.actived-menu > a {
     color: $edInk;
-    font-weight: $semiBold;
-
-    &::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: rem(4);
-      height: 2px;
-      background-color: $edAccent;
-      border-radius: 2px;
-    }
+    text-decoration: underline;
+    text-decoration-color: $edAccent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 8px;
   }
 
   & > li.open > ul.sub-menu,
@@ -596,14 +574,12 @@ html[data-theme="dark"] .has-client-portal .header {
   & > li:focus-within > ul.sub-menu {
     visibility: visible;
     opacity: 1;
-    transform: translateY(0);
 
-    @include mix.maxWidth($md) {
+    @include mix.maxWidth($lg) {
       display: block;
       position: static;
       visibility: visible;
       opacity: 1;
-      transform: none;
     }
   }
 }
@@ -617,17 +593,14 @@ html[data-theme="dark"] .has-client-portal .header {
     width: 100%;
     padding: rem(12) 0;
     font-size: rem(22);
-    font-weight: $semiBold;
+    font-weight: $regular;
     line-height: 1.3;
     border-bottom: 1px solid $edLine;
     white-space: normal;
   }
 
-  & > li.actived-menu > a::after {
-    display: none;
-  }
-
   & > li.actived-menu > a {
+    text-decoration: none;
     color: $edAccentText;
   }
 }
@@ -635,21 +608,26 @@ html[data-theme="dark"] .has-client-portal .header {
 .menu-item-soon__badge {
   display: inline-flex;
   align-items: center;
-  padding: rem(2) rem(8);
-  border-radius: 999px;
-  background-color: $edTipBg;
-  color: $edAccentText;
-  font-family: $primaryFont;
+  padding: 0;
+  background-color: transparent;
+  color: $edMuted;
+  font-family: $edFontDisplay;
   font-size: rem(11);
-  font-weight: $semiBold;
-  line-height: 1.4;
-  letter-spacing: 0.01em;
-  text-transform: lowercase;
+  font-weight: $regular;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  &::before {
+    content: "·";
+    margin-right: rem(4);
+    color: $edMuted;
+  }
 }
 
 .header__menu-list ul.sub-menu,
 .header__overlay-menu-list ul.sub-menu {
-  padding: rem(8);
+  padding: rem(8) 0;
   margin: 0;
   position: absolute;
   top: 100%;
@@ -660,17 +638,15 @@ html[data-theme="dark"] .has-client-portal .header {
   visibility: hidden;
   background-color: $edPaper;
   border: 1px solid $edLine;
-  border-radius: rem(14);
-  transform: translateY(rem(8));
-  transition: visibility 0.2s ease, opacity 0.2s ease, transform 0.25s ease;
+  border-radius: 0;
+  transition: visibility 0.15s ease, opacity 0.15s ease;
 
-  @include mix.maxWidth($md) {
+  @include mix.maxWidth($lg) {
     display: none;
     position: static;
     min-width: 0;
     padding: rem(6) 0 rem(8) rem(16);
     border: 0;
-    border-radius: 0;
     background-color: transparent;
   }
 
@@ -682,33 +658,35 @@ html[data-theme="dark"] .has-client-portal .header {
     display: flex;
     align-items: center;
     gap: rem(6);
-    padding: rem(10) rem(12);
-    border-radius: rem(8);
-    font-family: $primaryFont;
+    padding: rem(10) rem(16);
+    border-radius: 0;
+    font-family: $edFontDisplay;
     font-size: rem(14);
-    font-weight: $medium;
+    font-weight: $regular;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     line-height: 1.35;
     color: $edInkSoft;
     text-decoration: none;
-    transition: color 0.2s ease, background-color 0.2s ease;
+    transition: color 0.15s ease, background-color 0.15s ease;
 
     &:hover {
-      color: $edAccentText;
+      color: $edInk;
       background-color: $edPaperAlt;
     }
 
     &:focus-visible {
-      outline: 2px solid $edAccentText;
+      outline: 2px solid $edAccent;
       outline-offset: 2px;
     }
   }
 }
 
 /*=============================================================================
-    PAGE LOADER STYLES (PRESERVED)
+    PAGE LOADER STYLES (PRESERVED, OPT-IN ONLY)
   ============================================================================= */
 .page-loader {
-  background: #fff;
+  background: $edPaper;
   height: 100%;
   width: 100%;
   top: 0;
@@ -743,7 +721,7 @@ html[data-theme="dark"] .has-client-portal .header {
   .left {
     float: left;
     width: 50%;
-    color: #000;
+    color: $edInk;
     box-sizing: border-box;
     text-align: right;
     padding-right: 20px;
@@ -757,17 +735,16 @@ html[data-theme="dark"] .has-client-portal .header {
   h2,
   h4 {
     transition: opacity 0.1s ease-in-out;
-    font-family: $primaryFont;
+    font-family: $edFontDisplay;
     font-weight: $regular;
     margin: 0;
-    color: #000;
+    color: $edInk;
     opacity: 0.1;
     line-height: 1.1;
   }
 
   h2 {
     text-transform: uppercase;
-    font-weight: $bold;
 
     @include mix.resFont(1.25, 3.125);
   }
@@ -782,14 +759,12 @@ html[data-theme="dark"] .has-client-portal .header {
 
 @media (prefers-reduced-motion: reduce) {
   .header,
-  .header__hamburger,
   .header__hamburger-icon span,
   .header__overlay,
   .header__overlay-bg,
   .header__overlay-inner,
   .header__menu-list ul.sub-menu,
-  .header__overlay-menu-list ul.sub-menu,
-  .header__darkmode-toggle .header__darkmode-input + div {
+  .header__overlay-menu-list ul.sub-menu {
     transition: none;
   }
 }

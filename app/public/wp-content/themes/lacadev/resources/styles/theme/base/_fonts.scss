@@ -1,5 +1,49 @@
 // @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300..700&display=swap');
 
+// Oswald fallback metric overrides (measured via fontkit to prevent CLS on swap)
+@font-face {
+  font-family: "Oswald Fallback Narrow";
+  src: local("Arial Narrow"), local("ArialNarrow");
+  ascent-override: 118.23%;
+  descent-override: 28.64%;
+  line-gap-override: 0%;
+  size-adjust: 100.9%;
+}
+
+@font-face {
+  font-family: "Oswald Fallback";
+  src: local("Arial");
+  ascent-override: 148.56%;
+  descent-override: 35.99%;
+  line-gap-override: 0%;
+  size-adjust: 80.31%;
+}
+
+// Oswald (SIL OFL 1.1 — see resources/fonts/OFL-Oswald.txt)
+@font-face {
+  font-family: "Oswald";
+  src: url("~@fonts/Oswald-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Oswald";
+  src: url("~@fonts/Oswald-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Oswald";
+  src: url("~@fonts/Oswald-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 // Quicksand
 @font-face {
   font-family: "Quicksand";

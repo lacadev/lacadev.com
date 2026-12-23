@@ -5,7 +5,7 @@
 // =============================================================================
 
 @mixin ed-focus-ring {
-  outline: 2px solid $edAccentText;
+  outline: 2px solid $edAccent;
   outline-offset: 3px;
   box-shadow: none;
 }

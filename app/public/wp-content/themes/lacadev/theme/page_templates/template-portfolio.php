@@ -16,6 +16,6 @@ if (!defined('ABSPATH')) {
 $site_key = carbon_get_theme_option('recaptcha_site_key');
 ?>
 
-<main id="main-content" class="portfolio-page-template">
+<div class="portfolio-page-template">
 
-</main>
+</div>

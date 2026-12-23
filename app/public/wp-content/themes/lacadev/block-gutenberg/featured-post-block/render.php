@@ -68,7 +68,8 @@ $permalink    = get_permalink($pid);
 $post_title   = get_the_title($pid);
 $excerpt      = wp_trim_words(wp_strip_all_tags((string) get_the_excerpt($pid)), 30, '…');
 $date_iso     = get_the_date('c', $pid);
-$date_display = get_the_date(get_option('date_format'), $pid);
+$date_format  = function_exists('laca_ed_date_format') ? laca_ed_date_format() : (string) get_option('date_format');
+$date_display = get_the_date($date_format, $pid);
 
 $reading_min = function_exists('laca_ed_reading_time') ? laca_ed_reading_time($pid) : 1;
 /* translators: %d: estimated reading time in minutes */
@@ -83,10 +84,11 @@ if (is_array($terms) && !empty($terms)) {
     }
 }
 
-$trip_line = function_exists('laca_ed_trip_line') ? laca_ed_trip_line($pid) : '';
-$meta_line = $trip_line !== ''
-    ? $trip_line
-    : implode(' · ', array_filter([$term_name, $reading_label], static fn($v) => $v !== ''));
+$trip_meta = function_exists('laca_ed_trip_meta') ? laca_ed_trip_meta($pid) : [];
+$location  = !empty($trip_meta['location']) ? $trip_meta['location'] : '';
+$meta_line = $location !== ''
+    ? implode(' | ', array_filter([$location, $date_display, $reading_label], static fn($v) => $v !== ''))
+    : implode(' | ', array_filter([$term_name, $date_display, $reading_label], static fn($v) => $v !== ''));
 
 $thumb_id = (int) get_post_thumbnail_id($pid);
 
@@ -108,24 +110,25 @@ $anchor_attr = !empty($attributes['anchor'])
         <article class="featured-post__card">
             <a class="featured-post__link" href="<?php echo esc_url($permalink); ?>">
                 <?php if ($thumb_id > 0 && function_exists('getResponsivePostThumbnail')) : ?>
-                    <div class="ed-media ed-media--16x10 featured-post__media">
+                    <div class="ed-media ed-media--3x2 featured-post__media">
                         <?php
                         echo getResponsivePostThumbnail($pid, 'desktop', [
-                            'alt'      => '',
-                            'loading'  => 'lazy',
-                            'decoding' => 'async',
+                            'alt'             => '',
+                            'data-decorative' => '1',
+                            'loading'         => 'lazy',
+                            'decoding'        => 'async',
                         ]);
                         ?>
                     </div>
                 <?php else : ?>
-                    <div class="ed-media ed-media--empty ed-media--16x10 featured-post__media">
+                    <div class="ed-media ed-media--empty ed-media--3x2 featured-post__media">
                         <span><?php esc_html_e('Chưa có ảnh', 'laca'); ?></span>
                     </div>
                 <?php endif; ?>
 
                 <div class="featured-post__body">
                     <?php if ($label !== '') : ?>
-                        <span class="featured-post__label"><?php echo esc_html($label); ?></span>
+                        <span class="featured-post__label ed-meta"><?php echo esc_html($label); ?></span>
                     <?php endif; ?>
 
                     <?php if ($meta_line !== '') : ?>
@@ -137,10 +140,6 @@ $anchor_attr = !empty($attributes['anchor'])
                     <?php if ($excerpt !== '') : ?>
                         <p class="featured-post__excerpt"><?php echo esc_html($excerpt); ?></p>
                     <?php endif; ?>
-
-                    <time class="featured-post__date ed-meta" datetime="<?php echo esc_attr($date_iso); ?>">
-                        <?php echo esc_html($date_display); ?>
-                    </time>
                 </div>
             </a>
         </article>

@@ -1,10 +1,9 @@
 <?php
 /**
- * Editorial CTA Band Block Render Template.
+ * Editorial CTA Band Block Render Template (Minimal Monochrome — Centered on `--ed-paper`).
  *
- * Uses fixed dark band tokens (`ed-section--ink` → `--ed-band` / `--ed-on-band`).
- * Skeleton fields (`title`, `primaryText/Url`) have gettext fallbacks.
- * Optional fields (`titleAccent`, `description`, `secondaryText`) render only when non-empty.
+ * Preserves all saved attributes (`title`, `titleAccent`, `description`, `primaryText/Url`,
+ * `secondaryText/Url`, `layout`) for backward compatibility.
  *
  * @param array  $attributes Block attributes.
  * @param string $content    Inner block content (unused).
@@ -15,10 +14,11 @@ if (!defined('ABSPATH')) {
 }
 
 $title = !empty($attributes['title'])
-    ? (string) $attributes['title']
+    ? trim((string) $attributes['title'])
     : __('Có dự án cần làm?', 'laca');
 
 $title_accent = isset($attributes['titleAccent']) ? trim((string) $attributes['titleAccent']) : '';
+$full_title   = $title_accent !== '' ? trim($title . ' ' . $title_accent) : $title;
 $description  = isset($attributes['description']) ? trim((string) $attributes['description']) : '';
 
 $primary_text = !empty($attributes['primaryText'])
@@ -36,7 +36,7 @@ $secondary_url  = !empty($attributes['secondaryUrl'])
 
 $layout = isset($attributes['layout']) && $attributes['layout'] === 'inline' ? 'inline' : 'stack';
 
-$classes = ['ed-section', 'ed-section--ink', 'block-cta-band', 'block-cta-band--' . $layout];
+$classes = ['ed-section', 'block-cta-band', 'block-cta-band--' . $layout];
 if (!empty($attributes['className'])) {
     $classes[] = sanitize_text_field((string) $attributes['className']);
 }
@@ -54,10 +54,7 @@ $anchor_attr = !empty($attributes['anchor'])
         <div class="cta-band__inner">
             <div class="cta-band__content">
                 <h2 class="cta-band__title">
-                    <span class="cta-band__title-main"><?php echo esc_html($title); ?></span>
-                    <?php if ($title_accent !== '') : ?>
-                        <span class="cta-band__title-accent"><?php echo esc_html($title_accent); ?></span>
-                    <?php endif; ?>
+                    <?php echo esc_html($full_title); ?>
                 </h2>
                 <?php if ($description !== '') : ?>
                     <p class="cta-band__desc"><?php echo esc_html($description); ?></p>
@@ -69,7 +66,7 @@ $anchor_attr = !empty($attributes['anchor'])
                     <?php echo esc_html($primary_text); ?>
                 </a>
                 <?php if ($secondary_text !== '') : ?>
-                    <a class="ed-btn ed-btn--outline" href="<?php echo esc_url($secondary_url); ?>">
+                    <a class="ed-btn ed-btn--secondary" href="<?php echo esc_url($secondary_url); ?>">
                         <?php echo esc_html($secondary_text); ?>
                     </a>
                 <?php endif; ?>

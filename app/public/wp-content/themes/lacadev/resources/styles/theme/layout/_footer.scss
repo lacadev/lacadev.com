@@ -1,43 +1,25 @@
 @use "../abstracts/variables.scss" as *;
 @use "../abstracts/mixin.scss" as mix;
 
+html[data-theme="light"] .footer-brand__logo--dark,
+html[data-theme="dark"] .footer-brand__logo--light {
+  display: none;
+}
+
 .site-footer {
-  padding: clamp(56px, 7vw, 96px) 0 clamp(32px, 4vw, 48px);
+  background-color: $edPaper;
+  color: $edInkSoft;
   position: relative;
-  font-family: $primaryFont;
-
-  .footer-cta {
-    text-align: left;
-
-    .cta-label {
-      font-family: $primaryFont;
-      font-size: rem(13);
-      font-weight: $semiBold;
-      letter-spacing: 0.16em;
-      margin: 0 0 rem(14);
-      text-transform: uppercase;
-    }
-
-    .cta-main-link {
-      font-family: $primaryFont;
-      font-weight: $bold;
-      text-decoration: none;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      transition: color 0.25s ease;
-      display: inline-block;
-      position: relative;
-      padding-bottom: rem(8);
-    }
-  }
+  font-family: $edFontText;
 
   .footer-title {
-    font-family: $primaryFont;
-    font-size: rem(13);
-    font-weight: $bold;
-    letter-spacing: 0.1em;
-    margin: 0 0 rem(18);
+    font-family: $edFontDisplay;
+    font-size: rem(14);
+    font-weight: $medium;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
+    color: $edInk;
+    margin: 0 0 rem(16);
   }
 
   .footer-content,
@@ -45,122 +27,149 @@
   .footer-socials {
     display: flex;
     flex-direction: column;
-    gap: rem(10);
+    gap: rem(6);
+    padding: 0;
+    margin: 0;
+    list-style: none;
 
-    p,
-    a {
+    p {
       margin: 0;
-      font-family: $primaryFont;
-      font-size: rem(15);
-      line-height: 1.5;
-      text-decoration: none;
-      transition: color 0.2s ease;
     }
 
     a {
       display: inline-flex;
       align-items: center;
       width: fit-content;
-      min-height: rem(32);
-      text-decoration: none !important;
+      min-height: rem(44);
+      font-family: $edFontDisplay;
+      font-size: rem(14);
+      font-weight: $regular;
+      line-height: 1.4;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: $edInkSoft;
+      text-decoration: none;
+      transition: color 0.15s ease;
+
+      &:hover {
+        color: $edAccentText;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $edAccent;
+        outline-offset: 3px;
+      }
     }
   }
 
-  .footer-links {
-    padding: 0;
-    margin: 0;
-    list-style: none;
-  }
-
   .footer-bottom {
-    padding-top: rem(28);
+    padding-top: rem(24);
+    border-top: 1px solid $edLine;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: rem(16);
+    flex-wrap: wrap;
+    gap: rem(12) rem(24);
 
     .footer-copyright {
-      font-size: rem(13);
+      font-family: $edFontText;
+      font-size: rem(12);
+      color: $edMuted;
     }
 
     .footer-legal {
       display: flex;
       flex-wrap: wrap;
-      gap: rem(24);
+      gap: rem(20);
 
       a {
-        font-size: rem(13);
+        font-family: $edFontText;
+        font-size: rem(12);
+        color: $edMuted;
         text-decoration: none;
-        transition: color 0.2s ease;
+        transition: color 0.15s ease;
+
+        &:hover {
+          color: $edInk;
+        }
+
+        &:focus-visible {
+          outline: 2px solid $edAccent;
+          outline-offset: 3px;
+        }
       }
     }
 
     @include mix.maxWidth($sm) {
       flex-direction: column;
       align-items: flex-start;
-      gap: rem(12);
     }
   }
 }
 
 // =============================================================================
-// VARIANT 1: EDITORIAL (dark ink band, 4 columns)
+// VARIANT 1: EDITORIAL (Lix style — 2px --ed-rule top, 4 cols on --ed-paper)
 // =============================================================================
 .site-footer--editorial {
-  background-color: $edBand;
-  color: $edOnBand;
+  border-top: 2px solid $edRule;
+  padding: rem(64) 0 rem(40);
+
+  @include mix.maxWidth($md) {
+    padding: rem(48) 0 rem(32);
+  }
 
   .footer-cta {
-    margin-bottom: clamp(44px, 6vw, 72px);
-    padding-bottom: clamp(32px, 4vw, 48px);
-    border-bottom: 1px solid color-mix(in srgb, var(--ed-on-band) 12%, transparent);
+    text-align: left;
+    margin-bottom: rem(48);
+    padding-bottom: rem(32);
+    border-bottom: 1px solid $edLine;
 
     .cta-label {
-      color: $edOnBandMuted;
+      font-family: $edFontDisplay;
+      font-size: rem(12);
+      font-weight: $regular;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: $edMuted;
+      margin: 0 0 rem(10);
     }
 
     .cta-main-link {
-      color: $edOnBand;
+      display: inline-block;
+      font-family: $edFontDisplay;
+      font-weight: $regular;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: $edInk;
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: rem(4);
+      transition: color 0.15s ease, border-color 0.15s ease;
 
-      @include mix.resFont(1.75, 3.25);
-
-      &::after {
-        content: "";
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 2px;
-        background-color: $edAccent;
-        transform: scaleX(0.35);
-        transform-origin: left;
-        transition: transform 0.35s ease;
-      }
+      @include mix.resFont(1.625, 2.5);
 
       &:hover {
-        color: $edAccent;
-
-        &::after {
-          transform: scaleX(1);
-        }
+        color: $edInk;
+        border-bottom-color: $edAccent;
       }
 
       &:focus-visible {
         outline: 2px solid $edAccent;
         outline-offset: 4px;
-        border-radius: rem(4);
       }
     }
   }
 
   .footer-grid {
     display: grid;
-    grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr));
-    gap: clamp(28px, 4vw, 48px);
-    margin-bottom: clamp(44px, 6vw, 64px);
+    grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
+    gap: rem(32) rem(48);
+    margin-bottom: rem(48);
 
     @include mix.maxWidth($md) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: rem(32);
     }
 
     @include mix.maxWidth($xs) {
@@ -172,210 +181,123 @@
     &__link {
       display: inline-flex;
       align-items: center;
-      margin-bottom: rem(16);
+      margin-bottom: rem(14);
       text-decoration: none;
 
       &:focus-visible {
         outline: 2px solid $edAccent;
         outline-offset: 4px;
-        border-radius: rem(6);
       }
     }
 
     &__logo {
       display: block;
-      height: rem(44);
+      height: rem(36);
       width: auto;
-      max-width: rem(180);
+      max-width: rem(160);
       object-fit: contain;
-      border-radius: rem(6);
     }
 
     &__name {
+      font-family: $edFontDisplay;
       font-size: rem(20);
-      font-weight: $bold;
-      color: $edOnBand;
+      font-weight: $regular;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: $edInk;
     }
 
     &__desc {
-      margin: 0;
-      max-width: 34ch;
-      font-size: rem(14);
+      margin: 0 0 rem(16);
+      max-width: 38ch;
+      font-family: $edFontText;
+      font-size: rem(15);
       line-height: 1.65;
-      color: $edOnBandMuted;
-    }
-  }
-
-  .footer-title {
-    font-weight: $semiBold;
-    color: $edOnBand;
-  }
-
-  .footer-content,
-  .footer-links,
-  .footer-socials {
-    p,
-    a {
-      color: $edOnBandMuted;
+      color: $edInkSoft;
     }
 
-    a {
-      &:hover {
-        color: $edAccent;
-      }
+    &__contact {
+      gap: 0;
 
-      &:focus-visible {
-        outline: 2px solid $edAccent;
-        outline-offset: 3px;
-        border-radius: rem(4);
-      }
-    }
-  }
+      p a,
+      a {
+        font-family: $edFontText;
+        font-size: rem(14);
+        text-transform: none;
+        letter-spacing: 0;
+        min-height: rem(44);
+        color: $edInkSoft;
+        text-decoration: none !important;
 
-  .footer-bottom {
-    border-top: 1px solid color-mix(in srgb, var(--ed-on-band) 12%, transparent);
-
-    .footer-copyright {
-      color: $edOnBandMuted;
-    }
-
-    .footer-legal a {
-      color: $edOnBandMuted;
-
-      &:hover {
-        color: $edAccent;
-      }
-
-      &:focus-visible {
-        outline: 2px solid $edAccent;
-        outline-offset: 3px;
-        border-radius: rem(4);
+        &:hover {
+          color: $edAccentText;
+        }
       }
     }
   }
 }
 
 // =============================================================================
-// VARIANT 2: CLASSIC (light editorial paper, 3 columns, editorial tokens)
+// VARIANT 2: CLASSIC (NMH style — centered 1 row links + socials + copyright)
 // =============================================================================
 .site-footer--classic {
-  background-color: $edPaper;
-  color: $edInk;
   border-top: 1px solid $edLine;
+  padding: rem(48) 0 rem(36);
 
-  .footer-cta {
-    margin-bottom: clamp(48px, 6vw, 80px);
-
-    .cta-label {
-      letter-spacing: 0.2em;
-      color: $edMuted;
-      margin-bottom: rem(18);
-    }
-
-    .cta-main-link {
-      color: $edInk;
-
-      @include mix.resFont(1.5625, 3.75);
-
-      &::after {
-        content: "";
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 3px;
-        background-color: $edAccent;
-        transition: background-color 0.25s ease;
-      }
-
-      &:hover {
-        color: $edAccentText;
-      }
-
-      &:focus-visible {
-        outline: 2px solid $edAccentText;
-        outline-offset: 4px;
-        border-radius: rem(4);
-      }
-    }
-  }
-
-  .footer-grid {
+  .footer-classic {
     display: flex;
-    justify-content: flex-start;
-    gap: clamp(40px, 7vw, 120px);
-    margin-bottom: clamp(48px, 6vw, 80px);
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: rem(20);
 
-    .footer-col:last-child:not(:first-child) {
-      margin-left: auto;
-      text-align: right;
+    &__nav {
+      .footer-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: rem(4) rem(24);
+      }
+    }
 
-      .footer-content,
-      .footer-links,
-      .footer-socials {
-        align-items: flex-end;
+    &__socials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: rem(4) rem(20);
 
-        @include mix.maxWidth($md) {
-          align-items: flex-start;
+      a {
+        display: inline-flex;
+        align-items: center;
+        min-height: rem(44);
+        font-family: $edFontDisplay;
+        font-size: rem(13);
+        font-weight: $regular;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: $edMuted;
+        text-decoration: none;
+        transition: color 0.15s ease;
+
+        &:hover {
+          color: $edInk;
+        }
+
+        &:focus-visible {
+          outline: 2px solid $edAccent;
+          outline-offset: 3px;
         }
       }
-
-      @include mix.maxWidth($md) {
-        margin-left: 0;
-        text-align: left;
-      }
     }
 
-    @include mix.maxWidth($md) {
-      flex-direction: column;
-      gap: rem(40);
-    }
-  }
+    .footer-bottom {
+      width: 100%;
+      justify-content: center;
+      border-top: 0;
+      padding-top: rem(8);
 
-  .footer-title {
-    color: $edAccentText;
-    margin-bottom: rem(22);
-  }
-
-  .footer-content,
-  .footer-links,
-  .footer-socials {
-    p,
-    a {
-      color: $edMuted;
-    }
-
-    a {
-      &:hover {
-        color: $edInk;
-      }
-
-      &:focus-visible {
-        outline: 2px solid $edAccentText;
-        outline-offset: 3px;
-        border-radius: rem(4);
-      }
-    }
-  }
-
-  .footer-bottom {
-    border-top: 1px solid $edLine;
-
-    .footer-copyright {
-      color: $edMuted;
-    }
-
-    .footer-legal a {
-      color: $edMuted;
-
-      &:hover {
-        color: $edInk;
-      }
-
-      &:focus-visible {
-        outline: 2px solid $edAccentText;
-        outline-offset: 3px;
-        border-radius: rem(4);
+      @include mix.maxWidth($sm) {
+        align-items: center;
       }
     }
   }
@@ -384,10 +306,10 @@
 @media (prefers-reduced-motion: reduce) {
   .site-footer {
     .cta-main-link,
-    .cta-main-link::after,
     .footer-content a,
     .footer-links a,
     .footer-socials a,
+    .footer-classic__socials a,
     .footer-legal a {
       transition: none;
     }

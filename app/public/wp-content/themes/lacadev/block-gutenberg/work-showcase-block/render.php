@@ -1,6 +1,6 @@
 <?php
 /**
- * Editorial Work Showcase Block Render Template.
+ * Editorial Work Showcase Block Render Template (Minimal 2-3 Col 4:3 Square Grid).
  *
  * Queries ONLY CPT `template` with `_is_real = yes` (NEVER `project` CRM).
  *
@@ -96,7 +96,7 @@ if (empty($posts)) {
     return;
 }
 
-// Filter chips: link to `template_cat` archive, hidden when fewer than 2 terms
+$archive_url  = (string) get_post_type_archive_link('template');
 $filter_terms = [];
 if ($show_filter && taxonomy_exists('template_cat')) {
     $term_args = [
@@ -127,32 +127,35 @@ $anchor_attr = !empty($attributes['anchor'])
 
 <section<?php echo $anchor_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="<?php echo esc_attr(implode(' ', $classes)); ?>">
     <div class="ed-wrap">
-        <div class="work-sc__head">
+        <div class="ed-section-head">
             <h2 class="ed-h2"><?php echo esc_html($title); ?></h2>
 
-            <?php if (!empty($filter_terms)) : ?>
-                <nav class="work-sc__filters" aria-label="<?php esc_attr_e('Lọc dự án theo danh mục', 'laca'); ?>">
-                    <?php foreach ($filter_terms as $term) :
-                        $term_link = get_term_link($term);
-                        if (is_wp_error($term_link)) {
-                            continue;
-                        }
-                    ?>
-                        <a class="ed-chip" href="<?php echo esc_url($term_link); ?>">
-                            <?php echo esc_html($term->name); ?>
-                        </a>
-                    <?php endforeach; ?>
-                </nav>
+            <?php if ($archive_url !== '') : ?>
+                <a class="ed-section-head__link" href="<?php echo esc_url($archive_url); ?>">
+                    <?php esc_html_e('Xem tất cả', 'laca'); ?>
+                </a>
             <?php endif; ?>
         </div>
 
+        <?php if (!empty($filter_terms)) : ?>
+            <nav class="work-sc__filters" aria-label="<?php esc_attr_e('Lọc dự án theo danh mục', 'laca'); ?>">
+                <?php foreach ($filter_terms as $term) :
+                    $term_link = get_term_link($term);
+                    if (is_wp_error($term_link)) {
+                        continue;
+                    }
+                ?>
+                    <a class="ed-chip" href="<?php echo esc_url($term_link); ?>">
+                        <?php echo esc_html($term->name); ?>
+                    </a>
+                <?php endforeach; ?>
+            </nav>
+        <?php endif; ?>
+
         <?php if (!empty($posts)) : ?>
             <div class="work-sc__grid">
-                <?php foreach ($posts as $idx => $post_obj) :
+                <?php foreach ($posts as $post_obj) :
                     $pid        = (int) $post_obj->ID;
-                    $is_feature = ($idx === 0);
-                    $ratio_cls  = $is_feature ? 'ed-media--4x5' : 'ed-media--16x10';
-                    $img_size   = $is_feature ? 'desktop' : 'tablet';
                     $card_title = get_the_title($pid);
                     $permalink  = get_permalink($pid);
                     $year       = get_the_date('Y', $pid);
@@ -167,7 +170,7 @@ $anchor_attr = !empty($attributes['anchor'])
                         }
                     }
                     $meta_parts = array_filter([implode(', ', $cat_names), $year], static fn($v) => $v !== '');
-                    $meta_line  = implode(' · ', $meta_parts);
+                    $meta_line  = implode(' | ', $meta_parts);
 
                     // Image fallback chain: post thumbnail -> quick_view_img -> .ed-media--empty
                     $thumb_id = (int) get_post_thumbnail_id($pid);
@@ -179,30 +182,32 @@ $anchor_attr = !empty($attributes['anchor'])
                         $qv_id  = absint($raw_qv);
                     }
                 ?>
-                    <article class="work-sc__card<?php echo $is_feature ? ' work-sc__card--feature' : ''; ?>">
+                    <article class="work-sc__card">
                         <a class="work-sc__link" href="<?php echo esc_url($permalink); ?>">
                             <?php if ($thumb_id > 0 && function_exists('getResponsivePostThumbnail')) : ?>
-                                <div class="ed-media <?php echo esc_attr($ratio_cls); ?>">
+                                <div class="ed-media ed-media--4x3">
                                     <?php
-                                    echo getResponsivePostThumbnail($pid, $img_size, [
-                                        'alt'      => '',
-                                        'loading'  => 'lazy',
-                                        'decoding' => 'async',
+                                    echo getResponsivePostThumbnail($pid, 'tablet', [
+                                        'alt'             => '',
+                                        'data-decorative' => '1',
+                                        'loading'         => 'lazy',
+                                        'decoding'        => 'async',
                                     ]);
                                     ?>
                                 </div>
                             <?php elseif ($qv_id > 0 && function_exists('getResponsiveImage')) : ?>
-                                <div class="ed-media <?php echo esc_attr($ratio_cls); ?>">
+                                <div class="ed-media ed-media--4x3">
                                     <?php
-                                    echo getResponsiveImage($qv_id, $img_size, [
-                                        'alt'      => '',
-                                        'loading'  => 'lazy',
-                                        'decoding' => 'async',
+                                    echo getResponsiveImage($qv_id, 'tablet', [
+                                        'alt'             => '',
+                                        'data-decorative' => '1',
+                                        'loading'         => 'lazy',
+                                        'decoding'        => 'async',
                                     ]);
                                     ?>
                                 </div>
                             <?php else : ?>
-                                <div class="ed-media ed-media--empty <?php echo esc_attr($ratio_cls); ?>">
+                                <div class="ed-media ed-media--empty ed-media--4x3">
                                     <span><?php esc_html_e('Chưa có ảnh', 'laca'); ?></span>
                                 </div>
                             <?php endif; ?>

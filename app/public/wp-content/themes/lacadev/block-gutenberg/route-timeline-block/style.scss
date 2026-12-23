@@ -2,19 +2,22 @@
 @use "../../resources/styles/theme/abstracts/mixin" as mix;
 
 .block-route-timeline {
-  margin: clamp(32px, 5vw, 56px) 0;
-  font-family: $primaryFont;
+  margin: rem(48) 0;
+  font-family: $edFontText;
 
   .route-tl {
     &__heading {
-      font-family: $primaryFont;
-      font-weight: $bold;
+      font-family: $edFontDisplay;
+      font-weight: $regular;
       line-height: 1.2;
-      letter-spacing: -0.02em;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
       color: $edInk;
-      margin: 0 0 rem(24);
+      padding-bottom: rem(12);
+      border-bottom: 2px solid $edRule;
+      margin: 0 0 rem(20);
 
-      @include mix.resFont(1.5, 2);
+      @include mix.resFont(1.5, 1.875);
     }
 
     &__list {
@@ -26,7 +29,7 @@
 
     &__row {
       display: grid;
-      grid-template-columns: rem(72) minmax(0, 1fr);
+      grid-template-columns: rem(80) minmax(0, 1fr);
       gap: rem(12) rem(24);
       align-items: baseline;
       padding: rem(20) 0;
@@ -39,10 +42,12 @@
     }
 
     &__label {
-      font-family: $primaryFont;
-      font-size: rem(14);
-      font-weight: $semiBold;
-      color: $edAccentText;
+      font-family: $edFontDisplay;
+      font-size: rem(13);
+      font-weight: $medium;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: $edInk;
       white-space: nowrap;
     }
 
@@ -61,10 +66,12 @@
     }
 
     &__title {
-      font-family: $primaryFont;
+      font-family: $edFontDisplay;
       font-size: rem(18);
-      font-weight: $semiBold;
-      line-height: 1.35;
+      font-weight: $regular;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
       color: $edInk;
       margin: 0;
     }
@@ -74,9 +81,9 @@
     }
 
     &__note {
-      font-family: $primaryFont;
+      font-family: $edFontText;
       font-size: rem(16);
-      line-height: 1.7;
+      line-height: 1.75;
       color: $edInkSoft;
       margin: 0;
     }

@@ -2,63 +2,64 @@
 @use "../../resources/styles/theme/abstracts/mixin" as mix;
 
 .block-cta-band {
+  border-top: 1px solid $edLine;
+
   .cta-band {
     &__inner {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: clamp(28px, 4vw, 40px);
+      align-items: center;
+      text-align: center;
+      gap: rem(28);
+      max-width: rem(720);
+      margin-inline: auto;
     }
 
     &__content {
       display: flex;
       flex-direction: column;
-      gap: rem(18);
-      max-width: rem(760);
+      align-items: center;
+      gap: rem(14);
     }
 
     &__title {
-      font-family: $primaryFont;
-      font-weight: $bold;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      color: $edOnBand;
+      font-family: $edFontDisplay;
+      font-weight: $regular;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      text-wrap: balance;
+      color: $edInk;
       margin: 0;
 
-      @include mix.resFont(2.25, 4.25);
-    }
-
-    &__title-main {
-      display: block;
-    }
-
-    &__title-accent {
-      display: block;
-      color: $edAccent;
-      margin-top: rem(4);
+      @include mix.resFont(2, 2.75);
     }
 
     &__desc {
-      font-family: $primaryFont;
-      font-size: rem(17);
-      line-height: 1.65;
-      color: $edOnBandMuted;
-      max-width: rem(560);
+      font-family: $edFontText;
+      line-height: 1.75;
+      color: $edInkSoft;
+      max-width: 56ch;
       margin: 0;
+
+      @include mix.resFont(1.0625, 1.125);
     }
 
     &__actions {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: rem(12);
     }
   }
 
   &--inline {
     .cta-band__inner {
+      max-width: 100%;
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
+      text-align: left;
 
       @include mix.maxWidth($md) {
         flex-direction: column;
@@ -66,8 +67,13 @@
       }
     }
 
+    .cta-band__content {
+      align-items: flex-start;
+    }
+
     .cta-band__actions {
       flex-shrink: 0;
+      justify-content: flex-start;
     }
   }
 }

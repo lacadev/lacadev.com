@@ -1,11 +1,17 @@
 <?php
 /**
- * Unified Page Header / Hero section for all pages and archives
- * 
+ * Unified Editorial Page Header for standard pages and archives without `page-intro-block`.
+ *
+ * Renders left-aligned Oswald uppercase H1 inside `.ed-wrap` with a 1px bottom border.
+ *
  * @package LacaDev
  */
 
-$title = '';
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+$title   = '';
 $excerpt = '';
 
 if (is_archive()) {
@@ -20,8 +26,7 @@ if (is_archive()) {
     }
     $excerpt = get_the_archive_description();
 } elseif (is_home()) {
-    $title = single_post_title('', false);
-    // Usually the posts page doesn't show its own excerpt by default in WP, but we can fetch it
+    $title         = single_post_title('', false);
     $posts_page_id = get_option('page_for_posts');
     if ($posts_page_id) {
         $excerpt = get_the_excerpt($posts_page_id);
@@ -33,54 +38,38 @@ if (is_archive()) {
     }
 }
 
-$title_class = 'page-title';
-
-// Special case for Service Archive if we want custom text from Theme Options
 if (is_post_type_archive('service')) {
     $service_title = getOption('service_page_title');
-    $service_desc = getOption('service_page_description');
-
+    $service_desc  = getOption('service_page_description');
     if ($service_title) {
         $title = $service_title;
     }
     if ($service_desc) {
         $excerpt = $service_desc;
     }
-
-    $title_class .= ' block-title-scroll';
 }
 
 if (is_post_type_archive('project')) {
     $project_title = getOption('project_page_title');
-    $project_desc = getOption('project_page_description');
-
+    $project_desc  = getOption('project_page_description');
     if ($project_title) {
         $title = $project_title;
     }
     if ($project_desc) {
         $excerpt = $project_desc;
     }
-
-    $title_class .= ' block-title-scroll';
 }
 ?>
 
-<div class="page-hero">
-    <div class="container">
-        <div class="hero-content" data-aos="fade-up">
-            <h1 class="<?php echo esc_attr($title_class); ?>"><?php echo esc_html($title); ?></h1>
+<header class="page-hero ed-page-hero">
+    <div class="ed-wrap">
+        <div class="hero-content">
+            <h1 class="page-title ed-h1"><?php echo esc_html(wp_strip_all_tags((string) $title)); ?></h1>
             <?php if ($excerpt) : ?>
                 <div class="page-excerpt">
                     <?php echo wp_kses_post($excerpt); ?>
-                    <?php if (!is_archive() && !is_home()) : ?>
-                        <div class="meta-item meta-item--viewcount">
-                            <span class="dashicons dashicons-visibility"></span>
-                            <?php theViewCount(); ?> lượt xem
-
-                        </div>
-                    <?php endif; ?>
                 </div>
             <?php endif; ?>
         </div>
     </div>
-</div>
+</header>

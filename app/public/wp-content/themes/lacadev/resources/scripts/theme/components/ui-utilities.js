@@ -12,41 +12,25 @@
 // ─── 1. Back to Top ──────────────────────────────────────────────────────────
 
 export function initBackToTop() {
+	if ( document.getElementById( 'laca-back-top' ) ) {
+		return;
+	}
+
 	const btn = document.createElement( 'button' );
 	btn.id = 'laca-back-top';
+	btn.type = 'button';
+	btn.className = 'ed-back-top';
 	btn.setAttribute( 'aria-label', 'Về đầu trang' );
 	btn.setAttribute( 'title', 'Về đầu trang' );
 	btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-		stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+		stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">
 		<polyline points="18 15 12 9 6 15"/>
 	</svg>`;
-	btn.style.cssText = `
-		position: fixed;
-		bottom: 80px;
-		right: 20px;
-		width: 42px;
-		height: 42px;
-		border-radius: 50%;
-		border: none;
-		background: var(--primary-color, #2271b1);
-		color: #fff;
-		cursor: pointer;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		opacity: 0;
-		transform: translateY(10px);
-		transition: opacity .25s, transform .25s;
-		z-index: 9980;
-		box-shadow: 0 2px 12px rgba(0,0,0,.2);
-	`;
 	document.body.appendChild( btn );
 
 	const toggle = () => {
 		const show = window.scrollY > 300;
-		btn.style.opacity = show ? '1' : '0';
-		btn.style.transform = show ? 'translateY(0)' : 'translateY(10px)';
-		btn.style.pointerEvents = show ? 'auto' : 'none';
+		btn.classList.toggle( 'is-visible', show );
 	};
 
 	window.addEventListener( 'scroll', toggle, { passive: true } );
@@ -58,10 +42,9 @@ export function initBackToTop() {
 
 // ─── 2. Copy Code Button ──────────────────────────────────────────────────────
 
-export function initCopyCode() {
-	document
-		.querySelectorAll( 'pre code, .wp-block-code code' )
-		.forEach( ( code ) => {
+export function initCopyCode( root = document ) {
+	root.querySelectorAll( 'pre code, .wp-block-code code' ).forEach(
+		( code ) => {
 			const pre = code.closest( 'pre' );
 			if ( ! pre || pre.querySelector( '.laca-copy-btn' ) ) {
 				return;
@@ -70,34 +53,20 @@ export function initCopyCode() {
 			pre.style.position = 'relative';
 
 			const btn = document.createElement( 'button' );
+			btn.type = 'button';
 			btn.className = 'laca-copy-btn';
 			btn.textContent = 'Copy';
 			btn.setAttribute( 'aria-label', 'Copy code' );
-			btn.style.cssText = `
-			position: absolute;
-			top: 8px;
-			right: 8px;
-			padding: 3px 10px;
-			font-size: 11px;
-			font-weight: 700;
-			background: rgba(255,255,255,.15);
-			color: inherit;
-			border: 1px solid rgba(255,255,255,.25);
-			border-radius: 4px;
-			cursor: pointer;
-			transition: background .15s;
-			backdrop-filter: blur(4px);
-		`;
 
 			btn.addEventListener( 'click', () => {
 				navigator.clipboard
 					.writeText( code.innerText )
 					.then( () => {
-						btn.textContent = '✓ Copied!';
-						btn.style.background = 'rgba(76,175,80,.4)';
+						btn.textContent = '✓ Copied';
+						btn.classList.add( 'is-copied' );
 						setTimeout( () => {
 							btn.textContent = 'Copy';
-							btn.style.background = 'rgba(255,255,255,.15)';
+							btn.classList.remove( 'is-copied' );
 						}, 1800 );
 					} )
 					.catch( () => {
@@ -109,12 +78,13 @@ export function initCopyCode() {
 			} );
 
 			pre.appendChild( btn );
-		} );
+		}
+	);
 }
 
 // ─── 3. Image Lightbox ────────────────────────────────────────────────────────
 
-export function initImageLightbox() {
+export function initImageLightbox( root = document ) {
 	// Inject styles once
 	if ( ! document.getElementById( 'laca-lightbox-style' ) ) {
 		const style = document.createElement( 'style' );
@@ -160,7 +130,7 @@ export function initImageLightbox() {
 		box.id = 'laca-lightbox';
 		box.innerHTML = `
 			<button id="laca-lightbox-close" aria-label="Đóng">✕</button>
-			<img src="" alt="" id="laca-lightbox-img">
+			<img alt="" id="laca-lightbox-img">
 			<p id="laca-lightbox-caption"></p>
 		`;
 		document.body.appendChild( box );
@@ -168,6 +138,10 @@ export function initImageLightbox() {
 		const close = () => {
 			box.classList.remove( 'is-open' );
 			document.body.style.overflow = '';
+			const lbImg = document.getElementById( 'laca-lightbox-img' );
+			if ( lbImg ) {
+				lbImg.removeAttribute( 'src' );
+			}
 		};
 
 		document
@@ -191,33 +165,37 @@ export function initImageLightbox() {
 	// Find all linked images in post content: <a href="*.jpg"><img></a>
 	const imgExtRe = /\.(jpe?g|png|gif|webp|avif|svg)(\?.*)?$/i;
 
-	document
-		.querySelectorAll(
-			'.post-body a[href], .entry-content a[href], .single-template a[href]'
-		)
-		.forEach( ( link ) => {
-			const href = link.getAttribute( 'href' ) || '';
-			const child = link.querySelector( 'img' );
-			if ( ! child || ! imgExtRe.test( href ) ) {
-				return;
-			}
+	root.querySelectorAll(
+		'.post-body a[href], .entry-content a[href], .single-template a[href]'
+	).forEach( ( link ) => {
+		if ( link.dataset.lacaLightboxBound === '1' ) {
+			return;
+		}
+		const href = link.getAttribute( 'href' ) || '';
+		const child = link.querySelector( 'img' );
+		if ( ! child || ! imgExtRe.test( href ) ) {
+			return;
+		}
 
-			link.style.cursor = 'zoom-in';
+		link.dataset.lacaLightboxBound = '1';
+		link.style.cursor = 'zoom-in';
 
-			link.addEventListener( 'click', ( e ) => {
-				e.preventDefault();
-				img.src = href;
-				img.alt = child.alt || '';
-				caption.textContent = child.alt || '';
-				box.classList.add( 'is-open' );
-				document.body.style.overflow = 'hidden';
-			} );
+		link.addEventListener( 'click', ( e ) => {
+			e.preventDefault();
+			img.src = href;
+			img.alt = child.alt || '';
+			caption.textContent = child.alt || '';
+			box.classList.add( 'is-open' );
+			document.body.style.overflow = 'hidden';
 		} );
+	} );
 
 	// Also handle bare <img> not inside a link (in .post-body only)
-	document
-		.querySelectorAll( '.post-body img, .entry-content img' )
-		.forEach( ( image ) => {
+	root.querySelectorAll( '.post-body img, .entry-content img' ).forEach(
+		( image ) => {
+			if ( image.dataset.lacaLightboxBound === '1' ) {
+				return;
+			}
 			if ( image.closest( 'a' ) ) {
 				return;
 			} // already handled above
@@ -226,6 +204,7 @@ export function initImageLightbox() {
 				return;
 			}
 
+			image.dataset.lacaLightboxBound = '1';
 			image.style.cursor = 'zoom-in';
 
 			image.addEventListener( 'click', () => {
@@ -235,5 +214,6 @@ export function initImageLightbox() {
 				box.classList.add( 'is-open' );
 				document.body.style.overflow = 'hidden';
 			} );
-		} );
+		}
+	);
 }

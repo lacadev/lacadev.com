@@ -413,21 +413,42 @@ function getPageTitle() {
     return $title;
 }
 
-// Language switcher
+// Language switcher (minimal VI / EN text format; keeps data-ed-swap-global="lang")
 function theLanguageSwitcher($showName = true, $showFlag = false) {
   if (function_exists('pll_the_languages')) {
       $languages = pll_the_languages([
           'show_names'    => $showName,
           'show_flags'    => $showFlag,
           'hide_if_empty' => false,
-          'hide_current'  => true,
+          'hide_current'  => false,
           'raw'           => true,
       ]);
 
-      echo '<ul class="language-switcher">';
+      if (!is_array($languages) || empty($languages)) {
+          return;
+      }
+
+      echo '<ul class="language-switcher" data-ed-swap-global="lang">';
       foreach ($languages as $lang) {
-          $icon_html = '<span class="iconify" data-icon="ant-design:global-outlined"></span>';
-          echo '<li><a href="'. esc_url($lang['url']) .'" class="btn btn-outline" hreflang="'. esc_attr($lang['slug']) .'">' . $icon_html . ' ' . esc_html($lang['name']) . '</a></li>';
+          $slug   = (string) ($lang['slug'] ?? '');
+          $locale = (string) ($lang['locale'] ?? $slug);
+          $name   = trim((string) ($lang['name'] ?? ''));
+          $code   = strtoupper($slug !== '' ? $slug : $name);
+          $label  = $name;
+          if (($label === '' || strtoupper($label) === $code) && $slug !== '' && class_exists(\Locale::class)) {
+              $display = (string) \Locale::getDisplayLanguage($locale !== '' ? $locale : $slug, $slug);
+              if ($display !== '' && strtoupper($display) !== $code) {
+                  $label = $display;
+              }
+          }
+          if ($label === '') {
+              $label = $code;
+          }
+          if (!empty($lang['current_lang'])) {
+              echo '<li class="language-switcher__item is-current"><span class="language-switcher__current" lang="' . esc_attr($slug) . '" aria-label="' . esc_attr($label) . '" aria-current="true">' . esc_html($code) . '</span></li>';
+          } else {
+              echo '<li class="language-switcher__item"><a href="' . esc_url($lang['url']) . '" class="language-switcher__link" hreflang="' . esc_attr($slug) . '" lang="' . esc_attr($slug) . '" aria-label="' . esc_attr($label) . '">' . esc_html($code) . '</a></li>';
+          }
       }
       echo '</ul>';
   }

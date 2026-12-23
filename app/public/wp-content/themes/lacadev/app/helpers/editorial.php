@@ -36,9 +36,158 @@ if (!function_exists('laca_ed_blog_taxonomy')) {
     }
 }
 
+if (!function_exists('laca_ed_calculate_reading_time_rendered')) {
+    /**
+     * Calculate reading time by rendering dynamic blocks (`do_blocks`) for a single post.
+     * Used on `save_post` and on single-post self-view when post meta is missing/stale.
+     */
+    function laca_ed_calculate_reading_time_rendered(\WP_Post $post): int
+    {
+        $post_id     = (int) $post->ID;
+        $raw_content = (string) $post->post_content;
+        $rendered    = $raw_content;
+
+        if (function_exists('do_blocks') && strpos($raw_content, '<!-- wp:') !== false) {
+            $prev_post      = $GLOBALS['post'] ?? null;
+            $need_swap_post = !($prev_post instanceof \WP_Post) || (int) $prev_post->ID !== $post_id;
+            if ($need_swap_post) {
+                $GLOBALS['post'] = $post;
+            }
+            try {
+                $rendered = do_blocks($raw_content);
+            } finally {
+                if ($need_swap_post) {
+                    $GLOBALS['post'] = $prev_post;
+                }
+            }
+        }
+
+        $content = strip_shortcodes($rendered);
+        $content = wp_strip_all_tags($content);
+        $words   = (int) preg_match_all('/\p{L}+/u', $content);
+
+        return max(1, (int) ceil($words / 200));
+    }
+}
+
+if (!function_exists('laca_ed_extract_block_attr_text')) {
+    /**
+     * Collect human-readable text strings from parsed block attributes without calling `do_blocks()`.
+     *
+     * @param mixed $value Parsed attribute value.
+     * @param string $key  Attribute key name.
+     */
+    function laca_ed_extract_block_attr_text($value, string $key = ''): string
+    {
+        static $skip_keys = [
+            'className' => true,
+            'align'     => true,
+            'anchor'    => true,
+            'anchorId'  => true,
+            'layout'    => true,
+            'surface'   => true,
+            'variant'   => true,
+            'mode'      => true,
+            'url'       => true,
+            'href'      => true,
+            'linkUrl'   => true,
+            'imageUrl'  => true,
+            'id'        => true,
+            'imageId'   => true,
+            'postId'    => true,
+            'termSlug'  => true,
+        ];
+
+        if ($key !== '' && isset($skip_keys[$key])) {
+            return '';
+        }
+
+        if (is_string($value)) {
+            $trimmed = trim($value);
+            if ($trimmed === '' || preg_match('#^https?://|^/#i', $trimmed)) {
+                return '';
+            }
+            return ' ' . wp_strip_all_tags($trimmed);
+        }
+
+        if (is_array($value)) {
+            $out = '';
+            foreach ($value as $k => $item) {
+                $out .= laca_ed_extract_block_attr_text($item, is_string($k) ? $k : '');
+            }
+            return $out;
+        }
+
+        return '';
+    }
+}
+
+if (!function_exists('laca_ed_calculate_reading_time_fast')) {
+    /**
+     * Fast fallback reading-time estimate on raw `post_content` + block attributes (NO `do_blocks()`).
+     * Used on archive/list cards when `_laca_reading_time` post meta has not been saved yet.
+     */
+    function laca_ed_calculate_reading_time_fast(string $raw_content): int
+    {
+        $text = wp_strip_all_tags(strip_shortcodes($raw_content));
+
+        if (function_exists('parse_blocks') && strpos($raw_content, '<!-- wp:') !== false) {
+            $blocks = parse_blocks($raw_content);
+            $stack  = is_array($blocks) ? $blocks : [];
+            while (!empty($stack)) {
+                $block = array_shift($stack);
+                if (!empty($block['attrs']) && is_array($block['attrs'])) {
+                    $text .= laca_ed_extract_block_attr_text($block['attrs']);
+                }
+                if (!empty($block['innerBlocks']) && is_array($block['innerBlocks'])) {
+                    foreach ($block['innerBlocks'] as $child) {
+                        $stack[] = $child;
+                    }
+                }
+            }
+        }
+
+        $words = (int) preg_match_all('/\p{L}+/u', $text);
+        return max(1, (int) ceil($words / 200));
+    }
+}
+
+if (!function_exists('laca_ed_update_reading_time_meta')) {
+    /**
+     * Recompute and persist `_laca_reading_time` + `_laca_reading_time_mod` on post save.
+     */
+    function laca_ed_update_reading_time_meta(int $post_id, \WP_Post $post): void
+    {
+        if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) {
+            return;
+        }
+        if (wp_is_post_revision($post_id) || wp_is_post_autosave($post_id)) {
+            return;
+        }
+        if ($post->post_status === 'auto-draft') {
+            return;
+        }
+
+        $minutes = laca_ed_calculate_reading_time_rendered($post);
+        $mod_gmt = (string) $post->post_modified_gmt;
+
+        update_post_meta($post_id, '_laca_reading_time', $minutes);
+        update_post_meta($post_id, '_laca_reading_time_mod', $mod_gmt);
+
+        $cache_key = 'rt_v3_' . $post_id . '_' . (int) strtotime($mod_gmt);
+        wp_cache_set($cache_key, $minutes, 'laca_ed', HOUR_IN_SECONDS);
+    }
+}
+add_action('save_post_post', 'laca_ed_update_reading_time_meta', 25, 2);
+add_action('save_post_blog', 'laca_ed_update_reading_time_meta', 25, 2);
+
 if (!function_exists('laca_ed_reading_time')) {
     /**
      * Estimate reading time in minutes for a post (200 words/minute, Unicode-aware).
+     *
+     * Reads persisted `_laca_reading_time` post meta when `post_modified_gmt` matches.
+     * Falls back to `do_blocks()` + meta write ONLY when viewing that post directly;
+     * archive/card loops use the fast non-rendering estimator (never calls `do_blocks()`).
      *
      * @param int $post_id Post ID.
      * @return int Estimated minutes (minimum 1 for valid posts, 0 if post does not exist).
@@ -50,17 +199,28 @@ if (!function_exists('laca_ed_reading_time')) {
             return 0;
         }
 
-        $modified_ts = (int) strtotime((string) $post->post_modified_gmt);
-        $cache_key   = 'rt_' . $post_id . '_' . $modified_ts;
+        $mod_gmt     = (string) $post->post_modified_gmt;
+        $modified_ts = (int) strtotime($mod_gmt);
+        $cache_key   = 'rt_v3_' . $post_id . '_' . $modified_ts;
         $cached      = wp_cache_get($cache_key, 'laca_ed');
         if (false !== $cached) {
             return (int) $cached;
         }
 
-        $content = strip_shortcodes((string) $post->post_content);
-        $content = wp_strip_all_tags($content);
-        $words   = (int) preg_match_all('/\p{L}+/u', $content);
-        $minutes = max(1, (int) ceil($words / 200));
+        $saved_min = (int) get_post_meta($post_id, '_laca_reading_time', true);
+        $saved_mod = (string) get_post_meta($post_id, '_laca_reading_time_mod', true);
+        if ($saved_min > 0 && $saved_mod === $mod_gmt) {
+            wp_cache_set($cache_key, $saved_min, 'laca_ed', HOUR_IN_SECONDS);
+            return $saved_min;
+        }
+
+        if ($post_id === (int) get_queried_object_id() && is_singular()) {
+            $minutes = laca_ed_calculate_reading_time_rendered($post);
+            update_post_meta($post_id, '_laca_reading_time', $minutes);
+            update_post_meta($post_id, '_laca_reading_time_mod', $mod_gmt);
+        } else {
+            $minutes = laca_ed_calculate_reading_time_fast((string) $post->post_content);
+        }
 
         wp_cache_set($cache_key, $minutes, 'laca_ed', HOUR_IN_SECONDS);
 
@@ -144,7 +304,21 @@ if (!function_exists('laca_ed_trip_line')) {
             }
         }
 
-        return implode(' · ', $parts);
+        return implode(' | ', $parts);
+    }
+}
+
+if (!function_exists('laca_ed_date_format')) {
+    /**
+     * Return editorial display date format (translatable via context).
+     *
+     * VI default: "16 tháng 12, 2026"
+     * EN translation: "F j, Y" -> "December 16, 2026"
+     */
+    function laca_ed_date_format(): string
+    {
+        /* translators: PHP date format for editorial cards and featured posts (e.g. "F j, Y" in English) */
+        return _x('j \t\há\n\g n, Y', 'định dạng ngày editorial', 'laca');
     }
 }
 
@@ -182,7 +356,7 @@ if (!function_exists('laca_ed_post_card')) {
         $permalink    = get_permalink($post_id);
         $title        = get_the_title($post_id);
         $date_iso     = get_the_date('c', $post_id);
-        $date_display = get_the_date(get_option('date_format'), $post_id);
+        $date_display = get_the_date(laca_ed_date_format(), $post_id);
         $reading_min  = laca_ed_reading_time($post_id);
 
         /* translators: %d: estimated reading time in minutes */
@@ -202,36 +376,69 @@ if (!function_exists('laca_ed_post_card')) {
         }
 
         $meta_parts = array_filter([$term_name, $reading_label], static fn($v) => $v !== '');
-        $meta_line  = implode(' · ', $meta_parts);
+        $meta_line  = implode(' | ', $meta_parts);
 
         if ($variant === 'row') {
-            $excerpt = wp_trim_words(wp_strip_all_tags((string) get_the_excerpt($post_id)), 26, '…');
+            $excerpt      = wp_trim_words(wp_strip_all_tags((string) get_the_excerpt($post_id)), 36, '…');
+            $row_meta     = implode(' | ', array_filter([$term_name, $date_display, $reading_label], static fn($v) => $v !== ''));
+            $thumb_id     = (int) get_post_thumbnail_id($post_id);
+            $has_thumb    = $thumb_id > 0 && function_exists('getResponsivePostThumbnail');
+            $body_class   = $has_thumb ? 'ed-card__row-body' : 'ed-card__row-body ed-card__row-body--no-thumb';
 
             $html  = '<article class="ed-card ed-card--row">';
-            $html .= '<a class="ed-card__link" href="' . esc_url($permalink) . '">';
-            $html .= '<time class="ed-card__date ed-meta" datetime="' . esc_attr($date_iso) . '">' . esc_html($date_display) . '</time>';
-            $html .= '<div class="ed-card__body">';
-            $html .= '<' . $heading_tag . ' class="ed-card__title">' . esc_html($title) . '</' . $heading_tag . '>';
+            $html .= '<header class="ed-card__row-head">';
+            $html .= '<' . $heading_tag . ' class="ed-card__title"><a class="ed-card__title-link" href="' . esc_url($permalink) . '">' . esc_html($title) . '</a></' . $heading_tag . '>';
+            if ($row_meta !== '') {
+                $html .= '<div class="ed-card__meta ed-meta">';
+                if ($term_name !== '') {
+                    $html .= '<span>' . esc_html($term_name) . '</span><span aria-hidden="true"> | </span>';
+                }
+                $html .= '<time datetime="' . esc_attr($date_iso) . '">' . esc_html($date_display) . '</time>';
+                if ($reading_label !== '') {
+                    $html .= '<span aria-hidden="true"> | </span><span>' . esc_html($reading_label) . '</span>';
+                }
+                $html .= '</div>';
+            }
+            $html .= '</header>';
+
+            $html .= '<div class="' . esc_attr($body_class) . '">';
+            if ($has_thumb) {
+                $html .= '<a class="ed-card__thumb" href="' . esc_url($permalink) . '" tabindex="-1" aria-hidden="true">';
+                $html .= '<div class="ed-media ed-media--1x1">'
+                    . getResponsivePostThumbnail($post_id, 'tablet', [
+                        'alt'             => '',
+                        'data-decorative' => '1',
+                        'loading'         => 'lazy',
+                        'decoding'        => 'async',
+                    ])
+                    . '</div>';
+                $html .= '</a>';
+            }
+            $html .= '<div class="ed-card__summary">';
             if ($excerpt !== '') {
                 $html .= '<p class="ed-card__excerpt">' . esc_html($excerpt) . '</p>';
             }
+            $html .= '<div class="ed-card__actions">';
+            $html .= '<a class="ed-btn ed-btn--secondary ed-btn--sm ed-card__more" href="' . esc_url($permalink) . '">' . esc_html__('Đọc tiếp', 'laca') . '</a>';
             $html .= '</div>';
-            if ($meta_line !== '') {
-                $html .= '<div class="ed-card__aside ed-meta">' . esc_html($meta_line) . '</div>';
-            }
-            $html .= '</a>';
+            $html .= '</div>';
+            $html .= '</div>';
             $html .= '</article>';
 
             return $html;
         }
 
         if ($variant === 'compact') {
-            $html  = '<article class="ed-card ed-card--compact">';
-            $html .= '<a class="ed-card__link" href="' . esc_url($permalink) . '">';
-            if ($meta_line !== '') {
-                $html .= '<div class="ed-card__meta ed-meta">' . esc_html($meta_line) . '</div>';
+            $compact_meta = implode(' | ', array_filter([$term_name, $date_display], static fn($v) => $v !== ''));
+            $html         = '<article class="ed-card ed-card--compact">';
+            $html        .= '<a class="ed-card__link" href="' . esc_url($permalink) . '">';
+            if ($compact_meta !== '') {
+                $html .= '<div class="ed-card__meta ed-meta">' . esc_html($compact_meta) . '</div>';
             }
             $html .= '<' . $heading_tag . ' class="ed-card__title">' . esc_html($title) . '</' . $heading_tag . '>';
+            if ($reading_label !== '') {
+                $html .= '<div class="ed-card__reading ed-meta">' . esc_html($reading_label) . '</div>';
+            }
             $html .= '</a>';
             $html .= '</article>';
 
@@ -243,7 +450,7 @@ if (!function_exists('laca_ed_post_card')) {
             $ratio_key  = '4x3';
             $image_size = !empty($args['image_size']) ? sanitize_key((string) $args['image_size']) : 'mobile';
         } else {
-            $allowed_ratios = ['3x4', '16x9', '4x3', '4x5', '16x10'];
+            $allowed_ratios = ['1x1', '3x2', '3x4', '16x9', '4x3', '4x5', '16x10'];
             $ratio_key      = isset($args['ratio']) && in_array($args['ratio'], $allowed_ratios, true)
                 ? $args['ratio']
                 : '3x4';
@@ -256,9 +463,10 @@ if (!function_exists('laca_ed_post_card')) {
         if ($thumb_id > 0 && function_exists('getResponsivePostThumbnail')) {
             $media_html = '<div class="ed-media ' . esc_attr($ratio_class) . '">'
                 . getResponsivePostThumbnail($post_id, $image_size, [
-                    'alt'      => '',
-                    'loading'  => 'lazy',
-                    'decoding' => 'async',
+                    'alt'             => '',
+                    'data-decorative' => '1',
+                    'loading'         => 'lazy',
+                    'decoding'        => 'async',
                 ])
                 . '</div>';
         } else {
@@ -267,8 +475,9 @@ if (!function_exists('laca_ed_post_card')) {
                 . '</div>';
         }
 
-        $trip_line  = laca_ed_trip_line($post_id);
-        $photo_meta = $trip_line !== '' ? $trip_line : $meta_line;
+        $trip_meta  = laca_ed_trip_meta($post_id);
+        $place_or_cat = $trip_meta['location'] !== '' ? $trip_meta['location'] : $term_name;
+        $photo_meta = implode(' | ', array_filter([$place_or_cat, $date_display], static fn($v) => $v !== ''));
 
         $html  = '<article class="ed-card ed-card--' . esc_attr($variant) . '">';
         $html .= '<a class="ed-card__link" href="' . esc_url($permalink) . '">';
@@ -400,11 +609,12 @@ if (!function_exists('laca_ed_pagination')) {
     /**
      * Render editorial chip-styled pagination using core `paginate_links()`.
      *
-     * @param \WP_Query $query Query object.
-     * @param int       $paged Current page number (>= 1).
+     * @param \WP_Query $query      Query object.
+     * @param int       $paged      Current page number (>= 1).
+     * @param string    $aria_label Optional custom nav aria-label (defaults to "Phân trang").
      * @return string HTML markup.
      */
-    function laca_ed_pagination(\WP_Query $query, int $paged = 1): string
+    function laca_ed_pagination(\WP_Query $query, int $paged = 1, string $aria_label = ''): string
     {
         if ($query->max_num_pages <= 1) {
             return '';
@@ -426,7 +636,8 @@ if (!function_exists('laca_ed_pagination')) {
             return '';
         }
 
-        $html = '<nav class="ed-pagination" aria-label="' . esc_attr__('Phân trang bài viết', 'laca') . '"><ul class="ed-pagination__list">';
+        $nav_label = $aria_label !== '' ? $aria_label : __('Phân trang', 'laca');
+        $html      = '<nav class="ed-pagination" aria-label="' . esc_attr($nav_label) . '"><ul class="ed-pagination__list">';
         foreach ($links as $link) {
             $is_current = strpos($link, 'current') !== false;
             $is_dots    = strpos($link, 'dots') !== false;
@@ -435,6 +646,9 @@ if (!function_exists('laca_ed_pagination')) {
                 $li_class .= ' is-active';
             } elseif ($is_dots) {
                 $li_class .= ' is-dots';
+            }
+            if (strpos($link, '<a ') !== false) {
+                $link = (string) preg_replace('/<a\s+/i', '<a data-ed-nav="page" ', $link, 1);
             }
             $html .= '<li class="' . esc_attr($li_class) . '">' . $link . '</li>';
         }
@@ -445,9 +659,160 @@ if (!function_exists('laca_ed_pagination')) {
 }
 
 /**
- * Ensure block CSS handles used programmatically by editorial journal archive templates are enqueued.
+ * Enrich breadcrumbs on editorial journal sub-categories and template categories (C13).
+ *
+ * Runs on `laca_seo/frontend/breadcrumb/items` so both HTML breadcrumbs and JSON-LD
+ * BreadcrumbList schema receive identical, ordered crumbs.
+ */
+add_filter('laca_seo/frontend/breadcrumb/items', static function (array $crumbs): array {
+    if (empty($crumbs)) {
+        return $crumbs;
+    }
+
+    $normalize_url = static function (string $url): string {
+        return untrailingslashit(trim($url));
+    };
+
+    // 1. Journal sub-categories under `ghi-chep-nghe` or `hanh-trinh`: insert parent crumb(s).
+    if (is_category() || is_tax('blog_cat')) {
+        $term = get_queried_object();
+        if (
+            $term instanceof \WP_Term
+            && (int) $term->parent > 0
+            && function_exists('laca_ed_term_in_branch')
+            && (laca_ed_term_in_branch($term, 'ghi-chep-nghe') || laca_ed_term_in_branch($term, 'hanh-trinh'))
+        ) {
+            $ancestor_ids = array_reverse(get_ancestors((int) $term->term_id, $term->taxonomy, 'taxonomy'));
+            if (!empty($ancestor_ids)) {
+                $existing_urls  = [];
+                $existing_names = [];
+                foreach ($crumbs as $crumb) {
+                    if (!empty($crumb[1])) {
+                        $existing_urls[$normalize_url((string) $crumb[1])] = true;
+                    }
+                    if (!empty($crumb[0])) {
+                        $existing_names[(string) $crumb[0]] = true;
+                    }
+                }
+
+                $to_insert = [];
+                foreach ($ancestor_ids as $aid) {
+                    $ancestor = get_term((int) $aid, $term->taxonomy);
+                    if (!$ancestor instanceof \WP_Term) {
+                        continue;
+                    }
+                    $link = get_term_link($ancestor);
+                    if (is_wp_error($link) || !is_string($link)) {
+                        continue;
+                    }
+                    $norm = $normalize_url($link);
+                    if (isset($existing_urls[$norm]) || isset($existing_names[$ancestor->name])) {
+                        continue;
+                    }
+                    $to_insert[] = [
+                        $ancestor->name,
+                        $link,
+                        'hide_in_schema' => false,
+                    ];
+                }
+
+                if (!empty($to_insert)) {
+                    $term_link = get_term_link($term);
+                    $term_norm = is_string($term_link) ? $normalize_url($term_link) : '';
+                    $insert_at = max(0, count($crumbs) - 1);
+                    foreach ($crumbs as $idx => $crumb) {
+                        if ($term_norm !== '' && !empty($crumb[1]) && $normalize_url((string) $crumb[1]) === $term_norm) {
+                            $insert_at = (int) $idx;
+                            break;
+                        }
+                    }
+                    array_splice($crumbs, $insert_at, 0, $to_insert);
+                }
+            }
+        }
+        return $crumbs;
+    }
+
+    // 2. Template category archive (`template_cat`): replace taxonomy label crumb with
+    //    "Giao diện mẫu" linked to the `template` CPT archive.
+    if (is_tax('template_cat')) {
+        $archive_link = (string) get_post_type_archive_link('template');
+        if ($archive_link === '') {
+            return $crumbs;
+        }
+
+        $archive_crumb = [
+            __('Giao diện mẫu', 'laca'),
+            $archive_link,
+            'hide_in_schema' => false,
+        ];
+        $archive_norm  = $normalize_url($archive_link);
+
+        foreach ($crumbs as $crumb) {
+            if (!empty($crumb[1]) && $normalize_url((string) $crumb[1]) === $archive_norm) {
+                return $crumbs;
+            }
+        }
+
+        $taxonomy  = get_taxonomy('template_cat');
+        $tax_label = ($taxonomy && !empty($taxonomy->labels->name)) ? (string) $taxonomy->labels->name : '';
+        $replaced  = false;
+
+        foreach ($crumbs as $idx => $crumb) {
+            $is_empty_link = empty($crumb[1]);
+            $matches_tax   = $tax_label !== '' && isset($crumb[0]) && (string) $crumb[0] === $tax_label;
+            if ($is_empty_link && $matches_tax) {
+                $crumbs[$idx] = $archive_crumb;
+                $replaced     = true;
+                break;
+            }
+        }
+
+        if (!$replaced) {
+            $term      = get_queried_object();
+            $term_link = ($term instanceof \WP_Term) ? get_term_link($term) : '';
+            $term_norm = is_string($term_link) ? $normalize_url($term_link) : '';
+            $insert_at = min(1, count($crumbs));
+            foreach ($crumbs as $idx => $crumb) {
+                if ($term_norm !== '' && !empty($crumb[1]) && $normalize_url((string) $crumb[1]) === $term_norm) {
+                    $insert_at = (int) $idx;
+                    break;
+                }
+            }
+            array_splice($crumbs, $insert_at, 0, [$archive_crumb]);
+        }
+    }
+
+    return $crumbs;
+}, 20);
+
+/**
+ * Ensure above-the-fold editorial block CSS loads in <head> (prevents footer-CSS CLS)
+ * and programmatically rendered archive block CSS handles are enqueued.
  */
 add_action('wp_enqueue_scripts', static function (): void {
+    if (is_singular() && function_exists('has_block')) {
+        $post_id = (int) get_queried_object_id();
+        if ($post_id > 0) {
+            foreach ([
+                'lacadev/hero-editorial-block' => 'lacadev-block-hero-editorial-block',
+                'lacadev/page-intro-block'     => 'lacadev-block-page-intro-block',
+            ] as $block_name => $handle) {
+                if (has_block($block_name, $post_id) && wp_style_is($handle, 'registered')) {
+                    wp_enqueue_style($handle);
+                }
+            }
+        }
+        return;
+    }
+
+    if (is_post_type_archive('template') || is_tax('template_cat')) {
+        if (wp_style_is('lacadev-block-page-intro-block', 'registered')) {
+            wp_enqueue_style('lacadev-block-page-intro-block');
+        }
+        return;
+    }
+
     if (!is_category() && !is_tax('blog_cat')) {
         return;
     }

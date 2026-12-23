@@ -1,16 +1,18 @@
 @use "../../resources/styles/theme/abstracts/variables" as *;
 
 .block-post-feed {
-  padding-top: clamp(28px, 4vw, 56px);
+  padding-top: rem(48);
 
   .post-feed {
     &__head {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
+      align-items: baseline;
       justify-content: space-between;
       gap: rem(16) rem(24);
-      margin-bottom: clamp(24px, 3vw, 40px);
+      padding-bottom: rem(16);
+      border-bottom: 2px solid $edRule;
+      margin-bottom: rem(40);
     }
 
     &__list {
@@ -19,8 +21,8 @@
 
     &__grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-      gap: clamp(24px, 3vw, 36px);
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, rem(280)), 1fr));
+      gap: rem(36) rem(28);
     }
 
     &__empty {

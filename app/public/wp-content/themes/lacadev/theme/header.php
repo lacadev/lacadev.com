@@ -184,21 +184,43 @@ if (!defined('ABSPATH')) {
                         <?php theLanguageSwitcher(); ?>
 
                         <!-- dark mode -->
-                        <div id="darkmode" class="header__darkmode btn">
-                            <div class="header__darkmode-bg header__darkmode-bg--1" aria-hidden="true"></div>
-                            <div class="header__darkmode-bg header__darkmode-bg--2" aria-hidden="true"></div>
+                        <div id="darkmode" class="header__darkmode">
                             <label class="header__darkmode-toggle">
                                 <input class="header__darkmode-input" type="checkbox"
                                     aria-label="<?php esc_attr_e('Chuyển chế độ tối/sáng', 'laca'); ?>"
                                     role="switch"
                                     aria-checked="false"/>
-                                <div class="header__darkmode-slider" aria-hidden="true"></div>
+                                <span class="header__darkmode-icon header__darkmode-icon--moon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" focusable="false">
+                                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                                    </svg>
+                                </span>
+                                <span class="header__darkmode-icon header__darkmode-icon--sun" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" focusable="false">
+                                        <circle cx="12" cy="12" r="4"></circle>
+                                        <line x1="12" y1="2" x2="12" y2="5"></line>
+                                        <line x1="12" y1="19" x2="12" y2="22"></line>
+                                        <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>
+                                        <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>
+                                        <line x1="2" y1="12" x2="5" y2="12"></line>
+                                        <line x1="19" y1="12" x2="22" y2="12"></line>
+                                        <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
+                                        <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
+                                    </svg>
+                                </span>
                             </label>
                         </div>
 
+                        <!-- WooCommerce Cart Icon (hidden on coming-soon for logged-out visitors) -->
+                        <?php
+                        if (function_exists('laca_ed_header_cart_markup')) {
+                            echo laca_ed_header_cart_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside helper
+                        }
+                        ?>
+
                         <!-- Editorial primary CTA -->
                         <?php if ($contact_url !== '') : ?>
-                            <a href="<?php echo esc_url($contact_url); ?>" class="header__cta ed-btn ed-btn--dark">
+                            <a href="<?php echo esc_url($contact_url); ?>" class="header__cta ed-btn ed-btn--secondary ed-btn--sm">
                                 <?php esc_html_e('Bắt đầu dự án', 'laca'); ?>
                             </a>
                         <?php endif; ?>
@@ -290,4 +312,4 @@ if (!defined('ABSPATH')) {
 		</header>
         <?php endif; ?>
 
-        <main>
+        <main id="main_content" tabindex="-1">

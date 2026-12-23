@@ -4,8 +4,8 @@
 
 .lacadev-seo-faq,
 .rank-math-block {
-  margin-top: 1.5rem;
-  margin-bottom: 1.5rem;
+  margin-top: rem(24);
+  margin-bottom: rem(24);
 
   .rank-math-list,
   .lacadev-faq-list {
@@ -16,12 +16,12 @@
 
   .rank-math-list-item,
   .lacadev-faq-item {
-    margin-bottom: 1.25rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: rem(20);
+    padding-bottom: rem(20);
+    border-bottom: 1px solid $edLine;
 
     &:last-child {
-      border-bottom: none;
+      border-bottom: 0;
       margin-bottom: 0;
       padding-bottom: 0;
     }
@@ -29,32 +29,46 @@
 
   .rank-math-question,
   .lacadev-faq-question {
-    font-weight: 600;
-    margin-bottom: 0.5rem;
+    font-family: $edFontDisplay;
+    font-weight: $regular;
+    text-transform: uppercase;
+    color: $edInk;
+    margin-bottom: rem(8);
   }
 
   .rank-math-answer,
   .lacadev-faq-answer {
-    color: #4b5563;
-    line-height: 1.6;
+    font-family: $edFontText;
+    color: $edInkSoft;
+    line-height: 1.75;
   }
 
   &.is-style-editorial {
-    font-family: $primaryFont;
+    font-family: $edFontText;
     color: $edInk;
-    max-width: rem(1240);
-    margin: 0 auto;
-    padding: clamp(64px, 8vw, 112px) clamp(16px, 4vw, 40px);
+    background-color: $edPaper;
+    max-width: none;
+    margin: 0;
+    padding: rem(96) max(clamp(16px, 4vw, 40px), calc((100% - #{rem(1160)}) / 2));
+
+    @include mix.maxWidth($md) {
+      padding-top: rem(64);
+      padding-bottom: rem(64);
+    }
 
     .lacadev-faq-main-title {
-      font-family: $primaryFont;
-      font-weight: $bold;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
+      font-family: $edFontDisplay;
+      font-weight: $regular;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      text-wrap: balance;
       color: $edInk;
-      margin: 0 0 clamp(28px, 4vw, 44px);
+      padding-bottom: rem(16);
+      border-bottom: 2px solid $edRule;
+      margin: 0 0 rem(32);
 
-      @include mix.resFont(2, 3);
+      @include mix.resFont(1.625, 2.25);
     }
 
     .rank-math-list-item,
@@ -62,7 +76,7 @@
       margin: 0;
       padding: 0;
       border-top: 1px solid $edLine;
-      border-bottom: none;
+      border-bottom: 0;
 
       &:last-child {
         border-bottom: 1px solid $edLine;
@@ -75,7 +89,7 @@
       &[open] {
         .lacadev-faq-icon::before {
           content: "−";
-          color: $edAccentText;
+          color: $edInk;
         }
       }
     }
@@ -85,15 +99,19 @@
       align-items: center;
       justify-content: space-between;
       gap: rem(16);
-      padding: rem(22) 0;
+      min-height: rem(56);
+      padding: rem(18) 0;
       margin: 0;
-      font-family: $primaryFont;
+      font-family: $edFontDisplay;
       font-size: rem(18);
-      font-weight: $semiBold;
-      line-height: 1.4;
+      font-weight: $regular;
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
       color: $edInk;
       cursor: pointer;
       list-style: none;
+      transition: color 0.15s ease;
 
       &::-webkit-details-marker {
         display: none;
@@ -105,7 +123,7 @@
 
       &:focus-visible {
         @include ed-focus-ring;
-        border-radius: rem(6);
+        border-radius: 0;
       }
     }
 
@@ -113,11 +131,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: rem(28);
-      height: rem(28);
+      width: rem(44);
+      height: rem(44);
       flex-shrink: 0;
+      font-family: $edFontDisplay;
       font-size: rem(22);
-      font-weight: $regular;
+      font-weight: $light;
       line-height: 1;
       color: $edMuted;
 
@@ -128,10 +147,11 @@
 
     .rank-math-answer,
     .lacadev-faq-answer {
-      font-family: $primaryFont;
+      font-family: $edFontText;
       font-size: rem(16);
-      line-height: 1.7;
+      line-height: 1.75;
       color: $edInkSoft;
+      max-width: 68ch;
       padding: 0 rem(44) rem(24) 0;
 
       p {
@@ -142,5 +162,12 @@
         padding-right: 0;
       }
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lacadev-seo-faq.is-style-editorial summary.lacadev-faq-question,
+  .rank-math-block.is-style-editorial summary.lacadev-faq-question {
+    transition: none;
   }
 }

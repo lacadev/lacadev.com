@@ -1,9 +1,9 @@
 <?php
 /**
- * Editorial Shop Teaser Block Render Template.
+ * Editorial Shop Teaser Block Render Template (Minimal Monochrome — No Pill Badge).
  *
  * Uses shared `theme/template-parts/newsletter-form.php` partial.
- * Switches to a "Vào cửa hàng" button when WooCommerce is active AND `shopUrl` is non-empty.
+ * Switches to a "Vào cửa hàng" link when WooCommerce is active AND `shopUrl` is non-empty.
  *
  * @param array  $attributes Block attributes.
  * @param string $content    Inner block content (unused).
@@ -27,7 +27,7 @@ $button_text = !empty($attributes['buttonText'])
 
 $note = isset($attributes['note']) ? trim((string) $attributes['note']) : '';
 
-$shop_url    = !empty($attributes['shopUrl']) ? trim((string) $attributes['shopUrl']) : '';
+$shop_url     = !empty($attributes['shopUrl']) ? trim((string) $attributes['shopUrl']) : '';
 $is_shop_live = class_exists('WooCommerce') && $shop_url !== '';
 
 $classes = ['ed-section', 'ed-section--alt', 'block-shop-teaser'];
@@ -48,7 +48,7 @@ $anchor_attr = !empty($attributes['anchor'])
         <div class="shop-teaser__grid">
             <div class="shop-teaser__content">
                 <?php if ($badge !== '') : ?>
-                    <span class="ed-chip shop-teaser__badge"><?php echo esc_html($badge); ?></span>
+                    <p class="shop-teaser__badge ed-meta"><?php echo esc_html($badge); ?></p>
                 <?php endif; ?>
 
                 <h2 class="ed-h2"><?php echo esc_html($title); ?></h2>
@@ -60,7 +60,7 @@ $anchor_attr = !empty($attributes['anchor'])
 
             <div class="shop-teaser__action">
                 <?php if ($is_shop_live) : ?>
-                    <a class="ed-btn ed-btn--primary" href="<?php echo esc_url($shop_url); ?>">
+                    <a class="ed-link" href="<?php echo esc_url($shop_url); ?>">
                         <?php esc_html_e('Vào cửa hàng', 'laca'); ?>
                     </a>
                 <?php else : ?>

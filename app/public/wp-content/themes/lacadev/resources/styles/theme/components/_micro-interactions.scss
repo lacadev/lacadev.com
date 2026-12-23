@@ -63,12 +63,10 @@
 // 2. Scroll-Reveal Base (state: hidden → visible via JS)
 // --------------------------------------------------------------------------
 .laca-reveal {
-    // Trạng thái ẩn ban đầu — chỉ áp dụng khi JS chưa trigger
+    // Minimal fade-only reveal (no slide/bounce)
     opacity: 0;
-    transform: translateY(28px);
-    transition:
-        opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-        transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: none;
+    transition: opacity 0.18s ease;
 
     // Khi đã enter viewport
     &.is-visible {
@@ -76,33 +74,21 @@
         transform: none;
     }
 
-    // Biến thể hướng
-    &--down {
-        transform: translateY(-28px);
-    }
-
-    &--left {
-        transform: translateX(40px);
-    }
-
-    &--right {
-        transform: translateX(-40px);
-    }
-
-    &--zoom {
-        transform: scale(0.88);
-    }
-
+    // Biến thể hướng (editorial minimal: fade only)
+    &--down,
+    &--left,
+    &--right,
+    &--zoom,
     &--fade {
         transform: none;
     }
 
-    // Delay classes (stagger effect)
-    &--delay-1 { transition-delay: 0.1s; }
-    &--delay-2 { transition-delay: 0.2s; }
-    &--delay-3 { transition-delay: 0.3s; }
-    &--delay-4 { transition-delay: 0.45s; }
-    &--delay-5 { transition-delay: 0.6s; }
+    // Delay classes
+    &--delay-1 { transition-delay: 0.05s; }
+    &--delay-2 { transition-delay: 0.1s; }
+    &--delay-3 { transition-delay: 0.15s; }
+    &--delay-4 { transition-delay: 0.18s; }
+    &--delay-5 { transition-delay: 0.2s; }
 }
 
 // Nếu user prefer-reduced-motion, tắt tất cả animations

@@ -1,10 +1,9 @@
 <?php
 /**
- * Editorial Hero Block Render Template.
+ * Editorial Hero Block Render Template (Minimal Monochrome — Centered Text + 16:7 Image Below).
  *
- * Skeleton fields (`title`, `primaryText/Url`) have gettext fallbacks.
- * Optional fields (`eyebrow`, `titleItalic`, `lead`, `secondaryText`,
- * `imageCaption`, `captionLinkText`) render only when non-empty.
+ * Preserves all saved block attributes (`eyebrow`, `titleItalic`, etc.) for backward compatibility
+ * without rendering AI-design ornaments (no orange eyebrow dot, no mixed italic title).
  *
  * @param array  $attributes Block attributes.
  * @param string $content    Inner block content (unused).
@@ -14,14 +13,14 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$eyebrow = isset($attributes['eyebrow']) ? trim((string) $attributes['eyebrow']) : '';
-
 $title = !empty($attributes['title'])
-    ? (string) $attributes['title']
-    : __('Làm web, dựng thương hiệu —', 'laca');
+    ? trim((string) $attributes['title'])
+    : __('Làm web, dựng thương hiệu, rồi lên đường', 'laca');
 
 $title_italic = isset($attributes['titleItalic']) ? trim((string) $attributes['titleItalic']) : '';
-$lead         = isset($attributes['lead']) ? trim((string) $attributes['lead']) : '';
+$full_title   = $title_italic !== '' ? trim($title . ' ' . $title_italic) : $title;
+
+$lead = isset($attributes['lead']) ? trim((string) $attributes['lead']) : '';
 
 $primary_text = !empty($attributes['primaryText'])
     ? (string) $attributes['primaryText']
@@ -58,20 +57,10 @@ $anchor_attr = !empty($attributes['anchor'])
 
 <section<?php echo $anchor_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="<?php echo esc_attr(implode(' ', $classes)); ?>">
     <div class="ed-wrap">
-        <div class="hero-ed__grid">
+        <div class="hero-ed__stack">
             <div class="hero-ed__content">
-                <?php if ($eyebrow !== '') : ?>
-                    <p class="hero-ed__eyebrow">
-                        <span class="hero-ed__dot" aria-hidden="true"></span>
-                        <span><?php echo esc_html($eyebrow); ?></span>
-                    </p>
-                <?php endif; ?>
-
-                <h1 class="hero-ed__title">
-                    <span class="hero-ed__title-main"><?php echo esc_html($title); ?></span>
-                    <?php if ($title_italic !== '') : ?>
-                        <em class="hero-ed__title-italic"><?php echo esc_html($title_italic); ?></em>
-                    <?php endif; ?>
+                <h1 class="hero-ed__title ed-h1">
+                    <?php echo esc_html($full_title); ?>
                 </h1>
 
                 <?php if ($lead !== '') : ?>
@@ -83,7 +72,7 @@ $anchor_attr = !empty($attributes['anchor'])
                         <?php echo esc_html($primary_text); ?>
                     </a>
                     <?php if ($secondary_text !== '') : ?>
-                        <a class="ed-btn ed-btn--outline" href="<?php echo esc_url($secondary_url); ?>">
+                        <a class="ed-btn ed-btn--secondary" href="<?php echo esc_url($secondary_url); ?>">
                             <?php echo esc_html($secondary_text); ?>
                         </a>
                     <?php endif; ?>
@@ -91,7 +80,7 @@ $anchor_attr = !empty($attributes['anchor'])
             </div>
 
             <figure class="hero-ed__figure">
-                <div class="ed-media hero-ed__media">
+                <div class="ed-media ed-media--16x7 hero-ed__media">
                     <?php if ($image_id > 0 && function_exists('getResponsiveImage')) : ?>
                         <?php
                         echo getResponsiveImage($image_id, 'desktop', [
@@ -101,12 +90,8 @@ $anchor_attr = !empty($attributes['anchor'])
                         ]);
                         ?>
                     <?php else : ?>
-                        <div class="hero-ed__placeholder" aria-hidden="true">
-                            <svg viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                                <circle cx="296" cy="120" r="34" class="hero-ed__svg-sun" />
-                                <path d="M0 370L115 245L205 330L292 220L400 340V500H0V370Z" class="hero-ed__svg-ridge-far" />
-                                <path d="M0 415L148 300L256 392L345 318L400 375V500H0V415Z" class="hero-ed__svg-ridge-near" />
-                            </svg>
+                        <div class="ed-media--empty hero-ed__placeholder">
+                            <span><?php esc_html_e('Chưa có ảnh', 'laca'); ?></span>
                         </div>
                     <?php endif; ?>
                 </div>

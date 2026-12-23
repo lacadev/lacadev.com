@@ -85,8 +85,12 @@ function hidePageLoader() {
 }
 
 export function shouldShowLoader() {
+	// Disabled by default for clean minimal editorial first paint (opt-in via window.lacaLoaderEnabled).
+	if ( ! window.lacaLoaderEnabled ) {
+		return false;
+	}
 	const lastShown = localStorage.getItem( LOADER_KEY );
-	return ! lastShown || Date.now() - parseInt( lastShown ) >= HOURS_24;
+	return ! lastShown || Date.now() - parseInt( lastShown, 10 ) >= HOURS_24;
 }
 
 export function initPageLoader( isMobile ) {

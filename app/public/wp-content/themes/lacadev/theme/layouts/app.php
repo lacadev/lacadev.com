@@ -20,13 +20,11 @@ else :
 endif;
 ?>
 
-<!-- Main content area where page-specific content will be injected -->
-<main id="main_content">
-    <?php
-    // Render the main layout content
-    WPEmerge\layout_content();
-    ?>
-</main>
+<!-- Main content area (wrapped by single <main id="main_content"> opened in header.php and closed in footer.php) -->
+<?php
+// Render the main layout content
+WPEmerge\layout_content();
+?>
 
 <?php
 // If not a PJAX request, render the footer (site-wide footer and scripts)

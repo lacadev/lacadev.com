@@ -8,22 +8,30 @@
  *
  * @package WPEmergeTheme
  */
-?>
-<?php
-if (!is_front_page() && is_page()):
-    echo get_template_part('template-parts/breadcrumb');
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+$page_id             = (int) get_queried_object_id();
+$has_editorial_intro = $page_id > 0 && (
+    has_block('lacadev/page-intro-block', $page_id)
+    || has_block('lacadev/hero-editorial-block', $page_id)
+);
+
+if (!is_front_page() && is_page() && !$has_editorial_intro) :
+    get_template_part('template-parts/breadcrumb');
 endif;
 
-if (is_front_page()):
+if (is_front_page() || $has_editorial_intro) :
     the_content();
-else:
+else :
+    get_template_part('template-parts/page-hero');
     ?>
-		<?php get_template_part('template-parts/page-hero'); ?>
-		<div class="wrapper-content">
-			<?php
-			the_content();
-			?>
-		</div>
+    <div class="wrapper-content ed-page-body">
+        <div class="ed-wrap">
+            <?php the_content(); ?>
+        </div>
+    </div>
     <?php
 endif;
-?>

@@ -2,7 +2,9 @@
 /**
  * Editorial Journal Split Block ("Hai cuốn sổ") Render Template.
  *
- * Uses `laca_ed_post_card()` for all cards — no duplicated card markup.
+ * Uses `.ed-section-head` and `laca_ed_post_card()`:
+ * - Left ("Ghi chép nghề"): text-only Lix-style list (`compact` variant: META | TITLE | READING TIME).
+ * - Right ("Hành trình"): 2–3 square-corner 3:2 photos + meta + title below.
  *
  * @param array  $attributes Block attributes.
  * @param string $content    Inner block content (unused).
@@ -14,7 +16,7 @@ if (!defined('ABSPATH')) {
 
 $title = !empty($attributes['title'])
     ? (string) $attributes['title']
-    : __('Hai cuốn sổ ghi chép', 'laca');
+    : __('Ghi chép', 'laca');
 
 $lead = isset($attributes['lead']) ? trim((string) $attributes['lead']) : '';
 
@@ -118,17 +120,24 @@ $anchor_attr = !empty($attributes['anchor'])
     ? ' id="' . esc_attr(sanitize_title((string) $attributes['anchor'])) . '"'
     : '';
 
+$head_all_url  = $left_url !== '' ? $left_url : $right_url;
 $grid_modifier = ($has_left && $has_right) ? '' : ' journal-split__grid--single';
 ?>
 
 <section<?php echo $anchor_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="<?php echo esc_attr(implode(' ', $classes)); ?>">
     <div class="ed-wrap">
-        <div class="journal-split__head">
+        <div class="ed-section-head">
             <h2 class="ed-h2"><?php echo esc_html($title); ?></h2>
-            <?php if ($lead !== '') : ?>
-                <p class="journal-split__lead"><?php echo esc_html($lead); ?></p>
+            <?php if ($head_all_url !== '' && $more_text !== '') : ?>
+                <a class="ed-section-head__link" href="<?php echo esc_url($head_all_url); ?>">
+                    <?php echo esc_html($more_text); ?>
+                </a>
             <?php endif; ?>
         </div>
+
+        <?php if ($lead !== '') : ?>
+            <p class="journal-split__lead"><?php echo esc_html($lead); ?></p>
+        <?php endif; ?>
 
         <div class="journal-split__grid<?php echo esc_attr($grid_modifier); ?>">
             <?php if ($has_left) : ?>
@@ -168,7 +177,7 @@ $grid_modifier = ($has_left && $has_right) ? '' : ' journal-split__grid--single'
                         <?php
                         $lead_trip = $right_posts[0];
                         echo laca_ed_post_card((int) $lead_trip->ID, 'photo', [
-                            'ratio'       => '16x9',
+                            'ratio'       => '3x2',
                             'heading_tag' => 'h4',
                             'image_size'  => 'desktop',
                             'taxonomy'    => $taxonomy,
@@ -179,8 +188,10 @@ $grid_modifier = ($has_left && $has_right) ? '' : ' journal-split__grid--single'
                         ?>
                             <div class="journal-split__subgrid">
                                 <?php foreach ($sub_trips as $sub_post) :
-                                    echo laca_ed_post_card((int) $sub_post->ID, 'photo-sm', [
+                                    echo laca_ed_post_card((int) $sub_post->ID, 'photo', [
+                                        'ratio'       => '3x2',
                                         'heading_tag' => 'h4',
+                                        'image_size'  => 'mobile',
                                         'taxonomy'    => $taxonomy,
                                     ]);
                                 endforeach; ?>

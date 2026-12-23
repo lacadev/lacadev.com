@@ -74,7 +74,7 @@ $anchor_attr = !empty($attributes['anchor'])
             <?php foreach ($plans as $plan) : ?>
                 <article class="pricing__card<?php echo $plan['featured'] ? ' pricing__card--featured' : ''; ?>">
                     <?php if ($plan['featured']) : ?>
-                        <span class="pricing__badge"><?php esc_html_e('Nhiều người chọn', 'laca'); ?></span>
+                        <span class="pricing__badge ed-meta"><?php esc_html_e('Nhiều người chọn', 'laca'); ?></span>
                     <?php endif; ?>
 
                     <h3 class="pricing__name"><?php echo esc_html($plan['name']); ?></h3>
@@ -98,7 +98,7 @@ $anchor_attr = !empty($attributes['anchor'])
 
                     <div class="pricing__action">
                         <a
-                            class="ed-btn pricing__btn <?php echo $plan['featured'] ? 'ed-btn--primary' : 'ed-btn--outline'; ?>"
+                            class="ed-btn pricing__btn <?php echo $plan['featured'] ? 'ed-btn--primary' : 'ed-btn--secondary'; ?>"
                             href="<?php echo esc_url($plan['buttonUrl']); ?>"
                         >
                             <?php echo esc_html($plan['buttonText']); ?>

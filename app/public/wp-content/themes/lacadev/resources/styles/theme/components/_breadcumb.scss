@@ -1,2 +1,64 @@
 @use "../abstracts/variables.scss" as *;
-@use "../abstracts/mixin.scss" as *;
+@use "../abstracts/mixin.scss" as mix;
+
+.breadcumb,
+.ed-breadcrumb-bar {
+  background-color: $edPaper;
+  padding-top: rem(32);
+  padding-bottom: rem(12);
+
+  @include mix.maxWidth($md) {
+    padding-top: rem(24);
+    padding-bottom: rem(8);
+  }
+
+  .laca-seo-breadcrumb,
+  .rank-math-breadcrumb {
+    margin: 0;
+
+    p {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: rem(6);
+      margin: 0;
+      font-family: $edFontDisplay;
+      font-size: rem(12);
+      font-weight: $regular;
+      line-height: 1.4;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: $edMuted;
+    }
+
+    a {
+      color: $edMuted !important;
+      text-decoration: none !important;
+      transition: color 0.15s ease;
+
+      &:hover {
+        color: $edInk !important;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $edAccent;
+        outline-offset: 3px;
+      }
+    }
+
+    .separator {
+      color: $edMuted;
+    }
+
+    .last {
+      color: $edInkSoft;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breadcumb .laca-seo-breadcrumb a,
+  .breadcumb .rank-math-breadcrumb a {
+    transition: none;
+  }
+}

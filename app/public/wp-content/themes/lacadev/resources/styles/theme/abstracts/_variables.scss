@@ -9,6 +9,8 @@
 $primaryFont: "Be Vietnam Pro", sans-serif;
 $secondaryFont: "Quicksand", sans-serif;
 $themeFont: "Quicksand", sans-serif;
+$edFontDisplay: "Oswald", "Oswald Fallback Narrow", "Oswald Fallback", sans-serif;
+$edFontText: "Quicksand", sans-serif;
 
 // Admin colors
 $primaryColorAd: var(--primary-color-ad);
@@ -85,6 +87,7 @@ $edInk: var(--ed-ink);
 $edInkSoft: var(--ed-ink-soft);
 $edMuted: var(--ed-muted);
 $edLine: var(--ed-line);
+$edRule: var(--ed-rule);
 $edPaper: var(--ed-paper);
 $edPaperAlt: var(--ed-paper-alt);
 $edAccent: var(--ed-accent);

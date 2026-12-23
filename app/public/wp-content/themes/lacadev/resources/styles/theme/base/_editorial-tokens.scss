@@ -1,27 +1,29 @@
-// Editorial design tokens (modern editorial system — light & dark modes)
+// Editorial design tokens (minimal monochrome editorial system — light & dark modes)
 // Independent from legacy --primary-color tokens so existing blocks remain untouched.
 
 :root {
-  --ed-ink: #1f1f1f;
-  --ed-ink-soft: #4a4a4a;
-  --ed-muted: #6b6b6b;
-  --ed-line: #e6e3dd;
+  --ed-ink: #121212;
+  --ed-ink-soft: #333333;
+  --ed-muted: #767676; /* 4.54:1 WCAG AA on white */
+  --ed-line: #e9e9e9;
+  --ed-rule: #121212; /* 2px section/footer divider */
   --ed-paper: #ffffff;
-  --ed-paper-alt: #f4f2ee;
-  --ed-accent: #e8792b; /* nền nút, chấm, gạch chân */
-  --ed-accent-text: #b85a16; /* chữ cam trên nền sáng (>= 4.5:1 WCAG AA) */
+  --ed-paper-alt: #f7f7f5;
+  --ed-accent: #e8792b; /* hover link underline, active menu underline, focus ring */
+  --ed-accent-text: #b85a16; /* >= 4.5:1 WCAG AA on white */
   --ed-tip-bg: #fdf1e7;
-  --ed-on-accent: #1f1f1f; /* chữ trên nền cam luôn cố định mực tối ở cả sáng & tối */
-  --ed-band: #1f1f1f; /* nền dải tối cố định (CTA band, footer) */
-  --ed-on-band: #ffffff; /* chữ chính trên dải tối */
-  --ed-on-band-muted: #c9c9c9; /* chữ phụ trên dải tối */
+  --ed-on-accent: #121212; /* fixed dark ink on orange accent (6.95:1 AAA) */
+  --ed-band: #121212; /* reserved dark band surface */
+  --ed-on-band: #ffffff;
+  --ed-on-band-muted: #c9c9c9;
 }
 
 html[data-theme="dark"] {
   --ed-ink: #f2f0ec;
-  --ed-ink-soft: #c9c6c0;
+  --ed-ink-soft: #d6d3cd;
   --ed-muted: #9d9a94;
-  --ed-line: #34322f;
+  --ed-line: #2e2d2a;
+  --ed-rule: #f2f0ec;
   --ed-paper: #141413;
   --ed-paper-alt: #1d1c1a;
   --ed-accent-text: #f0a066;
