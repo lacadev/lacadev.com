@@ -35,11 +35,10 @@ function app_action_theme_enqueue_assets()
     }
 
     /**
-     * Vendors bundle — chỉ nạp sẵn chunk dùng ngay ở mọi trang (vendors + gsap).
-     * vendor-swiper và vendor-swal được webpack tải động (dynamic import) khi cần.
+     * Vendors bundle — chỉ nạp sẵn chunk mà theme.js phụ thuộc tĩnh ([847] = vendor-gsap.js).
+     * vendors.js (96), vendor-swiper (786) và vendor-swal (755) được webpack tải động khi cần.
      */
     $vendor_chunks = [
-        'theme-vendors-js'     => 'vendors.js',
         'theme-vendor-gsap-js' => 'vendor-gsap.js',
         'theme-vendor-836-js'  => '836.js',
     ];
@@ -619,7 +618,7 @@ add_action('wp_head', function() {
 
     // 4. Preload important fonts (qua filter lacadev_preload_fonts)
     $default_preload_fonts = [];
-    foreach (['BeVietnamPro-Regular*.ttf', 'BeVietnamPro-SemiBold*.ttf'] as $pattern) {
+    foreach (['BeVietnamPro-Regular*.woff2', 'BeVietnamPro-SemiBold*.woff2'] as $pattern) {
         $matches = glob($dist_path . 'fonts/' . $pattern);
         if (!empty($matches) && is_file($matches[0])) {
             $default_preload_fonts[] = 'fonts/' . basename($matches[0]);

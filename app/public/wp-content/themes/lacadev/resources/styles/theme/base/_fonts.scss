@@ -3,7 +3,8 @@
 // Quicksand
 @font-face {
   font-family: "Quicksand";
-  src: url("~@fonts/Quicksand-Light.ttf") format('truetype');
+  src: url("~@fonts/Quicksand-Light.woff2") format('woff2'),
+       url("~@fonts/Quicksand-Light.ttf") format('truetype');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -11,7 +12,8 @@
 
 @font-face {
   font-family: "Quicksand";
-  src: url("~@fonts/Quicksand-Regular.ttf") format('truetype');
+  src: url("~@fonts/Quicksand-Regular.woff2") format('woff2'),
+       url("~@fonts/Quicksand-Regular.ttf") format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -19,7 +21,8 @@
 
 @font-face {
   font-family: "Quicksand";
-  src: url("~@fonts/Quicksand-Medium.ttf") format('truetype');
+  src: url("~@fonts/Quicksand-Medium.woff2") format('woff2'),
+       url("~@fonts/Quicksand-Medium.ttf") format('truetype');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -27,7 +30,8 @@
 
 @font-face {
   font-family: "Quicksand";
-  src: url("~@fonts/Quicksand-SemiBold.ttf") format('truetype');
+  src: url("~@fonts/Quicksand-SemiBold.woff2") format('woff2'),
+       url("~@fonts/Quicksand-SemiBold.ttf") format('truetype');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -35,7 +39,8 @@
 
 @font-face {
   font-family: "Quicksand";
-  src: url("~@fonts/Quicksand-Bold.ttf") format('truetype');
+  src: url("~@fonts/Quicksand-Bold.woff2") format('woff2'),
+       url("~@fonts/Quicksand-Bold.ttf") format('truetype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -44,7 +49,8 @@
 // Be Vietnam Pro (bỏ Thin 100 & Black 900 — không dùng trong SCSS; giữ file .ttf trên đĩa)
 @font-face {
   font-family: "Be Vietnam Pro";
-  src: url("~@fonts/BeVietnamPro-Light.ttf") format('truetype');
+  src: url("~@fonts/BeVietnamPro-Light.woff2") format('woff2'),
+       url("~@fonts/BeVietnamPro-Light.ttf") format('truetype');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -52,7 +58,8 @@
 
 @font-face {
   font-family: "Be Vietnam Pro";
-  src: url("~@fonts/BeVietnamPro-Regular.ttf") format('truetype');
+  src: url("~@fonts/BeVietnamPro-Regular.woff2") format('woff2'),
+       url("~@fonts/BeVietnamPro-Regular.ttf") format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -60,7 +67,8 @@
 
 @font-face {
   font-family: "Be Vietnam Pro";
-  src: url("~@fonts/BeVietnamPro-Medium.ttf") format('truetype');
+  src: url("~@fonts/BeVietnamPro-Medium.woff2") format('woff2'),
+       url("~@fonts/BeVietnamPro-Medium.ttf") format('truetype');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -68,7 +76,8 @@
 
 @font-face {
   font-family: "Be Vietnam Pro";
-  src: url("~@fonts/BeVietnamPro-SemiBold.ttf") format('truetype');
+  src: url("~@fonts/BeVietnamPro-SemiBold.woff2") format('woff2'),
+       url("~@fonts/BeVietnamPro-SemiBold.ttf") format('truetype');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -76,7 +85,8 @@
 
 @font-face {
   font-family: "Be Vietnam Pro";
-  src: url("~@fonts/BeVietnamPro-Bold.ttf") format('truetype');
+  src: url("~@fonts/BeVietnamPro-Bold.woff2") format('woff2'),
+       url("~@fonts/BeVietnamPro-Bold.ttf") format('truetype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -84,7 +94,8 @@
 
 @font-face {
   font-family: "Be Vietnam Pro";
-  src: url("~@fonts/BeVietnamPro-ExtraBold.ttf") format('truetype');
+  src: url("~@fonts/BeVietnamPro-ExtraBold.woff2") format('woff2'),
+       url("~@fonts/BeVietnamPro-ExtraBold.ttf") format('truetype');
   font-weight: 800;
   font-style: normal;
   font-display: swap;

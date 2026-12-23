@@ -16,5 +16,10 @@
   "fonts/Quicksand-Light.ttf": "auto/fonts/Quicksand-Light.4d3b72ff15.ttf",
   "fonts/Quicksand-Bold.ttf": "auto/fonts/Quicksand-Bold.111e880f4d.ttf",
   "images/moomsdev-black.png": "auto/images/moomsdev-black.c7cc464603.png",
+  "fonts/Quicksand-SemiBold.woff2": "auto/fonts/Quicksand-SemiBold.b4483ae171.woff2",
+  "fonts/Quicksand-Regular.woff2": "auto/fonts/Quicksand-Regular.23d5b24d1d.woff2",
+  "fonts/Quicksand-Medium.woff2": "auto/fonts/Quicksand-Medium.a42057b651.woff2",
+  "fonts/Quicksand-Bold.woff2": "auto/fonts/Quicksand-Bold.67d3e1a1b0.woff2",
+  "fonts/Quicksand-Light.woff2": "auto/fonts/Quicksand-Light.be459da291.woff2",
   "images/moomsdev-white.png": "auto/images/moomsdev-white.f6361b4511.png"
 }
