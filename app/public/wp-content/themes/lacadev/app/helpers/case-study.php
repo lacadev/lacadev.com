@@ -468,12 +468,14 @@ if (!function_exists('laca_cs_build_client_regex')) {
 
 if (!function_exists('laca_cs_scrub_client')) {
     /**
-     * Scrub `cs_client` from a plain-text string when `cs_anonymous` is active.
+     * Scrub `cs_client` from a string when `cs_anonymous` is active.
      *
      * Matches across normalized typographic quotes, dashes, entities, and whitespace runs
      * while preserving untouched formatting elsewhere. Uses `preg_replace_callback` so `$1`/`\1`
      * in `$replacement` are never treated as backreferences.
-     * Callers MUST escape the returned plain text on output (`esc_html`, `esc_attr`, `wp_json_encode`).
+     * Always escapes the replacement with `esc_html()` and re-encodes any entity-decoded
+     * safety-net output via `htmlspecialchars(..., ENT_QUOTES | ENT_HTML5, 'UTF-8', false)`
+     * so decoded HTML tags (e.g. `&lt;script&gt;`) can never become executable markup.
      */
     function laca_cs_scrub_client(string $text, array $meta): string
     {
@@ -489,15 +491,17 @@ if (!function_exists('laca_cs_scrub_client')) {
             $replacement = __('khách hàng', 'laca');
         }
 
-        $pattern = laca_cs_build_client_regex($client, true);
+        $escaped_replacement = esc_html($replacement);
+        $pattern             = laca_cs_build_client_regex($client, true);
         if ($pattern === '') {
             return $text;
         }
 
-        $result = preg_replace_callback($pattern, static fn(): string => $replacement, $text);
+        $result = preg_replace_callback($pattern, static fn(): string => $escaped_replacement, $text);
         $out    = is_string($result) ? $result : $text;
 
-        // Safety net if exotic numeric entities hid characters inside plain text.
+        // Safety net if exotic numeric entities hid characters inside text.
+        // Re-encode with htmlspecialchars (double_encode=false) so we NEVER return raw decoded HTML.
         $client_norm = laca_cs_normalize_match_text($client);
         if ($client_norm !== '' && mb_stripos(laca_cs_normalize_match_text($out), $client_norm) !== false) {
             $decoded      = html_entity_decode($out, ENT_QUOTES | ENT_HTML5, 'UTF-8');
@@ -506,7 +510,7 @@ if (!function_exists('laca_cs_scrub_client')) {
                 ? preg_replace_callback($plain_pat, static fn(): string => $replacement, $decoded)
                 : $decoded;
             if (is_string($decoded_done)) {
-                return $decoded_done;
+                return htmlspecialchars($decoded_done, ENT_QUOTES | ENT_HTML5, 'UTF-8', false);
             }
         }
 
@@ -581,7 +585,11 @@ if (!function_exists('laca_cs_scrub_client_html')) {
                             if (is_string($val) && $val !== '') {
                                 $scrubbed = laca_cs_scrub_client($val, $meta);
                                 if ($scrubbed !== $val) {
-                                    $processor->set_attribute($attr_name, $scrubbed);
+                                    // set_attribute() expects raw text and performs attribute escaping itself.
+                                    $processor->set_attribute(
+                                        $attr_name,
+                                        html_entity_decode($scrubbed, ENT_QUOTES | ENT_HTML5, 'UTF-8')
+                                    );
                                     $changed = true;
                                 }
                             }
@@ -1147,7 +1155,7 @@ foreach ([
 }
 
 add_filter('the_title', static function ($title, $post_id = 0) {
-    if (!is_string($title) || $title === '' || is_admin()) {
+    if (!is_string($title) || $title === '' || (is_admin() && !wp_doing_ajax())) {
         return $title;
     }
     $post_id = $post_id instanceof \WP_Post ? (int) $post_id->ID : (int) $post_id;
@@ -1184,11 +1192,14 @@ add_filter('pre_get_document_title', static function ($title) {
 }, 25, 1);
 
 add_filter('get_the_excerpt', static function ($excerpt, $post = null) {
-    if (!is_string($excerpt) || $excerpt === '' || is_admin()) {
+    if (!is_string($excerpt) || $excerpt === '' || (is_admin() && !wp_doing_ajax())) {
         return $excerpt;
     }
     $post = get_post($post);
     if (!$post instanceof \WP_Post || $post->post_type !== 'case_study' || post_password_required($post)) {
+        return $excerpt;
+    }
+    if (current_user_can('edit_post', $post->ID)) {
         return $excerpt;
     }
     $meta = laca_cs_meta((int) $post->ID);
