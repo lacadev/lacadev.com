@@ -4065,7 +4065,7 @@ msgstr ""
 #: app/src/Settings/LacaTools/Management/SystemInfoPage.php:582
 #: app/src/Settings/LacaTools/Management/SystemInfoPage.php:588
 msgid "Sao chép"
-msgstr ""
+msgstr "Copy"
 
 #: app/src/Features/GoogleServices/GuideContent.php:380
 msgid "(Giai đoạn chuyển tiếp có thể thêm cả URI cũ:"
@@ -7592,7 +7592,7 @@ msgstr ""
 #: app/src/Features/ProjectManagement/FleetPage.php:818
 #: app/src/Settings/LacaAdmin/UiKitPage.php:242
 msgid "Thành công"
-msgstr ""
+msgstr "Success"
 
 #: app/src/Features/ProjectManagement/FleetPage.php:819
 msgid "Đã rollback"
@@ -7799,7 +7799,7 @@ msgstr ""
 #: app/src/Settings/Security/SecurityManager.php:166
 #: theme/single-project.php:331
 msgid "Trạng thái"
-msgstr ""
+msgstr "Status"
 
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:682
 msgid "Ngày gửi"
@@ -8109,7 +8109,7 @@ msgstr ""
 
 #: app/src/Features/ProjectManagement/ProjectFields.php:470
 msgid "Số tiền"
-msgstr ""
+msgstr "Amount"
 
 #: app/src/Features/ProjectManagement/ProjectFields.php:475
 msgid "Ghi chú / Mã GD"
@@ -8797,7 +8797,7 @@ msgstr ""
 #: app/src/PostTypes/project.php:176
 #: app/src/Settings/LacaAdmin/LacaDashboard.php:750
 msgid "Chưa cấu hình"
-msgstr ""
+msgstr \"Not configured\"
 
 #: app/src/PostTypes/project.php:177
 msgid "Đang dùng alias thân thiện"
@@ -20913,3 +20913,435 @@ msgstr ""
 
 #~ msgid "lượt xem"
 #~ msgstr "views"
+
+msgid "SePay"
+msgstr "SePay"
+
+msgid "Ngân hàng được chọn không hợp lệ."
+msgstr "The selected bank is invalid."
+
+msgid "Tiền tố đơn hàng phải gồm 2–5 chữ cái in hoa không dấu (A–Z)."
+msgstr "Order prefix must be 2–5 uppercase ASCII letters (A–Z)."
+
+msgid "Tiền tố dự án phải gồm 2–5 chữ cái in hoa không dấu (A–Z)."
+msgstr "Project prefix must be 2–5 uppercase ASCII letters (A–Z)."
+
+msgid "Tiền tố dự án phải khác tiền tố đơn hàng."
+msgstr "Project prefix must be different from order prefix."
+
+msgid "Đã xoá Webhook Secret."
+msgstr "Webhook Secret removed."
+
+msgid "Không thể mã hoá Webhook Secret vì thiếu AUTH_KEY/SECURE_AUTH_KEY hợp lệ hoặc thiếu OpenSSL. Chưa lưu secret."
+msgstr "Cannot encrypt Webhook Secret because valid AUTH_KEY/SECURE_AUTH_KEY or OpenSSL is missing. Secret was not saved."
+
+msgid "Đã lưu (mã hoá) Webhook Secret mới."
+msgstr "Saved (encrypted) new Webhook Secret."
+
+msgid "Mã hoá Webhook Secret thất bại."
+msgstr "Failed to encrypt Webhook Secret."
+
+msgid "Đã xoá API Token."
+msgstr "API Token removed."
+
+msgid "Không thể mã hoá API Token vì thiếu AUTH_KEY/SECURE_AUTH_KEY hợp lệ hoặc thiếu OpenSSL. Chưa lưu token."
+msgstr "Cannot encrypt API Token because valid AUTH_KEY/SECURE_AUTH_KEY or OpenSSL is missing. Token was not saved."
+
+msgid "Đã lưu (mã hoá) API Token mới."
+msgstr "Saved (encrypted) new API Token."
+
+msgid "Mã hoá API Token thất bại."
+msgstr "Failed to encrypt API Token."
+
+msgid "Đã lưu cài đặt SePay."
+msgstr "SePay settings saved."
+
+msgid "Đã nhận"
+msgstr "Received"
+
+msgid "Đã khớp"
+msgstr "Matched"
+
+msgid "Chưa khớp"
+msgstr "Unmatched"
+
+msgid "Chuyển thiếu"
+msgstr "Underpaid"
+
+msgid "Trùng (đã trả)"
+msgstr "Duplicate (already paid)"
+
+msgid "Đơn đã huỷ"
+msgstr "Cancelled order"
+
+msgid "Bỏ qua (tiền ra)"
+msgstr "Ignored (outgoing)"
+
+msgid "Thử nghiệm"
+msgstr "Test"
+
+msgid "Lỗi xử lý"
+msgstr "Processing error"
+
+msgid "SePay — Chuyển khoản VietQR & Webhook"
+msgstr "SePay — VietQR Bank Transfer & Webhook"
+
+msgid "Đang thử nghiệm"
+msgstr "Test Mode"
+
+msgid "Cấu hình tài khoản nhận chuyển khoản VietQR và webhook xác nhận tự động từ SePay."
+msgstr "Configure the VietQR bank transfer account and automatic confirmation webhook from SePay."
+
+msgid "Mở cài đặt cổng trong WooCommerce"
+msgstr "Open gateway settings in WooCommerce"
+
+msgid "Không thể mã hoá secret: wp-config.php thiếu AUTH_KEY/SECURE_AUTH_KEY hợp lệ hoặc PHP thiếu OpenSSL. Không thể lưu Webhook Secret và API Token cho tới khi khắc phục."
+msgstr "Cannot encrypt secrets: wp-config.php is missing valid AUTH_KEY/SECURE_AUTH_KEY or PHP lacks OpenSSL. Webhook Secret and API Token cannot be saved until resolved."
+
+msgid "Tài khoản ngân hàng nhận tiền"
+msgstr "Receiving Bank Account"
+
+msgid "Ngân hàng"
+msgstr "Bank"
+
+msgid "— Chọn ngân hàng —"
+msgstr "— Select bank —"
+
+msgid "Lưu ý VietinBank cá nhân: nội dung chuyển khoản sẽ tự thêm tiền tố SEVQR theo yêu cầu SePay."
+msgstr "Personal VietinBank note: transfer content automatically prepends SEVQR as required by SePay."
+
+msgid "Số tài khoản"
+msgstr "Account number"
+
+msgid "Chỉ gồm chữ số hoặc chữ cái, không chứa dấu cách."
+msgstr "Digits or letters only, no spaces."
+
+msgid "Chủ tài khoản"
+msgstr "Account holder"
+
+msgid "VD: NGUYEN VAN A"
+msgstr "e.g. NGUYEN VAN A"
+
+msgid "Tự động chuyển sang chữ IN HOA không dấu khi lưu."
+msgstr "Automatically converted to uppercase ASCII when saved."
+
+msgid "Số tài khoản ảo (VA)"
+msgstr "Virtual account (VA) number"
+
+msgid "Tuỳ chọn. Nếu điền, mã VietQR sẽ dùng số VA này làm tài khoản nhận. Bắt buộc với tài khoản cá nhân BIDV, OCB, MSB, KienLongBank."
+msgstr "Optional. If provided, VietQR uses this VA as the receiving account. Required for personal BIDV, OCB, MSB, and KienLongBank accounts."
+
+msgid "Xác thực webhook & Tiền tố mã"
+msgstr "Webhook Authentication & Code Prefixes"
+
+msgid "Kiểu xác thực webhook"
+msgstr "Webhook authentication mode"
+
+msgid "HMAC-SHA256 (khuyến nghị)"
+msgstr "HMAC-SHA256 (recommended)"
+
+msgid "kiểm tra chữ ký X-SePay-Signature và timestamp ±5 phút."
+msgstr "verifies X-SePay-Signature and ±5 minute timestamp."
+
+msgid "API Key (dự phòng)"
+msgstr "API Key (fallback)"
+
+msgid "kiểm tra header Authorization: Apikey <key>."
+msgstr "verifies Authorization: Apikey <key> header."
+
+msgid "Webhook Secret / API Key"
+msgstr "Webhook Secret / API Key"
+
+msgid "Nhập secret từ my.sepay.vn…"
+msgstr "Enter secret from my.sepay.vn…"
+
+msgid "Nhập để thay"
+msgstr "Enter to replace"
+
+msgid "Xoá secret đã lưu"
+msgstr "Remove stored secret"
+
+msgid "Được mã hoá AES-256-GCM trước khi lưu và không bao giờ hiển thị lại. Để trống nếu giữ nguyên."
+msgstr "Encrypted with AES-256-GCM before saving and never displayed again. Leave blank to keep existing."
+
+msgid "API Token (tuỳ chọn — đối soát)"
+msgstr "API Token (optional — reconciliation)"
+
+msgid "Dán Bearer token (dùng cho đối soát tự động)…"
+msgstr "Paste Bearer token (used for automatic reconciliation)…"
+
+msgid "Xoá API Token đã lưu"
+msgstr "Remove stored API Token"
+
+msgid "Tiền tố đơn hàng"
+msgstr "Order prefix"
+
+msgid "Mặc định DH (2–5 chữ cái A–Z). Ví dụ đơn 123 → DH123."
+msgstr "Default DH (2–5 letters A–Z). Example: order 123 → DH123."
+
+msgid "Tiền tố dự án"
+msgstr "Project prefix"
+
+msgid "Mặc định DA (2–5 chữ cái A–Z, phải khác tiền tố đơn hàng)."
+msgstr "Default DA (2–5 letters A–Z, must differ from order prefix)."
+
+msgid "Chế độ thử nghiệm"
+msgstr "Test mode"
+
+msgid "Đánh dấu đang thử nghiệm (hiển thị nhãn nhắc ở trang quản trị)"
+msgstr "Mark as test mode (displays a reminder badge in admin)"
+
+msgid "Cấu hình trên my.sepay.vn"
+msgstr "Configure on my.sepay.vn"
+
+msgid "URL webhook:"
+msgstr "Webhook URL:"
+
+msgid "URL webhook SePay"
+msgstr "SePay webhook URL"
+
+msgid "Đã chép"
+msgstr "Copied"
+
+msgid "Chọn kiểu xác thực HMAC-SHA256 và dán Secret Key vào ô \"Webhook Secret / API Key\" ở trên."
+msgstr "Select HMAC-SHA256 authentication and paste the Secret Key into the \"Webhook Secret / API Key\" field above."
+
+msgid "Bật tuỳ chọn \"Tự động gửi lại khi server trả lỗi\"."
+msgstr "Enable \"Automatically retry when server returns an error\"."
+
+msgid "Cấu trúc mã thanh toán: thêm tiền tố %1$s (và %2$s) để trường code được SePay tách tự động."
+msgstr "Payment code pattern: add prefix %1$s (and %2$s) so SePay automatically extracts the code field."
+
+msgid "Lần gửi thử gần nhất"
+msgstr "Latest test webhook"
+
+msgid "Nhận lúc %1$s — Ngân hàng: %2$s — Số tiền: %3$sđ — Nội dung: %4$s"
+msgstr "Received at %1$s — Bank: %2$s — Amount: %3$s VND — Content: %4$s"
+
+msgid "Chưa ghi nhận lần bấm \"Gửi thử\" (id = 0) nào từ SePay."
+msgstr "No \"Send test\" (id = 0) webhook received from SePay yet."
+
+msgid "Giao dịch gần đây"
+msgstr "Recent transactions"
+
+msgid "Chưa có giao dịch nào được ghi nhận."
+msgstr "No transactions recorded yet."
+
+msgid "Mã"
+msgstr "Code"
+
+msgid "%sđ"
+msgstr "%s VND"
+
+msgid "Đã lưu (••••%s)"
+msgstr "Saved (••••%s)"
+
+msgid "Đã lưu"
+msgstr "Saved"
+
+msgid "Không giải mã được (salt trong wp-config đã đổi?) — hãy nhập lại."
+msgstr "Could not decrypt (wp-config salts changed?) — please enter again."
+
+msgid "Đơn #%d"
+msgstr "Order #%d"
+
+msgid "Dự án #%d"
+msgstr "Project #%d"
+
+msgid "Chuyển khoản ngân hàng (SePay)"
+msgstr "Bank transfer (SePay)"
+
+msgid "Nhận chuyển khoản qua mã VietQR và tự động xác nhận đơn hàng khi SePay gửi webhook."
+msgstr "Receive VietQR bank transfers and automatically confirm orders via SePay webhook."
+
+msgid "Chuyển khoản / quét mã QR"
+msgstr "Bank transfer / QR scan"
+
+msgid "Quét mã VietQR hoặc chuyển khoản ngân hàng. Hệ thống tự động xác nhận trong 1–2 phút."
+msgstr "Scan VietQR or make a bank transfer. Confirmation happens automatically within 1–2 minutes."
+
+msgid "Bật/Tắt"
+msgstr "Enable/Disable"
+
+msgid "Bật chuyển khoản ngân hàng qua SePay"
+msgstr "Enable bank transfer via SePay"
+
+msgid "Tên phương thức thanh toán hiển thị ở trang thanh toán."
+msgstr "Payment method title shown at checkout."
+
+msgid "Mô tả ngắn hiển thị khi khách chọn phương thức này."
+msgstr "Short description shown when the customer selects this method."
+
+msgid "Thời gian giữ đơn (giờ)"
+msgstr "Order hold time (hours)"
+
+msgid "Hiển thị thông báo \"Đơn được giữ trong X giờ\" cho khách."
+msgstr "Displays \"Order held for X hours\" notice to the customer."
+
+msgid "Chờ chuyển khoản qua SePay."
+msgstr "Awaiting bank transfer via SePay."
+
+msgid "Đã nhận thanh toán. Cảm ơn bạn!"
+msgstr "Payment received. Thank you!"
+
+msgid "THÔNG TIN CHUYỂN KHOẢN"
+msgstr "BANK TRANSFER DETAILS"
+
+msgid "Ngân hàng:"
+msgstr "Bank:"
+
+msgid "Số tài khoản:"
+msgstr "Account number:"
+
+msgid "Chủ tài khoản:"
+msgstr "Account holder:"
+
+msgid "Số tiền:"
+msgstr "Amount:"
+
+msgid "Nội dung chuyển khoản:"
+msgstr "Transfer content:"
+
+msgid "Nhập đúng nội dung chuyển khoản để hệ thống tự xác nhận trong 1–2 phút."
+msgstr "Enter the exact transfer content for automatic confirmation within 1–2 minutes."
+
+msgid "Mã QR chuyển khoản %s"
+msgstr "VietQR transfer code %s"
+
+msgid "Thông tin chuyển khoản"
+msgstr "Transfer details"
+
+msgid "Nội dung chuyển khoản"
+msgstr "Transfer content"
+
+msgid "SePay: nhận giao dịch trùng %1$s qua %2$s, mã GD %3$s (đơn đã thanh toán trước đó)."
+msgstr "SePay: received duplicate transaction %1$s via %2$s, ref %3$s (order was already paid)."
+
+msgid "Cảnh báo SePay: đơn đã huỷ nhưng nhận đủ %1$s qua %2$s, mã GD %3$s. Không tự mở lại đơn vì tồn kho đã hoàn, vui lòng kiểm tra thủ công."
+msgstr "SePay warning: cancelled order received full payment of %1$s via %2$s, ref %3$s. Order was not reopened because stock was already restored; please review manually."
+
+msgid "SePay: đã nhận %1$s qua %2$s, mã GD %3$s"
+msgstr "SePay: received %1$s via %2$s, ref %3$s"
+
+msgid "SePay: khách chuyển thừa %s so với tổng đơn hàng."
+msgstr "SePay: customer overpaid by %s compared to the order total."
+
+msgid "Đã nhận %1$s / %2$s"
+msgstr "Received %1$s / %2$s"
+
+msgid "Đang chờ thanh toán…"
+msgstr "Awaiting payment…"
+
+msgid "Đã nhận %1$s, còn thiếu %2$s"
+msgstr "Received %1$s, remaining %2$s"
+
+msgid "Đã sao chép %s"
+msgstr "Copied %s"
+
+msgid "Thông tin chuyển khoản ngân hàng"
+msgstr "Bank transfer details"
+
+msgid "Chuyển khoản ngân hàng"
+msgstr "Bank transfer"
+
+msgid "Đơn được giữ trong %d giờ"
+msgstr "Order held for %d hours"
+
+msgid "Mở ứng dụng ngân hàng để quét mã VietQR"
+msgstr "Open your banking app to scan the VietQR code"
+
+msgid "số tài khoản"
+msgstr "account number"
+
+msgid "Sao chép số tài khoản"
+msgstr "Copy account number"
+
+msgid "số tiền"
+msgstr "amount"
+
+msgid "Sao chép số tiền"
+msgstr "Copy amount"
+
+msgid "nội dung chuyển khoản"
+msgstr "transfer content"
+
+msgid "Sao chép nội dung chuyển khoản"
+msgstr "Copy transfer content"
+
+msgid "Trạng thái cập nhật sau khi hệ thống nhận tiền — tải lại trang để xem."
+msgstr "Status updates once payment is received — reload the page to check."
+
+msgid "Tài khoản khác"
+msgstr "Other account"
+
+msgid "SePay: đơn đã quá %1$d giờ nhưng đã nhận một phần (%2$s). Không tự huỷ, vui lòng xử lý thủ công."
+msgstr "SePay: order exceeded %1$d hours but already received a partial payment (%2$s). Not auto-cancelled; please handle manually."
+
+msgid "SePay: quá %d giờ chưa nhận chuyển khoản, tự huỷ đơn."
+msgstr "SePay: no bank transfer received after %d hours; order automatically cancelled."
+
+msgid "Số giờ giữ đơn trước khi tự huỷ (mặc định 24 giờ; đặt 0 để không tự huỷ)."
+msgstr "Hours to hold an unpaid order before auto-cancellation (default 24 hours; set 0 to disable auto-cancellation)."
+
+msgid "Thất bại"
+msgstr "Failed"
+
+msgid "Mã chuyển khoản SePay: %s"
+msgstr "SePay transfer code: %s"
+
+msgid "Mã chuyển khoản SePay sẽ hiển thị sau khi lưu dự án."
+msgstr "SePay transfer code will appear after saving the project."
+
+msgid "Đối soát giao dịch (API v2)"
+msgstr "Transaction Reconciliation (API v2)"
+
+msgid "Khi có API Token, hệ thống tự đối soát 48 giờ gần nhất mỗi giờ một lần để bù các giao dịch bị sót webhook."
+msgstr "When an API Token is configured, the system reconciles the last 48 hours every hour to catch any missed webhooks."
+
+msgid "Chưa chạy đối soát lần nào."
+msgstr "No reconciliation has been run yet."
+
+msgid "Đối soát ngay"
+msgstr "Reconcile now"
+
+msgid "Nhập và lưu API Token ở trên để bật đối soát."
+msgstr "Enter and save an API Token above to enable reconciliation."
+
+msgid "Chưa cấu hình API Token SePay."
+msgstr "SePay API Token is not configured."
+
+msgid "Lỗi kết nối SePay API v2: %s"
+msgstr "SePay API v2 connection error: %s"
+
+msgid "SePay API v2 trả mã HTTP %d."
+msgstr "SePay API v2 returned HTTP status %d."
+
+msgid "Phản hồi SePay API v2 không phải JSON hợp lệ."
+msgstr "SePay API v2 response is not valid JSON."
+
+msgid "Đã đọc %1$d giao dịch: thêm mới %2$d, khớp %3$d, bỏ qua trùng %4$d."
+msgstr "Fetched %1$d transactions: inserted %2$d, matched %3$d, skipped duplicates %4$d."
+
+msgid "Dự án #%1$d (%2$s)"
+msgstr "Project #%1$d (%2$s)"
+
+msgid "Không rõ đối tượng"
+msgstr "Unknown target"
+
+msgid "SePay: nhận %1$s cho %2$s (%3$s)"
+msgstr "SePay: received %1$s for %2$s (%3$s)"
+
+msgid "SePay: nhận thiếu %1$s cho %2$s (%3$s)"
+msgstr "SePay: received partial %1$s for %2$s (%3$s)"
+
+msgid "SePay: nhận %1$s cho %2$s đã huỷ (%3$s) — cần kiểm tra thủ công"
+msgstr "SePay: received %1$s for cancelled %2$s (%3$s) — manual review required"
+
+msgid "SePay: giao dịch chưa khớp %1$s — nội dung \"%2$s\" (%3$s)"
+msgstr "SePay: unmatched transaction %1$s — content \"%2$s\" (%3$s)"
+
+msgid "[LacaDev SePay] Thông báo giao dịch chuyển khoản"
+msgstr "[LacaDev SePay] Bank transfer notification"
+
+msgid "Trùng mã tham chiếu"
+msgstr "Duplicate reference"
