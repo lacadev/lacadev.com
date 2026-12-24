@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T08:37:13+00:00\n"
+"POT-Creation-Date: 2026-12-24T09:45:16+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -124,7 +124,7 @@ msgstr ""
 #. translators: %d: number of days in a trip
 #. translators: %d: number of trip days
 #: app/helpers/editorial.php:290
-#: app/helpers/journey.php:560
+#: app/helpers/journey.php:618
 #: block-gutenberg/trip-facts-block/render.php:50
 #, php-format
 msgid "%d ngày"
@@ -135,7 +135,7 @@ msgstr[1] ""
 #. translators: %s: trip distance in kilometers
 #. translators: %s: distance in kilometers
 #: app/helpers/editorial.php:299
-#: app/helpers/journey.php:552
+#: app/helpers/journey.php:610
 #: block-gutenberg/trip-facts-block/render.php:53
 #, php-format
 msgid "%s km"
@@ -232,7 +232,7 @@ msgstr ""
 msgid "Khoảng %d tuần trước"
 msgstr ""
 
-#: app/helpers/journey.php:529
+#: app/helpers/journey.php:587
 #: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:99
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:994
 #: app/src/Features/SePay/AdminPage.php:479
@@ -248,24 +248,24 @@ msgstr ""
 msgid "Thời gian"
 msgstr ""
 
-#: app/helpers/journey.php:530
+#: app/helpers/journey.php:588
 #: block-gutenberg/trip-facts-block/render.php:30
 #: block-gutenberg/trip-facts-block/edit.js:14
 msgid "Quãng đường"
 msgstr ""
 
-#: app/helpers/journey.php:531
+#: app/helpers/journey.php:589
 #: block-gutenberg/trip-facts-block/render.php:31
 #: theme/setup/post_trip_meta.php:41
 #: block-gutenberg/trip-facts-block/edit.js:15
 msgid "Phương tiện"
 msgstr ""
 
-#: app/helpers/journey.php:532
+#: app/helpers/journey.php:590
 msgid "Mùa đẹp"
 msgstr ""
 
-#: app/helpers/journey.php:533
+#: app/helpers/journey.php:591
 #: app/src/Features/GoogleServices/GuideContent.php:264
 msgid "Chi phí"
 msgstr ""
@@ -16924,18 +16924,26 @@ msgid "Chỉ áp dụng cho danh mục thuộc Hành trình."
 msgstr ""
 
 #: theme/setup/category_meta.php:41
-msgid "Ảnh đại diện danh mục (Hành trình)"
+msgid "Ảnh bìa vùng"
 msgstr ""
 
 #: theme/setup/category_meta.php:42
-msgid "Dùng ở danh sách vùng (bố cục B) và dải ảnh (bố cục C). Để trống sẽ lấy ảnh đại diện bài mới nhất trong danh mục."
+msgid "Dùng ở danh sách vùng (bố cục B) và làm ảnh rộng khi bố cục C có dưới 3 ảnh. Để trống sẽ lấy ảnh đầu bộ ảnh hoặc bài mới nhất."
 msgstr ""
 
 #: theme/setup/category_meta.php:43
-msgid "Thứ tự hiển thị danh mục con (Hành trình)"
+msgid "Bộ ảnh dải đầu"
+msgstr ""
+
+#: theme/setup/category_meta.php:46
+msgid "Dùng cho bố cục C (Poster ảnh): chọn 3–5 ảnh, kéo để sắp thứ tự. Chú thích (caption) của ảnh sẽ hiện làm nhãn. Để trống sẽ lấy ảnh đại diện các bài trong danh mục."
 msgstr ""
 
 #: theme/setup/category_meta.php:47
+msgid "Thứ tự hiển thị"
+msgstr ""
+
+#: theme/setup/category_meta.php:51
 msgid "Số nhỏ hiện trước (ví dụ xếp Bắc → Nam ở bố cục B). Để trống sẽ xếp theo tên."
 msgstr ""
 
@@ -17322,7 +17330,7 @@ msgstr ""
 msgid "Đăng nhập bằng Google thất bại. Vui lòng thử lại."
 msgstr ""
 
-#: theme/setup/walkers/Laca_Menu_Walker.php:137
+#: theme/setup/walkers/Laca_Menu_Walker.php:142
 msgid "sắp mở"
 msgstr ""
 
@@ -17582,15 +17590,15 @@ msgstr ""
 msgid "Đọc nhật ký →"
 msgstr ""
 
-#: theme/template-parts/journey/layout-notebook.php:167
-#: theme/template-parts/journey/layout-poster.php:166
-#: theme/template-parts/journey/layout-regions.php:215
+#: theme/template-parts/journey/layout-notebook.php:171
+#: theme/template-parts/journey/layout-poster.php:198
+#: theme/template-parts/journey/layout-regions.php:220
 msgid "Chưa có hành trình nào trong mục này."
 msgstr ""
 
-#: theme/template-parts/journey/layout-notebook.php:170
-#: theme/template-parts/journey/layout-poster.php:169
-#: theme/template-parts/journey/layout-regions.php:218
+#: theme/template-parts/journey/layout-notebook.php:174
+#: theme/template-parts/journey/layout-poster.php:201
+#: theme/template-parts/journey/layout-regions.php:223
 msgid "Về trang Hành trình"
 msgstr ""
 
