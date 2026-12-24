@@ -260,7 +260,11 @@ class case_study extends \App\Abstracts\AbstractPostType
                 Field::make('checkbox', 'cs_anonymous', __('Ẩn danh khách hàng', 'laca'))
                     ->set_width(50)
                     ->set_option_value('yes')
-                    ->set_help_text(__('Không ghi tên khách trong tiêu đề, đường dẫn, nội dung, chú thích và tên file ảnh.', 'laca')),
+                    ->set_help_text(
+                        __('Không ghi tên khách trong tiêu đề, đường dẫn, nội dung, chú thích và tên file ảnh.', 'laca')
+                        . ' '
+                        . __('Chế độ ẩn danh chỉ là lớp phụ — cách chắc nhất là không ghi tên khách ở đâu cả (cảnh báo admin sẽ chỉ chỗ còn sót).', 'laca')
+                    ),
                 Field::make('text', 'cs_industry', __('Ngành & địa điểm', 'laca'))
                     ->set_width(50)
                     ->set_attribute('placeholder', __('Một phòng khám nha khoa tại TP.HCM', 'laca'))

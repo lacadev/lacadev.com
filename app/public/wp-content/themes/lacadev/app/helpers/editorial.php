@@ -359,7 +359,7 @@ if (!function_exists('laca_ed_post_card')) {
             $is_priority  = !empty($args['priority']);
             $is_protected = post_password_required($post_id);
             $thumb_id     = (int) get_post_thumbnail_id($post_id);
-            $cs_meta      = (!$is_protected && function_exists('laca_cs_meta')) ? laca_cs_meta($post_id) : [];
+            $cs_meta      = function_exists('laca_cs_meta') ? laca_cs_meta($post_id) : [];
 
             $eyebrow_line = '';
             $outcome      = '';
@@ -393,7 +393,7 @@ if (!function_exists('laca_ed_post_card')) {
                     : null;
             }
 
-            $display_title = (!$is_protected && function_exists('laca_cs_scrub_client'))
+            $display_title = function_exists('laca_cs_scrub_client')
                 ? laca_cs_scrub_client($title, $cs_meta)
                 : $title;
 

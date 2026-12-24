@@ -26,7 +26,11 @@ $post_id = (int) get_the_ID();
 
 if (post_password_required($post_id)) {
     $archive_url     = (string) get_post_type_archive_link('case_study');
+    $protected_meta  = function_exists('laca_cs_meta') ? laca_cs_meta($post_id) : [];
     $protected_title = (string) get_the_title($post_id);
+    if (!empty($protected_meta['anonymous']) && function_exists('laca_cs_scrub_client')) {
+        $protected_title = laca_cs_scrub_client($protected_title, $protected_meta);
+    }
     ?>
     <article class="ed-cs-single ed-cs-single--protected">
         <header class="ed-cs-hero">

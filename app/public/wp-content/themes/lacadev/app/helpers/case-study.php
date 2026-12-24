@@ -354,15 +354,10 @@ if (!function_exists('laca_cs_meta')) {
             static fn(int $aid): bool => $aid > 0
         ));
 
-        $raw_industry = get_post_meta($post_id, '_cs_industry', true);
-        $industry     = is_scalar($raw_industry)
-            ? trim((string) wp_check_invalid_utf8(preg_replace('/[\r\n\t]+/', ' ', (string) $raw_industry)))
-            : '';
-
         $meta = [
             'client'          => $read_str('cs_client'),
             'anonymous'       => $anonymous,
-            'industry'        => $industry,
+            'industry'        => $read_str('cs_industry'),
             'primary_service' => absint($read_str('cs_primary_service')),
             'services'        => laca_cs_read_multikey_ids($post_id, 'cs_services'),
             'year'            => preg_replace('/[^0-9]/', '', $read_str('cs_year')) ?: '',
@@ -399,11 +394,85 @@ if (!function_exists('laca_cs_display_client')) {
     }
 }
 
+if (!function_exists('laca_cs_normalize_match_text')) {
+    /**
+     * Normalize text for typographic/entity-insensitive matching when scrubbing or detecting client leaks.
+     *
+     * Decodes HTML entities, folds curly quotes/apostrophes (`’‘ʼ`), double quotes (`“”`),
+     * dashes (`–—`), and collapses NBSP/whitespace runs to a single ASCII space.
+     */
+    function laca_cs_normalize_match_text(string $text): string
+    {
+        if ($text === '') {
+            return '';
+        }
+
+        $decoded = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $folded  = str_replace(
+            ["\u{2019}", "\u{2018}", "\u{02BC}", "\u{2032}", "\u{201C}", "\u{201D}", "\u{2033}", "\u{2013}", "\u{2014}", "\u{2212}"],
+            ["'", "'", "'", "'", '"', '"', '"', '-', '-', '-'],
+            $decoded
+        );
+        $folded  = (string) preg_replace('/-+/', '-', $folded);
+        $folded  = (string) preg_replace('/[\s\x{00A0}]+/u', ' ', $folded);
+
+        return trim($folded);
+    }
+}
+
+if (!function_exists('laca_cs_build_client_regex')) {
+    /**
+     * Build a Unicode case-insensitive regex matching `$client` across typographic/entity/whitespace variants
+     * so only the matching span is replaced and untouched text keeps its original formatting.
+     */
+    function laca_cs_build_client_regex(string $client, bool $match_html_entities = false): string
+    {
+        $norm = laca_cs_normalize_match_text($client);
+        if ($norm === '') {
+            return '';
+        }
+
+        $chars = preg_split('//u', $norm, -1, PREG_SPLIT_NO_EMPTY);
+        if (!is_array($chars) || empty($chars)) {
+            return '';
+        }
+
+        $parts = [];
+        foreach ($chars as $ch) {
+            if ($ch === "'") {
+                $parts[] = $match_html_entities
+                    ? '(?:[\'\x{2019}\x{2018}\x{02BC}\x{2032}]|&#0*39;|&#x0*27;|&apos;|&#0*8217;|&#x0*2019;|&rsquo;|&#0*8216;|&#x0*2018;|&lsquo;)'
+                    : '[\'\x{2019}\x{2018}\x{02BC}\x{2032}]';
+            } elseif ($ch === '"') {
+                $parts[] = $match_html_entities
+                    ? '(?:["\x{201C}\x{201D}\x{2033}]|&quot;|&#0*34;|&#x0*22;|&#0*8220;|&#x0*201c;|&ldquo;|&#0*8221;|&#x0*201d;|&rdquo;)'
+                    : '["\x{201C}\x{201D}\x{2033}]';
+            } elseif ($ch === '-') {
+                $parts[] = $match_html_entities
+                    ? '(?:[-\x{2013}\x{2014}\x{2212}]|&ndash;|&mdash;|&#0*8211;|&#0*8212;|&#x0*2013;|&#x0*2014;)+'
+                    : '[-\x{2013}\x{2014}\x{2212}]+';
+            } elseif ($ch === '&') {
+                $parts[] = $match_html_entities ? '(?:&amp;|&#0*38;|&#x0*26;|&)' : '&';
+            } elseif ($ch === ' ') {
+                $parts[] = $match_html_entities
+                    ? '(?:[\s\x{00A0}]|&nbsp;|&#0*160;|&#x0*a0;)+'
+                    : '[\s\x{00A0}]+';
+            } else {
+                $parts[] = preg_quote($ch, '/');
+            }
+        }
+
+        return '/' . implode('', $parts) . '/iu';
+    }
+}
+
 if (!function_exists('laca_cs_scrub_client')) {
     /**
      * Scrub `cs_client` from a plain-text string when `cs_anonymous` is active.
      *
-     * Uses `preg_replace_callback` so `$1`/`\1` in `$replacement` are never treated as backreferences.
+     * Matches across normalized typographic quotes, dashes, entities, and whitespace runs
+     * while preserving untouched formatting elsewhere. Uses `preg_replace_callback` so `$1`/`\1`
+     * in `$replacement` are never treated as backreferences.
      * Callers MUST escape the returned plain text on output (`esc_html`, `esc_attr`, `wp_json_encode`).
      */
     function laca_cs_scrub_client(string $text, array $meta): string
@@ -419,9 +488,29 @@ if (!function_exists('laca_cs_scrub_client')) {
         if ($replacement === '') {
             $replacement = __('khách hàng', 'laca');
         }
-        $pattern = '/' . preg_quote($client, '/') . '/iu';
-        $result  = preg_replace_callback($pattern, static fn(): string => $replacement, $text);
-        return is_string($result) ? $result : $text;
+
+        $pattern = laca_cs_build_client_regex($client, true);
+        if ($pattern === '') {
+            return $text;
+        }
+
+        $result = preg_replace_callback($pattern, static fn(): string => $replacement, $text);
+        $out    = is_string($result) ? $result : $text;
+
+        // Safety net if exotic numeric entities hid characters inside plain text.
+        $client_norm = laca_cs_normalize_match_text($client);
+        if ($client_norm !== '' && mb_stripos(laca_cs_normalize_match_text($out), $client_norm) !== false) {
+            $decoded      = html_entity_decode($out, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $plain_pat    = laca_cs_build_client_regex($client, false);
+            $decoded_done = $plain_pat !== ''
+                ? preg_replace_callback($plain_pat, static fn(): string => $replacement, $decoded)
+                : $decoded;
+            if (is_string($decoded_done)) {
+                return $decoded_done;
+            }
+        }
+
+        return $out;
     }
 }
 
@@ -431,7 +520,9 @@ if (!function_exists('laca_cs_scrub_client_html')) {
      *
      * Only replaces in text nodes (using `esc_html($replacement)`) and in text attributes
      * (`alt`, `title`, `aria-label`) via `WP_HTML_Tag_Processor` (which auto-escapes attribute values).
-     * Never touches tag names, attribute names, `href`, `src`, `class`, or `<script>`/`<style>` contents.
+     * Matches across entity-encoded and texturized variants (`’‘ʼ`, `“”`, `–—`, `&nbsp;`) without
+     * altering untouched text. Never touches tag names, attribute names, `href`, `src`, `class`,
+     * or `<script>`/`<style>` contents.
      */
     function laca_cs_scrub_client_html(string $html, array $meta): string
     {
@@ -450,10 +541,12 @@ if (!function_exists('laca_cs_scrub_client_html')) {
         }
 
         $escaped_replacement = esc_html($replacement);
-        $patterns            = ['/' . preg_quote($client, '/') . '/iu'];
-        $escaped_client      = esc_html($client);
-        if ($escaped_client !== $client) {
-            $patterns[] = '/' . preg_quote($escaped_client, '/') . '/iu';
+        $html_pattern        = laca_cs_build_client_regex($client, true);
+        $plain_pattern       = laca_cs_build_client_regex($client, false);
+        $client_norm         = laca_cs_normalize_match_text($client);
+
+        if ($html_pattern === '') {
+            return $html;
         }
 
         $text_attrs = ['alt', 'title', 'aria-label'];
@@ -505,10 +598,19 @@ if (!function_exists('laca_cs_scrub_client_html')) {
                 continue;
             }
 
-            foreach ($patterns as $pat) {
-                $updated = preg_replace_callback($pat, static fn(): string => $escaped_replacement, $chunk);
-                if (is_string($updated)) {
-                    $chunk = $updated;
+            $updated = preg_replace_callback($html_pattern, static fn(): string => $escaped_replacement, $chunk);
+            if (is_string($updated)) {
+                $chunk = $updated;
+            }
+
+            // Safety net when arbitrary numeric entities hid letters inside the text node.
+            if ($client_norm !== '' && mb_stripos(laca_cs_normalize_match_text($chunk), $client_norm) !== false) {
+                $decoded  = html_entity_decode($chunk, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                $replaced = $plain_pattern !== ''
+                    ? preg_replace_callback($plain_pattern, static fn(): string => $replacement, $decoded)
+                    : $decoded;
+                if (is_string($replaced)) {
+                    $chunk = esc_html($replaced);
                 }
             }
         }
@@ -553,8 +655,9 @@ if (!function_exists('laca_cs_detect_anonymous_leaks')) {
             return array_values(array_unique($leaks));
         }
 
-        $client_slug   = sanitize_title($client);
-        $industry_slug = sanitize_title((string) ($meta['industry'] ?? ''));
+        $client_norm   = laca_cs_normalize_match_text($client);
+        $client_slug   = sanitize_title($client_norm);
+        $industry_slug = sanitize_title(laca_cs_normalize_match_text((string) ($meta['industry'] ?? '')));
 
         // Distinctive brand remainder when client name includes industry words (e.g. "Nha Khoa BrandXYZ").
         $brand_slug = '';
@@ -570,30 +673,32 @@ if (!function_exists('laca_cs_detect_anonymous_leaks')) {
             }
         }
 
-        $has_text = static function (string $haystack) use ($client, $brand_slug): bool {
+        $has_text = static function (string $haystack) use ($client_norm, $brand_slug): bool {
             if ($haystack === '') {
                 return false;
             }
-            if (mb_stripos($haystack, $client) !== false) {
+            $norm = laca_cs_normalize_match_text($haystack);
+            if ($client_norm !== '' && mb_stripos($norm, $client_norm) !== false) {
                 return true;
             }
-            if ($brand_slug !== '' && mb_stripos(sanitize_title($haystack), $brand_slug) !== false) {
+            if ($brand_slug !== '' && mb_stripos(sanitize_title($norm), $brand_slug) !== false) {
                 return true;
             }
             return false;
         };
 
-        $has_slug = static function (string $haystack) use ($client, $client_slug, $brand_slug): bool {
+        $has_slug = static function (string $haystack) use ($client_norm, $client_slug, $brand_slug): bool {
             if ($haystack === '') {
                 return false;
             }
-            if (mb_stripos($haystack, $client) !== false) {
+            $norm = laca_cs_normalize_match_text($haystack);
+            if ($client_norm !== '' && mb_stripos($norm, $client_norm) !== false) {
                 return true;
             }
-            if ($client_slug !== '' && mb_stripos($haystack, $client_slug) !== false) {
+            if ($client_slug !== '' && mb_stripos($norm, $client_slug) !== false) {
                 return true;
             }
-            if ($brand_slug !== '' && mb_stripos($haystack, $brand_slug) !== false) {
+            if ($brand_slug !== '' && mb_stripos($norm, $brand_slug) !== false) {
                 return true;
             }
             return false;
@@ -1041,8 +1146,26 @@ foreach ([
     }, 99);
 }
 
-add_filter('document_title_parts', static function (array $parts): array {
-    if (!is_singular('case_study') || post_password_required()) {
+add_filter('the_title', static function ($title, $post_id = 0) {
+    if (!is_string($title) || $title === '' || is_admin()) {
+        return $title;
+    }
+    $post_id = $post_id instanceof \WP_Post ? (int) $post_id->ID : (int) $post_id;
+    if ($post_id <= 0 || get_post_type($post_id) !== 'case_study') {
+        return $title;
+    }
+    if (current_user_can('edit_post', $post_id)) {
+        return $title;
+    }
+    $meta = laca_cs_meta($post_id);
+    if (empty($meta['anonymous'])) {
+        return $title;
+    }
+    return laca_cs_scrub_client($title, $meta);
+}, 20, 2);
+
+add_filter('document_title_parts', static function ($parts) {
+    if (!is_array($parts) || !is_singular('case_study')) {
         return $parts;
     }
     $meta = laca_cs_meta((int) get_queried_object_id());
@@ -1052,24 +1175,28 @@ add_filter('document_title_parts', static function (array $parts): array {
     return $parts;
 }, 99);
 
-add_filter('pre_get_document_title', static function (string $title): string {
-    if (!is_singular('case_study') || post_password_required() || $title === '') {
+add_filter('pre_get_document_title', static function ($title) {
+    if (!is_string($title) || $title === '' || !is_singular('case_study')) {
         return $title;
     }
     $meta = laca_cs_meta((int) get_queried_object_id());
     return !empty($meta['anonymous']) ? laca_cs_scrub_client($title, $meta) : $title;
 }, 25, 1);
 
-add_filter('get_the_excerpt', static function (string $excerpt, \WP_Post $post): string {
-    if (is_admin() || $post->post_type !== 'case_study' || post_password_required($post)) {
+add_filter('get_the_excerpt', static function ($excerpt, $post = null) {
+    if (!is_string($excerpt) || $excerpt === '' || is_admin()) {
+        return $excerpt;
+    }
+    $post = get_post($post);
+    if (!$post instanceof \WP_Post || $post->post_type !== 'case_study' || post_password_required($post)) {
         return $excerpt;
     }
     $meta = laca_cs_meta((int) $post->ID);
-    return !empty($meta['anonymous']) ? laca_cs_scrub_client($excerpt, $meta) : $excerpt;
+    return !empty($meta['anonymous']) ? laca_cs_scrub_client_html($excerpt, $meta) : $excerpt;
 }, 20, 2);
 
 // =============================================================================
-// REST API & RSS Feed Protection for Anonymous / Password-Protected Case Studies
+// REST API, oEmbed & RSS Feed Protection for Anonymous / Password-Protected Case Studies
 // =============================================================================
 
 add_filter('rest_prepare_case_study', static function (\WP_REST_Response $response, \WP_Post $post): \WP_REST_Response {
@@ -1090,6 +1217,16 @@ add_filter('rest_prepare_case_study', static function (\WP_REST_Response $respon
         }
     }
 
+    $meta = laca_cs_meta((int) $post->ID);
+
+    // Always scrub title BEFORE password-required return so protected anonymous posts never leak client in title.
+    if (!empty($meta['anonymous']) && isset($data['title']) && is_array($data['title'])) {
+        if (isset($data['title']['rendered']) && is_string($data['title']['rendered'])) {
+            $data['title']['rendered'] = laca_cs_scrub_client_html($data['title']['rendered'], $meta);
+        }
+        unset($data['title']['raw']);
+    }
+
     if (post_password_required($post)) {
         if (isset($data['content']) && is_array($data['content'])) {
             $data['content']['rendered'] = '';
@@ -1103,9 +1240,8 @@ add_filter('rest_prepare_case_study', static function (\WP_REST_Response $respon
         return $response;
     }
 
-    $meta = laca_cs_meta((int) $post->ID);
     if (!empty($meta['anonymous'])) {
-        foreach (['title', 'excerpt', 'content'] as $field) {
+        foreach (['excerpt', 'content'] as $field) {
             if (isset($data[$field]) && is_array($data[$field])) {
                 if (isset($data[$field]['rendered']) && is_string($data[$field]['rendered'])) {
                     $data[$field]['rendered'] = laca_cs_scrub_client_html($data[$field]['rendered'], $meta);
@@ -1119,24 +1255,41 @@ add_filter('rest_prepare_case_study', static function (\WP_REST_Response $respon
     return $response;
 }, 20, 2);
 
-add_filter('the_title_rss', static function (string $title): string {
-    if (get_post_type() !== 'case_study') {
+add_filter('oembed_response_data', static function (array $data, \WP_Post $post): array {
+    if ($post->post_type !== 'case_study') {
+        return $data;
+    }
+    $meta = laca_cs_meta((int) $post->ID);
+    if (empty($meta['anonymous'])) {
+        return $data;
+    }
+    if (isset($data['title']) && is_string($data['title'])) {
+        $data['title'] = laca_cs_scrub_client($data['title'], $meta);
+    }
+    if (isset($data['html']) && is_string($data['html'])) {
+        $data['html'] = laca_cs_scrub_client_html($data['html'], $meta);
+    }
+    return $data;
+}, 20, 2);
+
+add_filter('the_title_rss', static function ($title) {
+    if (!is_string($title) || $title === '' || get_post_type() !== 'case_study') {
         return $title;
     }
     $meta = laca_cs_meta((int) get_the_ID());
     return !empty($meta['anonymous']) ? laca_cs_scrub_client($title, $meta) : $title;
 }, 5, 1);
 
-add_filter('the_excerpt_rss', static function (string $excerpt): string {
-    if (get_post_type() !== 'case_study') {
+add_filter('the_excerpt_rss', static function ($excerpt) {
+    if (!is_string($excerpt) || $excerpt === '' || get_post_type() !== 'case_study') {
         return $excerpt;
     }
     $meta = laca_cs_meta((int) get_the_ID());
     return !empty($meta['anonymous']) ? laca_cs_scrub_client_html($excerpt, $meta) : $excerpt;
 }, 20, 1);
 
-add_filter('the_content_feed', static function (string $content): string {
-    if (get_post_type() !== 'case_study') {
+add_filter('the_content_feed', static function ($content) {
+    if (!is_string($content) || $content === '' || get_post_type() !== 'case_study') {
         return $content;
     }
     $meta = laca_cs_meta((int) get_the_ID());
