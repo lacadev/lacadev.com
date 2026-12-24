@@ -14,6 +14,7 @@ final class SePay
     public const CRON_NOTIFY = 'laca_sepay_notify';
     public const CRON_RECONCILE = 'laca_sepay_reconcile';
     public const CRON_PRUNE = 'laca_sepay_prune';
+    public const CRON_RETRY = 'laca_sepay_retry';
     public const META_EXPIRY_NOTED = '_laca_sepay_expiry_noted';
 
     private TransactionStore $store;
@@ -49,6 +50,7 @@ final class SePay
         }
 
         add_action(self::CRON_NOTIFY, [$this, 'handleNotify'], 10, 1);
+        add_action(self::CRON_RETRY, [$this, 'handleRetry'], 10, 1);
 
         add_action(self::CRON_RECONCILE, [$this, 'runReconcile']);
         if (Settings::getApiToken() !== null) {
@@ -68,6 +70,7 @@ final class SePay
             wp_clear_scheduled_hook(self::CRON_CANCEL_EXPIRED);
             wp_clear_scheduled_hook(self::CRON_RECONCILE);
             wp_clear_scheduled_hook(self::CRON_PRUNE);
+            wp_clear_scheduled_hook(self::CRON_RETRY);
         });
 
         if (class_exists('WC_Payment_Gateway')) {
@@ -130,7 +133,7 @@ final class SePay
         }
 
         $status = (string) ($row['status'] ?? '');
-        if (!in_array($status, ['matched', 'underpaid', 'unmatched', 'paid_cancelled', 'needs_review'], true)) {
+        if (!in_array($status, ['matched', 'underpaid', 'unmatched', 'paid_cancelled', 'needs_review', 'error'], true)) {
             return;
         }
 
@@ -191,6 +194,15 @@ final class SePay
                 $snippet !== '' ? $snippet : '—',
                 $refLabel
             );
+        } elseif ($status === 'error') {
+            $snippet = mb_substr(trim((string) ($row['content'] ?? '')), 0, 80);
+            $msg = sprintf(
+                /* translators: 1: formatted amount, 2: transfer content snippet, 3: gateway and reference code */
+                __('SePay: xử lý thất bại sau nhiều lần thử %1$s — nội dung "%2$s" (%3$s), vui lòng kiểm tra thủ công', 'laca'),
+                $amountStr,
+                $snippet !== '' ? $snippet : '—',
+                $refLabel
+            );
         } else {
             $snippet = mb_substr(trim((string) ($row['content'] ?? '')), 0, 80);
             $msg = sprintf(
@@ -208,6 +220,74 @@ final class SePay
             ['telegram', 'email'],
             $intro
         );
+    }
+
+    /**
+     * Xử lý lại dòng giao dịch ở trạng thái `retry` (do lần trước không lấy được khoá MySQL sau 5s).
+     */
+    public function handleRetry(int $rowId): void
+    {
+        $row = $this->store->findById($rowId);
+        if ($row === null || (string) ($row['status'] ?? '') !== 'retry') {
+            return;
+        }
+
+        $tx = $this->rebuildPayloadFromRow($row);
+
+        try {
+            $this->matcher->match($rowId, $tx);
+        } catch (\Throwable $e) {
+            error_log('[laca-sepay] Retry match error row #' . $rowId . ': ' . $e->getMessage());
+            $this->store->updateStatus($rowId, 'error');
+            $this->matcher->scheduleNotify($rowId, 'error');
+        }
+    }
+
+    /**
+     * Dựng lại payload chuẩn cho PaymentMatcher từ cột `raw` (fallback cột tóm tắt nếu `raw` rỗng).
+     *
+     * @param array<string,mixed> $row
+     * @return array<string,mixed>
+     */
+    private function rebuildPayloadFromRow(array $row): array
+    {
+        $source = (string) ($row['source'] ?? 'webhook');
+        $rawJson = isset($row['raw']) && is_string($row['raw']) ? trim($row['raw']) : '';
+        $decoded = $rawJson !== '' ? json_decode($rawJson, true) : null;
+
+        if (is_array($decoded)) {
+            if ($source === 'api') {
+                return [
+                    'id'              => 0,
+                    'external_uuid'   => (string) ($row['external_uuid'] ?? ($decoded['id'] ?? '')),
+                    'gateway'         => (string) ($decoded['bank_brand_name'] ?? ($decoded['gateway'] ?? ($row['gateway'] ?? ''))),
+                    'accountNumber'   => (string) ($decoded['account_number'] ?? ($decoded['accountNumber'] ?? ($row['account_number'] ?? ''))),
+                    'subAccount'      => (string) ($decoded['va'] ?? ($decoded['sub_account'] ?? ($decoded['subAccount'] ?? ''))),
+                    'transferType'    => 'in',
+                    'transferAmount'  => max(0, (int) round((float) ($decoded['amount_in'] ?? ($row['amount'] ?? 0)))),
+                    'code'            => array_key_exists('code', $decoded) ? $decoded['code'] : ($row['code'] ?? null),
+                    'content'         => (string) ($decoded['transaction_content'] ?? ($decoded['content'] ?? ($row['content'] ?? ''))),
+                    'referenceCode'   => (string) ($decoded['reference_number'] ?? ($decoded['referenceCode'] ?? ($row['reference_code'] ?? ''))),
+                    'transactionDate' => (string) ($decoded['transaction_date'] ?? ($row['transaction_date'] ?? '')),
+                ];
+            }
+
+            return $decoded;
+        }
+
+        return [
+            'id'              => isset($row['sepay_id']) && $row['sepay_id'] !== null ? (int) $row['sepay_id'] : 0,
+            'external_uuid'   => (string) ($row['external_uuid'] ?? ''),
+            'gateway'         => (string) ($row['gateway'] ?? ''),
+            'accountNumber'   => (string) ($row['account_number'] ?? ''),
+            'subAccount'      => '',
+            'transferType'    => (string) ($row['transfer_type'] ?? 'in'),
+            'transferAmount'  => max(0, (int) ($row['amount'] ?? 0)),
+            'code'            => array_key_exists('code', $row) ? $row['code'] : null,
+            'content'         => (string) ($row['content'] ?? ''),
+            'referenceCode'   => (string) ($row['reference_code'] ?? ''),
+            'transactionDate' => (string) ($row['transaction_date'] ?? ''),
+        ];
     }
 
     /**

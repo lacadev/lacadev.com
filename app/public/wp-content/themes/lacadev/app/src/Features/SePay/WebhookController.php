@@ -48,25 +48,34 @@ final class WebhookController
         }
 
         // 2. Xác thực chữ ký TRƯỚC. Request ký đúng không bao giờ bị 429;
-        //    chỉ request xác thực sai mới đếm theo IP và trả 429 khi vượt ngưỡng.
-        $raw = (string) $request->get_body();
+        //    nhưng khi IP đã vượt ngưỡng lỗi, chặn sớm request KHÔNG có header xác thực đúng định dạng
+        //    (không chạy verify*()) để giảm tải và tránh dò khoá, đồng thời vẫn cho SePay thật đi qua xác thực.
         $authMode = Settings::getAuthMode();
+        $rlKey = $this->rateLimitKey();
+        $currentFails = (int) get_transient($rlKey);
+
+        if ($currentFails > self::RATE_LIMIT_MAX_FAILS && !$this->hasValidAuthHeaderFormat($request, $authMode)) {
+            $this->logAuthFailureOnce($authMode, true);
+
+            return new \WP_REST_Response(['success' => false], 429);
+        }
+
+        $raw = (string) $request->get_body();
         $verified = $authMode === Settings::AUTH_APIKEY
             ? $this->verifyApiKey($request, $secret)
             : $this->verifyHmac($request, $raw, $secret);
 
         if (!$verified) {
-            $rlKey = $this->rateLimitKey();
-            $fails = (int) get_transient($rlKey) + 1;
+            $fails = $currentFails + 1;
             set_transient($rlKey, $fails, self::RATE_LIMIT_WINDOW);
 
             if ($fails > self::RATE_LIMIT_MAX_FAILS) {
-                error_log('[laca-sepay] Webhook rate-limited after auth failures (mode=' . $authMode . ')');
+                $this->logAuthFailureOnce($authMode, true);
 
                 return new \WP_REST_Response(['success' => false], 429);
             }
 
-            error_log('[laca-sepay] Webhook authentication failed (mode=' . $authMode . ')');
+            $this->logAuthFailureOnce($authMode, false);
 
             return new \WP_REST_Response(['success' => false], 401);
         }
@@ -146,6 +155,37 @@ final class WebhookController
 
         // 8. Phản hồi chuẩn bắt buộc của SePay: HTTP 200 + {"success": true}.
         return new \WP_REST_Response(['success' => true], 200);
+    }
+
+    private function hasValidAuthHeaderFormat(\WP_REST_Request $request, string $authMode): bool
+    {
+        if ($authMode === Settings::AUTH_APIKEY) {
+            $authHeader = trim((string) $request->get_header('authorization'));
+
+            return (bool) preg_match('/^Apikey\s+\S{32,}$/i', $authHeader);
+        }
+
+        $signatureHeader = trim((string) $request->get_header('x-sepay-signature'));
+        $timestampHeader = trim((string) $request->get_header('x-sepay-timestamp'));
+
+        return $timestampHeader !== ''
+            && ctype_digit($timestampHeader)
+            && (bool) preg_match('/^sha256=[a-f0-9]{64}$/i', $signatureHeader);
+    }
+
+    /**
+     * Ghi error_log tối đa 1 lần / 10 phút / IP để không tràn log khi bị spam/dò khoá.
+     */
+    private function logAuthFailureOnce(string $authMode, bool $rateLimited): void
+    {
+        $logKey = $this->rateLimitKey() . '_logged';
+        if (false !== get_transient($logKey)) {
+            return;
+        }
+
+        set_transient($logKey, 1, self::RATE_LIMIT_WINDOW);
+        $label = $rateLimited ? 'rate-limited after auth failures' : 'authentication failed';
+        error_log('[laca-sepay] Webhook ' . $label . ' (mode=' . $authMode . ')');
     }
 
     private function verifyHmac(\WP_REST_Request $request, string $rawBody, string $secret): bool

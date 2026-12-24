@@ -115,14 +115,16 @@ final class AdminPage
 
         $current['test_mode'] = !empty($_POST['test_mode']);
 
-        // Webhook Secret: để trống = giữ nguyên; không bao giờ lưu nếu SecretVault không khả dụng.
+        // Webhook Secret: để trống = giữ nguyên; bắt buộc ≥ 32 ký tự không khoảng trắng; không lưu nếu SecretVault không khả dụng.
         if (!empty($_POST['remove_webhook_secret'])) {
             $current['webhook_secret_enc'] = '';
             $notices[] = ['warning', __('Đã xoá Webhook Secret.', 'laca')];
         } else {
             $newSecret = trim((string) wp_unslash($_POST['webhook_secret'] ?? ''));
             if ($newSecret !== '') {
-                if (!SecretVault::isAvailable()) {
+                if (strlen($newSecret) < 32 || preg_match('/\s/', $newSecret)) {
+                    $notices[] = ['error', __('Webhook Secret phải có tối thiểu 32 ký tự và không chứa khoảng trắng. Chưa lưu secret.', 'laca')];
+                } elseif (!SecretVault::isAvailable()) {
                     $notices[] = ['error', __('Không thể mã hoá Webhook Secret vì thiếu AUTH_KEY/SECURE_AUTH_KEY hợp lệ hoặc thiếu OpenSSL. Chưa lưu secret.', 'laca')];
                 } else {
                     $enc = SecretVault::encrypt($newSecret, Settings::CTX_WEBHOOK);
@@ -204,6 +206,7 @@ final class AdminPage
             'duplicate_paid' => __('Trùng (đã trả)', 'laca'),
             'duplicate_ref'  => __('Trùng mã tham chiếu', 'laca'),
             'needs_review'   => __('Cần kiểm tra', 'laca'),
+            'retry'          => __('Chờ thử lại', 'laca'),
             'paid_cancelled' => __('Đơn đã huỷ', 'laca'),
             'other_account'  => __('Tài khoản khác', 'laca'),
             'ignored_out'    => __('Bỏ qua (tiền ra)', 'laca'),
@@ -330,7 +333,7 @@ final class AdminPage
                                     <?php esc_html_e('Xoá secret đã lưu', 'laca'); ?>
                                 </label>
                             <?php endif; ?>
-                            <p class="description"><?php esc_html_e('Được mã hoá AES-256-GCM trước khi lưu và không bao giờ hiển thị lại. Để trống nếu giữ nguyên.', 'laca'); ?></p>
+                            <p class="description"><?php esc_html_e('Dán Secret Key do SePay tạo (tối thiểu 32 ký tự, không chứa khoảng trắng). Được mã hoá AES-256-GCM trước khi lưu và không bao giờ hiển thị lại. Để trống nếu giữ nguyên.', 'laca'); ?></p>
                         </td>
                     </tr>
                     <tr>

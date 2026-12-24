@@ -12,7 +12,7 @@ namespace App\Features\SePay;
  */
 final class TransactionStore
 {
-    public const DB_VERSION = '1.1.1';
+    public const DB_VERSION = '1.2.0';
     public const DB_VERSION_OPTION = 'laca_sepay_db_version';
     public const LAST_TEST_OPTION = 'laca_sepay_last_test';
 
@@ -50,6 +50,7 @@ final class TransactionStore
             reference_code VARCHAR(100) NOT NULL DEFAULT '',
             transaction_date DATETIME NULL,
             status VARCHAR(20) NOT NULL DEFAULT 'received',
+            attempts TINYINT UNSIGNED NOT NULL DEFAULT 0,
             object_type VARCHAR(20) NOT NULL DEFAULT '',
             object_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
             raw LONGTEXT NULL,
@@ -210,15 +211,31 @@ final class TransactionStore
         return is_array($row) ? $row : null;
     }
 
+    public function incrementAttempts(int $rowId): int
+    {
+        global $wpdb;
+
+        $table = $this->tableName();
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+        $wpdb->query($wpdb->prepare("UPDATE {$table} SET attempts = attempts + 1 WHERE id = %d", $rowId));
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+        $val = $wpdb->get_var($wpdb->prepare("SELECT attempts FROM {$table} WHERE id = %d LIMIT 1", $rowId));
+
+        return max(0, (int) $val);
+    }
+
     /**
-     * Tìm dòng trùng chéo nguồn (webhook ↔ api):
+     * Tìm dòng trùng chéo nguồn (webhook ↔ api) có id NHỎ HƠN `$beforeRowId` (nếu truyền):
      * - Khi có `reference_code`: đối chiếu `reference_code + amount`.
      * - Khi `reference_code` rỗng: tìm dòng có `source` KHÁC, cùng `amount`, cùng `account_number` (đã chuẩn hoá),
      *   `transaction_date` lệch ≤ 120 giây, và `content` giống hệt (sau khi gộp khoảng trắng).
      *
+     * Quy tắc `id < $beforeRowId` đảm bảo khi webhook và đối soát chèn gần như đồng thời,
+     * chỉ dòng có id lớn hơn bị đánh dấu `duplicate_ref`, dòng id nhỏ hơn luôn được xử lý đúng 1 lần.
+     *
      * @param array<string,mixed> $tx
      */
-    public function findCrossSourceDuplicate(array $tx, string $source, ?int $excludeRowId = null): ?int
+    public function findCrossSourceDuplicate(array $tx, string $source, ?int $beforeRowId = null): ?int
     {
         global $wpdb;
 
@@ -231,13 +248,13 @@ final class TransactionStore
         $cleanRef = trim(sanitize_text_field((string) ($tx['reference_code'] ?? ($tx['referenceCode'] ?? ''))));
 
         if ($cleanRef !== '') {
-            if ($excludeRowId !== null && $excludeRowId > 0) {
+            if ($beforeRowId !== null && $beforeRowId > 0) {
                 // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
                 $prepared = $wpdb->prepare(
-                    "SELECT id FROM {$table} WHERE reference_code = %s AND amount = %d AND id != %d LIMIT 1",
+                    "SELECT id FROM {$table} WHERE reference_code = %s AND amount = %d AND id < %d LIMIT 1",
                     $cleanRef,
                     $amount,
-                    $excludeRowId
+                    $beforeRowId
                 );
             } else {
                 // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
@@ -262,7 +279,7 @@ final class TransactionStore
 
         $accountNorm = Settings::sanitizeAccount((string) ($tx['account_number'] ?? ($tx['accountNumber'] ?? '')));
 
-        if ($excludeRowId !== null && $excludeRowId > 0) {
+        if ($beforeRowId !== null && $beforeRowId > 0) {
             // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
             $prepared = $wpdb->prepare(
                 "SELECT id, account_number, content FROM {$table}
@@ -270,12 +287,12 @@ final class TransactionStore
                    AND amount = %d
                    AND transaction_date IS NOT NULL
                    AND ABS(TIMESTAMPDIFF(SECOND, transaction_date, %s)) <= 120
-                   AND id != %d
+                   AND id < %d
                  LIMIT 50",
                 $cleanSource,
                 $amount,
                 $txDate,
-                $excludeRowId
+                $beforeRowId
             );
         } else {
             // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
@@ -331,12 +348,12 @@ final class TransactionStore
     /**
      * Kiểm tra giao dịch đã tồn tại theo reference_code + amount (chống trùng giữa webhook và API v2).
      */
-    public function existsByRefAndAmount(string $referenceCode, int $amount, ?int $excludeRowId = null): bool
+    public function existsByRefAndAmount(string $referenceCode, int $amount, ?int $beforeRowId = null): bool
     {
         return $this->findCrossSourceDuplicate(
             ['reference_code' => $referenceCode, 'amount' => $amount],
             'webhook',
-            $excludeRowId
+            $beforeRowId
         ) !== null;
     }
 

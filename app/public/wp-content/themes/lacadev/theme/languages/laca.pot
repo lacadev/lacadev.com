@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T03:46:23+00:00\n"
+"POT-Creation-Date: 2026-12-24T04:12:20+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -1057,7 +1057,7 @@ msgstr ""
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:1048
 #: app/src/Features/ProjectManagement/Views/meta-box-col2.php:27
 #: app/src/Features/ProjectManagement/Views/meta-box-col2.php:91
-#: app/src/Features/SePay/AdminPage.php:478
+#: app/src/Features/SePay/AdminPage.php:481
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:175
 #: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:283
 #: theme/page_templates/template-contact.php:168
@@ -1135,7 +1135,7 @@ msgstr ""
 #: app/src/Features/LacaSeo/Admin/AdminPage.php:149
 #: app/src/Features/PostAudio/PostAudioManager.php:156
 #: app/src/Features/ProjectManagement/FleetPage.php:20
-#: app/src/Features/SePay/AdminPage.php:182
+#: app/src/Features/SePay/AdminPage.php:184
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:366
 #: app/src/Settings/LacaAdmin/LacaDashboard.php:88
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:48
@@ -1824,7 +1824,7 @@ msgstr ""
 
 #: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:99
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:994
-#: app/src/Features/SePay/AdminPage.php:476
+#: app/src/Features/SePay/AdminPage.php:479
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:365
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:1033
 #: app/src/Settings/Security/AdminLoginAlert.php:84
@@ -3773,8 +3773,8 @@ msgstr ""
 #: app/src/Features/GoogleServices/GuideContent.php:376
 #: app/src/Features/GoogleServices/GuideContent.php:384
 #: app/src/Features/ProjectManagement/Views/meta-box-col1.php:279
-#: app/src/Features/SePay/AdminPage.php:398
-#: app/src/Features/SePay/AdminPage.php:400
+#: app/src/Features/SePay/AdminPage.php:401
+#: app/src/Features/SePay/AdminPage.php:403
 #: app/src/Settings/LacaTools/Management/SystemInfoPage.php:564
 #: app/src/Settings/LacaTools/Management/SystemInfoPage.php:570
 #: app/src/Settings/LacaTools/Management/SystemInfoPage.php:576
@@ -6537,7 +6537,7 @@ msgid "Trình phát được chèn tự động ở đầu bài. Muốn đặt �
 msgstr ""
 
 #: app/src/Features/PostAudio/PostAudioManager.php:332
-#: app/src/Features/SePay/AdminPage.php:382
+#: app/src/Features/SePay/AdminPage.php:385
 #: app/src/Settings/Security/SecurityManager.php:156
 #: app/src/Settings/Security/SecurityManager.php:448
 #: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1836
@@ -7224,7 +7224,7 @@ msgid "24h qua: %1$d/%2$d lượt sống (%3$s%%). Phản hồi TB: %4$dms, gầ
 msgstr ""
 
 #: app/src/Features/ProjectManagement/FleetPage.php:818
-#: app/src/Features/SePay/AdminPage.php:448
+#: app/src/Features/SePay/AdminPage.php:451
 #: app/src/Settings/LacaAdmin/UiKitPage.php:242
 msgid "Thành công"
 msgstr ""
@@ -7415,7 +7415,7 @@ msgstr ""
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:1094
 #: app/src/Features/ProjectManagement/ProjectAdminColumns.php:58
 #: app/src/Features/ProjectManagement/ProjectFields.php:401
-#: app/src/Features/SePay/AdminPage.php:480
+#: app/src/Features/SePay/AdminPage.php:483
 #: app/src/Settings/LacaAdmin/UiKitPage.php:275
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:308
 #: app/src/Settings/Security/SecurityManager.php:166
@@ -7723,7 +7723,7 @@ msgid "Ngày thanh toán"
 msgstr ""
 
 #: app/src/Features/ProjectManagement/ProjectFields.php:492
-#: app/src/Features/SePay/AdminPage.php:477
+#: app/src/Features/SePay/AdminPage.php:480
 #: app/src/Features/SePay/Gateway.php:259
 #: theme/template-parts/sepay-payment-box.php:154
 msgid "Số tiền"
@@ -8280,363 +8280,371 @@ msgid "Đã xoá Webhook Secret."
 msgstr ""
 
 #: app/src/Features/SePay/AdminPage.php:126
+msgid "Webhook Secret phải có tối thiểu 32 ký tự và không chứa khoảng trắng. Chưa lưu secret."
+msgstr ""
+
+#: app/src/Features/SePay/AdminPage.php:128
 msgid "Không thể mã hoá Webhook Secret vì thiếu AUTH_KEY/SECURE_AUTH_KEY hợp lệ hoặc thiếu OpenSSL. Chưa lưu secret."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:131
+#: app/src/Features/SePay/AdminPage.php:133
 msgid "Đã lưu (mã hoá) Webhook Secret mới."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:133
+#: app/src/Features/SePay/AdminPage.php:135
 msgid "Mã hoá Webhook Secret thất bại."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:142
+#: app/src/Features/SePay/AdminPage.php:144
 msgid "Đã xoá API Token."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:147
+#: app/src/Features/SePay/AdminPage.php:149
 msgid "Không thể mã hoá API Token vì thiếu AUTH_KEY/SECURE_AUTH_KEY hợp lệ hoặc thiếu OpenSSL. Chưa lưu token."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:152
+#: app/src/Features/SePay/AdminPage.php:154
 msgid "Đã lưu (mã hoá) API Token mới."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:154
+#: app/src/Features/SePay/AdminPage.php:156
 msgid "Mã hoá API Token thất bại."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:171
+#: app/src/Features/SePay/AdminPage.php:173
 msgid "Đã lưu cài đặt SePay."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:200
+#: app/src/Features/SePay/AdminPage.php:202
 msgid "Đã nhận"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:201
+#: app/src/Features/SePay/AdminPage.php:203
 msgid "Đã khớp"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:202
+#: app/src/Features/SePay/AdminPage.php:204
 msgid "Chưa khớp"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:203
+#: app/src/Features/SePay/AdminPage.php:205
 msgid "Chuyển thiếu"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:204
+#: app/src/Features/SePay/AdminPage.php:206
 msgid "Trùng (đã trả)"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:205
+#: app/src/Features/SePay/AdminPage.php:207
 msgid "Trùng mã tham chiếu"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:206
+#: app/src/Features/SePay/AdminPage.php:208
 #: app/src/PostTypes/project.php:221
 #: app/src/PostTypes/project.php:239
 msgid "Cần kiểm tra"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:207
-msgid "Đơn đã huỷ"
-msgstr ""
-
-#: app/src/Features/SePay/AdminPage.php:208
-msgid "Tài khoản khác"
-msgstr ""
-
 #: app/src/Features/SePay/AdminPage.php:209
-msgid "Bỏ qua (tiền ra)"
+msgid "Chờ thử lại"
 msgstr ""
 
 #: app/src/Features/SePay/AdminPage.php:210
-msgid "Thử nghiệm"
+msgid "Đơn đã huỷ"
 msgstr ""
 
 #: app/src/Features/SePay/AdminPage.php:211
+msgid "Tài khoản khác"
+msgstr ""
+
+#: app/src/Features/SePay/AdminPage.php:212
+msgid "Bỏ qua (tiền ra)"
+msgstr ""
+
+#: app/src/Features/SePay/AdminPage.php:213
+msgid "Thử nghiệm"
+msgstr ""
+
+#: app/src/Features/SePay/AdminPage.php:214
 msgid "Lỗi xử lý"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:216
+#: app/src/Features/SePay/AdminPage.php:219
 msgid "SePay — Chuyển khoản VietQR & Webhook"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:219
+#: app/src/Features/SePay/AdminPage.php:222
 msgid "Đang thử nghiệm"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:225
+#: app/src/Features/SePay/AdminPage.php:228
 msgid "Cấu hình tài khoản nhận chuyển khoản VietQR và webhook xác nhận tự động từ SePay."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:228
+#: app/src/Features/SePay/AdminPage.php:231
 msgid "Mở cài đặt cổng trong WooCommerce"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:241
+#: app/src/Features/SePay/AdminPage.php:244
 msgid "Không thể mã hoá secret: wp-config.php thiếu AUTH_KEY/SECURE_AUTH_KEY hợp lệ hoặc PHP thiếu OpenSSL. Không thể lưu Webhook Secret và API Token cho tới khi khắc phục."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:249
+#: app/src/Features/SePay/AdminPage.php:252
 msgid "Tài khoản ngân hàng nhận tiền"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:252
+#: app/src/Features/SePay/AdminPage.php:255
 #: app/src/Features/SePay/Gateway.php:245
 #: theme/template-parts/sepay-payment-box.php:121
 msgid "Ngân hàng"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:255
+#: app/src/Features/SePay/AdminPage.php:258
 msgid "— Chọn ngân hàng —"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:263
+#: app/src/Features/SePay/AdminPage.php:266
 msgid "Lưu ý VietinBank cá nhân: nội dung chuyển khoản sẽ tự thêm tiền tố SEVQR theo yêu cầu SePay."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:268
+#: app/src/Features/SePay/AdminPage.php:271
 #: app/src/Features/SePay/Gateway.php:249
 #: theme/template-parts/sepay-payment-box.php:129
 msgid "Số tài khoản"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:273
+#: app/src/Features/SePay/AdminPage.php:276
 msgid "Chỉ gồm chữ số hoặc chữ cái, không chứa dấu cách."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:277
+#: app/src/Features/SePay/AdminPage.php:280
 #: app/src/Features/SePay/Gateway.php:254
 #: theme/template-parts/sepay-payment-box.php:146
 msgid "Chủ tài khoản"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:281
+#: app/src/Features/SePay/AdminPage.php:284
 msgid "VD: NGUYEN VAN A"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:282
+#: app/src/Features/SePay/AdminPage.php:285
 msgid "Tự động chuyển sang chữ IN HOA không dấu khi lưu."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:286
+#: app/src/Features/SePay/AdminPage.php:289
 msgid "Số tài khoản ảo (VA)"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:292
+#: app/src/Features/SePay/AdminPage.php:295
 msgid "Tuỳ chọn. Nếu điền, mã VietQR sẽ dùng số VA này làm tài khoản nhận. Bắt buộc với tài khoản cá nhân BIDV, OCB, MSB, KienLongBank."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:298
+#: app/src/Features/SePay/AdminPage.php:301
 msgid "Xác thực webhook & Tiền tố mã"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:301
 #: app/src/Features/SePay/AdminPage.php:304
+#: app/src/Features/SePay/AdminPage.php:307
 msgid "Kiểu xác thực webhook"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:307
+#: app/src/Features/SePay/AdminPage.php:310
 msgid "HMAC-SHA256 (khuyến nghị)"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:308
+#: app/src/Features/SePay/AdminPage.php:311
 msgid "kiểm tra chữ ký X-SePay-Signature và timestamp ±5 phút."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:312
+#: app/src/Features/SePay/AdminPage.php:315
 msgid "API Key (dự phòng)"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:313
+#: app/src/Features/SePay/AdminPage.php:316
 msgid "kiểm tra header Authorization: Apikey <key>."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:319
+#: app/src/Features/SePay/AdminPage.php:322
 msgid "Webhook Secret / API Key"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:326
+#: app/src/Features/SePay/AdminPage.php:329
 msgid "Nhập secret từ my.sepay.vn…"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:326
-#: app/src/Features/SePay/AdminPage.php:344
+#: app/src/Features/SePay/AdminPage.php:329
+#: app/src/Features/SePay/AdminPage.php:347
 msgid "Nhập để thay"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:330
+#: app/src/Features/SePay/AdminPage.php:333
 msgid "Xoá secret đã lưu"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:333
-msgid "Được mã hoá AES-256-GCM trước khi lưu và không bao giờ hiển thị lại. Để trống nếu giữ nguyên."
+#: app/src/Features/SePay/AdminPage.php:336
+msgid "Dán Secret Key do SePay tạo (tối thiểu 32 ký tự, không chứa khoảng trắng). Được mã hoá AES-256-GCM trước khi lưu và không bao giờ hiển thị lại. Để trống nếu giữ nguyên."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:337
+#: app/src/Features/SePay/AdminPage.php:340
 msgid "API Token (tuỳ chọn — đối soát)"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:344
+#: app/src/Features/SePay/AdminPage.php:347
 msgid "Dán Bearer token (dùng cho đối soát tự động)…"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:348
+#: app/src/Features/SePay/AdminPage.php:351
 msgid "Xoá API Token đã lưu"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:354
+#: app/src/Features/SePay/AdminPage.php:357
 msgid "Tiền tố đơn hàng"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:359
+#: app/src/Features/SePay/AdminPage.php:362
 msgid "Mặc định DH (2–5 chữ cái A–Z). Ví dụ đơn 123 → DH123."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:363
+#: app/src/Features/SePay/AdminPage.php:366
 msgid "Tiền tố dự án"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:368
+#: app/src/Features/SePay/AdminPage.php:371
 msgid "Mặc định DA (2–5 chữ cái A–Z, phải khác tiền tố đơn hàng)."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:372
+#: app/src/Features/SePay/AdminPage.php:375
 msgid "Chế độ thử nghiệm"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:376
+#: app/src/Features/SePay/AdminPage.php:379
 msgid "Đánh dấu đang thử nghiệm (hiển thị nhãn nhắc ở trang quản trị)"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:387
+#: app/src/Features/SePay/AdminPage.php:390
 msgid "Cấu hình trên my.sepay.vn"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:390
+#: app/src/Features/SePay/AdminPage.php:393
 msgid "URL webhook:"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:393
+#: app/src/Features/SePay/AdminPage.php:396
 msgid "URL webhook SePay"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:397
+#: app/src/Features/SePay/AdminPage.php:400
 #: theme/template-parts/sepay-payment-box.php:61
 msgid "Đã chép"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:403
+#: app/src/Features/SePay/AdminPage.php:406
 msgid "Chọn kiểu xác thực HMAC-SHA256 và dán Secret Key vào ô \"Webhook Secret / API Key\" ở trên."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:404
+#: app/src/Features/SePay/AdminPage.php:407
 msgid "Bật tuỳ chọn \"Tự động gửi lại khi server trả lỗi\"."
 msgstr ""
 
 #. translators: 1: order prefix, 2: project prefix
-#: app/src/Features/SePay/AdminPage.php:410
+#: app/src/Features/SePay/AdminPage.php:413
 #, php-format
 msgid "Cấu trúc mã thanh toán: thêm tiền tố %1$s (và %2$s) để trường code được SePay tách tự động."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:419
+#: app/src/Features/SePay/AdminPage.php:422
 msgid "Lần gửi thử gần nhất"
 msgstr ""
 
 #. translators: 1: datetime, 2: gateway name, 3: formatted amount, 4: content
-#: app/src/Features/SePay/AdminPage.php:426
+#: app/src/Features/SePay/AdminPage.php:429
 #, php-format
 msgid "Nhận lúc %1$s — Ngân hàng: %2$s — Số tiền: %3$sđ — Nội dung: %4$s"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:436
+#: app/src/Features/SePay/AdminPage.php:439
 msgid "Chưa ghi nhận lần bấm \"Gửi thử\" (id = 0) nào từ SePay."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:441
+#: app/src/Features/SePay/AdminPage.php:444
 msgid "Đối soát giao dịch (API v2)"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:443
+#: app/src/Features/SePay/AdminPage.php:446
 msgid "Khi có API Token, hệ thống tự đối soát 48 giờ gần nhất mỗi giờ một lần để bù các giao dịch bị sót webhook."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:448
+#: app/src/Features/SePay/AdminPage.php:451
 msgid "Thất bại"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:454
+#: app/src/Features/SePay/AdminPage.php:457
 msgid "Chưa chạy đối soát lần nào."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:460
+#: app/src/Features/SePay/AdminPage.php:463
 msgid "Đối soát ngay"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:463
+#: app/src/Features/SePay/AdminPage.php:466
 msgid "Nhập và lưu API Token ở trên để bật đối soát."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:469
+#: app/src/Features/SePay/AdminPage.php:472
 msgid "Giao dịch gần đây"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:471
+#: app/src/Features/SePay/AdminPage.php:474
 msgid "Chưa có giao dịch nào được ghi nhận."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:479
+#: app/src/Features/SePay/AdminPage.php:482
 msgid "Mã"
 msgstr ""
 
 #. translators: %s: formatted VND amount
 #. translators: %s: formatted VND amount number
-#: app/src/Features/SePay/AdminPage.php:500
+#: app/src/Features/SePay/AdminPage.php:503
 #: app/src/Features/SePay/Gateway.php:217
-#: app/src/Features/SePay/PaymentMatcher.php:456
-#: app/src/Features/SePay/SePay.php:139
-#: app/src/Features/SePay/SePay.php:280
+#: app/src/Features/SePay/PaymentMatcher.php:454
+#: app/src/Features/SePay/SePay.php:142
+#: app/src/Features/SePay/SePay.php:360
 #: theme/template-parts/sepay-payment-box.php:41
 #, php-format
 msgid "%sđ"
 msgstr ""
 
 #. translators: %s: last 4 characters of stored secret
-#: app/src/Features/SePay/AdminPage.php:556
+#: app/src/Features/SePay/AdminPage.php:559
 #, php-format
 msgid "Đã lưu (••••%s)"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:557
+#: app/src/Features/SePay/AdminPage.php:560
 msgid "Đã lưu"
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:564
+#: app/src/Features/SePay/AdminPage.php:567
 msgid "Không giải mã được (salt trong wp-config đã đổi?) — hãy nhập lại."
 msgstr ""
 
-#: app/src/Features/SePay/AdminPage.php:568
+#: app/src/Features/SePay/AdminPage.php:571
 #: app/src/PostTypes/project.php:176
 #: app/src/Settings/LacaAdmin/LacaDashboard.php:750
 msgid "Chưa cấu hình"
 msgstr ""
 
 #. translators: %d: WooCommerce order ID
-#: app/src/Features/SePay/AdminPage.php:586
-#: app/src/Features/SePay/SePay.php:149
+#: app/src/Features/SePay/AdminPage.php:589
+#: app/src/Features/SePay/SePay.php:152
 #, php-format
 msgid "Đơn #%d"
 msgstr ""
 
 #. translators: %d: project post ID
 #. translators: %d: project ID
-#: app/src/Features/SePay/AdminPage.php:597
-#: app/src/Features/SePay/SePay.php:156
+#: app/src/Features/SePay/AdminPage.php:600
+#: app/src/Features/SePay/SePay.php:159
 #, php-format
 msgid "Dự án #%d"
 msgstr ""
@@ -8747,31 +8755,31 @@ msgid "Nội dung chuyển khoản"
 msgstr ""
 
 #. translators: 1: formatted amount, 2: bank name, 3: transaction reference code
-#: app/src/Features/SePay/PaymentMatcher.php:326
+#: app/src/Features/SePay/PaymentMatcher.php:324
 #, php-format
 msgid "SePay: nhận giao dịch trùng %1$s qua %2$s, mã GD %3$s (đơn đã thanh toán trước đó)."
 msgstr ""
 
 #. translators: 1: formatted total paid, 2: bank name, 3: transaction reference code
-#: app/src/Features/SePay/PaymentMatcher.php:401
+#: app/src/Features/SePay/PaymentMatcher.php:399
 #, php-format
 msgid "Cảnh báo SePay: đơn đã huỷ nhưng nhận đủ %1$s qua %2$s, mã GD %3$s. Không tự mở lại đơn vì tồn kho đã hoàn, vui lòng kiểm tra thủ công."
 msgstr ""
 
 #. translators: 1: formatted amount, 2: bank name, 3: transaction reference code
-#: app/src/Features/SePay/PaymentMatcher.php:416
+#: app/src/Features/SePay/PaymentMatcher.php:414
 #, php-format
 msgid "SePay: đã nhận %1$s qua %2$s, mã GD %3$s"
 msgstr ""
 
 #. translators: %s: formatted overpaid amount
-#: app/src/Features/SePay/PaymentMatcher.php:428
+#: app/src/Features/SePay/PaymentMatcher.php:426
 #, php-format
 msgid "SePay: khách chuyển thừa %s so với tổng đơn hàng."
 msgstr ""
 
 #. translators: 1: formatted paid amount, 2: formatted order total
-#: app/src/Features/SePay/PaymentMatcher.php:442
+#: app/src/Features/SePay/PaymentMatcher.php:440
 #, php-format
 msgid "Đã nhận %1$s / %2$s"
 msgstr ""
@@ -8803,57 +8811,63 @@ msgid "Đã đọc %1$d giao dịch: thêm mới %2$d, khớp %3$d, bỏ qua tr�
 msgstr ""
 
 #. translators: 1: project ID, 2: project title
-#: app/src/Features/SePay/SePay.php:154
+#: app/src/Features/SePay/SePay.php:157
 #, php-format
 msgid "Dự án #%1$d (%2$s)"
 msgstr ""
 
-#: app/src/Features/SePay/SePay.php:158
+#: app/src/Features/SePay/SePay.php:161
 msgid "Không rõ đối tượng"
 msgstr ""
 
 #. translators: 1: formatted amount, 2: order or project label, 3: gateway and reference code
-#: app/src/Features/SePay/SePay.php:164
+#: app/src/Features/SePay/SePay.php:167
 #, php-format
 msgid "SePay: nhận %1$s cho %2$s (%3$s)"
 msgstr ""
 
 #. translators: 1: formatted amount, 2: order or project label, 3: gateway and reference code
-#: app/src/Features/SePay/SePay.php:172
+#: app/src/Features/SePay/SePay.php:175
 #, php-format
 msgid "SePay: nhận thiếu %1$s cho %2$s (%3$s)"
 msgstr ""
 
 #. translators: 1: formatted amount, 2: order label, 3: gateway and reference code
-#: app/src/Features/SePay/SePay.php:180
+#: app/src/Features/SePay/SePay.php:183
 #, php-format
 msgid "SePay: nhận %1$s cho %2$s đã huỷ (%3$s) — cần kiểm tra thủ công"
 msgstr ""
 
 #. translators: 1: formatted amount, 2: transfer content snippet, 3: gateway and reference code
-#: app/src/Features/SePay/SePay.php:189
+#: app/src/Features/SePay/SePay.php:192
 #, php-format
 msgid "SePay: giao dịch cần kiểm tra %1$s (thiếu mã tham chiếu hoặc dữ liệu đối chiếu) — nội dung \"%2$s\" (%3$s)"
 msgstr ""
 
 #. translators: 1: formatted amount, 2: transfer content snippet, 3: gateway and reference code
-#: app/src/Features/SePay/SePay.php:198
+#: app/src/Features/SePay/SePay.php:201
+#, php-format
+msgid "SePay: xử lý thất bại sau nhiều lần thử %1$s — nội dung \"%2$s\" (%3$s), vui lòng kiểm tra thủ công"
+msgstr ""
+
+#. translators: 1: formatted amount, 2: transfer content snippet, 3: gateway and reference code
+#: app/src/Features/SePay/SePay.php:210
 #, php-format
 msgid "SePay: giao dịch chưa khớp %1$s — nội dung \"%2$s\" (%3$s)"
 msgstr ""
 
-#: app/src/Features/SePay/SePay.php:205
+#: app/src/Features/SePay/SePay.php:217
 msgid "[LacaDev SePay] Thông báo giao dịch chuyển khoản"
 msgstr ""
 
 #. translators: 1: hold hours, 2: formatted partial paid amount
-#: app/src/Features/SePay/SePay.php:284
+#: app/src/Features/SePay/SePay.php:364
 #, php-format
 msgid "SePay: đơn đã quá %1$d giờ nhưng đã nhận một phần (%2$s). Không tự huỷ, vui lòng xử lý thủ công."
 msgstr ""
 
 #. translators: %d: hold hours
-#: app/src/Features/SePay/SePay.php:299
+#: app/src/Features/SePay/SePay.php:379
 #, php-format
 msgid "SePay: quá %d giờ chưa nhận chuyển khoản, tự huỷ đơn."
 msgstr ""

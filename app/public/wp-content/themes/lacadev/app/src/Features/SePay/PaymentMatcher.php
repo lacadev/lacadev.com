@@ -12,6 +12,9 @@ final class PaymentMatcher
     public const META_PAID = '_laca_sepay_paid';
     public const META_TX_IDS = '_laca_sepay_tx_ids';
     public const META_REFS = '_laca_sepay_refs';
+    private const LOCK_TIMEOUT_SECONDS = 5;
+    private const MAX_RETRY_ATTEMPTS = 3;
+    private const RETRY_DELAY_SECONDS = 60;
 
     private TransactionStore $store;
 
@@ -120,7 +123,7 @@ final class PaymentMatcher
      */
     public function scheduleNotify(int $rowId, string $status): void
     {
-        if (!in_array($status, ['matched', 'underpaid', 'unmatched', 'paid_cancelled', 'needs_review'], true)) {
+        if (!in_array($status, ['matched', 'underpaid', 'unmatched', 'paid_cancelled', 'needs_review', 'error'], true)) {
             return;
         }
 
@@ -130,57 +133,52 @@ final class PaymentMatcher
     }
 
     /**
-     * Khoá nguyên tử theo đối tượng (`add_option` → UNIQUE `option_name`) để 2 tiến trình đồng thời
-     * (webhook + cron đối soát) không cùng đọc-cộng-ghi `_laca_sepay_paid` / `payment_history`.
+     * Khoá nguyên tử theo kết nối MySQL (`GET_LOCK`/`RELEASE_LOCK`) để 2 tiến trình đồng thời
+     * không cùng đọc-cộng-ghi `_laca_sepay_paid` / `payment_history`.
+     * MySQL tự nhả khoá khi kết nối chết nên không cần cơ chế dọn khoá cũ.
+     *
+     * Nếu không lấy được khoá sau 5 giây: đánh dấu `retry` và hẹn cron `laca_sepay_retry` (tối đa 3 lần).
      *
      * @param callable():string $callback
      */
-    private function withObjectLock(string $type, int $objectId, callable $callback): string
+    private function withObjectLock(int $rowId, string $type, int $objectId, callable $callback): string
     {
         global $wpdb;
 
-        $lockKey = 'laca_sepay_lock_' . sanitize_key($type) . '_' . $objectId;
-        $acquired = false;
-        $maxRetries = 10;
+        $lockName = substr('laca_sepay_' . sanitize_key($type) . '_' . $objectId, 0, 64);
+        $gotLock = $wpdb->get_var(
+            $wpdb->prepare('SELECT GET_LOCK(%s, %d)', $lockName, self::LOCK_TIMEOUT_SECONDS)
+        );
 
-        for ($attempt = 0; $attempt <= $maxRetries; $attempt++) {
-            wp_cache_delete($lockKey, 'options');
-            wp_cache_delete('notoptions', 'options');
-
-            if (add_option($lockKey, time(), '', 'no')) {
-                $acquired = true;
-                break;
-            }
-
-            // Khoá cũ quá 30 giây coi như tiến trình trước đã chết → xoá và thử lấy lại.
-            $existingTs = $wpdb->get_var(
-                $wpdb->prepare("SELECT option_value FROM {$wpdb->options} WHERE option_name = %s LIMIT 1", $lockKey)
-            );
-            if ($existingTs !== null && (time() - (int) $existingTs) > 30) {
-                delete_option($lockKey);
-                wp_cache_delete($lockKey, 'options');
-                wp_cache_delete('notoptions', 'options');
-                if (add_option($lockKey, time(), '', 'no')) {
-                    $acquired = true;
-                    break;
-                }
-            }
-
-            if ($attempt < $maxRetries) {
-                usleep(200000);
-            }
-        }
-
-        if (!$acquired) {
-            throw new \RuntimeException(sprintf('Could not acquire SePay lock for %s #%d', $type, $objectId));
+        if ((string) $gotLock !== '1') {
+            return $this->scheduleRetry($rowId);
         }
 
         try {
             return $callback();
         } finally {
-            delete_option($lockKey);
-            wp_cache_delete($lockKey, 'options');
+            $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $lockName));
         }
+    }
+
+    /**
+     * Khi không lấy được khoá: tăng `attempts`; ≤ 3 → `retry` + hẹn cron sau 60s; > 3 → `error` + báo admin.
+     */
+    private function scheduleRetry(int $rowId): string
+    {
+        $attempts = $this->store->incrementAttempts($rowId);
+        if ($attempts > self::MAX_RETRY_ATTEMPTS) {
+            $this->store->updateStatus($rowId, 'error');
+
+            return 'error';
+        }
+
+        $this->store->updateStatus($rowId, 'retry');
+        if (function_exists('wp_schedule_single_event')) {
+            wp_schedule_single_event(time() + self::RETRY_DELAY_SECONDS, SePay::CRON_RETRY, [$rowId]);
+        }
+
+        return 'retry';
     }
 
     /**
@@ -191,7 +189,7 @@ final class PaymentMatcher
      */
     private function matchProject(int $rowId, int $projectId, array $tx): string
     {
-        return $this->withObjectLock('project', $projectId, function () use ($rowId, $projectId, $tx): string {
+        return $this->withObjectLock($rowId, 'project', $projectId, function () use ($rowId, $projectId, $tx): string {
             clean_post_cache($projectId);
             wp_cache_delete($projectId, 'post_meta');
 
@@ -299,7 +297,7 @@ final class PaymentMatcher
             return 'unmatched';
         }
 
-        return $this->withObjectLock('order', $orderId, function () use ($rowId, $orderId, $tx): string {
+        return $this->withObjectLock($rowId, 'order', $orderId, function () use ($rowId, $orderId, $tx): string {
             // Xoá cache đơn hàng cục bộ để luôn đọc số tiền `_laca_sepay_paid` mới nhất sau khi tiến trình trước nhả khoá.
             wp_cache_delete('order-' . $orderId, 'orders');
             wp_cache_delete($orderId, 'order_meta');
