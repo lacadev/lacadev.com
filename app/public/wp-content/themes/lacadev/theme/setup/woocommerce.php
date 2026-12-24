@@ -492,6 +492,10 @@ function laca_ed_header_cart_markup(): string
     return $html;
 }
 
+if (!defined('LACA_CART_DRAWER_NONCE')) {
+    define('LACA_CART_DRAWER_NONCE', 'woocommerce-laca-cart-drawer');
+}
+
 /**
  * Render the mini-cart drawer body (always delivered fresh via WC fragments, never baked into cached page HTML).
  */
@@ -511,7 +515,7 @@ function laca_ed_mini_cart_body(): string
 
     $cart  = WC()->cart;
     $count = (int) $cart->get_cart_contents_count();
-    $nonce = wp_create_nonce('laca_cart_drawer');
+    $nonce = wp_create_nonce(LACA_CART_DRAWER_NONCE);
 
     /* translators: %d: number of items in shopping cart */
     $count_label = sprintf(_n('%d sản phẩm', '%d sản phẩm', $count, 'laca'), $count);
@@ -665,11 +669,28 @@ add_filter('woocommerce_add_to_cart_fragments', static function (array $fragment
  */
 function laca_ed_wc_ajax_cart_update(): void
 {
-    if (!check_ajax_referer('laca_cart_drawer', 'nonce', false)) {
+    $sec_fetch_site = isset($_SERVER['HTTP_SEC_FETCH_SITE'])
+        ? strtolower(trim(sanitize_text_field((string) wp_unslash($_SERVER['HTTP_SEC_FETCH_SITE']))))
+        : '';
+    if ($sec_fetch_site === 'cross-site') {
         wp_send_json_error(
-            ['message' => __('Phiên làm việc đã hết hạn, vui lòng tải lại trang.', 'laca')],
+            ['message' => __('Yêu cầu không hợp lệ.', 'laca')],
             403
         );
+    }
+
+    $raw_origin = isset($_SERVER['HTTP_ORIGIN'])
+        ? trim((string) wp_unslash($_SERVER['HTTP_ORIGIN']))
+        : '';
+    if ($raw_origin !== '') {
+        $origin_host = strtolower((string) wp_parse_url(esc_url_raw($raw_origin), PHP_URL_HOST));
+        $site_host   = strtolower((string) wp_parse_url(home_url(), PHP_URL_HOST));
+        if ($origin_host === '' || $site_host === '' || $origin_host !== $site_host) {
+            wp_send_json_error(
+                ['message' => __('Yêu cầu không hợp lệ.', 'laca')],
+                403
+            );
+        }
     }
 
     if (!function_exists('WC')) {
@@ -681,6 +702,13 @@ function laca_ed_wc_ajax_cart_update(): void
 
     if (!WC()->cart instanceof \WC_Cart && function_exists('wc_load_cart')) {
         wc_load_cart();
+    }
+
+    if (!check_ajax_referer(LACA_CART_DRAWER_NONCE, 'nonce', false)) {
+        wp_send_json_error(
+            ['message' => __('Phiên làm việc đã hết hạn, vui lòng tải lại trang.', 'laca')],
+            403
+        );
     }
 
     if (!WC()->cart instanceof \WC_Cart) {

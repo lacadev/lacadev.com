@@ -202,18 +202,23 @@ export function initCartDrawer() {
 		bodyEl.appendChild( wrap );
 	};
 
-	const fetchRefreshedFragments = () => {
+	const fetchRefreshedFragments = ( options = {} ) => {
+		const { silent = false } = options;
 		const endpoint =
 			drawer.dataset.wcAjaxFragments ||
 			document.querySelector( 'a.header__cart' )?.dataset
 				.wcAjaxFragments ||
 			'';
 		if ( ! endpoint ) {
-			renderErrorState();
-			return Promise.resolve();
+			if ( ! silent ) {
+				renderErrorState();
+			}
+			return Promise.resolve( false );
 		}
 
-		renderLoadingState();
+		if ( ! silent ) {
+			renderLoadingState();
+		}
 
 		const requestId = Symbol( 'cart-fetch' );
 		pendingFetch = requestId;
@@ -226,16 +231,21 @@ export function initCartDrawer() {
 			.then( ( res ) => ( res.ok ? res.json() : null ) )
 			.then( ( data ) => {
 				if ( pendingFetch !== requestId ) {
-					return;
+					return false;
 				}
 				if ( ! data?.fragments || ! applyFragments( data.fragments ) ) {
-					renderErrorState();
+					if ( ! silent ) {
+						renderErrorState();
+					}
+					return false;
 				}
+				return true;
 			} )
 			.catch( () => {
-				if ( pendingFetch === requestId ) {
+				if ( pendingFetch === requestId && ! silent ) {
 					renderErrorState();
 				}
+				return false;
 			} );
 	};
 
@@ -353,7 +363,14 @@ export function initCartDrawer() {
 		}
 	};
 
-	const updateCartItem = ( itemEl, action, nextQty ) => {
+	const findCartRow = ( cartKey ) => {
+		const escapedKey = window.CSS?.escape
+			? window.CSS.escape( cartKey )
+			: cartKey.replace( /["\\]/g, '\\$&' );
+		return bodyEl.querySelector( `[data-cart-key="${ escapedKey }"]` );
+	};
+
+	const updateCartItem = ( itemEl, action, nextQty, hasRetried = false ) => {
 		const cartKey = itemEl.dataset.cartKey || '';
 		const nonce = bodyEl.dataset.nonce || '';
 		const endpoint =
@@ -388,19 +405,14 @@ export function initCartDrawer() {
 			} )
 			.then( async ( res ) => {
 				const json = await res.json().catch( () => null );
-				return { ok: res.ok, json };
+				return { ok: res.ok, status: res.status, json };
 			} )
-			.then( ( { ok, json } ) => {
+			.then( async ( { ok, status, json } ) => {
 				if ( ok && json?.fragments ) {
 					applyFragments( json.fragments );
 
 					// Restore focus cleanly after DOM replacement.
-					const escapedKey = window.CSS?.escape
-						? window.CSS.escape( cartKey )
-						: cartKey.replace( /["\\]/g, '\\$&' );
-					const updatedRow = bodyEl.querySelector(
-						`[data-cart-key="${ escapedKey }"]`
-					);
+					const updatedRow = findCartRow( cartKey );
 					if ( updatedRow ) {
 						const sameBtn = updatedRow.querySelector(
 							`[data-cart-action="${ action }"]:not([disabled])`
@@ -430,7 +442,24 @@ export function initCartDrawer() {
 					return;
 				}
 
-				// Server error (403/404/etc.)
+				// On first 403 (e.g. expired nonce), refresh fragments to fetch a fresh nonce and retry once.
+				if ( status === 403 && ! hasRetried ) {
+					const refreshed = await fetchRefreshedFragments( {
+						silent: true,
+					} );
+					const freshNonce = bodyEl.dataset.nonce || '';
+					if ( refreshed && freshNonce && freshNonce !== nonce ) {
+						const freshRow = findCartRow( cartKey );
+						if ( freshRow ) {
+							updateCartItem( freshRow, action, nextQty, true );
+						} else {
+							panel.focus();
+						}
+						return;
+					}
+				}
+
+				// Server error (403 after retry / 404 / etc.)
 				const errMsg = json?.data?.message || drawer.dataset.errorText;
 				renderErrorState( errMsg );
 				panel.focus();
