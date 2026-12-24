@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T15:37:07+00:00\n"
+"POT-Creation-Date: 2026-12-24T15:46:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -91,11 +91,16 @@ msgstr ""
 msgid "Đã có lỗi xảy ra khi gửi email. Vui lòng thử lại sau hoặc liên hệ: 0776.41.00.43"
 msgstr ""
 
-#: app/helpers/case-study.php:411
+#: app/helpers/case-study.php:420
+#: app/helpers/case-study.php:449
 msgid "khách hàng"
 msgstr ""
 
-#: app/helpers/case-study.php:493
+#: app/helpers/case-study.php:548
+msgid "Link website"
+msgstr ""
+
+#: app/helpers/case-study.php:603
 #: app/src/Features/LacaSeo/Admin/views/general.php:14
 #: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:844
 #: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1619
@@ -103,14 +108,14 @@ msgstr ""
 msgid "Đường dẫn"
 msgstr ""
 
-#: app/helpers/case-study.php:496
+#: app/helpers/case-study.php:606
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:344
 #: app/src/Features/SePay/Gateway.php:59
 #: block-gutenberg/service-block/edit.js:252
 msgid "Tiêu đề"
 msgstr ""
 
-#: app/helpers/case-study.php:500
+#: app/helpers/case-study.php:610
 #: app/src/Databases/ContactFormTable.php:148
 #: app/src/Databases/ContactFormTable.php:157
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:354
@@ -128,20 +133,24 @@ msgstr ""
 msgid "Nội dung"
 msgstr ""
 
-#: app/helpers/case-study.php:503
+#: app/helpers/case-study.php:613
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:359
 msgid "Tóm tắt"
 msgstr ""
 
-#: app/helpers/case-study.php:554
+#: app/helpers/case-study.php:627
+msgid "Số liệu"
+msgstr ""
+
+#: app/helpers/case-study.php:681
 msgid "Ảnh: văn bản thay thế (alt)"
 msgstr ""
 
-#: app/helpers/case-study.php:557
+#: app/helpers/case-study.php:684
 msgid "Ảnh: chú thích"
 msgstr ""
 
-#: app/helpers/case-study.php:560
+#: app/helpers/case-study.php:687
 msgid "Ảnh: tên file"
 msgstr ""
 
@@ -201,11 +210,11 @@ msgctxt "định dạng ngày editorial"
 msgid "j \\t\\há\\n\\g n, Y"
 msgstr ""
 
-#: app/helpers/editorial.php:408
-#: app/helpers/editorial.php:555
-#: app/helpers/editorial.php:633
-#: app/helpers/editorial.php:683
-#: app/helpers/editorial.php:730
+#: app/helpers/editorial.php:416
+#: app/helpers/editorial.php:572
+#: app/helpers/editorial.php:650
+#: app/helpers/editorial.php:700
+#: app/helpers/editorial.php:747
 #: block-gutenberg/about-split-block/render.php:62
 #: block-gutenberg/featured-post-block/render.php:125
 #: block-gutenberg/hero-editorial-block/render.php:94
@@ -219,7 +228,7 @@ msgid "Chưa có ảnh"
 msgstr ""
 
 #. translators: %d: estimated reading time in minutes
-#: app/helpers/editorial.php:446
+#: app/helpers/editorial.php:463
 #: block-gutenberg/featured-post-block/render.php:76
 #: theme/template-parts/post-hero.php:25
 #, php-format
@@ -228,32 +237,32 @@ msgid_plural "%d phút đọc"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/helpers/editorial.php:505
+#: app/helpers/editorial.php:522
 #: theme/template-parts/post-editorial-footer.php:111
 msgid "Đọc tiếp"
 msgstr ""
 
-#: app/helpers/editorial.php:612
+#: app/helpers/editorial.php:629
 msgid "km"
 msgstr ""
 
-#: app/helpers/editorial.php:896
+#: app/helpers/editorial.php:913
 msgid "Đoạn mở đầu (Lead)"
 msgstr ""
 
-#: app/helpers/editorial.php:924
+#: app/helpers/editorial.php:941
 msgid "← Trước"
 msgstr ""
 
-#: app/helpers/editorial.php:925
+#: app/helpers/editorial.php:942
 msgid "Sau →"
 msgstr ""
 
-#: app/helpers/editorial.php:932
+#: app/helpers/editorial.php:949
 msgid "Phân trang"
 msgstr ""
 
-#: app/helpers/editorial.php:1038
+#: app/helpers/editorial.php:1055
 #: app/src/PostTypes/template.php:26
 #: app/src/PostTypes/template.php:27
 #: theme/template-parts/editorial-template-archive.php:27
@@ -291,7 +300,7 @@ msgstr ""
 #: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:99
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:994
 #: app/src/Features/SePay/AdminPage.php:479
-#: app/src/PostTypes/case_study.php:271
+#: app/src/PostTypes/case_study.php:272
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:365
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:1033
 #: app/src/Settings/Security/AdminLoginAlert.php:84
@@ -300,7 +309,7 @@ msgstr ""
 #: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1876
 #: block-gutenberg/trip-facts-block/render.php:29
 #: theme/setup/post_trip_meta.php:34
-#: theme/single-case_study.php:164
+#: theme/single-case_study.php:203
 #: block-gutenberg/trip-facts-block/edit.js:13
 msgid "Thời gian"
 msgstr ""
@@ -1680,7 +1689,7 @@ msgid "IP gần nhất"
 msgstr ""
 
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:44
-#: app/src/PostTypes/case_study.php:326
+#: app/src/PostTypes/case_study.php:327
 msgid "Ảnh đại diện"
 msgstr ""
 
@@ -2157,24 +2166,24 @@ msgid "🔑 Thay đổi vai trò người dùng"
 msgstr ""
 
 #: app/src/Features/DiscordHub/Monitors/UserMonitor.php:213
-#: app/src/PostTypes/case_study.php:303
+#: app/src/PostTypes/case_study.php:304
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:632
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:655
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:684
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:707
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:731
-#: theme/single-case_study.php:272
+#: theme/single-case_study.php:318
 msgid "Trước"
 msgstr ""
 
 #: app/src/Features/DiscordHub/Monitors/UserMonitor.php:214
-#: app/src/PostTypes/case_study.php:306
+#: app/src/PostTypes/case_study.php:307
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:634
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:657
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:686
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:709
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:733
-#: theme/single-case_study.php:285
+#: theme/single-case_study.php:331
 msgid "Sau"
 msgstr ""
 
@@ -4206,7 +4215,8 @@ msgstr ""
 
 #: app/src/Features/GoogleServices/views/partials/google-report.php:568
 #: block-gutenberg/page-intro-block/render.php:109
-#: theme/single-case_study.php:130
+#: theme/single-case_study.php:34
+#: theme/single-case_study.php:169
 #: theme/template-parts/breadcrumb.php:24
 #: theme/template-parts/journey/archive.php:158
 msgid "Đường dẫn trang"
@@ -5855,7 +5865,8 @@ msgstr ""
 
 #: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:41
 #: block-gutenberg/page-intro-block/render.php:110
-#: theme/single-case_study.php:131
+#: theme/single-case_study.php:35
+#: theme/single-case_study.php:170
 #: theme/template-parts/breadcrumb.php:25
 #: theme/template-parts/journey/archive.php:159
 #: block-gutenberg/page-intro-block/edit.js:274
@@ -7174,7 +7185,7 @@ msgstr ""
 #: app/src/Settings/AdminSettings.php:1830
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:79
 #: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:281
-#: theme/single-case_study.php:178
+#: theme/single-case_study.php:217
 #: theme/template-parts/newsletter-form.php:72
 msgid "Website"
 msgstr ""
@@ -7360,9 +7371,9 @@ msgstr ""
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:1094
 #: app/src/Features/ProjectManagement/ProjectAdminColumns.php:57
 #: app/src/Features/ProjectManagement/ProjectFields.php:68
-#: app/src/PostTypes/case_study.php:256
+#: app/src/PostTypes/case_study.php:257
 #: app/src/Settings/LacaTools/ClientRequestHandler.php:203
-#: theme/single-case_study.php:156
+#: theme/single-case_study.php:195
 msgid "Khách hàng"
 msgstr ""
 
@@ -7669,8 +7680,8 @@ msgid "⚠️ Client chưa nâng cấp"
 msgstr ""
 
 #: app/src/Features/ProjectManagement/ProjectFields.php:21
-#: app/src/PostTypes/case_study.php:253
-#: app/src/PostTypes/case_study.php:255
+#: app/src/PostTypes/case_study.php:254
+#: app/src/PostTypes/case_study.php:256
 msgid "Thông tin dự án"
 msgstr ""
 
@@ -9024,7 +9035,8 @@ msgstr ""
 #: app/src/PostTypes/case_study.php:28
 #: app/src/PostTypes/service.php:35
 #: block-gutenberg/work-showcase-block/render.php:17
-#: theme/single-case_study.php:134
+#: theme/single-case_study.php:38
+#: theme/single-case_study.php:173
 #: block-gutenberg/work-showcase-block/edit.js:202
 msgid "Dự án tiêu biểu"
 msgstr ""
@@ -9094,160 +9106,160 @@ msgstr ""
 msgid "Cảnh báo ẩn danh:"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:226
+#: app/src/PostTypes/case_study.php:227
 msgid "— Chọn dịch vụ —"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:258
+#: app/src/PostTypes/case_study.php:259
 msgid "Tên doanh nghiệp hoặc thương hiệu."
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:259
+#: app/src/PostTypes/case_study.php:260
 msgid "Ẩn danh khách hàng"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:262
+#: app/src/PostTypes/case_study.php:263
 msgid "Không ghi tên khách trong tiêu đề, đường dẫn, nội dung, chú thích và tên file ảnh."
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:263
+#: app/src/PostTypes/case_study.php:264
 msgid "Ngành & địa điểm"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:265
+#: app/src/PostTypes/case_study.php:266
 msgid "Một phòng khám nha khoa tại TP.HCM"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:266
+#: app/src/PostTypes/case_study.php:267
 msgid "Hiển thị thay tên khách khi bật ẩn danh."
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:267
+#: app/src/PostTypes/case_study.php:268
 msgid "Năm thực hiện"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:273
+#: app/src/PostTypes/case_study.php:274
 msgid "6 tuần"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:274
+#: app/src/PostTypes/case_study.php:275
 #: block-gutenberg/service-index-block/render.php:15
 #: block-gutenberg/service-index-block/edit.js:306
 msgid "Dịch vụ chính"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:277
+#: app/src/PostTypes/case_study.php:278
 msgid "Dùng để lọc ở trang Dự án, gắn vào trang dịch vụ và CTA."
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:278
+#: app/src/PostTypes/case_study.php:279
 msgid "Dịch vụ thực hiện"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:281
+#: app/src/PostTypes/case_study.php:282
 msgid "Các dịch vụ liên quan hiện ở nhãn đầu trang."
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:282
+#: app/src/PostTypes/case_study.php:283
 #: app/src/Settings/LacaTools/ProjectPdfExporter.php:598
 msgid "Địa chỉ website"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:286
+#: app/src/PostTypes/case_study.php:287
 msgid "Để trống nếu không công khai liên kết."
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:287
-#: theme/single-case_study.php:188
+#: app/src/PostTypes/case_study.php:288
+#: theme/single-case_study.php:227
 msgid "Công nghệ sử dụng"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:290
+#: app/src/PostTypes/case_study.php:291
 msgid "Ngăn cách bằng dấu phẩy."
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:291
+#: app/src/PostTypes/case_study.php:292
 msgid "Kết quả nổi bật"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:294
+#: app/src/PostTypes/case_study.php:295
 msgid "1 câu ngắn (≤ 140 ký tự), hiện dưới H1 và trên thẻ dự án."
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:295
+#: app/src/PostTypes/case_study.php:296
 msgid "Số liệu đo được"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:298
+#: app/src/PostTypes/case_study.php:299
 msgid "Tối đa 4 chỉ số. Nguồn đo là bắt buộc khi có số — không có nguồn thì không nhập số."
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:300
+#: app/src/PostTypes/case_study.php:301
 msgid "Tên chỉ số"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:302
+#: app/src/PostTypes/case_study.php:303
 msgid "Tốc độ tải trang (LCP)"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:309
+#: app/src/PostTypes/case_study.php:310
 msgid "Đơn vị"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:312
+#: app/src/PostTypes/case_study.php:313
 msgid "Nguồn đo (bắt buộc)"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:313
+#: app/src/PostTypes/case_study.php:314
 msgid "Google Search Console, 90 ngày sau ra mắt"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:314
+#: app/src/PostTypes/case_study.php:315
 msgid "Chỉ hiển thị chỉ số khi đã nhập nguồn đo."
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:316
+#: app/src/PostTypes/case_study.php:317
 #: app/src/Settings/LacaTools/ProjectPdfExporter.php:616
 msgid "Chỉ số"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:318
+#: app/src/PostTypes/case_study.php:319
 msgid "Lời khách & Hình ảnh"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:319
+#: app/src/PostTypes/case_study.php:320
 msgid "Lời nhận xét"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:321
+#: app/src/PostTypes/case_study.php:322
 msgid "Chỉ hiển thị khi có đủ cả lời nhận xét và tên người nhận xét."
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:322
+#: app/src/PostTypes/case_study.php:323
 msgid "Người nhận xét"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:324
+#: app/src/PostTypes/case_study.php:325
 msgid "Chức danh"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:328
+#: app/src/PostTypes/case_study.php:329
 msgid "Ảnh trước"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:330
+#: app/src/PostTypes/case_study.php:331
 msgid "Cần đủ cả ảnh trước và ảnh sau để hiện khối so sánh."
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:331
+#: app/src/PostTypes/case_study.php:332
 msgid "Ảnh sau"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:333
+#: app/src/PostTypes/case_study.php:334
 msgid "Thư viện ảnh"
 msgstr ""
 
-#: app/src/PostTypes/case_study.php:336
+#: app/src/PostTypes/case_study.php:337
 msgid "Ảnh bổ sung của dự án, hiển thị dạng lưới 2 cột."
 msgstr ""
 
@@ -17728,77 +17740,77 @@ msgstr ""
 msgid "Sản phẩm không còn trong giỏ hàng."
 msgstr ""
 
-#: theme/single-case_study.php:156
+#: theme/single-case_study.php:195
 msgid "Lĩnh vực"
 msgstr ""
 
-#: theme/single-case_study.php:171
+#: theme/single-case_study.php:210
 msgid "Năm"
 msgstr ""
 
-#: theme/single-case_study.php:215
+#: theme/single-case_study.php:256
 msgid "Kết quả đo được"
 msgstr ""
 
 #. translators: 1: value before, 2: value after
-#: theme/single-case_study.php:228
+#: theme/single-case_study.php:274
 #, php-format
 msgid "%1$s → %2$s"
 msgstr ""
 
-#: theme/single-case_study.php:256
+#: theme/single-case_study.php:302
 msgid "So sánh trước và sau"
 msgstr ""
 
-#: theme/single-case_study.php:259
+#: theme/single-case_study.php:305
 msgid "Trước & Sau"
 msgstr ""
 
-#: theme/single-case_study.php:266
+#: theme/single-case_study.php:312
 msgid "Giao diện trước khi cải tiến"
 msgstr ""
 
-#: theme/single-case_study.php:279
+#: theme/single-case_study.php:325
 msgid "Giao diện sau khi cải tiến"
 msgstr ""
 
-#: theme/single-case_study.php:295
+#: theme/single-case_study.php:341
 msgid "Lời nhận xét từ khách hàng"
 msgstr ""
 
-#: theme/single-case_study.php:334
-#: theme/single-case_study.php:337
+#: theme/single-case_study.php:380
+#: theme/single-case_study.php:383
 msgid "Hình ảnh dự án"
 msgstr ""
 
-#: theme/single-case_study.php:370
+#: theme/single-case_study.php:420
 msgid "Cần làm điều tương tự?"
 msgstr ""
 
-#: theme/single-case_study.php:371
+#: theme/single-case_study.php:421
 msgid "Chia sẻ mục tiêu và hiện trạng website của bạn để nhận đề xuất giải pháp cụ thể."
 msgstr ""
 
-#: theme/single-case_study.php:372
+#: theme/single-case_study.php:422
 msgid "Liên hệ tư vấn"
 msgstr ""
 
 #. translators: %s: primary service title
-#: theme/single-case_study.php:378
+#: theme/single-case_study.php:428
 #, php-format
 msgid "Xem dịch vụ %s"
 msgstr ""
 
-#: theme/single-case_study.php:383
+#: theme/single-case_study.php:433
 msgid "Xem tất cả dịch vụ"
 msgstr ""
 
-#: theme/single-case_study.php:398
-#: theme/single-case_study.php:401
+#: theme/single-case_study.php:448
+#: theme/single-case_study.php:451
 msgid "Dự án khác"
 msgstr ""
 
-#: theme/single-case_study.php:404
+#: theme/single-case_study.php:454
 #: theme/single-service.php:49
 msgid "Xem tất cả dự án →"
 msgstr ""
