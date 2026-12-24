@@ -280,14 +280,24 @@ class ProjectNotificationHandler
      *
      * @param array<int, string> $messages
      * @param array<int, string> $channels Danh sách các kênh được phép gửi (email, zalo, telegram, slack)
+     * @param string|null        $intro    Câu mở đầu / tiêu đề tuỳ chọn (null = giữ nguyên mặc định cảnh báo gia hạn).
      */
-    public function sendNotificationsFiltered(array $messages, array $channels): void
+    public function sendNotificationsFiltered(array $messages, array $channels, ?string $intro = null): void
     {
-        $content = "Hệ thống LacaDev Project Manager phát hiện các cảnh báo sau:\n\n";
-        foreach ($messages as $msg) {
-            $content .= "- " . $msg . "\n";
+        if ($intro !== null) {
+            $content = $intro . "\n\n";
+            foreach ($messages as $msg) {
+                $content .= "- " . $msg . "\n";
+            }
+            $subject = $intro;
+        } else {
+            $content = "Hệ thống LacaDev Project Manager phát hiện các cảnh báo sau:\n\n";
+            foreach ($messages as $msg) {
+                $content .= "- " . $msg . "\n";
+            }
+            $content .= "\nVui lòng truy cập admin để quản lý gia hạn.";
+            $subject = '[LacaDev PM] Cảnh báo dịch vụ sắp hết hạn';
         }
-        $content .= "\nVui lòng truy cập admin để quản lý gia hạn.";
 
         // Thông báo qua Email
         if (in_array('email', $channels, true)) {
@@ -296,7 +306,6 @@ class ProjectNotificationHandler
                 $emailRaw = carbon_get_theme_option('project_admin_email');
                 if ($emailRaw) {
                     $emails = array_map('trim', explode(',', $emailRaw));
-                    $subject = '[LacaDev PM] Cảnh báo dịch vụ sắp hết hạn';
                     $this->lastMailError = '';
                     $sent = wp_mail($emails, $subject, $content);
                     $this->recordChannelResult('email', $sent, $this->lastMailError ?: 'wp_mail() trả về false');

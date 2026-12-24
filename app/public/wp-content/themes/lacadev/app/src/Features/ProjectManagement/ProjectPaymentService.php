@@ -31,6 +31,14 @@ class ProjectPaymentService
         if ($post->post_type !== 'project') return;
         if (wp_is_post_revision($postId)) return;
 
+        $this->recalculate($postId);
+    }
+
+    /**
+     * Tính lại và cập nhật `_payment_status` từ `_price_build` và `payment_history`.
+     */
+    public function recalculate(int $postId): void
+    {
         $totalBuild = $this->readBuildPrice($postId);
         $totalPaid  = $this->readTotalPaid($postId);
         $newStatus  = $this->resolveStatus($totalBuild, $totalPaid);
