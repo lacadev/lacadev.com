@@ -43,6 +43,8 @@ import {
 	initBackToTop,
 	initCopyCode,
 	initImageLightbox,
+	initRatingStarsA11y,
+	initAuthorAvatarFallback,
 } from './components/ui-utilities.js';
 
 gsap.registerPlugin( ScrollTrigger );
@@ -88,6 +90,8 @@ function initPageFeatures() {
 	initContactFormMultiSteps();
 	initCopyCode();
 	initImageLightbox();
+	initRatingStarsA11y();
+	initAuthorAvatarFallback();
 	initPostAudio();
 	initNewsletterForms();
 	initSepayPayment();
@@ -110,6 +114,8 @@ export function initSwappedRegion( root = document ) {
 	initCounters( root );
 	initCopyCode( root );
 	initImageLightbox( root );
+	initRatingStarsA11y( root );
+	initAuthorAvatarFallback( root );
 	initNewsletterForms();
 
 	// Ensure swapped images trigger a debounced layout refresh once decoded.

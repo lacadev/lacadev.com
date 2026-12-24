@@ -1,113 +1,87 @@
 @use "../../resources/styles/theme/abstracts/variables" as *;
 @use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
 
 .block-process {
   margin: 0;
-  padding-top: rem(96);
-  padding-bottom: rem(96);
+  padding-top: $edSectionY;
+  padding-bottom: $edSectionY;
   background-color: $edPaper;
   color: $edInk;
 
-  @include mix.maxWidth($md) {
-    padding-top: rem(64);
-    padding-bottom: rem(64);
-  }
-
   .container {
     max-width: rem(1240);
-    padding-inline: clamp(16px, 4vw, 40px);
+    padding-inline: clamp($edSpace4, 4vw, $edSpace7);
   }
 
   .block-header {
-    text-align: left;
-    padding: 0 0 rem(16);
-    margin: 0 0 rem(48);
-    border-bottom: 2px solid $edRule;
+    @include ed-section-head;
 
-    @include mix.maxWidth($md) {
-      margin-bottom: rem(32);
-    }
+    display: block;
+    text-align: left;
+    padding-inline: 0;
   }
 
   .block-title {
-    font-family: $edFontDisplay;
-    font-weight: $regular;
-    line-height: 1.15;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
-    text-wrap: balance;
-    text-align: left;
-    color: $edInk;
-    margin: 0 0 rem(12);
+    @include ed-type(h2);
 
-    @include mix.resFont(1.625, 2.25);
+    text-align: left;
+    margin: 0 0 $edSpace3;
   }
 
   .block-desc {
-    font-family: $edFontText;
-    font-size: rem(17);
-    line-height: 1.75;
-    color: $edInkSoft;
+    @include ed-type(base);
+
     text-align: left;
-    max-width: 64ch;
+    max-width: $edMeasure;
     margin: 0;
   }
 
   .process-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: rem(32);
+    gap: $edGridGap;
 
     @include mix.maxWidth($md) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: rem(28);
     }
 
     @include mix.maxWidth($sm) {
       grid-template-columns: minmax(0, 1fr);
-      gap: rem(24);
     }
   }
 
   .process-item {
     position: relative;
-    padding: rem(20) 0 0;
+    padding: $edSpace5 0 0;
     background-color: transparent;
     border: 0;
     border-top: 1px solid $edLine;
-    border-radius: 0;
+    border-radius: $edRadius;
     box-shadow: none;
   }
 
   .process-num {
-    font-family: $edFontDisplay;
-    font-size: rem(14);
+    @include ed-eyebrow;
+
+    font-size: $edFsSm;
     font-weight: $medium;
-    letter-spacing: 0.06em;
-    color: $edMuted;
-    margin-bottom: rem(12);
-    line-height: 1.2;
+    margin-bottom: $edSpace3;
   }
 
   .process-step-time {
-    margin-bottom: rem(6);
+    margin-bottom: $edSpace2;
   }
 
   .process-step-title {
-    font-family: $edFontDisplay;
-    font-size: rem(20);
-    font-weight: $regular;
-    line-height: 1.3;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    color: $edInk;
-    margin: 0 0 rem(10);
+    @include ed-type(h3);
+
+    margin: 0 0 $edSpace2;
   }
 
   .process-step-desc {
-    font-family: $edFontText;
-    font-size: rem(15);
-    line-height: 1.7;
+    @include ed-type(sm);
+
     color: $edInkSoft;
     margin: 0;
   }

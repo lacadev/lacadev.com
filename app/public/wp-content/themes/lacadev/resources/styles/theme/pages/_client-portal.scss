@@ -1,293 +1,254 @@
 @use "../abstracts/variables.scss" as *;
-@use "../abstracts/mixin.scss" as *;
+@use "../abstracts/mixin.scss" as mix;
+@use "../../../../block-gutenberg/_shared/editorial-mixins" as *;
 
 :root {
-  --cp-bg: #{$backgroundColor};
-  --cp-surface: #{$cSurface};
-  --cp-surface-muted: #f7f8fc;
-  --cp-surface-strong: #eef2ff;
-  --cp-border: #{$cBorder};
-  --cp-border-strong: #cfd5ea;
-  --cp-text: #{$cText};
-  --cp-text-muted: #{$cMuted};
-  --cp-accent: #{$primaryColor};
-  --cp-accent-strong: #1d4ed8;
-  --cp-accent-soft: rgba(37, 99, 235, 0.1);
-  --cp-success: #0f9f6e;
-  --cp-warning: #b7791f;
-  --cp-danger: #c24141;
-  --cp-dark: #101828;
-  --cp-radius-sm: #{$rSm};
-  --cp-radius: #{$rMd};
-  --cp-radius-lg: #{$rLg};
-  --cp-radius-xl: #{$rXl};
-  --cp-radius-pill: #{$rPill};
-  --cp-shadow-sm: 0 10px 24px rgba(15, 23, 42, 0.05);
-  --cp-shadow-md: 0 22px 54px rgba(15, 23, 42, 0.08);
+  --cp-bg: #{$edPaper};
+  --cp-surface: #{$edPaper};
+  --cp-surface-muted: #{$edPaperAlt};
+  --cp-surface-strong: #{$edPaperAlt};
+  --cp-border: #{$edLine};
+  --cp-border-strong: #{$edRule};
+  --cp-text: #{$edInk};
+  --cp-text-muted: #{$edMuted};
+  --cp-accent: #{$edAccent};
+  --cp-accent-text: #{$edAccentText};
+  --cp-dark: #{$edBand};
+  --cp-on-dark: #{$edOnBand};
+  --cp-on-dark-muted: #{$edOnBandMuted};
+  --cp-radius: #{$edRadius};
 }
 
 body.has-client-portal {
-  background:
-    radial-gradient(circle at top left, rgba(37, 99, 235, 0.08), transparent 24rem),
-    radial-gradient(circle at top right, rgba(255, 255, 255, 0.7), transparent 20rem),
-    var(--cp-bg);
+  background-color: var(--cp-bg);
 }
 
 .has-client-portal {
   .header {
-    backdrop-filter: blur(18px);
-    background: rgba(255, 255, 255, 0.72);
-    border-bottom: 0.0625rem solid rgba(207, 213, 234, 0.8);
+    background-color: $edPaper;
+    border-bottom: 1px solid $edLine;
   }
 }
 
 .cp-main {
-  max-width: 76rem;
+  max-width: rem(1240);
   margin: 0 auto;
-  padding: 8.5rem 1.25rem 4rem;
+  padding: $edSpace7 clamp($edSpace4, 4vw, $edSpace7) $edSpace8;
   color: var(--cp-text);
 }
 
 .cp-shell {
   display: grid;
-  gap: 1.25rem;
+  gap: $edSpace5;
 }
 
 .cp-card {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(18px);
-  border: 0.0625rem solid rgba(207, 213, 234, 0.9);
-  border-radius: var(--cp-radius-xl);
-  box-shadow: var(--cp-shadow-sm);
-  padding: 1.5rem;
+  background-color: var(--cp-surface);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
+  box-shadow: none;
+  padding: $edSpace5;
 
   &__title {
+    @include ed-eyebrow;
+
     display: inline-flex;
     align-items: center;
-    gap: 0.375rem;
-    margin: 0 0 1rem;
+    gap: $edSpace2;
+    margin: 0 0 $edSpace4;
     color: var(--cp-text-muted);
-    font-size: 0.6875rem;
-    font-weight: $bold;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
   }
 
   &__title-count {
     color: var(--cp-text);
-    font-size: 0.75rem;
-    font-weight: $semiBold;
-    letter-spacing: 0;
+    font-size: $edFsXs;
+    font-weight: $medium;
+    letter-spacing: 0.04em;
   }
 }
 
 .cp-kicker {
+  @include ed-eyebrow;
+
   display: inline-flex;
   align-items: center;
-  min-height: 1.875rem;
-  padding: 0.375rem 0.75rem;
-  background: var(--cp-accent-soft);
-  border: 0.0625rem solid rgba(37, 99, 235, 0.12);
-  border-radius: var(--cp-radius-pill);
-  color: var(--cp-accent);
-  font-size: 0.6875rem;
-  font-weight: $bold;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  min-height: rem(30);
+  padding: $edSpace1 $edSpace3;
+  background-color: var(--cp-surface-muted);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
+  color: var(--cp-text);
 }
 
 .cp-overview {
-  padding: 1.75rem;
+  padding: $edSpace6;
 
   &__head {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
+    gap: $edSpace4;
+    margin-bottom: $edSpace5;
   }
 
   &__identity {
     display: grid;
-    gap: 0.875rem;
+    gap: $edSpace3;
   }
 
   &__meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-bottom: 1.5rem;
+    gap: $edSpace3;
+    margin-bottom: $edSpace5;
   }
 }
 
 .cp-project-name {
+  @include ed-type(h1);
+
   margin: 0;
-  font-family: $primaryFont;
-  font-size: clamp(2rem, 3vw, 3rem);
-  font-weight: $extraBold;
-  letter-spacing: -0.05rem;
-  line-height: 1.05;
 }
 
 .cp-project-domain {
+  @include ed-type(sm);
+
   color: var(--cp-text-muted);
-  font-size: 0.9375rem;
 
   a {
-    color: inherit;
-    text-decoration: none;
-    font-weight: $semiBold;
+    @include ed-link-underline;
 
-    &:hover {
-      color: var(--cp-accent);
-    }
+    color: var(--cp-text);
   }
 }
 
 .cp-status-badge {
+  @include ed-eyebrow;
+
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 1rem;
-  border-radius: var(--cp-radius-pill);
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: $bold;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  gap: $edSpace2;
+  min-height: rem(44);
+  padding: $edSpace2 $edSpace4;
+  border-radius: var(--cp-radius);
+  background-color: var(--cp-dark) !important;
+  color: var(--cp-on-dark) !important;
+  border: 1px solid var(--cp-dark);
+  box-shadow: none;
 }
 
 .cp-meta-chip {
   display: grid;
-  gap: 0.1875rem;
-  min-width: 10rem;
-  padding: 0.875rem 1rem;
-  background: var(--cp-surface-muted);
-  border: 0.0625rem solid var(--cp-border);
-  border-radius: var(--cp-radius-lg);
+  gap: $edSpace1;
+  min-width: rem(160);
+  padding: $edSpace3 $edSpace4;
+  background-color: var(--cp-surface-muted);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
 
   &__label {
-    color: var(--cp-text-muted);
-    font-size: 0.625rem;
-    font-weight: $bold;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    @include ed-eyebrow;
   }
 
   strong {
-    font-size: 0.9375rem;
-    font-weight: $bold;
+    font-family: $edFontText;
+    font-size: $edFsSm;
+    font-weight: $semiBold;
     color: var(--cp-text);
   }
 }
 
 .cp-progress {
   display: grid;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
+  gap: $edSpace3;
+  margin-bottom: $edSpace5;
 
   &__head {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 1rem;
+    gap: $edSpace4;
   }
 
   &__label {
-    color: var(--cp-text-muted);
-    font-size: 0.6875rem;
-    font-weight: $bold;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    @include ed-eyebrow;
   }
 
   &__value {
-    font-family: $primaryFont;
-    font-size: clamp(1.5rem, 2vw, 2.25rem);
-    font-weight: $extraBold;
-    letter-spacing: -0.04rem;
+    @include ed-type(h2);
   }
 
   &__track {
-    height: 0.625rem;
-    background: #dfe5f3;
-    border-radius: var(--cp-radius-pill);
+    height: rem(8);
+    background-color: var(--cp-surface-muted);
+    border: 1px solid var(--cp-border);
+    border-radius: var(--cp-radius);
     overflow: hidden;
   }
 
   &__fill {
     width: var(--cp-progress, 0%);
     height: 100%;
-    background: linear-gradient(90deg, var(--cp-dark), #25324a 55%, var(--cp-accent));
-    border-radius: inherit;
+    background-color: var(--cp-dark);
+    border-radius: 0;
   }
 }
 
 .cp-metric-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.875rem;
+  gap: $edSpace4;
 }
 
 .cp-metric {
   display: grid;
-  gap: 0.625rem;
-  min-height: 8.75rem;
-  padding: 1rem;
-  background: var(--cp-surface-muted);
-  border: 0.0625rem solid var(--cp-border);
-  border-radius: var(--cp-radius-lg);
+  gap: $edSpace2;
+  min-height: rem(140);
+  padding: $edSpace4;
+  background-color: var(--cp-surface-muted);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
 
   &--accent {
-    background: linear-gradient(180deg, #111827 0%, #172033 100%);
-    border-color: rgba(17, 24, 39, 0.08);
-    color: #fff;
+    background-color: var(--cp-dark);
+    border-color: var(--cp-dark);
+    color: var(--cp-on-dark);
 
     .cp-metric__label,
     .cp-metric__meta {
-      color: rgba(255, 255, 255, 0.68);
+      color: var(--cp-on-dark-muted);
     }
 
     .cp-metric__value {
-      color: #fff;
+      color: var(--cp-on-dark);
     }
   }
 
   &__label {
-    color: var(--cp-text-muted);
-    font-size: 0.6875rem;
-    font-weight: $bold;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    @include ed-eyebrow;
   }
 
   &__value {
-    font-family: $primaryFont;
-    font-size: clamp(1.5rem, 2vw, 2.35rem);
-    font-weight: $extraBold;
-    letter-spacing: -0.04rem;
-    line-height: 1;
+    @include ed-type(h2);
   }
 
   &__meta {
     align-self: end;
     color: var(--cp-text-muted);
-    font-size: 0.8125rem;
-    line-height: 1.55;
+    font-size: $edFsSm;
+    line-height: $edLhUi;
   }
 }
 
 .cp-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(19rem, 0.95fr);
-  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1.65fr) minmax(rem(304), 0.95fr);
+  gap: $edSpace5;
 
   &__main,
   &__side {
     display: grid;
-    gap: 1.25rem;
+    gap: $edSpace5;
     align-content: start;
   }
 }
@@ -296,262 +257,248 @@ body.has-client-portal {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: $edSpace4;
+  margin-bottom: $edSpace4;
+  padding-bottom: $edSpace3;
+  border-bottom: 1px solid var(--cp-border);
 }
 
 .cp-section-note {
   margin: 0;
   color: var(--cp-text-muted);
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: $edFsSm;
+  line-height: $edLhUi;
 }
 
 .cp-section-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 3.25rem;
-  min-height: 3.25rem;
-  padding: 0.5rem;
-  background: var(--cp-accent-soft);
-  border: 0.0625rem solid rgba(37, 99, 235, 0.12);
-  border-radius: 1rem;
-  color: var(--cp-accent);
-  font-family: $primaryFont;
-  font-size: 1.125rem;
-  font-weight: $extraBold;
+  min-width: rem(48);
+  min-height: rem(48);
+  padding: $edSpace2;
+  background-color: var(--cp-surface-muted);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
+  color: var(--cp-text);
+  font-family: $edFontDisplay;
+  font-size: $edFsH3;
+  font-weight: $regular;
 }
 
 .cp-stat-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: $edSpace3;
 
   &--compact .cp-stat {
-    min-height: 6.875rem;
+    min-height: rem(110);
   }
 }
 
 .cp-stat {
   display: grid;
-  gap: 0.5rem;
+  gap: $edSpace2;
   min-width: 0;
-  min-height: 7.5rem;
-  padding: 0.9375rem;
-  background: var(--cp-surface-muted);
-  border: 0.0625rem solid var(--cp-border);
-  border-radius: var(--cp-radius-lg);
+  min-height: rem(120);
+  padding: $edSpace4;
+  background-color: var(--cp-surface-muted);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
 
   &__label {
-    color: var(--cp-text-muted);
-    font-size: 0.6875rem;
-    font-weight: $bold;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    line-height: 1.45;
+    @include ed-eyebrow;
   }
 
   &__value {
     align-self: end;
-    font-family: $primaryFont;
-    font-size: clamp(1.125rem, 1.45vw, 1.5rem);
-    font-weight: $extraBold;
-    line-height: 1.15;
-    letter-spacing: -0.03rem;
+    font-family: $edFontDisplay;
+    font-size: $edFsH3;
+    font-weight: $regular;
+    line-height: $edLhTight;
+    color: var(--cp-text);
     overflow-wrap: anywhere;
   }
 }
 
 .cp-card--report {
-  background:
-    radial-gradient(circle at top right, rgba(37, 99, 235, 0.08), transparent 15rem),
-    rgba(255, 255, 255, 0.9);
+  background-color: var(--cp-surface);
 }
 
 .cp-report-hero {
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1rem;
-  padding: 1.125rem 1.125rem 1rem;
-  background: linear-gradient(180deg, #101828 0%, #172033 100%);
-  border-radius: var(--cp-radius-xl);
-  color: #fff;
+  gap: $edSpace4;
+  margin-bottom: $edSpace4;
+  padding: $edSpace5;
+  background-color: var(--cp-dark);
+  border-radius: var(--cp-radius);
+  color: var(--cp-on-dark);
 
   &__label {
-    color: rgba(255, 255, 255, 0.66);
-    font-size: 0.6875rem;
-    font-weight: $bold;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    @include ed-eyebrow;
+
+    color: var(--cp-on-dark-muted);
   }
 
   &__value {
-    margin-top: 0.625rem;
-    font-family: $primaryFont;
-    font-size: 3rem;
-    font-weight: $extraBold;
-    line-height: 0.95;
-    letter-spacing: -0.08rem;
+    @include ed-type(h1);
+
+    margin-top: $edSpace2;
+    color: var(--cp-on-dark);
   }
 
   &__latest {
     align-self: flex-end;
-    color: rgba(255, 255, 255, 0.72);
-    font-size: 0.75rem;
-    line-height: 1.4;
+    color: var(--cp-on-dark-muted);
+    font-size: $edFsXs;
+    line-height: $edLhUi;
     text-align: right;
 
     strong {
       display: block;
-      margin-top: 0.25rem;
-      color: #fff;
-      font-size: 0.9375rem;
+      margin-top: $edSpace1;
+      color: var(--cp-on-dark);
+      font-size: $edFsSm;
     }
   }
 }
 
 .cp-dates-grid {
   display: grid;
-  gap: 0.75rem;
+  gap: $edSpace3;
 }
 
 .cp-date-item {
-  padding: 1rem;
-  background: var(--cp-surface-muted);
-  border: 0.0625rem solid var(--cp-border);
-  border-radius: var(--cp-radius-lg);
+  padding: $edSpace4;
+  background-color: var(--cp-surface-muted);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
 
   &__label {
-    margin-bottom: 0.375rem;
-    color: var(--cp-text-muted);
-    font-size: 0.6875rem;
-    font-weight: $bold;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    @include ed-eyebrow;
+
+    margin-bottom: $edSpace2;
   }
 
   &__value {
-    font-size: 1rem;
-    font-weight: $bold;
+    font-size: $edFsSm;
+    font-weight: $semiBold;
     color: var(--cp-text);
-    line-height: 1.35;
+    line-height: $edLhUi;
 
     &--success {
-      color: var(--cp-success);
+      color: var(--cp-text);
     }
   }
 }
 
 .cp-alert {
-  padding: 0.9375rem 1rem;
-  border: 0.0625rem solid transparent;
-  border-radius: var(--cp-radius-lg);
-  margin-bottom: 0.75rem;
+  padding: $edSpace4;
+  background-color: var(--cp-surface-muted);
+  border: 1px solid var(--cp-border);
+  border-left: 2px solid var(--cp-border-strong);
+  border-radius: var(--cp-radius);
+  margin-bottom: $edSpace3;
 
   &:last-child {
     margin-bottom: 0;
   }
 
   &--info {
-    background: #eff6ff;
-    border-color: #dbeafe;
+    border-left-color: var(--cp-border-strong);
   }
 
-  &--warning {
-    background: #fff8e8;
-    border-color: #fce7ba;
-  }
-
+  &--warning,
   &--critical {
-    background: #fff1f1;
-    border-color: #ffd3d3;
+    border-left-color: var(--cp-accent);
   }
 
   &__type {
-    margin-bottom: 0.375rem;
+    @include ed-eyebrow;
+
+    margin-bottom: $edSpace2;
     color: var(--cp-text);
-    font-size: 0.6875rem;
-    font-weight: $bold;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
   }
 
   &__msg {
     color: var(--cp-text);
-    font-size: 0.875rem;
-    line-height: 1.65;
+    font-size: $edFsSm;
+    line-height: $edLhBody;
   }
 
   &__date {
-    margin-top: 0.4375rem;
+    margin-top: $edSpace2;
     color: var(--cp-text-muted);
-    font-size: 0.75rem;
+    font-size: $edFsXs;
   }
 }
 
 .cp-request-form {
   display: grid;
-  gap: 0.875rem;
+  gap: $edSpace4;
 
   label {
     display: grid;
-    gap: 0.375rem;
+    gap: $edSpace2;
   }
 
   label > span {
-    color: var(--cp-text-muted);
-    font-size: 0.6875rem;
-    font-weight: $bold;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    @include ed-eyebrow;
   }
 
   input,
   select,
   textarea {
     width: 100%;
-    padding: 0.875rem 0.9375rem;
-    border: 0.0625rem solid var(--cp-border);
+    padding: $edSpace3 $edSpace4;
+    border: 1px solid var(--cp-border);
     border-radius: var(--cp-radius);
-    background: #fff;
+    background-color: var(--cp-surface);
     color: var(--cp-text);
-    font-family: $primaryFont;
-    font-size: 0.9375rem;
+    font-family: $edFontText;
+    font-size: $edFsSm;
+    line-height: $edLhUi;
     box-sizing: border-box;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color $edDurFast $edEase;
 
     &:focus {
-      outline: none;
-      border-color: var(--cp-accent);
-      box-shadow: 0 0 0 0.1875rem rgba(37, 99, 235, 0.12);
+      border-color: var(--cp-border-strong);
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
     }
   }
 
   textarea {
-    min-height: 8rem;
+    min-height: rem(128);
     resize: vertical;
   }
 
   button {
     justify-self: start;
-    min-height: 3rem;
-    padding: 0.75rem 1.125rem;
-    background: var(--cp-dark);
-    border: 0;
-    border-radius: var(--cp-radius-pill);
-    color: #fff;
-    font-size: 0.875rem;
-    font-weight: $bold;
-    font-family: $primaryFont;
-    letter-spacing: 0.04em;
+    min-height: rem(44);
+    padding: $edSpace2 $edSpace5;
+    background-color: var(--cp-dark);
+    border: 1px solid var(--cp-dark);
+    border-radius: var(--cp-radius);
+    color: var(--cp-on-dark);
+    font-family: $edFontDisplay;
+    font-size: $edFsSm;
+    font-weight: $regular;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     cursor: pointer;
-    transition: transform 0.2s ease, background 0.2s ease;
+    transition: background-color $edDurFast $edEase, color $edDurFast $edEase;
 
     &:hover {
-      background: #1c2538;
-      transform: translateY(-0.0625rem);
+      background-color: transparent;
+      color: var(--cp-text);
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
     }
   }
 }
@@ -559,13 +506,13 @@ body.has-client-portal {
 .cp-upload-field {
   small {
     color: var(--cp-text-muted);
-    font-size: 0.75rem;
-    line-height: 1.5;
+    font-size: $edFsXs;
+    line-height: $edLhUi;
   }
 
   input[type="file"] {
-    padding: 0.75rem;
-    background: var(--cp-surface-muted);
+    padding: $edSpace3;
+    background-color: var(--cp-surface-muted);
     border-style: dashed;
   }
 }
@@ -573,86 +520,83 @@ body.has-client-portal {
 .cp-request-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: $edSpace3;
 }
 
 .cp-recent-requests {
   display: grid;
-  gap: 0.625rem;
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 0.0625rem solid var(--cp-border);
+  gap: $edSpace3;
+  margin-top: $edSpace4;
+  padding-top: $edSpace4;
+  border-top: 1px solid var(--cp-border);
 
   > strong {
+    @include ed-eyebrow;
+
     color: var(--cp-text);
-    font-size: 0.8125rem;
-    font-weight: $bold;
   }
 }
 
 .cp-recent-request {
-  padding: 0.8125rem 0.875rem;
-  background: var(--cp-surface-muted);
-  border: 0.0625rem solid var(--cp-border);
+  padding: $edSpace3 $edSpace4;
+  background-color: var(--cp-surface-muted);
+  border: 1px solid var(--cp-border);
   border-radius: var(--cp-radius);
 
   span {
     display: block;
     color: var(--cp-text-muted);
-    font-size: 0.6875rem;
-    font-weight: $semiBold;
-    letter-spacing: 0.04em;
+    font-size: $edFsXs;
   }
 
   p {
-    margin: 0.375rem 0 0;
+    margin: $edSpace2 0 0;
     color: var(--cp-text);
-    font-size: 0.8125rem;
-    line-height: 1.55;
+    font-size: $edFsSm;
+    line-height: $edLhUi;
   }
 }
 
 .cp-task-progress {
-  padding: 1rem;
-  margin-bottom: 1.25rem;
-  background: var(--cp-surface-muted);
-  border: 0.0625rem solid var(--cp-border);
-  border-radius: var(--cp-radius-lg);
+  padding: $edSpace4;
+  margin-bottom: $edSpace5;
+  background-color: var(--cp-surface-muted);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
 
   &__header {
     display: flex;
     justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 0.625rem;
+    gap: $edSpace3;
+    margin-bottom: $edSpace2;
     color: var(--cp-text-muted);
-    font-size: 0.75rem;
-    font-weight: $semiBold;
-    line-height: 1.45;
+    font-size: $edFsXs;
+    line-height: $edLhUi;
   }
 
   &__remaining {
     color: var(--cp-text);
-    font-weight: $bold;
+    font-weight: $semiBold;
   }
 }
 
 .cp-task-bar {
-  height: 0.375rem;
-  background: #dfe5f3;
-  border-radius: var(--cp-radius-pill);
+  height: rem(6);
+  background-color: var(--cp-surface);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
   overflow: hidden;
 }
 
 .cp-task-bar-fill {
   width: var(--cp-task-progress, 0%);
   height: 100%;
-  background: linear-gradient(90deg, var(--cp-success), #22c55e);
-  border-radius: inherit;
+  background-color: var(--cp-dark);
 }
 
 .cp-task-row {
-  padding: 1rem 0;
-  border-top: 0.0625rem solid rgba(207, 213, 234, 0.72);
+  padding: $edSpace4 0;
+  border-top: 1px solid var(--cp-border);
 
   &:first-of-type {
     border-top: 0;
@@ -661,7 +605,7 @@ body.has-client-portal {
 
 .cp-task-main {
   display: flex;
-  gap: 0.875rem;
+  gap: $edSpace4;
   align-items: flex-start;
 }
 
@@ -669,30 +613,30 @@ body.has-client-portal {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  margin-top: 0.125rem;
-  border-radius: 0.4375rem;
+  width: rem(24);
+  height: rem(24);
+  margin-top: rem(2);
+  border-radius: var(--cp-radius);
   flex-shrink: 0;
-  font-size: 0.75rem;
-  font-weight: $bold;
+  font-size: $edFsXs;
+  font-weight: $semiBold;
 
   &--pending {
-    border: 0.0938rem solid var(--cp-border-strong);
-    background: #fff;
+    border: 1px solid var(--cp-border-strong);
+    background-color: var(--cp-surface);
     color: transparent;
   }
 
   &--done {
-    border: 0.0938rem solid var(--cp-dark);
-    background: var(--cp-dark);
-    color: #fff;
+    border: 1px solid var(--cp-dark);
+    background-color: var(--cp-dark);
+    color: var(--cp-on-dark);
   }
 }
 
 .cp-task-body {
   display: grid;
-  gap: 0.5rem;
+  gap: $edSpace2;
   min-width: 0;
   flex: 1;
 }
@@ -700,54 +644,53 @@ body.has-client-portal {
 .cp-task-head {
   display: flex;
   align-items: center;
-  gap: 0.625rem;
+  gap: $edSpace3;
   flex-wrap: wrap;
 }
 
 .cp-task-tag {
+  @include ed-eyebrow;
+
   display: inline-flex;
   align-items: center;
-  min-height: 1.5rem;
-  padding: 0.1875rem 0.5rem;
-  background: var(--cp-surface-strong);
-  border-radius: var(--cp-radius-pill);
-  color: var(--cp-accent);
-  font-size: 0.625rem;
-  font-weight: $bold;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  min-height: rem(24);
+  padding: $edSpace1 $edSpace2;
+  background-color: var(--cp-surface-muted);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
+  color: var(--cp-text);
 }
 
 .cp-task-name {
   color: var(--cp-text);
-  font-size: 0.9375rem;
+  font-size: $edFsSm;
   font-weight: $semiBold;
-  line-height: 1.5;
+  line-height: $edLhUi;
 
   &--done {
     color: var(--cp-text-muted);
     text-decoration: line-through;
-    text-decoration-thickness: 0.0938rem;
+    text-decoration-thickness: 1px;
   }
 }
 
 .cp-task-desc {
-  padding: 0.75rem 0.875rem;
-  background: var(--cp-surface-muted);
-  border-left: 0.1562rem solid var(--cp-accent);
-  border-radius: 0.75rem;
+  padding: $edSpace3 $edSpace4;
+  background-color: var(--cp-surface-muted);
+  border-left: 2px solid var(--cp-accent);
+  border-radius: var(--cp-radius);
   color: var(--cp-text-muted);
-  font-size: 0.875rem;
-  line-height: 1.65;
+  font-size: $edFsSm;
+  line-height: $edLhBody;
 }
 
 .cp-task-image img {
   display: block;
   width: 100%;
-  max-height: 20rem;
+  max-height: rem(320);
   object-fit: cover;
-  border-radius: 1rem;
-  border: 0.0625rem solid var(--cp-border);
+  border-radius: var(--cp-radius);
+  border: 1px solid var(--cp-border);
 }
 
 .cp-card--timeline {
@@ -757,252 +700,232 @@ body.has-client-portal {
 .cp-timeline {
   position: relative;
   display: grid;
-  gap: 0.875rem;
+  gap: $edSpace4;
 
   &::before {
     content: "";
     position: absolute;
-    top: 0.875rem;
-    bottom: 0.875rem;
-    left: 0.5rem;
-    width: 0.0625rem;
-    background: var(--cp-border);
+    top: $edSpace4;
+    bottom: $edSpace4;
+    left: rem(7);
+    width: 1px;
+    background-color: var(--cp-border);
   }
 }
 
 .cp-log {
   position: relative;
   display: grid;
-  grid-template-columns: 1rem minmax(0, 1fr);
-  gap: 0.875rem;
+  grid-template-columns: rem(16) minmax(0, 1fr);
+  gap: $edSpace4;
 
   &__marker {
-    width: 1rem;
-    height: 1rem;
-    margin-top: 0.625rem;
-    border-radius: 50%;
-    background: var(--cp-dark);
-    border: 0.1875rem solid rgba(255, 255, 255, 0.95);
-    box-shadow: 0 0 0 0.0625rem var(--cp-border);
+    width: rem(14);
+    height: rem(14);
+    margin-top: $edSpace3;
+    border-radius: var(--cp-radius);
+    background-color: var(--cp-dark);
+    border: 2px solid var(--cp-surface);
     z-index: 1;
   }
 
-  &--update .cp-log__marker {
-    background: var(--cp-accent);
-  }
-
-  &--fix .cp-log__marker {
-    background: var(--cp-success);
-  }
-
+  &--update .cp-log__marker,
+  &--fix .cp-log__marker,
   &--task .cp-log__marker {
-    background: #7c3aed;
+    background-color: var(--cp-accent);
   }
 
   &__body {
-    padding: 1rem 1.0625rem;
-    background: var(--cp-surface-muted);
-    border: 0.0625rem solid var(--cp-border);
-    border-radius: var(--cp-radius-lg);
+    padding: $edSpace4;
+    background-color: var(--cp-surface-muted);
+    border: 1px solid var(--cp-border);
+    border-radius: var(--cp-radius);
   }
 
   &__head {
     display: flex;
     justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 0.5rem;
+    gap: $edSpace3;
+    margin-bottom: $edSpace2;
   }
 
   &__type {
+    @include ed-eyebrow;
+
     color: var(--cp-text);
-    font-size: 0.6875rem;
-    font-weight: $bold;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
   }
 
   time,
   &__by {
     color: var(--cp-text-muted);
-    font-size: 0.75rem;
+    font-size: $edFsXs;
   }
 
   &__content {
     color: var(--cp-text);
-    font-size: 0.875rem;
-    line-height: 1.7;
+    font-size: $edFsSm;
+    line-height: $edLhBody;
     white-space: pre-wrap;
     word-break: break-word;
   }
 
   &__by {
-    margin-top: 0.625rem;
+    margin-top: $edSpace3;
   }
 }
 
 .cp-attachment-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.625rem;
-  margin-top: 0.875rem;
+  gap: $edSpace3;
+  margin-top: $edSpace4;
 
   &--compact {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: 0.625rem;
+    margin-top: $edSpace3;
   }
 }
 
 .cp-attachment-thumb {
-  display: block;
-  overflow: hidden;
-  border: 0.0625rem solid var(--cp-border);
-  border-radius: 0.875rem;
-  background: var(--cp-surface-muted);
-  aspect-ratio: 1 / 1;
+  @include ed-media-frame("1 / 1");
 
-  img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.2s ease;
-  }
-
-  &:hover img {
-    transform: scale(1.03);
-  }
+  border: 1px solid var(--cp-border);
+  background-color: var(--cp-surface-muted);
 }
 
 .cp-empty-state,
 .cp-error {
-  padding: 1rem 1.125rem;
-  border-radius: var(--cp-radius-lg);
-  font-size: 0.9375rem;
-  line-height: 1.65;
+  padding: $edSpace4 $edSpace5;
+  border-radius: var(--cp-radius);
+  font-size: $edFsSm;
+  line-height: $edLhBody;
 }
 
 .cp-empty-state {
-  background: var(--cp-surface-muted);
-  border: 0.0625rem dashed var(--cp-border-strong);
+  background-color: var(--cp-surface-muted);
+  border: 1px dashed var(--cp-border);
   color: var(--cp-text-muted);
   text-align: center;
 }
 
 .cp-notice {
-  padding: 0.9375rem 1rem;
-  margin-bottom: 1rem;
-  border-radius: var(--cp-radius-lg);
-  font-size: 0.875rem;
-  line-height: 1.6;
-
-  &--success {
-    background: #ecfdf5;
-    border: 0.0625rem solid #c6f6d5;
-    color: #166534;
-  }
+  padding: $edSpace4;
+  margin-bottom: $edSpace4;
+  border: 1px solid var(--cp-border);
+  border-left: 2px solid var(--cp-border-strong);
+  border-radius: var(--cp-radius);
+  background-color: var(--cp-surface-muted);
+  color: var(--cp-text);
+  font-size: $edFsSm;
+  line-height: $edLhBody;
 
   &--error {
-    background: #fef2f2;
-    border: 0.0625rem solid #fecaca;
-    color: #991b1b;
+    border-left-color: var(--cp-accent);
   }
 }
 
 .cp-hero {
   display: grid;
-  gap: 1.25rem;
+  gap: $edSpace5;
   justify-items: center;
-  max-width: 42rem;
+  max-width: rem(672);
   margin: 0 auto;
-  padding: 4rem 1rem;
+  padding: $edSpace8 $edSpace4;
   text-align: center;
 
   &__icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 4.75rem;
-    height: 4.75rem;
-    border-radius: 1.5rem;
-    background: rgba(255, 255, 255, 0.8);
-    border: 0.0625rem solid rgba(207, 213, 234, 0.9);
-    box-shadow: var(--cp-shadow-sm);
-    font-size: 2rem;
+    width: rem(64);
+    height: rem(64);
+    border-radius: var(--cp-radius);
+    background-color: var(--cp-surface-muted);
+    border: 1px solid var(--cp-border);
+    font-size: $edFsH2;
   }
 
   &__title {
-    font-family: $primaryFont;
-    font-size: clamp(2.2rem, 4vw, 3.4rem);
-    font-weight: $extraBold;
-    letter-spacing: -0.06rem;
-    line-height: 1.05;
+    @include ed-type(h1);
+
+    margin: 0;
   }
 
   &__desc {
-    max-width: 34rem;
+    @include ed-type(base);
+
+    max-width: $edMeasure;
     color: var(--cp-text-muted);
-    font-size: 1rem;
-    line-height: 1.75;
   }
 }
 
 .cp-key-form {
   display: flex;
-  gap: 0.75rem;
+  gap: $edSpace3;
   width: 100%;
-  max-width: 35rem;
+  max-width: rem(560);
 
   input,
   button {
-    min-height: 3.5rem;
-    border-radius: var(--cp-radius-pill);
-    font-family: $primaryFont;
-    font-size: 0.9375rem;
+    min-height: rem(44);
+    border-radius: var(--cp-radius);
+    font-size: $edFsSm;
   }
 
   input {
     flex: 1;
-    padding: 0 1.125rem;
-    border: 0.0625rem solid var(--cp-border);
-    background: rgba(255, 255, 255, 0.88);
+    padding: 0 $edSpace4;
+    border: 1px solid var(--cp-border);
+    background-color: var(--cp-surface);
+    color: var(--cp-text);
+    font-family: $edFontText;
 
     &:focus {
-      outline: none;
-      border-color: var(--cp-accent);
-      box-shadow: 0 0 0 0.1875rem rgba(37, 99, 235, 0.12);
+      border-color: var(--cp-border-strong);
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
     }
   }
 
   button {
-    padding: 0 1.375rem;
-    border: 0;
-    background: var(--cp-dark);
-    color: #fff;
-    font-weight: $bold;
+    padding: 0 $edSpace5;
+    border: 1px solid var(--cp-dark);
+    background-color: var(--cp-dark);
+    color: var(--cp-on-dark);
+    font-family: $edFontDisplay;
+    font-weight: $regular;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     cursor: pointer;
+
+    &:hover {
+      background-color: transparent;
+      color: var(--cp-text);
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
   }
 
   &--retry {
-    max-width: 34rem;
-    margin: 1rem auto 0;
+    max-width: rem(544);
+    margin: $edSpace4 auto 0;
   }
 }
 
 .cp-error {
-  max-width: 40rem;
+  max-width: rem(640);
   margin: 0 auto;
-  background: rgba(255, 255, 255, 0.88);
-  border: 0.0625rem solid #fecaca;
-  box-shadow: var(--cp-shadow-sm);
-  color: #991b1b;
+  background-color: var(--cp-surface-muted);
+  border: 1px solid var(--cp-border);
+  border-left: 2px solid var(--cp-accent);
+  color: var(--cp-text);
 }
 
-@include maxWidth($lg) {
-  .cp-main {
-    max-width: 66rem;
-    padding-top: 7.5rem;
-  }
-
+@include mix.maxWidth($lg) {
   .cp-metric-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1016,14 +939,14 @@ body.has-client-portal {
   }
 }
 
-@include maxWidth($sm) {
+@include mix.maxWidth($sm) {
   .cp-main {
-    padding: 6.75rem 1rem 3rem;
+    padding: $edSpace6 $edSpace4 $edSpace7;
   }
 
   .cp-card,
   .cp-overview {
-    padding: 1.125rem;
+    padding: $edSpace4;
   }
 
   .cp-overview__head,
@@ -1060,13 +983,5 @@ body.has-client-portal {
   .cp-status-badge,
   .cp-section-badge {
     justify-self: start;
-  }
-
-  .cp-task-main {
-    gap: 0.75rem;
-  }
-
-  .cp-project-name {
-    font-size: 2rem;
   }
 }

@@ -1,85 +1,85 @@
 @use "../../resources/styles/theme/abstracts/variables" as *;
-@use "../../resources/styles/theme/abstracts/mixin" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
 
 .block-service {
   &__list {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.875rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $edGridGap;
 
-    @include maxWidth($md) {
-      grid-template-columns: repeat(2, 1fr);
+    @include mix.maxWidth($md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    @include maxWidth($sm) {
-      grid-template-columns: 1fr;
+    @include mix.maxWidth($sm) {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
   &__item {
+    position: relative;
+    border-top: 1px solid $edLine;
+    background-color: transparent;
+
     .item__link {
       height: 100%;
-      padding: 2.5rem;
+      padding: $edSpace6 0;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      background-color: #fff;
-      text-align: center;
-      border-radius: 1.25rem;
-      transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+      align-items: flex-start;
+      gap: $edSpace3;
+      background-color: transparent;
+      text-align: left;
+      border-radius: $edRadius;
+      text-decoration: none;
+      color: $edInk;
+      transition: color $edDurFast $edEase;
 
-      &:hover {
-        box-shadow: 0 0.9375rem 1.875rem rgba(0, 0, 0, 0.08);
+      &:hover .item__title,
+      &:focus-visible .item__title {
+        color: $edAccentText;
+        text-decoration-color: $edAccent;
+      }
+
+      &:focus-visible {
+        @include ed-focus-ring;
       }
     }
 
     .item__icon {
-      margin-bottom: 1.875rem;
-      display: block;
-      line-height: 1;
-      font-weight: $bold;
-      color: $primaryColor;
+      @include ed-eyebrow;
 
-      @include resFont(3.75, 7.5);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: rem(40);
+      height: rem(40);
+      border: 1px solid $edLine;
+      color: $edInk;
+      font-size: $edFsSm;
     }
 
     .item__title {
-      margin-bottom: 1.25rem;
-      font-weight: $semiBold;
-      color: $primaryColor;
+      @include ed-type(h3);
+      @include ed-link-underline;
 
-      @include resFont(1.25, 1.875);
+      margin: 0;
     }
 
     .item__desc {
-      font-size: 1rem;
-      font-weight: $regular;
-      line-height: 1.5;
-      color: $primaryColor;
-      text-align: center;
-    }
-  }
+      @include ed-type(sm);
 
-  html[data-theme="dark"] & {
-    &__item {
-      .item__icon,
-      .item__title,
-      .item__desc {
-        color: $primaryColorDark;
-      }
-
-      .item__link:hover {
-        box-shadow: 0 0.9375rem 1.875rem rgba(255, 255, 255, 0.25);
-      }
+      color: $edInkSoft;
+      text-align: left;
+      margin: 0;
     }
   }
 
   &.editor-view {
     .block-service__item {
-      .item__link {
-        border: 1px solid $primaryColor;
-      }
+      border: 1px solid $edLine;
+      padding-inline: $edSpace4;
     }
   }
 }
-

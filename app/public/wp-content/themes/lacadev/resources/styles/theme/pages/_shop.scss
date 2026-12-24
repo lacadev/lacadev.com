@@ -1,5 +1,6 @@
 @use "../abstracts/variables.scss" as *;
 @use "../abstracts/mixin.scss" as mix;
+@use "../../../../block-gutenberg/_shared/editorial-mixins" as *;
 
 // =============================================================================
 // WooCommerce Editorial Shop Styles (Minimal Monochrome — Oswald + Quicksand)
@@ -177,7 +178,7 @@
 .ed-shop-page ul.products {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: rem(40) rem(28);
+  gap: $edGridGap;
   margin: 0 !important;
   padding: 0 !important;
   list-style: none !important;
@@ -190,10 +191,10 @@
 
   @include mix.maxWidth($lg) {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: rem(28) rem(16);
   }
 
   li.product {
+    position: relative;
     float: none !important;
     width: 100% !important;
     margin: 0 !important;
@@ -202,32 +203,33 @@
     display: flex;
     flex-direction: column;
 
+    @include ed-card-hover(".ed-shop-card__media", ".woocommerce-loop-product__title");
+
+    &:has(> a.woocommerce-LoopProduct-link:focus-visible) .ed-shop-card__media {
+      @include ed-focus-ring;
+    }
+
     > a.woocommerce-LoopProduct-link {
       display: flex;
       flex-direction: column;
-      gap: rem(14);
+      gap: $edSpace4;
       color: inherit !important;
       text-decoration: none !important;
       text-decoration-color: transparent !important;
 
       &:focus-visible {
-        outline: 2px solid $edAccent;
-        outline-offset: 3px;
+        outline: none;
       }
 
       &:hover {
         text-decoration: none !important;
-
-        .woocommerce-loop-product__title {
-          color: $edAccentText;
-        }
       }
     }
 
     .ed-shop-card__media {
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 0;
+      border-radius: $edRadius;
       background-color: $edPaperAlt;
 
       img {
@@ -236,32 +238,25 @@
         height: 100%;
         margin: 0;
         object-fit: cover;
-        border-radius: 0;
+        border-radius: $edRadius;
       }
     }
 
     .ed-shop-card__body {
       display: flex;
       flex-direction: column;
-      gap: rem(6);
+      gap: $edSpace2;
     }
 
     .ed-shop-card__meta {
-      font-size: rem(11);
-      line-height: 1.4;
+      @include ed-eyebrow;
     }
 
     .woocommerce-loop-product__title {
+      @include ed-type(h3);
+
       margin: 0;
       padding: 0;
-      font-family: $edFontDisplay;
-      font-size: rem(18);
-      font-weight: $regular;
-      line-height: 1.3;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      color: $edInk;
-      transition: color 0.15s ease;
 
       @include mix.limitLine(2);
     }
@@ -270,15 +265,15 @@
       display: block;
       margin: 0;
       font-family: $edFontText;
-      font-size: rem(16);
+      font-size: $edFsSm;
       font-weight: $regular;
-      line-height: 1.4;
+      line-height: $edLhUi;
       color: $edInkSoft;
 
       del {
         color: $edMuted;
         opacity: 1;
-        margin-right: rem(8);
+        margin-right: $edSpace2;
       }
 
       ins {
@@ -300,8 +295,10 @@
         color: $edMuted;
       }
 
-      > a.woocommerce-LoopProduct-link:hover .woocommerce-loop-product__title {
+      &:hover .woocommerce-loop-product__title,
+      &:focus-within .woocommerce-loop-product__title {
         color: $edMuted;
+        text-decoration-color: transparent;
       }
     }
   }

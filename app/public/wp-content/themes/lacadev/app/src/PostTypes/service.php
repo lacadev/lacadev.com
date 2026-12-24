@@ -23,8 +23,9 @@ class Service extends \App\Abstracts\AbstractPostType
         $this->menuIcon         = 'dashicons-admin-generic';
         // $this->menuIcon = get_template_directory_uri() . '/images/custom-icon.png';
         $this->post_type        = 'service';
-        $this->singularName     = $this->pluralName = __('Service', 'laca');
-        $this->titlePlaceHolder = __('Service', 'laca');
+        $this->singularName     = _x('Dịch vụ', 'tên số ít dịch vụ', 'laca');
+        $this->pluralName       = __('Dịch vụ', 'laca');
+        $this->titlePlaceHolder = _x('Dịch vụ', 'tên số ít dịch vụ', 'laca');
         $this->slug             = 'services';
         parent::__construct();
     }

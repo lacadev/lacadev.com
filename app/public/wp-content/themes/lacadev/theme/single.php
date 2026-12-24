@@ -50,8 +50,8 @@ $show_aside  = !$is_journey && $author_name !== '';
             <?php if ($show_aside) : ?>
                 <aside class="ed-author-aside" aria-label="<?php esc_attr_e('Tác giả bài viết', 'laca'); ?>">
                     <div class="ed-author-aside__inner">
-                        <?php echo get_avatar($author_id, 96, '', $author_name, ['class' => 'ed-author-aside__avatar']); ?>
-                        <p class="ed-author-aside__eyebrow ed-meta"><?php esc_html_e('Viết bởi', 'laca'); ?></p>
+                        <?php echo function_exists('laca_ed_author_avatar') ? laca_ed_author_avatar($author_id, $author_name, 'ed-author-aside__avatar') : get_avatar($author_id, 96, '', $author_name, ['class' => 'ed-author-aside__avatar']); ?>
+                        <p class="ed-author-aside__eyebrow ed-eyebrow"><?php esc_html_e('Viết bởi', 'laca'); ?></p>
                         <p class="ed-author-aside__name"><?php echo esc_html($author_name); ?></p>
                         <?php if ($author_bio !== '') : ?>
                             <p class="ed-author-aside__bio"><?php echo esc_html($author_bio); ?></p>

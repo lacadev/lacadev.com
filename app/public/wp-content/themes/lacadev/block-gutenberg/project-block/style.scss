@@ -1,24 +1,33 @@
 @use "../../resources/styles/theme/abstracts/variables" as *;
-@use "../../resources/styles/theme/abstracts/mixin" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
 
 .laca-project-block {
   &__grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2.1875rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $edGridGap;
 
-    @include maxWidth($md) {
-      grid-template-columns: repeat(2, 1fr);
+    @include mix.maxWidth($md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    @include maxWidth($sm) {
-      grid-template-columns: 1fr;
+    @include mix.maxWidth($sm) {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
   &__item {
+    position: relative;
+
+    @include ed-card-hover(".laca-project-block__image-wrap");
+
+    &:has(.laca-project-block__card-link:focus-visible) .laca-project-block__image-wrap {
+      @include ed-focus-ring;
+    }
+
     &.hidden-on-mobile {
-      @include maxWidth($md) {
+      @include mix.maxWidth($md) {
         display: none !important;
       }
     }
@@ -34,39 +43,42 @@
       display: block;
       text-decoration: none;
       color: inherit;
-      border-radius: 0.9375rem;
+      border-radius: $edRadius;
       overflow: hidden;
+
+      &:focus-visible {
+        outline: none;
+      }
 
       .laca-project-block__image-wrap {
         position: relative;
         width: 100%;
-        background: #f8f8f8;
+        background-color: $edPaperAlt;
         overflow: hidden;
         aspect-ratio: 1 / 1;
+        border-radius: $edRadius;
 
         .laca-project-block__img {
           width: 100%;
           height: 100%;
           object-fit: cover;
           display: block;
-          transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
           position: relative;
           z-index: 1;
         }
 
         .laca-project-block__hover-img-wrap {
           position: absolute;
-          top: 0;
-          left: 0;
+          inset: 0;
           width: 100%;
           height: 100%;
           overflow: hidden;
-          border-radius: 0.9375rem;
+          border-radius: $edRadius;
           z-index: 5;
           pointer-events: none;
           opacity: 0;
           visibility: hidden;
-          transition: opacity 0.4s ease, visibility 0.4s ease;
+          transition: opacity $edDur $edEase, visibility $edDur $edEase;
 
           .laca-project-block__hover-img {
             width: 100%;
@@ -85,12 +97,6 @@
       }
 
       &:hover {
-        box-shadow: 0 0.9375rem 1.875rem rgba(0, 0, 0, 0.2);
-
-        .laca-project-block__img {
-          transform: scale(1.05);
-        }
-
         .laca-project-block__hover-img-wrap {
           opacity: 1;
           visibility: visible;
@@ -105,133 +111,127 @@
   }
 
   &__header {
-    margin-bottom: 3.125rem;
+    margin-bottom: $edSectionHeadGap;
   }
 
   &__title {
-    font-weight: $bold;
-    line-height: 1.3;
-    margin-bottom: 1.25rem;
-    @include resFont(1.125, 1.25);
+    @include ed-type(h3);
+
+    margin: 0 0 $edSpace3;
   }
 
   &__desc {
-    @include resFont(0.9375, 1.125);
-    color: rgba(#000, 0.6);
-    max-width: 37.5rem;
+    @include ed-type(base);
+
+    max-width: $edMeasure;
   }
 
   &__tabs {
-    margin-bottom: 2.5rem;
+    margin-bottom: $edSpace6;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.9375rem;
-    justify-content: center;
+    gap: $edSpace2 $edSpace5;
 
     .tab-item {
-      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      min-height: rem(44);
+      padding: $edSpace2 rem(2);
       background: transparent;
-      border: none;
-      color: rgba(#000, 0.4);
-      font-family: $primaryFont;
-      font-weight: $medium;
-      font-size: 1rem;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: $edRadius;
+      color: $edMuted;
+      font-family: $edFontDisplay;
+      font-size: $edFsSm;
+      font-weight: $regular;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       cursor: pointer;
-      position: relative;
-      transition: all 0.3s ease;
+      transition: color $edDurFast $edEase, border-color $edDurFast $edEase;
 
-      &::after {
-        content: "";
-        position: absolute;
-        bottom: -0.3125rem;
-        left: 0;
-        width: 100%;
-        height: 1px;
-        background: $primaryColor;
-        transform: scaleX(0);
-        transform-origin: right;
-        transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+      &:hover {
+        color: $edAccentText;
       }
 
-      &:hover,
+      &:focus-visible {
+        color: $edAccentText;
+
+        @include ed-focus-ring;
+      }
+
       &.is-active {
-        color: $primaryColor;
-      }
-
-      &.is-active::after {
-        transform: scaleX(1);
-        transform-origin: left;
+        color: $edInk;
+        font-weight: $medium;
+        border-bottom-color: $edInk;
       }
     }
   }
 
   &__grid-wrapper {
     position: relative;
-    min-height: 300px;
+    min-height: rem(300);
   }
 
   &__footer {
-    margin-top: 3.125rem;
+    margin-top: $edSpace7;
   }
 
   .laca-skeleton-loader {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     display: grid;
-    grid-template-columns: var(--grid-cols, repeat(3, 1fr));
-    gap: 2.1875rem;
+    grid-template-columns: var(--grid-cols, repeat(3, minmax(0, 1fr)));
+    gap: $edGridGap;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.3s ease;
+    transition: opacity $edDur $edEase;
     z-index: 5;
 
-    @include maxWidth($md) { --grid-cols: repeat(2, 1fr); }
-    @include maxWidth($sm) { --grid-cols: 1fr; }
+    @include mix.maxWidth($md) {
+      --grid-cols: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mix.maxWidth($sm) {
+      --grid-cols: minmax(0, 1fr);
+    }
 
     &.is-loading {
       opacity: 1;
       pointer-events: auto;
-      background: $backgroundColor;
+      background-color: $edPaper;
     }
 
     &::before,
     &::after {
       content: "";
-      background: linear-gradient(90deg, transparent, rgba(#000, 0.05), transparent);
-      background-size: 200% 100%;
-      animation: skeleton-blink 1.5s infinite;
-      border-radius: 0.9375rem;
-      aspect-ratio: 1/1;
+      background-color: $edPaperAlt;
+      border: 1px solid $edLine;
+      border-radius: $edRadius;
+      aspect-ratio: 1 / 1;
     }
   }
 
   &.editor-view {
     .laca-editor-placeholder {
       grid-column: 1 / -1;
-      padding: 3.125rem;
+      padding: $edSpace7;
       text-align: center;
-      background: #f9f9f9;
-      border: 2px dashed #ccc;
-      border-radius: 0.9375rem;
+      background-color: $edPaperAlt;
+      border: 1px dashed $edLine;
+      border-radius: $edRadius;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.9375rem;
-      color: #666;
+      gap: $edSpace4;
+      color: $edMuted;
 
       p {
         margin: 0;
-        font-size: 0.875rem;
+        font-size: $edFsSm;
       }
     }
   }
 }
-
-@keyframes skeleton-blink {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-

@@ -419,7 +419,7 @@ if (!function_exists('laca_ed_post_card')) {
                 $html .= '<p class="ed-card__excerpt">' . esc_html($excerpt) . '</p>';
             }
             $html .= '<div class="ed-card__actions">';
-            $html .= '<a class="ed-btn ed-btn--secondary ed-btn--sm ed-card__more" href="' . esc_url($permalink) . '">' . esc_html__('Đọc tiếp', 'laca') . '</a>';
+            $html .= '<a class="ed-btn ed-btn--secondary ed-card__more" href="' . esc_url($permalink) . '">' . esc_html__('Đọc tiếp', 'laca') . '</a>';
             $html .= '</div>';
             $html .= '</div>';
             $html .= '</div>';
@@ -431,15 +431,13 @@ if (!function_exists('laca_ed_post_card')) {
         if ($variant === 'compact') {
             $compact_meta = implode(' | ', array_filter([$term_name, $date_display], static fn($v) => $v !== ''));
             $html         = '<article class="ed-card ed-card--compact">';
-            $html        .= '<a class="ed-card__link" href="' . esc_url($permalink) . '">';
             if ($compact_meta !== '') {
                 $html .= '<div class="ed-card__meta ed-meta">' . esc_html($compact_meta) . '</div>';
             }
-            $html .= '<' . $heading_tag . ' class="ed-card__title">' . esc_html($title) . '</' . $heading_tag . '>';
+            $html .= '<' . $heading_tag . ' class="ed-card__title"><a class="ed-card__title-link" href="' . esc_url($permalink) . '">' . esc_html($title) . '</a></' . $heading_tag . '>';
             if ($reading_label !== '') {
                 $html .= '<div class="ed-card__reading ed-meta">' . esc_html($reading_label) . '</div>';
             }
-            $html .= '</a>';
             $html .= '</article>';
 
             return $html;
@@ -475,23 +473,60 @@ if (!function_exists('laca_ed_post_card')) {
                 . '</div>';
         }
 
-        $trip_meta  = laca_ed_trip_meta($post_id);
+        $trip_meta    = laca_ed_trip_meta($post_id);
         $place_or_cat = $trip_meta['location'] !== '' ? $trip_meta['location'] : $term_name;
-        $photo_meta = implode(' | ', array_filter([$place_or_cat, $date_display], static fn($v) => $v !== ''));
+        $photo_meta   = implode(' | ', array_filter([$place_or_cat, $date_display], static fn($v) => $v !== ''));
 
         $html  = '<article class="ed-card ed-card--' . esc_attr($variant) . '">';
-        $html .= '<a class="ed-card__link" href="' . esc_url($permalink) . '">';
         $html .= $media_html;
         $html .= '<div class="ed-card__body">';
         if ($photo_meta !== '') {
             $html .= '<div class="ed-card__meta ed-meta">' . esc_html($photo_meta) . '</div>';
         }
-        $html .= '<' . $heading_tag . ' class="ed-card__title">' . esc_html($title) . '</' . $heading_tag . '>';
+        $html .= '<' . $heading_tag . ' class="ed-card__title"><a class="ed-card__title-link" href="' . esc_url($permalink) . '">' . esc_html($title) . '</a></' . $heading_tag . '>';
         $html .= '</div>';
-        $html .= '</a>';
         $html .= '</article>';
 
         return $html;
+    }
+}
+
+if (!function_exists('laca_ed_author_avatar')) {
+    /**
+     * Render a 48px circular author avatar from `get_avatar()` with an uppercase
+     * initial fallback on `--ed-paper-alt` (never falls back to site SVG logo).
+     */
+    function laca_ed_author_avatar(int $author_id, string $author_name, string $class = 'ed-author__avatar'): string
+    {
+        $trimmed = trim($author_name);
+        $initial = $trimmed !== '' ? mb_strtoupper(mb_substr($trimmed, 0, 1)) : 'L';
+
+        $avatar_url = $author_id > 0 ? (string) get_avatar_url($author_id, ['size' => 96, 'default' => '404']) : '';
+        $is_svg_or_logo = $avatar_url === ''
+            || (bool) preg_match('/\.svg(\?|$)/i', $avatar_url)
+            || stripos($avatar_url, 'logo') !== false;
+
+        $fallback_html = '<span class="' . esc_attr($class . ' ed-author-avatar-fallback') . '" aria-hidden="true">'
+            . esc_html($initial)
+            . '</span>';
+
+        if ($is_svg_or_logo) {
+            return $fallback_html;
+        }
+
+        $avatar_img = get_avatar($author_id, 96, '404', $author_name, [
+            'class'      => $class . ' ed-author-avatar-img',
+            'extra_attr' => 'width="48" height="48"',
+        ]);
+
+        if (!is_string($avatar_img) || trim($avatar_img) === '') {
+            return $fallback_html;
+        }
+
+        return '<span class="ed-author-avatar-wrap">'
+            . $fallback_html
+            . $avatar_img
+            . '</span>';
     }
 }
 

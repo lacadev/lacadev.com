@@ -1,74 +1,72 @@
 @use "../../resources/styles/theme/abstracts/variables" as *;
-@use "../../resources/styles/theme/abstracts/mixin" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
 
 .block-about-laca {
   padding: 0 !important;
   height: 80vh;
-  background-color: $backgroundColor;
+  background-color: $edPaper;
   overflow: hidden;
 
   .img-container {
     position: relative;
     height: 80vh;
     width: 100%;
-    max-width: 31.25rem;
+    max-width: rem(500);
     margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border-radius: 1.25rem;
-    will-change: max-width, border-radius;
+    border-radius: $edRadius;
+    will-change: max-width;
     transform: translateZ(0);
     transition: none !important;
   }
 
   .parallax-bg {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     z-index: 1;
-    transform: scale(1.1) translateZ(0);
     will-change: transform;
     transition: none !important;
 
     &::after {
       content: "";
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
-      background: rgba(0, 0, 0, 0.4);
+      background-color: $edBand;
+      opacity: 0.45;
     }
   }
 
   .content-wrapper {
     position: relative;
     z-index: 2;
-    color: #fff;
+    color: $edOnBand;
     text-align: center;
-    max-width: 62.5rem;
+    max-width: rem(1000);
     margin: 0 auto;
     opacity: 0;
     transform: translateY(30px);
   }
 
   .about-content {
-    line-height: 1.4;
+    line-height: $edLhUi;
     word-break: break-word;
   }
 
   &.editor-view {
     height: auto;
-    min-height: 400px;
-    padding: 2.5rem 0 !important;
-    font-family: $secondaryFont;
+    min-height: rem(400);
+    padding: $edSpace6 0 !important;
+    font-family: $edFontText;
 
     .parallax-bg {
       height: 100%;
@@ -76,8 +74,7 @@
 
     .bg-image-preview {
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       background-size: cover;
@@ -87,11 +84,11 @@
       &::after {
         content: "";
         position: absolute;
-        top: 0;
-        left: 0;
+        inset: 0;
         width: 100%;
         height: 100%;
-        background: rgba(0, 0, 0, 0.3);
+        background-color: $edBand;
+        opacity: 0.35;
       }
     }
 
@@ -105,4 +102,3 @@
     }
   }
 }
-

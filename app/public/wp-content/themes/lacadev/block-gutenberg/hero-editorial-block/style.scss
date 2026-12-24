@@ -1,21 +1,22 @@
 @use "../../resources/styles/theme/abstracts/variables" as *;
 @use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
 
 .block-hero-editorial {
-  padding-top: rem(72);
+  padding-top: $edSpace8;
 
   @include mix.maxWidth($md) {
-    padding-top: rem(48);
+    padding-top: $edSpace7;
   }
 
   .hero-ed {
     &__stack {
       display: flex;
       flex-direction: column;
-      gap: rem(48);
+      gap: $edSpace7;
 
       @include mix.maxWidth($md) {
-        gap: rem(32);
+        gap: $edSpace6;
       }
     }
 
@@ -24,41 +25,30 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: rem(20);
+      gap: $edSpace5;
       max-width: rem(780);
       margin-inline: auto;
     }
 
     &__title {
-      font-family: $edFontDisplay;
-      font-weight: $regular;
-      line-height: 1.15;
-      letter-spacing: 0.01em;
-      text-transform: uppercase;
-      text-wrap: balance;
-      color: $edInk;
-      margin: 0;
+      @include ed-type(h1);
 
-      @include mix.resFont(2, 2.75);
+      margin: 0;
     }
 
     &__lead {
-      font-family: $edFontText;
-      font-weight: $regular;
-      line-height: 1.75;
-      color: $edInkSoft;
-      max-width: 58ch;
-      margin: 0;
+      @include ed-type(lead);
 
-      @include mix.resFont(1.0625, 1.125);
+      max-width: $edMeasure;
+      margin: 0;
     }
 
     &__actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: rem(12);
-      padding-top: rem(8);
+      gap: $edSpace3;
+      padding-top: $edSpace2;
     }
 
     &__figure {
@@ -68,7 +58,7 @@
 
     &__media {
       width: 100%;
-      border-radius: 0;
+      border-radius: $edRadius;
 
       @include mix.maxWidth($sm) {
         aspect-ratio: 16 / 10;
@@ -86,12 +76,12 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: rem(12);
-      margin-top: rem(12);
+      gap: $edSpace3;
+      margin-top: $edSpace3;
     }
 
     &__caption-link {
-      font-size: rem(12);
+      font-size: $edFsSm;
     }
   }
 }

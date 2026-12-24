@@ -3,57 +3,56 @@
 @use "../_shared/editorial-mixins" as *;
 
 .block-featured-post {
-  padding-top: rem(48);
-  padding-bottom: rem(48);
+  padding-top: $edSpace7;
+  padding-bottom: $edSpace7;
   border-bottom: 1px solid $edLine;
 
   @include mix.maxWidth($md) {
-    padding-top: rem(32);
-    padding-bottom: rem(32);
+    padding-top: $edSpace6;
+    padding-bottom: $edSpace6;
   }
 
   .featured-post {
     &__card {
+      position: relative;
       background-color: transparent;
-      border-radius: 0;
+      border-radius: $edRadius;
+
+      @include ed-card-hover(".ed-media", ".featured-post__title");
+
+      &:has(.featured-post__link:focus-visible) .ed-media {
+        @include ed-focus-ring;
+      }
     }
 
     &__link {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: rem(40);
+      gap: $edSpace7;
       align-items: center;
       color: $edInk;
       text-decoration: none;
 
       @include mix.maxWidth($md) {
         grid-template-columns: minmax(0, 1fr);
-        gap: rem(24);
-      }
-
-      &:hover {
-        color: $edInk;
-
-        .featured-post__title {
-          color: $edAccentText;
-        }
+        gap: $edSpace5;
       }
 
       &:focus-visible {
-        @include ed-focus-ring;
+        outline: none;
       }
     }
 
     &__media {
       width: 100%;
-      border-radius: 0;
+      border-radius: $edRadius;
     }
 
     &__body {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: rem(12);
+      gap: $edSpace3;
     }
 
     &__label {
@@ -62,33 +61,17 @@
     }
 
     &__title {
-      font-family: $edFontDisplay;
-      font-weight: $regular;
-      line-height: 1.2;
-      letter-spacing: 0.01em;
-      text-transform: uppercase;
-      text-wrap: balance;
-      color: $edInk;
-      margin: 0;
-      transition: color 0.15s ease;
+      @include ed-type(h2);
 
-      @include mix.resFont(1.5, 2);
+      margin: 0;
     }
 
     &__excerpt {
-      font-family: $edFontText;
-      font-size: rem(17);
-      line-height: 1.75;
-      color: $edInkSoft;
-      margin: rem(4) 0 0;
+      @include ed-type(base);
+
+      margin: $edSpace1 0 0;
 
       @include mix.limitLine(3);
     }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .block-featured-post .featured-post__title {
-    transition: none;
   }
 }

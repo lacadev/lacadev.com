@@ -1,27 +1,34 @@
 @use "../../resources/styles/theme/abstracts/variables" as *;
-@use "../../resources/styles/theme/abstracts/mixin" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
 
 .block-staggered-blog {
-  max-width: 75rem;
-  margin-left: auto;
-  margin-right: auto;
+  max-width: rem(1240);
+  margin-inline: auto;
 
   .staggered-list {
     display: flex;
     flex-direction: column;
+    gap: $edSpace7;
   }
 
   .staggered-item {
+    position: relative;
     display: flex;
     align-items: center;
+    gap: $edSpace7;
+
+    @include ed-card-hover(".staggered-item__image", ".staggered-item__title a");
+
+    &:has(a:focus-visible) .staggered-item__image {
+      @include ed-focus-ring;
+    }
 
     &--even {
       flex-direction: row-reverse;
 
-      @include maxWidth($md) {
+      @include mix.maxWidth($md) {
         flex-direction: column-reverse;
-        margin-top: 1.875rem;
-        margin-bottom: 1.875rem;
       }
     }
 
@@ -29,20 +36,26 @@
       flex: 1;
 
       .staggered-item__title {
-        padding: 0 3.75rem;
-        margin-bottom: 1.25rem;
-        font-weight: $bold;
-        line-height: 1.2;
+        @include ed-type(h2);
+
+        margin: 0 0 $edSpace4;
 
         a {
           color: inherit;
-          text-decoration: none;
+          text-decoration: underline;
+          text-decoration-color: transparent;
+          text-underline-offset: 4px;
+
+          &:focus-visible {
+            outline: none;
+          }
         }
       }
 
       .staggered-item__desc {
-        font-size: 1rem;
-        padding: 0 3.75rem;
+        @include ed-type(base);
+
+        max-width: $edMeasure;
       }
     }
 
@@ -50,39 +63,21 @@
       flex: 1;
       width: 100%;
 
+      @include ed-media-frame("4 / 3");
+
       a {
         display: block;
-        border-radius: 2.5rem;
-        overflow: hidden;
-        background: #f9f9f9;
-        aspect-ratio: 4/3;
-
-        @include maxWidth($md) {
-          border-radius: 1.25rem;
-        }
-      }
-
-      img {
         width: 100%;
         height: 100%;
-        object-fit: cover;
-        display: block;
-        transition: transform 0.5s ease;
-        cursor: unset;
+        border-radius: $edRadius;
+        overflow: hidden;
       }
     }
 
-    @include maxWidth($md) {
+    @include mix.maxWidth($md) {
       flex-direction: column-reverse;
-      gap: 1.875rem;
-      text-align: center;
-    }
-  }
-
-  &.editor-view {
-    .staggered-item {
-      margin-bottom: 2.5rem;
+      gap: $edSpace5;
+      text-align: left;
     }
   }
 }
-

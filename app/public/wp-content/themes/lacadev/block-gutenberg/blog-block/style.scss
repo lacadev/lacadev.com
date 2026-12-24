@@ -1,82 +1,75 @@
 @use "../../resources/styles/theme/abstracts/variables" as *;
-@use "../../resources/styles/theme/abstracts/mixin" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
 
 .block-blog {
   .blog-list {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.875rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $edGridGap;
 
-    @include maxWidth($md) {
-      grid-template-columns: repeat(2, 1fr);
+    @include mix.maxWidth($md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    @include maxWidth($sm) {
-      grid-template-columns: 1fr;
+    @include mix.maxWidth($sm) {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
   .blog-card {
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 1.5625rem;
-    background-color: #fff;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    position: relative;
+    border: 0;
+    border-radius: $edRadius;
+    background-color: transparent;
     height: 100%;
-    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
 
-    &:hover {
-      box-shadow: 0 0.9375rem 1.875rem rgba(0, 0, 0, 0.08);
+    @include ed-card-hover(".card-image-wrap", ".card-title");
+
+    &:has(.card-link:focus-visible) .card-image-wrap {
+      @include ed-focus-ring;
     }
 
     .card-link {
       text-decoration: none;
       color: inherit;
-      display: block;
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace4;
       height: 100%;
-      padding: 1.5625rem;
+      padding: 0;
+
+      &:focus-visible {
+        outline: none;
+      }
     }
 
     .card-image-wrap {
-      margin-bottom: 1.25rem;
-      border-radius: 1.25rem;
-      overflow: hidden;
+      @include ed-media-frame("4 / 3");
 
-      img {
-        width: 100%;
-        height: 13.75rem;
-        object-fit: cover;
-        display: block;
-        cursor: unset;
-      }
+      margin-bottom: 0;
     }
 
     .card-body {
-      .card-title {
-        margin-bottom: 1.5625rem;
-        font-weight: $semiBold;
-        line-height: 1.4;
-        color: $primaryColor;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace2;
 
-        @include resFont(1.125, 1.25);
+      .card-title {
+        @include ed-type(h3);
+
+        margin: 0;
+
+        @include mix.limitLine(2);
       }
 
       .card-meta {
+        @include ed-eyebrow;
+
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-size: 0.875rem;
-
-        .meta-author {
-          font-weight: $regular;
-        }
       }
     }
   }
 }
-

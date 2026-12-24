@@ -1,7 +1,11 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixin" as mix;
+
 // Editorial design tokens (minimal monochrome editorial system — light & dark modes)
 // Independent from legacy --primary-color tokens so existing blocks remain untouched.
 
 :root {
+  // Colors
   --ed-ink: #121212;
   --ed-ink-soft: #333333;
   --ed-muted: #767676; /* 4.54:1 WCAG AA on white */
@@ -16,6 +20,52 @@
   --ed-band: #121212; /* reserved dark band surface */
   --ed-on-band: #ffffff;
   --ed-on-band-muted: #c9c9c9;
+
+  // Type scale (7 steps, fluid clamp in rem, base 16px)
+  --ed-fs-xs: 0.75rem; /* 12px: eyebrow, meta, labels */
+  --ed-fs-sm: 0.875rem; /* 14px: captions, secondary, buttons */
+  --ed-fs-base: clamp(1.0625rem, 1.03rem + 0.16vw, 1.125rem); /* 17px -> 18px: body */
+  --ed-fs-lead: clamp(1.1875rem, 1.13rem + 0.28vw, 1.3125rem); /* 19px -> 21px: lead / hero intro */
+  --ed-fs-h3: clamp(1.25rem, 1.14rem + 0.55vw, 1.5rem); /* 20px -> 24px */
+  --ed-fs-h2: clamp(1.625rem, 1.35rem + 1.35vw, 2.25rem); /* 26px -> 36px */
+  --ed-fs-h1: clamp(2.125rem, 1.52rem + 3vw, 3.5rem); /* 34px -> 56px */
+
+  // Line-height & reading measure
+  --ed-lh-tight: 1.15; /* Oswald display headings */
+  --ed-lh-body: 1.7; /* Long-form article body */
+  --ed-lh-ui: 1.4; /* UI controls, eyebrow, meta */
+  --ed-measure: 68ch;
+
+  // Spacing scale (4/8px multiples)
+  --ed-space-1: 0.25rem; /* 4px */
+  --ed-space-2: 0.5rem; /* 8px */
+  --ed-space-3: 0.75rem; /* 12px */
+  --ed-space-4: 1rem; /* 16px */
+  --ed-space-5: 1.5rem; /* 24px */
+  --ed-space-6: 2rem; /* 32px */
+  --ed-space-7: 3rem; /* 48px */
+  --ed-space-8: 4rem; /* 64px */
+  --ed-space-9: 6rem; /* 96px */
+
+  // Semantic layout rhythm
+  --ed-section-y: var(--ed-space-9); /* 96px desktop -> 48px mobile */
+  --ed-section-head-gap: var(--ed-space-6); /* 32px section head -> content */
+  --ed-grid-gap: var(--ed-space-6); /* 32px desktop -> 24px mobile */
+
+  // Border radius (strictly 2 values)
+  --ed-radius: 0;
+  --ed-radius-pill: 999px; /* cart count badge only */
+
+  // Motion
+  --ed-dur-fast: 150ms;
+  --ed-dur: 300ms;
+  --ed-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ed-zoom: 1.04;
+
+  @include mix.maxWidth($sm) {
+    --ed-section-y: var(--ed-space-7);
+    --ed-grid-gap: var(--ed-space-5);
+  }
 }
 
 html[data-theme="dark"] {
@@ -29,4 +79,12 @@ html[data-theme="dark"] {
   --ed-accent-text: #f0a066;
   --ed-tip-bg: #2a2017;
   --ed-band: #0b0b0a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ed-dur-fast: 0ms;
+    --ed-dur: 0ms;
+    --ed-zoom: 1;
+  }
 }

@@ -1,5 +1,5 @@
 @use "../abstracts/variables.scss" as *;
-@use "../abstracts/mixin.scss" as *;
+@use "../abstracts/mixin.scss" as mix;
 
 *,
 *::before,
@@ -10,23 +10,24 @@
 }
 
 html {
-  // font-size: 62.5%;
   color-scheme: light;
   border: none !important;
 
   &[data-theme="dark"] {
     color-scheme: dark;
-    
+
     .cursor-outer {
-      border-color: rgba(255, 255, 255, 0.2);
+      border-color: $edLine;
     }
+
     .cursor-inner {
-      background-color: #fff;
-  
+      background-color: $edInk;
+
       &.is-hover {
-        background-color: #fff;
+        background-color: $edInk;
+
         .cursor-arrow path {
-          stroke: $primaryColor;
+          stroke: $edPaper;
         }
       }
     }
@@ -34,53 +35,27 @@ html {
 }
 
 body {
-  font-family: $secondaryFont !important;
+  font-family: $edFontText !important;
+  font-size: $edFsBase;
   font-weight: $regular !important;
-  line-height: $lhBase !important;
-  color: var(--text-color, #333) !important;
-  background-color: $backgroundColor;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  line-height: $edLhBody !important;
+  color: $edInkSoft !important;
+  background-color: $edPaper;
+  transition: background-color $edDur $edEase, color $edDur $edEase;
 
   &.overflow-hidden {
     overflow: hidden;
   }
-  @include resFont(1, 1.25, true);
 }
 
 ::-webkit-scrollbar {
-  width: 0.3125rem;
-  background: rgba(0, 0, 0, 0.2);
-}
-
-::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 0 rgba(0, 0, 0, 0.5);
-  border-radius: 1.25rem;
+  width: rem(5);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  border-radius: 1.25rem;
-  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.5);
-  background: rgba(0, 0, 0, 0.5);
+  background: $edLine;
 }
-
-// h1::selection,
-// h2::selection,
-// h3::selection,
-// h4::selection,
-// h5::selection,
-// h6::selection,
-// a::selection,
-// p::selection,
-// span::selection,
-// img::selection,
-// label::selection,
-// li::selection,
-// button::selection,
-// input::selection,
-// bdi::selection {
-//   color: $backgroundColor;
-//   background-color: $primaryColor;
-// }
 
 h1,
 h2,
@@ -97,7 +72,7 @@ blockquote {
 }
 
 p {
-  margin-bottom: 1.25rem;
+  margin-bottom: $edSpace5;
 }
 
 table {
@@ -108,27 +83,23 @@ table {
 
 img {
   max-width: 100%;
-  cursor: pointer;
 }
 
 a {
-  text-decoration: none !important;
-  color: $primaryColor;
+  text-decoration: none;
+  color: $edInk;
+  transition: color $edDurFast $edEase, border-color $edDurFast $edEase;
 
   &:hover {
-    color: $secondaryColor;
+    color: $edAccentText;
   }
 }
 
-a,
 button,
 input,
 textarea {
   outline: 0;
-  transition: {
-    duration: 0.25s;
-    property: background-color, border-color, color, box-shadow;
-  }
+  transition: background-color $edDurFast $edEase, border-color $edDurFast $edEase, color $edDurFast $edEase;
 }
 
 button {
@@ -143,30 +114,24 @@ p:empty {
 
 .container {
   width: 100%;
-  max-width: $xl;
-  padding-right: 0.9375rem;
-  padding-left: 0.9375rem;
-  margin-right: auto;
-  margin-left: auto;
+  max-width: rem(1240);
+  padding-inline: clamp($edSpace4, 4vw, $edSpace7);
+  margin-inline: auto;
 }
 
 .container-fluid {
-  padding-right: 6.25rem;
-  padding-left: 6.25rem;
+  padding-inline: $edSpace9;
 
-  @include maxWidth($lg) {
-    padding-right: 3.125rem;
-    padding-left: 3.125rem;
+  @include mix.maxWidth($lg) {
+    padding-inline: $edSpace7;
   }
 
-  @include maxWidth($md) {
-    padding-right: 1.25rem;
-    padding-left: 1.25rem;
+  @include mix.maxWidth($md) {
+    padding-inline: $edSpace5;
   }
 
-  @include maxWidth($sm) {
-    padding-right: 0.9375rem;
-    padding-left: 0.9375rem;
+  @include mix.maxWidth($sm) {
+    padding-inline: $edSpace4;
   }
 }
 
@@ -183,49 +148,76 @@ p:empty {
   margin-right: 0;
   margin-left: 0;
 
-  > [class*='col-'] {
+  > [class*="col-"] {
     padding-right: 0;
     padding-left: 0;
   }
 }
 
 // =============================================================================
-// ACCESSIBILITY: Focus Styles for Keyboard Navigation
+// ACCESSIBILITY: Global Editorial Focus Styles
 // =============================================================================
 
-// Global focus-visible styles
 *:focus-visible {
-  outline: 3px solid #2196f3;
-  outline-offset: 2px;
-  border-radius: 2px;
+  outline: 2px solid $edAccent;
+  outline-offset: 3px;
+  border-radius: $edRadius;
+  box-shadow: none;
 }
 
-// Button focus styles
-button:focus-visible,
-.btn:focus-visible,
-a:focus-visible {
-  outline: 3px solid #2196f3;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.3);
-}
-
-// Skip link (already styled but ensure visibility)
 .skip-link {
   &:focus {
     clip: auto !important;
     clip-path: none;
-    background-color: #2196f3;
-    color: white;
+    background-color: $edInk;
+    color: $edPaper;
     display: block;
-    font-size: 14px;
-    font-weight: bold;
+    font-family: $edFontDisplay;
+    font-size: $edFsSm;
+    font-weight: $regular;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     height: auto;
-    left: 5px;
-    line-height: normal;
-    padding: 15px 23px 14px;
+    left: $edSpace2;
+    line-height: $edLhUi;
+    padding: $edSpace3 $edSpace5;
     text-decoration: none;
-    top: 5px;
+    top: $edSpace2;
     width: auto;
     z-index: 100000;
   }
+}
+
+// Search page layout helpers
+.ed-search-section {
+  margin-bottom: $edSpace8;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.ed-search-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $edGridGap;
+
+  @include mix.maxWidth($md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mix.maxWidth($xs) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ed-search-more {
+  margin-top: $edSpace6;
+}
+
+.ed-search-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $edSpace5;
 }

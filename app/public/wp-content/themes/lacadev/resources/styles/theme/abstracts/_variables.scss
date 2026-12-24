@@ -97,3 +97,37 @@ $edOnAccent: var(--ed-on-accent);
 $edBand: var(--ed-band);
 $edOnBand: var(--ed-on-band);
 $edOnBandMuted: var(--ed-on-band-muted);
+
+// Editorial type, spacing, radius, and motion token aliases
+$edFsXs: var(--ed-fs-xs);
+$edFsSm: var(--ed-fs-sm);
+$edFsBase: var(--ed-fs-base);
+$edFsLead: var(--ed-fs-lead);
+$edFsH3: var(--ed-fs-h3);
+$edFsH2: var(--ed-fs-h2);
+$edFsH1: var(--ed-fs-h1);
+$edLhTight: var(--ed-lh-tight);
+$edLhBody: var(--ed-lh-body);
+$edLhUi: var(--ed-lh-ui);
+$edMeasure: var(--ed-measure);
+
+$edSpace1: var(--ed-space-1);
+$edSpace2: var(--ed-space-2);
+$edSpace3: var(--ed-space-3);
+$edSpace4: var(--ed-space-4);
+$edSpace5: var(--ed-space-5);
+$edSpace6: var(--ed-space-6);
+$edSpace7: var(--ed-space-7);
+$edSpace8: var(--ed-space-8);
+$edSpace9: var(--ed-space-9);
+$edSectionY: var(--ed-section-y);
+$edSectionHeadGap: var(--ed-section-head-gap);
+$edGridGap: var(--ed-grid-gap);
+
+$edRadius: var(--ed-radius);
+$edRadiusPill: var(--ed-radius-pill);
+
+$edDurFast: var(--ed-dur-fast);
+$edDur: var(--ed-dur);
+$edEase: var(--ed-ease);
+$edZoom: var(--ed-zoom);

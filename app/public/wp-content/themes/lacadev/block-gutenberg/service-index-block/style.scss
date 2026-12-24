@@ -11,56 +11,37 @@
     &__row {
       display: grid;
       grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.55fr) auto;
-      gap: rem(16) rem(40);
+      gap: $edSpace4 $edSpace7;
       align-items: baseline;
-      padding: rem(28) 0;
+      padding: $edSpace5 0;
       border-top: 1px solid $edLine;
 
       @include mix.maxWidth($md) {
         grid-template-columns: minmax(0, 1fr);
-        gap: rem(12);
+        gap: $edSpace3;
         align-items: start;
-        padding: rem(24) 0;
       }
     }
 
     &__name {
-      font-family: $edFontDisplay;
-      font-weight: $regular;
-      line-height: 1.25;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      color: $edInk;
-      margin: 0;
+      @include ed-type(h3);
 
-      @include mix.resFont(1.25, 1.5);
+      margin: 0;
     }
 
     &__title-link {
-      color: $edInk;
-      text-decoration: none;
-      transition: color 0.15s ease;
-
-      &:hover {
-        color: $edAccentText;
-      }
-
-      &:focus-visible {
-        @include ed-focus-ring;
-      }
+      @include ed-link-underline;
     }
 
     &__detail {
       display: flex;
       flex-direction: column;
-      gap: rem(8);
+      gap: $edSpace2;
     }
 
     &__desc {
-      font-family: $edFontText;
-      font-size: rem(16);
-      line-height: 1.7;
-      color: $edInkSoft;
+      @include ed-type(base);
+
       margin: 0;
     }
 
@@ -76,11 +57,5 @@
         justify-self: start;
       }
     }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .block-service-index .service-index__title-link {
-    transition: none;
   }
 }

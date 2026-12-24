@@ -749,3 +749,28 @@ if (class_exists(\App\Features\Performance\FreshNonceHandler::class)) {
 if (class_exists(\App\Features\Performance\CacheCompat::class)) {
     \App\Features\Performance\CacheCompat::register();
 }
+
+/**
+ * kk Star Ratings: tắt tự chèn đầu bài (dùng duy nhất template-parts/rating-box.php)
+ * và dịch câu mời/chú thích qua gettext domain `laca` (không sửa option trong DB).
+ */
+if (defined('KK_STAR_RATINGS')) {
+    add_filter('Bhittani\\StarRating\\core\\filters\\embed', '__return_false', 99);
+
+    add_filter('option_kksr_greet', static function () {
+        $post_type = get_post_type();
+        if ($post_type === 'service') {
+            return __('Bạn thấy dịch vụ này thế nào?', 'laca');
+        }
+        if ($post_type === 'template') {
+            return __('Bạn thấy giao diện này thế nào?', 'laca');
+        }
+
+        return __('Bạn thấy bài này thế nào?', 'laca');
+    }, 20);
+
+    add_filter('option_kksr_legend', static function () {
+        /* translators: 1: average score token {score}, 2: max score token {best}, 3: vote count token {count} */
+        return sprintf(__('%1$s/%2$s · %3$s lượt', 'laca'), '{score}', '{best}', '{count}');
+    }, 20);
+}

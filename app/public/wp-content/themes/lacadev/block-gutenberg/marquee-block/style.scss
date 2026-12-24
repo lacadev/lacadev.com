@@ -1,10 +1,10 @@
 @use "../../resources/styles/theme/abstracts/variables" as *;
-@use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
 
 .block-marquee {
-  background-color: $primaryColor;
-  margin: 1.875rem 0;
-  padding: 0.625rem 0;
+  background-color: $edBand;
+  margin: 0;
+  padding: $edSpace4 0;
   overflow: hidden;
   white-space: nowrap;
   position: relative;
@@ -18,23 +18,18 @@
   }
 
   .marquee-item {
-    font-weight: $bold;
-    color: #fff;
-    text-transform: uppercase;
-    font-family: $primaryFont;
-    opacity: 1;
-    letter-spacing: 0.05em;
+    @include ed-type(h3);
+
+    color: $edOnBand;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    transition: opacity 0.3s ease;
+    transition: color $edDurFast $edEase;
 
     .marquee-sep {
-      margin: 0 2.5rem;
-      opacity: 0.3;
+      margin: 0 $edSpace6;
+      color: $edOnBandMuted;
     }
-
-    @include mix.resFont(1.25, 1.625);
   }
 
   &:hover .marquee-inner {
@@ -46,25 +41,18 @@
     border-top: 1px solid $edLine;
     border-bottom: 1px solid $edLine;
     margin: 0;
-    padding: rem(18) 0;
+    padding: $edSpace4 0;
 
     .marquee-item {
-      font-family: $primaryFont;
-      font-weight: $medium;
       color: $edInk;
-      text-transform: none;
-      letter-spacing: 0;
-
-      @include mix.resFont(1.125, 1.5);
 
       &:hover {
         color: $edAccentText;
       }
 
       .marquee-sep {
-        margin: 0 rem(28);
+        margin: 0 $edSpace5;
         color: $edAccent;
-        opacity: 1;
       }
     }
   }

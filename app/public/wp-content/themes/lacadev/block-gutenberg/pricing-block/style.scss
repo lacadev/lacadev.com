@@ -1,27 +1,20 @@
 @use "../../resources/styles/theme/abstracts/variables" as *;
 @use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
 
 .block-pricing {
   .pricing {
     &__head {
-      display: flex;
-      flex-direction: column;
-      gap: rem(14);
-      padding-bottom: rem(16);
-      border-bottom: 2px solid $edRule;
-      margin-bottom: rem(48);
+      @include ed-section-head;
 
-      @include mix.maxWidth($md) {
-        margin-bottom: rem(32);
-      }
+      flex-direction: column;
+      gap: $edSpace3;
     }
 
     &__desc {
-      font-family: $edFontText;
-      font-size: rem(17);
-      line-height: 1.75;
-      color: $edInkSoft;
-      max-width: 64ch;
+      @include ed-type(base);
+
+      max-width: $edMeasure;
       margin: 0;
     }
 
@@ -43,18 +36,18 @@
       display: flex;
       flex-direction: column;
       height: 100%;
-      padding: rem(36) rem(28);
+      padding: $edSpace6 $edSpace5;
       background-color: $edPaper;
       border: 0;
       border-right: 1px solid $edLine;
-      border-radius: 0;
+      border-radius: $edRadius;
 
       &:last-child {
         border-right: 0;
       }
 
       @include mix.maxWidth($md) {
-        padding: rem(32) 0;
+        padding: $edSpace6 0;
         border-right: 0;
         border-bottom: 1px solid $edLine;
 
@@ -70,72 +63,61 @@
     }
 
     &__badge {
+      @include ed-eyebrow;
+
       display: inline-block;
       align-self: flex-start;
-      margin-bottom: rem(10);
+      margin-bottom: $edSpace3;
       padding: 0;
       color: $edInk;
       font-weight: $medium;
       background-color: transparent;
-      border-radius: 0;
+      border-radius: $edRadius;
     }
 
     &__name {
-      font-family: $edFontDisplay;
-      font-size: rem(22);
-      font-weight: $regular;
-      line-height: 1.25;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      color: $edInk;
-      margin: 0 0 rem(10);
+      @include ed-type(h3);
+
+      margin: 0 0 $edSpace3;
     }
 
     &__summary {
-      font-family: $edFontText;
-      font-size: rem(15);
-      line-height: 1.65;
+      @include ed-type(sm);
+
       color: $edInkSoft;
-      margin: 0 0 rem(20);
+      margin: 0 0 $edSpace5;
     }
 
     &__price {
-      font-family: $edFontDisplay;
-      font-weight: $regular;
-      line-height: 1.15;
-      letter-spacing: 0.01em;
-      text-transform: uppercase;
-      color: $edInk;
-      padding-bottom: rem(20);
-      margin-bottom: rem(20);
-      border-bottom: 1px solid $edLine;
+      @include ed-type(h2);
 
-      @include mix.resFont(1.5, 2);
+      padding-bottom: $edSpace5;
+      margin-bottom: $edSpace5;
+      border-bottom: 1px solid $edLine;
     }
 
     &__features {
       list-style: none;
-      margin: 0 0 rem(28);
+      margin: 0 0 $edSpace5;
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: rem(12);
+      gap: $edSpace3;
     }
 
     &__feature {
+      @include ed-type(sm);
+
       display: flex;
       align-items: baseline;
-      gap: rem(10);
-      font-family: $edFontText;
-      font-size: rem(15);
-      line-height: 1.6;
+      gap: $edSpace3;
       color: $edInkSoft;
     }
 
     &__dot {
       width: rem(8);
       height: 1px;
-      border-radius: 0;
+      border-radius: $edRadius;
       background-color: $edInk;
       flex-shrink: 0;
       transform: translateY(-4px);
@@ -143,7 +125,7 @@
 
     &__action {
       margin-top: auto;
-      padding-top: rem(8);
+      padding-top: $edSpace2;
     }
 
     &__btn {

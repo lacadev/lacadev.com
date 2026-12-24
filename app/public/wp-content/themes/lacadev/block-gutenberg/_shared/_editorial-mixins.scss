@@ -2,8 +2,189 @@
 
 // =============================================================================
 // Shared Editorial Mixins (zero CSS output — safe for blocks to @use)
+// Forwarded by _editorial.scss so both global theme and individual blocks can use them.
 // =============================================================================
 
+/// Typography scale mixin (7 steps: xs | sm | base | lead | h3 | h2 | h1)
+@mixin ed-type($step) {
+  @if $step == h1 {
+    font-family: $edFontDisplay;
+    font-size: $edFsH1;
+    font-weight: $regular;
+    line-height: $edLhTight;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    color: $edInk;
+  } @else if $step == h2 {
+    font-family: $edFontDisplay;
+    font-size: $edFsH2;
+    font-weight: $regular;
+    line-height: $edLhTight;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    color: $edInk;
+  } @else if $step == h3 {
+    font-family: $edFontDisplay;
+    font-size: $edFsH3;
+    font-weight: $regular;
+    line-height: $edLhTight;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: $edInk;
+  } @else if $step == lead {
+    font-family: $edFontText;
+    font-size: $edFsLead;
+    font-weight: $regular;
+    line-height: $edLhBody;
+    color: $edInkSoft;
+  } @else if $step == base {
+    font-family: $edFontText;
+    font-size: $edFsBase;
+    font-weight: $regular;
+    line-height: $edLhBody;
+    color: $edInkSoft;
+  } @else if $step == sm {
+    font-family: $edFontText;
+    font-size: $edFsSm;
+    font-weight: $regular;
+    line-height: $edLhUi;
+  } @else if $step == xs {
+    font-family: $edFontText;
+    font-size: $edFsXs;
+    font-weight: $regular;
+    line-height: $edLhUi;
+  } @else {
+    @error "Unknown ed-type step `#{$step}`. Expected one of: xs, sm, base, lead, h3, h2, h1.";
+  }
+}
+
+/// Eyebrow / meta uppercase label
+@mixin ed-eyebrow {
+  font-family: $edFontDisplay;
+  font-size: $edFsXs;
+  font-weight: $regular;
+  line-height: $edLhUi;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $edMuted;
+}
+
+/// Fixed-ratio image container (zooms on direct hover for standalone images;
+/// for clickable cards with stretched title link, pair with `ed-card-hover` on the card root)
+@mixin ed-media-frame($ratio: null) {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: $edRadius;
+  background-color: $edPaperAlt;
+
+  @if $ratio {
+    aspect-ratio: #{$ratio};
+  }
+
+  picture,
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  img {
+    object-fit: cover;
+    transition: transform $edDur $edEase;
+  }
+
+  &:hover img,
+  &:focus-within img {
+    transform: scale($edZoom);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    img {
+      transition: none;
+    }
+
+    &:hover img,
+    &:focus-within img {
+      transform: none;
+    }
+  }
+}
+
+/// Card-level hover & focus-within zoom/title transition (place on card root)
+@mixin ed-card-hover($frame: ".ed-media", $title: null) {
+  #{$frame} img {
+    transition: transform $edDur $edEase;
+  }
+
+  &:hover #{$frame} img,
+  &:focus-within #{$frame} img {
+    transform: scale($edZoom);
+  }
+
+  @if $title {
+    #{$title} {
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      transition: color $edDurFast $edEase, text-decoration-color $edDur $edEase;
+    }
+
+    &:hover #{$title},
+    &:focus-within #{$title} {
+      color: $edAccentText;
+      text-decoration-color: $edAccent;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #{$frame} img {
+      transition: none;
+    }
+
+    &:hover #{$frame} img,
+    &:focus-within #{$frame} img {
+      transform: none;
+    }
+
+    @if $title {
+      #{$title} {
+        transition: none;
+      }
+    }
+  }
+}
+
+/// Editorial hover & keyboard focus underline link transition (no shadow, no lift)
+@mixin ed-link-underline {
+  color: $edInk;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color $edDurFast $edEase, text-decoration-color $edDur $edEase;
+
+  &:hover {
+    color: $edAccentText;
+    text-decoration-color: $edAccent;
+  }
+
+  &:focus-visible {
+    color: $edAccentText;
+    text-decoration-color: $edAccent;
+
+    @include ed-focus-ring;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/// Shared keyboard focus ring (WCAG 2.2 AA)
 @mixin ed-focus-ring {
   outline: 2px solid $edAccent;
   outline-offset: 3px;
@@ -14,4 +195,16 @@
   outline: 2px solid $edAccent;
   outline-offset: 3px;
   box-shadow: none;
+}
+
+/// Section header layout with 2px rule and standardized bottom spacing
+@mixin ed-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $edSpace3 $edSpace5;
+  padding-bottom: $edSpace4;
+  border-bottom: 2px solid $edRule;
+  margin-bottom: $edSectionHeadGap;
 }

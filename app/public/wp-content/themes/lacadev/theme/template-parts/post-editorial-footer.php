@@ -115,10 +115,10 @@ $related_heading = $is_journey ? __('Đi tiếp', 'laca') : __('Đọc tiếp', 
     <?php if ($author_name !== '') : ?>
         <section class="ed-author-box" aria-label="<?php esc_attr_e('Tác giả bài viết', 'laca'); ?>">
             <div class="ed-author-box__media">
-                <?php echo get_avatar($author_id, 72, '', '', ['class' => 'ed-author-box__avatar']); ?>
+                <?php echo function_exists('laca_ed_author_avatar') ? laca_ed_author_avatar($author_id, $author_name, 'ed-author-box__avatar') : get_avatar($author_id, 96, '', $author_name, ['class' => 'ed-author-box__avatar']); ?>
             </div>
             <div class="ed-author-box__body">
-                <p class="ed-author-box__eyebrow ed-meta"><?php esc_html_e('Viết bởi', 'laca'); ?></p>
+                <p class="ed-author-box__eyebrow ed-eyebrow"><?php esc_html_e('Viết bởi', 'laca'); ?></p>
                 <h2 class="ed-author-box__name"><?php echo esc_html($author_name); ?></h2>
                 <?php if ($author_bio !== '') : ?>
                     <p class="ed-author-box__bio"><?php echo esc_html($author_bio); ?></p>

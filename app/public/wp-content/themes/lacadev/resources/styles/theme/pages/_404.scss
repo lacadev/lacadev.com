@@ -1,104 +1,37 @@
 @use "../abstracts/variables.scss" as *;
-@use "../abstracts/mixin.scss" as *;
+@use "../abstracts/mixin.scss" as mix;
+@use "../../../../block-gutenberg/_shared/editorial-mixins" as *;
 
-.page-404 {
-  padding: 0 0.9375rem;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+.ed-page-404 {
+  min-height: 70vh;
   display: flex;
-  place-items: center;
-  background-color: $cSurface;
-  z-index: 10000;
+  align-items: center;
+  background-color: $edPaper;
 
-  .inner {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem;
-
-    @include maxWidth($md) {
-      grid-template-columns: 1fr;
-    }
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $edSpace4;
   }
 
-  h1 {
-    display: block;
-    line-height: 1em;
-    font-weight: bold;
-    text-transform: uppercase;
-    -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 2px $primaryColor;
-
-    @include resFont(5, 8.125);
-
-    @include maxWidth($md) {
-      text-align: center;
-    }
+  &__eyebrow {
+    margin: 0;
   }
 
-  h2 {
-    margin: 0.625rem 0;
-    display: block;
-    font-weight: bold;
-
-    @include maxWidth($md) {
-      text-align: center;
-    }
+  &__title {
+    margin: 0;
   }
 
-  p {
-    @include maxWidth($md) {
-      text-align: center;
-    }
+  &__lead {
+    @include ed-type(lead);
+
+    max-width: $edMeasure;
+    margin: 0;
   }
 
-  .btn {
-    padding: 8px 3.125rem;
-    position: relative;
-    border-radius: 1.875rem;
-    border: 4px solid $cText;
-    font-size: clamp($fsBase, 3.6vw, $fsLg);
-    font-weight: bold;
-    text-transform: uppercase;
-    background: transparent;
-    transition: all 0.5s ease-in-out;
-    overflow: hidden;
-    z-index: 1;
-    cursor: pointer;
-
-    &:before {
-      content: "";
-      position: absolute;
-      width: 0;
-      height: 100%;
-      left: 0;
-      top: 0;
-      background: $cText;
-      transition: 0.5s ease;
-      z-index: -1;
-    }
-
-    &:hover {
-      color: $cSurface;
-      transition: 0.5s ease;
-      border: 4px solid $cText;
-
-      &:before {
-        width: 100%;
-      }
-    }
-
-    @include maxWidth($md) {
-      padding: 5px 1.875rem;
-    }
-  }
-
-  svg {
-    width: 100%;
-    visibility: hidden;
+  &__actions {
+    padding-top: $edSpace3;
   }
 }
 

@@ -64,17 +64,21 @@ html {
     background-color: $edPaper;
   }
 
+  & > .ed-wrap {
+    padding-inline: clamp($edSpace4, 4vw, $edSpace7);
+  }
+
   &__inner {
     position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: rem(20);
+    gap: $edSpace5;
     min-height: rem(76);
 
     @include mix.maxWidth($lg) {
       min-height: rem(64);
-      gap: rem(12);
+      gap: $edSpace3;
     }
   }
 
@@ -219,8 +223,8 @@ html {
         content: "/";
         color: $edMuted;
         font-family: $edFontDisplay;
-        font-size: rem(13);
-        margin-inline: rem(6);
+        font-size: $edFsSm;
+        margin-inline: $edSpace2;
       }
     }
 
@@ -232,12 +236,12 @@ html {
       min-height: rem(44);
       padding: 0 rem(2);
       font-family: $edFontDisplay;
-      font-size: rem(14);
+      font-size: $edFsSm;
       line-height: 1;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       text-decoration: none;
-      transition: color 0.15s ease;
+      transition: color $edDurFast $edEase;
     }
 
     &__current {
@@ -338,13 +342,13 @@ html {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: rem(4);
+    gap: $edSpace1;
     min-width: rem(44);
     min-height: rem(44);
-    padding: 0 rem(4);
+    padding: 0 $edSpace2;
     color: $edInk;
     text-decoration: none;
-    transition: color 0.15s ease;
+    transition: color $edDurFast $edEase;
 
     &:hover {
       color: $edAccentText;
@@ -363,8 +367,15 @@ html {
     }
 
     &-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: rem(20);
+      min-height: rem(20);
+      padding: 0 $edSpace1;
+      border-radius: $edRadiusPill;
       font-family: $edFontDisplay;
-      font-size: rem(11);
+      font-size: $edFsXs;
       font-weight: $medium;
       line-height: 1;
       letter-spacing: 0.04em;
@@ -537,13 +548,13 @@ body.menu-open {
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: rem(4);
+    gap: $edSpace1;
     min-height: rem(44);
-    padding: rem(10) 0;
+    padding: $edSpace2 0;
     font-family: $edFontDisplay;
-    font-size: rem(15);
+    font-size: $edFsSm;
     font-weight: $regular;
-    line-height: 1.2;
+    line-height: $edLhUi;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: $edInk;
@@ -612,7 +623,7 @@ body.menu-open {
   background-color: transparent;
   color: $edMuted;
   font-family: $edFontDisplay;
-  font-size: rem(11);
+  font-size: $edFsXs;
   font-weight: $regular;
   line-height: 1;
   letter-spacing: 0.06em;

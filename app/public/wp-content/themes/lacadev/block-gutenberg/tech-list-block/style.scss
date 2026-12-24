@@ -1,5 +1,6 @@
 @use "../../resources/styles/theme/abstracts/variables" as *;
-@use "../../resources/styles/theme/abstracts/mixin" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
 
 .block-tech-list {
   .tech-list-grid {
@@ -7,14 +8,10 @@
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 3.125rem;
+    gap: $edSpace6;
 
-    @include maxWidth($md) {
-      gap: 1.875rem;
-    }
-
-    @include maxWidth($sm) {
-      gap: 1.25rem;
+    @include mix.maxWidth($md) {
+      gap: $edSpace5;
     }
   }
 
@@ -24,15 +21,14 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    transition: all 0.3s ease;
-    padding: 1.25rem 1.875rem;
-    border-radius: 0.9375rem;
-    border: 1px solid transparent;
+    padding: $edSpace5;
+    border-radius: $edRadius;
+    border: 1px solid $edLine;
+    background-color: transparent;
+    transition: border-color $edDurFast $edEase;
 
     &:hover {
-      transform: translateY(-0.3125rem);
-      background: #fff;
-      box-shadow: 0 0.625rem 1.875rem rgba(0, 0, 0, 0.05);
+      border-color: $edInk;
 
       .tech-icon-wrapper img {
         filter: grayscale(0%) opacity(1);
@@ -41,8 +37,8 @@
   }
 
   .tech-icon-wrapper {
-    margin-bottom: 0.9375rem;
-    height: 2.8125rem;
+    margin-bottom: $edSpace3;
+    height: rem(44);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -51,22 +47,20 @@
       max-height: 100%;
       width: auto;
       object-fit: contain;
-      filter: grayscale(100%) opacity(0.6);
-      transition: all 0.3s ease;
+      filter: grayscale(100%) opacity(0.7);
+      transition: filter $edDur $edEase;
     }
 
     .tech-placeholder {
-      font-size: 2.5rem;
-      width: 2.5rem;
-      height: 2.5rem;
-      color: rgba(0,0,0,0.3);
+      width: rem(40);
+      height: rem(40);
+      color: $edMuted;
     }
   }
 
   .tech-name {
-    font-size: 1rem;
-    font-weight: $semiBold;
-    color: $primaryColor;
+    @include ed-eyebrow;
+
+    color: $edInk;
   }
 }
-

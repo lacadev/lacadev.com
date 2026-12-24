@@ -46,6 +46,14 @@ if ($is_journey) {
     }
 } elseif ($post_type === 'service') {
     $primary_label = __('Dịch vụ chuyên nghiệp', 'laca');
+} elseif ($post_type === 'template') {
+    $tpl_terms = taxonomy_exists('template_cat') ? get_the_terms($post_id, 'template_cat') : false;
+    if (is_array($tpl_terms) && !empty($tpl_terms)) {
+        $first_tpl = reset($tpl_terms);
+        $primary_label = $first_tpl instanceof \WP_Term ? $first_tpl->name : __('Giao diện mẫu', 'laca');
+    } else {
+        $primary_label = __('Giao diện mẫu', 'laca');
+    }
 } else {
     $terms = get_the_terms($post_id, $taxonomy);
     if (is_array($terms) && !empty($terms)) {

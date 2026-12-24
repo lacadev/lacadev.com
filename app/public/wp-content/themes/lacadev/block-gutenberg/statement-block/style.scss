@@ -1,27 +1,19 @@
 @use "../../resources/styles/theme/abstracts/variables" as *;
-@use "../../resources/styles/theme/abstracts/mixin" as *;
+@use "../_shared/editorial-mixins" as *;
 
 .block-statement {
   text-align: center;
 
   .statement-subtitle {
-    margin-bottom: 1.875rem;
-    font-size: 0.875rem;
-    font-weight: $semiBold;
-    letter-spacing: 0.3em;
-    color: $primaryColor;
-    text-transform: uppercase;
-    opacity: 0.6;
+    @include ed-eyebrow;
+
+    margin-bottom: $edSpace5;
   }
 
   .statement-title {
-    font-family: $primaryFont;
-    font-weight: $bold;
-    line-height: 1.1;
-    color: $primaryColor;
-    max-width: 62.5rem;
+    @include ed-type(h2);
+
+    max-width: $edMeasure;
     margin: 0 auto;
-    letter-spacing: -0.02em;
   }
 }
-

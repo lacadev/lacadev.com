@@ -4,85 +4,77 @@
 
 .block-product-grid {
   .product-grid__desc {
-    margin: rem(-24) 0 rem(36);
-    max-width: 64ch;
-    font-family: $edFontText;
-    font-size: rem(17);
-    line-height: 1.75;
-    color: $edInkSoft;
+    @include ed-type(base);
+
+    margin: calc($edSpace5 * -1) 0 $edSpace6;
+    max-width: $edMeasure;
   }
 
   .product-grid__list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: rem(40) rem(28);
+    gap: $edGridGap;
 
     @include mix.maxWidth($lg) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: rem(28) rem(16);
     }
   }
 
   .product-grid__card {
+    position: relative;
     display: flex;
     flex-direction: column;
+
+    @include ed-card-hover(".ed-media", ".product-grid__title");
+
+    &:has(.product-grid__link:focus-visible) .ed-media {
+      @include ed-focus-ring;
+    }
   }
 
   .product-grid__link {
     display: flex;
     flex-direction: column;
-    gap: rem(14);
+    gap: $edSpace4;
     text-decoration: none;
     color: inherit;
 
     &:focus-visible {
-      @include ed-focus-ring;
-    }
-
-    &:hover .product-grid__title {
-      color: $edAccentText;
+      outline: none;
     }
   }
 
   .product-grid__media {
     aspect-ratio: 1 / 1;
-    border-radius: 0;
+    border-radius: $edRadius;
   }
 
   .product-grid__body {
     display: flex;
     flex-direction: column;
-    gap: rem(6);
+    gap: $edSpace2;
   }
 
   .product-grid__meta {
-    font-size: rem(11);
+    @include ed-eyebrow;
   }
 
   .product-grid__title {
+    @include ed-type(h3);
+
     margin: 0;
-    font-family: $edFontDisplay;
-    font-size: rem(18);
-    font-weight: $regular;
-    line-height: 1.3;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    color: $edInk;
-    transition: color 0.15s ease;
 
     @include mix.limitLine(2);
   }
 
   .product-grid__price {
-    font-family: $edFontText;
-    font-size: rem(16);
-    font-weight: $regular;
-    line-height: 1.4;
+    @include ed-type(sm);
+
     color: $edInkSoft;
 
     del {
       color: $edMuted;
-      margin-right: rem(8);
+      margin-right: $edSpace2;
     }
 
     ins {
@@ -103,14 +95,10 @@
       color: $edMuted;
     }
 
-    .product-grid__link:hover .product-grid__title {
+    &:hover .product-grid__title,
+    &:focus-within .product-grid__title {
       color: $edMuted;
+      text-decoration-color: transparent;
     }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .block-product-grid .product-grid__title {
-    transition: none;
   }
 }

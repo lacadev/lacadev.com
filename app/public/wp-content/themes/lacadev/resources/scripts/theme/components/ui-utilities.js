@@ -217,3 +217,51 @@ export function initImageLightbox( root = document ) {
 		}
 	);
 }
+
+// ─── 4. Rating Stars Keyboard Accessibility (kk-star-ratings) ────────────────
+
+export function initRatingStarsA11y( root = document ) {
+	root.querySelectorAll( '.ed-rating-box' ).forEach( ( box ) => {
+		const tpl = box.getAttribute( 'data-star-label' ) || '%d';
+		box.querySelectorAll( '.kksr-stars-inactive .kksr-star' ).forEach(
+			( star ) => {
+				if ( star.dataset.lacaKeyBound === '1' ) {
+					return;
+				}
+				const val = star.getAttribute( 'data-star' ) || '';
+				star.dataset.lacaKeyBound = '1';
+				star.setAttribute( 'tabindex', '0' );
+				star.setAttribute( 'role', 'button' );
+				star.setAttribute( 'aria-label', tpl.replace( '%d', val ) );
+
+				star.addEventListener( 'keydown', ( e ) => {
+					if ( e.key === 'Enter' || e.key === ' ' ) {
+						e.preventDefault();
+						star.click();
+					}
+				} );
+			}
+		);
+	} );
+}
+
+// ─── 5. Author Avatar Graceful Fallback (404 Gravatar → initial badge) ───────
+
+export function initAuthorAvatarFallback( root = document ) {
+	root.querySelectorAll( '.ed-author-avatar-img' ).forEach( ( img ) => {
+		if ( img.dataset.lacaFallbackBound === '1' ) {
+			return;
+		}
+		img.dataset.lacaFallbackBound = '1';
+
+		const hideBroken = () => {
+			img.style.display = 'none';
+		};
+
+		if ( img.complete && img.naturalWidth === 0 ) {
+			hideBroken();
+		} else {
+			img.addEventListener( 'error', hideBroken, { once: true } );
+		}
+	} );
+}

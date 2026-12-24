@@ -1,13 +1,27 @@
-<div class="rating-box">
-    <div class="rating-icon">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+<?php
+/**
+ * Unified Editorial Rating Box (post, service, template).
+ *
+ * Uses kk-star-ratings with auto-embed disabled via `Bhittani\StarRating\core\filters\embed`.
+ *
+ * @package WPEmergeTheme
+ */
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+if (!function_exists('kk_star_ratings')) {
+    return;
+}
+
+/* translators: %d: star rating value from 1 to 5 */
+$star_label_tpl = __('Đánh giá %d sao', 'laca');
+?>
+<section class="ed-rating-box rating-box" aria-label="<?php esc_attr_e('Đánh giá nội dung', 'laca'); ?>" data-star-label="<?php echo esc_attr($star_label_tpl); ?>">
+    <p class="ed-rating-box__eyebrow ed-eyebrow"><?php esc_html_e('Đánh giá', 'laca'); ?></p>
+    <p class="ed-rating-box__prompt"><?php esc_html_e('Tiếp thêm nhiên liệu cho Trạm Laca nhé người anh em!', 'laca'); ?></p>
+    <div class="ed-rating-box__stars rating-stars">
+        <?php echo kk_star_ratings(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- plugin HTML ?>
     </div>
-    <p class="rating-cta"><?php _e('Tiếp thêm nhiên liệu cho Trạm Laca nhé người anh em!', 'laca'); ?></p>
-    <div class="rating-stars">
-        <?php if (function_exists('kk_star_ratings')) : ?>
-            <?php echo kk_star_ratings(); ?>
-        <?php endif; ?>
-    </div>
-</div>
+</section>
