@@ -32,6 +32,18 @@ class Service extends \App\Abstracts\AbstractPostType
 
     public function metaFields()
     {
-        // Add meta fields for services here
+        Container::make('post_meta', __('Dự án tiêu biểu', 'laca'))
+            ->where('post_type', '=', $this->post_type)
+            ->add_fields([
+                Field::make('association', 'service_case_studies', __('Dự án nổi bật', 'laca'))
+                    ->set_types([
+                        [
+                            'type'      => 'post',
+                            'post_type' => 'case_study',
+                        ],
+                    ])
+                    ->set_max(3)
+                    ->set_help_text(__('Chọn tối đa 3 dự án tiêu biểu (kéo để sắp thứ tự). Để trống sẽ tự lấy theo Dịch vụ chính.', 'laca')),
+            ]);
     }
 }

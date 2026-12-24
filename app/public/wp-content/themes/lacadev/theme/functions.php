@@ -554,6 +554,7 @@ add_filter('query_vars', 'lacadev_register_search_query_vars');
 new \App\PostTypes\service();
 new \App\PostTypes\project();
 new \App\PostTypes\template();
+new \App\PostTypes\case_study();
 
 // Dynamic CPT — đăng ký CPT được tạo qua admin panel (Laca Admin > Custom Post Types)
 new \App\Features\DynamicCPT\DynamicCptManager();

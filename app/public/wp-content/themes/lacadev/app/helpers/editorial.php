@@ -327,7 +327,7 @@ if (!function_exists('laca_ed_post_card')) {
      * Shared across journal-split, post-feed, featured-post, and related posts.
      *
      * @param int    $post_id Post ID.
-     * @param string $variant Card variant: 'row' | 'compact' | 'photo' | 'photo-sm' | 'journey-row' | 'journey-tile' | 'journey-poster'.
+     * @param string $variant Card variant: 'row' | 'compact' | 'photo' | 'photo-sm' | 'journey-row' | 'journey-tile' | 'journey-poster' | 'case-study'.
      * @param array  $args    Optional overrides:
      *                        - 'ratio' (string): '3x4' (default for photo) | '16x9' | '4x3'
      *                        - 'heading_tag' (string): 'h2' | 'h3' (default) | 'h4'
@@ -342,7 +342,7 @@ if (!function_exists('laca_ed_post_card')) {
             return '';
         }
 
-        $allowed_variants = ['row', 'compact', 'photo', 'photo-sm', 'journey-row', 'journey-tile', 'journey-poster'];
+        $allowed_variants = ['row', 'compact', 'photo', 'photo-sm', 'journey-row', 'journey-tile', 'journey-poster', 'case-study'];
         if (!in_array($variant, $allowed_variants, true)) {
             $variant = 'row';
         }
@@ -351,8 +351,93 @@ if (!function_exists('laca_ed_post_card')) {
             ? $args['heading_tag']
             : 'h3';
 
-        $permalink    = get_permalink($post_id);
-        $title        = get_the_title($post_id);
+        $permalink = get_permalink($post_id);
+        $title     = get_the_title($post_id);
+
+        if ($variant === 'case-study') {
+            $image_size  = !empty($args['image_size']) ? sanitize_key((string) $args['image_size']) : 'tablet';
+            $is_priority = !empty($args['priority']);
+            $thumb_id    = (int) get_post_thumbnail_id($post_id);
+            $cs_meta     = function_exists('laca_cs_meta') ? laca_cs_meta($post_id) : [];
+
+            $primary_svc_id   = (int) ($cs_meta['primary_service'] ?? 0);
+            $primary_svc_name = '';
+            if (
+                !empty($args['service_title'])
+                && (!empty($args['service_id']) ? (int) $args['service_id'] === $primary_svc_id : true)
+            ) {
+                $primary_svc_name = (string) $args['service_title'];
+            } elseif ($primary_svc_id > 0 && function_exists('laca_cs_services_map')) {
+                $svc_map = laca_cs_services_map();
+                if (isset($svc_map[$primary_svc_id])) {
+                    $primary_svc_name = (string) $svc_map[$primary_svc_id]['title'];
+                }
+            }
+            $cs_year = (string) ($cs_meta['year'] ?? '');
+
+            $eyebrow_parts = array_filter([$primary_svc_name, $cs_year], static fn($v) => $v !== '');
+            $eyebrow_line  = implode(' · ', $eyebrow_parts);
+
+            $display_title = function_exists('laca_cs_scrub_client')
+                ? laca_cs_scrub_client($title, $cs_meta)
+                : $title;
+            $outcome = !empty($cs_meta['outcome'])
+                ? (function_exists('laca_cs_scrub_client') ? laca_cs_scrub_client((string) $cs_meta['outcome'], $cs_meta) : (string) $cs_meta['outcome'])
+                : '';
+
+            $top_metric = !empty($cs_meta['metrics'][0]) && is_array($cs_meta['metrics'][0])
+                ? $cs_meta['metrics'][0]
+                : null;
+
+            $img_attrs = [
+                'alt'             => '',
+                'data-decorative' => '1',
+                'loading'         => $is_priority ? 'eager' : 'lazy',
+                'decoding'        => 'async',
+            ];
+            if ($is_priority) {
+                $img_attrs['fetchpriority'] = 'high';
+            }
+
+            if ($thumb_id > 0 && function_exists('getResponsivePostThumbnail')) {
+                $media_html = '<div class="ed-media ed-media--4x3 ed-card__media">'
+                    . getResponsivePostThumbnail($post_id, $image_size, $img_attrs)
+                    . '</div>';
+            } else {
+                $media_html = '<div class="ed-media ed-media--empty ed-media--4x3 ed-card__media">'
+                    . '<span>' . esc_html__('Chưa có ảnh', 'laca') . '</span>'
+                    . '</div>';
+            }
+
+            $html  = '<article class="ed-card ed-card--case-study">';
+            $html .= $media_html;
+            $html .= '<div class="ed-card__body">';
+            if ($eyebrow_line !== '') {
+                $html .= '<p class="ed-card__meta ed-eyebrow">' . esc_html($eyebrow_line) . '</p>';
+            }
+            $html .= '<' . $heading_tag . ' class="ed-card__title"><a class="ed-card__title-link" href="' . esc_url($permalink) . '">' . esc_html($display_title) . '</a></' . $heading_tag . '>';
+            if ($outcome !== '') {
+                $html .= '<p class="ed-card__outcome">' . esc_html($outcome) . '</p>';
+            }
+            if (is_array($top_metric)) {
+                $metric_val = function_exists('laca_cs_format_metric_value')
+                    ? laca_cs_format_metric_value((string) $top_metric['after'], (string) $top_metric['unit'])
+                    : trim((string) $top_metric['after'] . (string) $top_metric['unit']);
+                if ($metric_val !== '') {
+                    $html .= '<div class="ed-card__metric">';
+                    $html .= '<span class="ed-card__metric-val">' . esc_html($metric_val) . '</span>';
+                    if (!empty($top_metric['label'])) {
+                        $html .= '<span class="ed-card__metric-label">' . esc_html((string) $top_metric['label']) . '</span>';
+                    }
+                    $html .= '</div>';
+                }
+            }
+            $html .= '</div>';
+            $html .= '</article>';
+
+            return $html;
+        }
+
         $date_iso     = get_the_date('c', $post_id);
         $date_display = get_the_date(laca_ed_date_format(), $post_id);
         $reading_min  = laca_ed_reading_time($post_id);

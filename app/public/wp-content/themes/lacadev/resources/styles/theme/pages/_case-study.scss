@@ -1,0 +1,547 @@
+@use "../abstracts/variables.scss" as *;
+@use "../abstracts/mixin.scss" as mix;
+@use "../../../../block-gutenberg/_shared/editorial-mixins" as *;
+
+// =============================================================================
+// Case Study (`case_study` CPT — Archive, Single & Service Section)
+// Pure --ed-* tokens & ed-* mixins (Minimal Monochrome Editorial)
+// =============================================================================
+
+.ed-cs-section-head {
+  @include ed-section-head;
+}
+
+.ed-cs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $edSpace7 $edGridGap;
+
+  @include mix.maxWidth($sm) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $edSpace6;
+  }
+
+  &--service {
+    gap: $edSpace6 $edGridGap;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 1. Card Variant: `case-study` (rendered by `laca_ed_post_card`)
+// -----------------------------------------------------------------------------
+
+.ed-card--case-study {
+  display: flex;
+  flex-direction: column;
+  gap: $edSpace4;
+  min-width: 0;
+
+  .ed-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace2;
+    min-width: 0;
+  }
+
+  .ed-card__meta {
+    margin: 0;
+  }
+
+  .ed-card__title {
+    @include ed-type(h3);
+
+    margin: 0;
+  }
+
+  .ed-card__outcome {
+    @include ed-type(sm);
+
+    margin: 0;
+    color: $edInkSoft;
+
+    @include mix.limitLine(2);
+  }
+
+  .ed-card__metric {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: $edSpace2 $edSpace3;
+    margin-top: $edSpace2;
+    padding-top: $edSpace3;
+    border-top: 1px solid $edLine;
+  }
+
+  .ed-card__metric-val {
+    font-family: $edFontDisplay;
+    font-size: $edFsH3;
+    font-weight: $regular;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: $edAccentText;
+  }
+
+  .ed-card__metric-label {
+    @include ed-type(xs);
+
+    color: $edMuted;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 2. Archive `/du-an/`
+// -----------------------------------------------------------------------------
+
+.ed-case-archive {
+  &__chip-count {
+    margin-left: $edSpace1;
+    opacity: 0.72;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__body {
+    padding-top: $edSpace7;
+    padding-bottom: $edSectionY;
+
+    @include mix.maxWidth($sm) {
+      padding-top: $edSpace6;
+    }
+  }
+}
+
+.ed-cs-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $edSpace4;
+  padding: $edSpace6 0;
+
+  &__text {
+    @include ed-type(lead);
+
+    margin: 0;
+    color: $edMuted;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 3. Single Case Study (`single-case_study.php`)
+// -----------------------------------------------------------------------------
+
+.ed-cs-hero {
+  padding-top: $edSpace7;
+  padding-bottom: $edSpace6;
+
+  @include mix.maxWidth($sm) {
+    padding-top: $edSpace5;
+    padding-bottom: $edSpace5;
+  }
+
+  &__breadcrumb {
+    margin: 0 0 $edSpace4;
+
+    .laca-breadcrumb,
+    ol,
+    ul,
+    p {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: $edSpace1 $edSpace2;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      color: $edMuted;
+      text-decoration: none;
+      transition: color $edDurFast $edEase;
+
+      &:hover {
+        color: $edAccentText;
+      }
+
+      &:focus-visible {
+        @include ed-focus-ring;
+      }
+    }
+  }
+
+  &__bc-sep {
+    color: $edMuted;
+  }
+
+  &__eyebrow {
+    margin: 0 0 $edSpace3;
+  }
+
+  &__title {
+    @include ed-type(h1);
+
+    margin: 0;
+    max-width: 24ch;
+  }
+
+  &__outcome {
+    @include ed-type(lead);
+
+    margin: $edSpace4 0 0;
+    max-width: $edMeasure;
+  }
+}
+
+.ed-cs-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(rem(160), 1fr));
+  gap: $edSpace4 $edSpace6;
+  margin: $edSpace6 0 0;
+  padding: $edSpace5 0;
+  border-top: 2px solid $edRule;
+  border-bottom: 1px solid $edLine;
+
+  @include mix.maxWidth($sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $edSpace4;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace1;
+    margin: 0;
+    min-width: 0;
+
+    &--url {
+      @include mix.maxWidth($sm) {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  &__label {
+    @include ed-eyebrow;
+
+    margin: 0;
+  }
+
+  &__val {
+    @include ed-type(sm);
+
+    margin: 0;
+    font-weight: $semiBold;
+    color: $edInk;
+    overflow-wrap: anywhere;
+  }
+
+  &__link {
+    @include ed-link-underline;
+
+    text-decoration-color: currentColor;
+  }
+}
+
+.ed-cs-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $edSpace2;
+  list-style: none;
+  margin: $edSpace4 0 0;
+  padding: 0;
+
+  &__item {
+    padding: $edSpace1 $edSpace3;
+    border: 1px solid $edLine;
+    border-radius: $edRadius;
+    background-color: $edPaperAlt;
+
+    @include ed-eyebrow;
+
+    color: $edInkSoft;
+  }
+}
+
+.ed-cs-cover {
+  padding-bottom: $edSpace7;
+
+  @include mix.maxWidth($sm) {
+    padding-bottom: $edSpace6;
+  }
+}
+
+// Metrics bar (1–4 cols desktop, 2 cols mobile)
+.ed-cs-metrics {
+  padding-bottom: $edSpace7;
+
+  @include mix.maxWidth($sm) {
+    padding-bottom: $edSpace6;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: $edSpace4;
+
+    &--1 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &--2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @include mix.maxWidth($md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mix.maxWidth($sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: $edSpace3;
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace2;
+    padding: $edSpace5;
+    border: 1px solid $edLine;
+    border-top: 2px solid $edRule;
+    background-color: $edPaperAlt;
+    min-width: 0;
+
+    @include mix.maxWidth($sm) {
+      padding: $edSpace4;
+    }
+  }
+
+  &__after {
+    font-family: $edFontDisplay;
+    font-size: $edFsH2;
+    font-weight: $regular;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    color: $edInk;
+  }
+
+  &__delta {
+    @include ed-type(xs);
+
+    font-weight: $semiBold;
+    font-variant-numeric: tabular-nums;
+    color: $edAccentText;
+  }
+
+  &__label {
+    @include ed-type(sm);
+
+    font-weight: $semiBold;
+    color: $edInk;
+  }
+
+  &__source {
+    @include ed-type(xs);
+
+    margin-top: auto;
+    color: $edMuted;
+  }
+}
+
+.ed-cs-content {
+  padding-bottom: $edSpace7;
+
+  @include mix.maxWidth($sm) {
+    padding-bottom: $edSpace6;
+  }
+}
+
+// Before / After Comparison
+.ed-cs-compare {
+  padding-bottom: $edSpace7;
+
+  @include mix.maxWidth($sm) {
+    padding-bottom: $edSpace6;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $edGridGap;
+
+    @include mix.maxWidth($sm) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: $edSpace5;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace2;
+    margin: 0;
+  }
+
+  &__cap {
+    margin: 0;
+  }
+}
+
+// Client Quote
+.ed-cs-quote {
+  padding-bottom: $edSpace7;
+
+  @include mix.maxWidth($sm) {
+    padding-bottom: $edSpace6;
+  }
+
+  &__card {
+    margin: 0;
+    padding: $edSpace6;
+    border-left: 2px solid $edRule;
+    background-color: $edPaperAlt;
+
+    @include mix.maxWidth($sm) {
+      padding: $edSpace5;
+    }
+  }
+
+  &__text {
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    p {
+      @include ed-type(lead);
+
+      margin: 0;
+      color: $edInk;
+    }
+  }
+
+  &__author {
+    display: flex;
+    align-items: center;
+    gap: $edSpace3;
+    margin-top: $edSpace5;
+  }
+
+  &__avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(48);
+    height: rem(48);
+    border-radius: $edRadiusPill;
+    overflow: hidden;
+    background-color: $edPaper;
+    border: 1px solid $edLine;
+    flex-shrink: 0;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &--initial {
+      font-family: $edFontDisplay;
+      font-size: $edFsH3;
+      color: $edInk;
+    }
+  }
+
+  &__author-meta {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace1;
+    min-width: 0;
+  }
+
+  &__name {
+    @include ed-type(sm);
+
+    font-weight: $semiBold;
+    color: $edInk;
+  }
+
+  &__role {
+    @include ed-type(xs);
+
+    color: $edMuted;
+  }
+}
+
+// Gallery
+.ed-cs-gallery {
+  padding-bottom: $edSpace7;
+
+  @include mix.maxWidth($sm) {
+    padding-bottom: $edSpace6;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $edGridGap;
+
+    @include mix.maxWidth($sm) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: $edSpace5;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace2;
+    margin: 0;
+  }
+
+  &__cap {
+    @include ed-type(xs);
+
+    color: $edMuted;
+  }
+}
+
+// Related Case Studies
+.ed-cs-related {
+  padding-top: $edSpace7;
+  padding-bottom: $edSectionY;
+  border-top: 1px solid $edLine;
+
+  @include mix.maxWidth($sm) {
+    padding-top: $edSpace6;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 4. Service Page Section ("Dự án đã làm") & Service Loop Count
+// -----------------------------------------------------------------------------
+
+.ed-service-cases {
+  margin-top: $edSpace8;
+  padding-top: $edSpace7;
+  border-top: 1px solid $edLine;
+
+  @include mix.maxWidth($sm) {
+    margin-top: $edSpace6;
+    padding-top: $edSpace6;
+  }
+}
+
+.loop-service .item__case-count {
+  margin: $edSpace2 0 0;
+  color: $edAccentText;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-cs-hero__breadcrumb a {
+    transition: none;
+  }
+}
