@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: La Cà Dev\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/lacadev\n"
-"POT-Creation-Date: 2026-12-24T07:15:10+00:00\n"
+"POT-Creation-Date: 2026-12-24T08:37:13+00:00\n"
 "PO-Revision-Date: 2026-02-26 18:19+0000\n"
 "Last-Translator: La Cà Dev\n"
 "Language-Team: English (United States)\n"
@@ -129,7 +129,8 @@ msgstr ""
 
 #. translators: %d: number of days in a trip
 #. translators: %d: number of trip days
-#: app/helpers/editorial.php:292 block-gutenberg/trip-facts-block/render.php:50
+#: app/helpers/editorial.php:290 app/helpers/journey.php:560
+#: block-gutenberg/trip-facts-block/render.php:50
 #, php-format
 msgid "%d ngày"
 msgid_plural "%d ngày"
@@ -137,19 +138,21 @@ msgstr[0] "%d day"
 msgstr[1] "%d days"
 
 #. translators: %s: trip distance in kilometers
-#: app/helpers/editorial.php:301 block-gutenberg/trip-facts-block/render.php:53
+#. translators: %s: distance in kilometers
+#: app/helpers/editorial.php:299 app/helpers/journey.php:552
+#: block-gutenberg/trip-facts-block/render.php:53
 #, php-format
 msgid "%s km"
 msgstr "%s km"
 
 #. translators: PHP date format for editorial cards and featured posts (e.g. "F j, Y" in English)
-#: app/helpers/editorial.php:321
+#: app/helpers/editorial.php:319
 msgctxt "định dạng ngày editorial"
 msgid "j \\t\\há\\n\\g n, Y"
 msgstr "F j, Y"
 
 #. translators: %d: estimated reading time in minutes
-#: app/helpers/editorial.php:363
+#: app/helpers/editorial.php:361
 #: block-gutenberg/featured-post-block/render.php:76
 #: theme/template-parts/post-hero.php:25
 #, php-format
@@ -158,39 +161,46 @@ msgid_plural "%d phút đọc"
 msgstr[0] "%d min read"
 msgstr[1] "%d min read"
 
-#: app/helpers/editorial.php:422
+#: app/helpers/editorial.php:420
 #: theme/template-parts/post-editorial-footer.php:111
 msgid "Đọc tiếp"
 msgstr "Keep reading"
 
-#: app/helpers/editorial.php:472
+#: app/helpers/editorial.php:470 app/helpers/editorial.php:548
+#: app/helpers/editorial.php:598 app/helpers/editorial.php:645
 #: block-gutenberg/about-split-block/render.php:62
 #: block-gutenberg/featured-post-block/render.php:125
 #: block-gutenberg/hero-editorial-block/render.php:94
 #: block-gutenberg/product-grid-block/render.php:191
 #: block-gutenberg/work-showcase-block/render.php:211
 #: theme/template-parts/editorial-template-archive.php:182
+#: theme/template-parts/journey/layout-notebook.php:114
+#: theme/template-parts/journey/layout-regions.php:164
 #: block-gutenberg/about-split-block/edit.js:160
 msgid "Chưa có ảnh"
 msgstr "No image yet"
 
-#: app/helpers/editorial.php:638
+#: app/helpers/editorial.php:527
+msgid "km"
+msgstr "km"
+
+#: app/helpers/editorial.php:811
 msgid "Đoạn mở đầu (Lead)"
 msgstr "Lead paragraph"
 
-#: app/helpers/editorial.php:666
+#: app/helpers/editorial.php:839
 msgid "← Trước"
 msgstr "← Previous"
 
-#: app/helpers/editorial.php:667
+#: app/helpers/editorial.php:840
 msgid "Sau →"
 msgstr "Next →"
 
-#: app/helpers/editorial.php:674
+#: app/helpers/editorial.php:847
 msgid "Phân trang"
 msgstr "Pagination"
 
-#: app/helpers/editorial.php:780 app/src/PostTypes/template.php:26
+#: app/helpers/editorial.php:953 app/src/PostTypes/template.php:26
 #: app/src/PostTypes/template.php:27
 #: theme/template-parts/editorial-template-archive.php:27
 #: theme/template-parts/post-hero.php:53 theme/template-parts/post-hero.php:55
@@ -221,6 +231,42 @@ msgstr ""
 #, php-format
 msgid "Khoảng %d tuần trước"
 msgstr ""
+
+#: app/helpers/journey.php:529
+#: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:99
+#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:994
+#: app/src/Features/SePay/AdminPage.php:479
+#: app/src/Settings/LacaTools/Management/ConfigPage.php:365
+#: app/src/Settings/LacaTools/Management/ConfigPage.php:1033
+#: app/src/Settings/Security/AdminLoginAlert.php:84
+#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:842
+#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1616
+#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1876
+#: block-gutenberg/trip-facts-block/render.php:29
+#: theme/setup/post_trip_meta.php:34
+#: block-gutenberg/trip-facts-block/edit.js:13
+msgid "Thời gian"
+msgstr "Time"
+
+#: app/helpers/journey.php:530 block-gutenberg/trip-facts-block/render.php:30
+#: block-gutenberg/trip-facts-block/edit.js:14
+msgid "Quãng đường"
+msgstr "Distance"
+
+#: app/helpers/journey.php:531 block-gutenberg/trip-facts-block/render.php:31
+#: theme/setup/post_trip_meta.php:41
+#: block-gutenberg/trip-facts-block/edit.js:15
+msgid "Phương tiện"
+msgstr "Transport"
+
+#: app/helpers/journey.php:532
+msgid "Mùa đẹp"
+msgstr "Best season"
+
+#: app/helpers/journey.php:533
+#: app/src/Features/GoogleServices/GuideContent.php:264
+msgid "Chi phí"
+msgstr "Estimated cost"
 
 #: app/helpers/template_tags.php:171
 msgid "Dữ liệu đang được cập nhật"
@@ -1934,21 +1980,6 @@ msgid "Quốc gia"
 msgstr "Country"
 
 #: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:99
-#: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:994
-#: app/src/Features/SePay/AdminPage.php:479
-#: app/src/Settings/LacaTools/Management/ConfigPage.php:365
-#: app/src/Settings/LacaTools/Management/ConfigPage.php:1033
-#: app/src/Settings/Security/AdminLoginAlert.php:84
-#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:842
-#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1616
-#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1876
-#: block-gutenberg/trip-facts-block/render.php:29
-#: theme/setup/post_trip_meta.php:34
-#: block-gutenberg/trip-facts-block/edit.js:13
-msgid "Thời gian"
-msgstr "Time"
-
-#: app/src/Features/DiscordHub/Monitors/LoginMonitor.php:99
 #, php-format
 msgid "%1$d lần trong %2$d giây"
 msgstr "%1$d attempts in %2$d s"
@@ -2266,8 +2297,9 @@ msgid "Xoá post type và file template?"
 msgstr ""
 
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:185
+#: theme/setup/woocommerce.php:612
 msgid "Xoá"
-msgstr ""
+msgstr "Remove"
 
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:202
 msgid "Chỉnh sửa Post Type"
@@ -3999,10 +4031,6 @@ msgstr ""
 msgid "Dùng cho"
 msgstr ""
 
-#: app/src/Features/GoogleServices/GuideContent.php:264
-msgid "Chi phí"
-msgstr ""
-
 #: app/src/Features/GoogleServices/GuideContent.php:265
 msgid "Hạn mức mặc định (tham khảo, có thể đổi)"
 msgstr ""
@@ -4446,6 +4474,7 @@ msgstr ""
 #: app/src/Features/GoogleServices/views/partials/google-report.php:568
 #: block-gutenberg/page-intro-block/render.php:109
 #: theme/template-parts/breadcrumb.php:24
+#: theme/template-parts/journey/archive.php:158
 msgid "Đường dẫn trang"
 msgstr "Page URL"
 
@@ -6138,6 +6167,7 @@ msgstr ""
 #: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:41
 #: block-gutenberg/page-intro-block/render.php:110
 #: theme/template-parts/breadcrumb.php:25
+#: theme/template-parts/journey/archive.php:159
 #: block-gutenberg/page-intro-block/edit.js:274
 msgid "Trang chủ"
 msgstr "Home"
@@ -7723,8 +7753,9 @@ msgstr ""
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:204
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:812
 #: app/src/Features/ProjectManagement/ProjectFields.php:368
+#: theme/setup/woocommerce.php:630
 msgid "Thanh toán"
-msgstr ""
+msgstr "Checkout"
 
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:212
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:213
@@ -14082,8 +14113,9 @@ msgstr ""
 
 #: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:229
 #: theme/setup/woocommerce.php:142
-#: theme/template-parts/editorial-journal-archive.php:226
+#: theme/template-parts/editorial-journal-archive.php:217
 #: theme/template-parts/editorial-template-archive.php:212
+#: theme/template-parts/journey/parts/newsletter.php:17
 msgid "Đang tải…"
 msgstr "Loading…"
 
@@ -17564,6 +17596,7 @@ msgid "%1$s — %2$s"
 msgstr "%1$s — %2$s"
 
 #: block-gutenberg/page-intro-block/render.php:131
+#: theme/template-parts/journey/archive.php:166
 msgid "Chuyển cuốn sổ ghi chép"
 msgstr "Switch notebook"
 
@@ -17577,7 +17610,7 @@ msgstr ""
 "No matching posts found. This block is automatically hidden on the frontend."
 
 #: block-gutenberg/post-feed-block/render.php:122 theme/index.php:61
-#: theme/template-parts/editorial-journal-archive.php:212
+#: theme/template-parts/editorial-journal-archive.php:203
 msgid "Chưa có bài viết nào."
 msgstr "No posts yet."
 
@@ -17730,20 +17763,10 @@ msgstr "Quick tips"
 
 #: block-gutenberg/trip-facts-block/render.php:28
 #: theme/setup/post_trip_meta.php:31
+#: theme/template-parts/journey/parts/stats.php:36
 #: block-gutenberg/trip-facts-block/edit.js:12
 msgid "Cung đường"
 msgstr "Route"
-
-#: block-gutenberg/trip-facts-block/render.php:30
-#: block-gutenberg/trip-facts-block/edit.js:14
-msgid "Quãng đường"
-msgstr "Distance"
-
-#: block-gutenberg/trip-facts-block/render.php:31
-#: theme/setup/post_trip_meta.php:41
-#: block-gutenberg/trip-facts-block/edit.js:15
-msgid "Phương tiện"
-msgstr "Transport"
 
 #: block-gutenberg/trip-facts-block/render.php:32
 #: theme/setup/post_trip_meta.php:44
@@ -18240,21 +18263,76 @@ msgstr ""
 msgid "Chọn hình ảnh (khuyến nghị tỉ lệ 16/9)"
 msgstr ""
 
-#: theme/setup/category_meta.php:15
-msgid "Layout Settings"
+#: theme/setup/category_meta.php:15 theme/setup/category_meta.php:21
+msgid "Cài đặt hiển thị chuyên mục"
+msgstr "Category Display Settings"
+
+#: theme/setup/category_meta.php:23
+msgid ""
+"Chọn kiểu bố cục cho trang danh sách bài viết của chuyên mục này. Bấm Cập "
+"nhật để lưu, thay đổi sẽ áp dụng ngay cho trang danh mục."
 msgstr ""
+"Choose the layout for this category archive page. Click Update to save; "
+"changes apply immediately to the category archive."
 
 #: theme/setup/category_meta.php:26
-msgid "Archive Layout"
-msgstr ""
+msgid "Bố cục trang danh mục"
+msgstr "Archive Layout"
 
 #: theme/setup/category_meta.php:28
-msgid "Card Layout (Bản tin)"
-msgstr ""
+msgid "Dạng thẻ (Bản tin)"
+msgstr "Card Layout (Editorial)"
 
 #: theme/setup/category_meta.php:29
-msgid "Staggered Layout (So le)"
+msgid "Dạng so le"
+msgstr "Staggered Layout"
+
+#: theme/setup/category_meta.php:32
+msgid "Bố cục Hành trình"
+msgstr "Journey Layout"
+
+#: theme/setup/category_meta.php:34
+msgid "Theo danh mục cha"
+msgstr "Inherit from parent category"
+
+#: theme/setup/category_meta.php:35
+msgid "A — Sổ tay cung đường"
+msgstr "A — Route Notebook"
+
+#: theme/setup/category_meta.php:36
+msgid "B — Dọc đất nước"
+msgstr "B — Across the Country"
+
+#: theme/setup/category_meta.php:37
+msgid "C — Poster ảnh"
+msgstr "C — Photo Poster"
+
+#: theme/setup/category_meta.php:40
+msgid "Chỉ áp dụng cho danh mục thuộc Hành trình."
+msgstr "Applies only to categories under Journeys."
+
+#: theme/setup/category_meta.php:41
+msgid "Ảnh đại diện danh mục (Hành trình)"
+msgstr "Category Cover Image (Journeys)"
+
+#: theme/setup/category_meta.php:42
+msgid ""
+"Dùng ở danh sách vùng (bố cục B) và dải ảnh (bố cục C). Để trống sẽ lấy ảnh "
+"đại diện bài mới nhất trong danh mục."
 msgstr ""
+"Used in the region list (Layout B) and photo strip (Layout C). Leave empty "
+"to use the latest post featured image in this category."
+
+#: theme/setup/category_meta.php:43
+msgid "Thứ tự hiển thị danh mục con (Hành trình)"
+msgstr "Child Category Display Order (Journeys)"
+
+#: theme/setup/category_meta.php:47
+msgid ""
+"Số nhỏ hiện trước (ví dụ xếp Bắc → Nam ở bố cục B). Để trống sẽ xếp theo tên."
+msgstr ""
+"Smaller numbers appear first (e.g. North to South in Layout B). Leave empty "
+"to sort alphabetically."
 
 #: theme/setup/gutenberg-blocks.php:302
 msgid "La Cà Blocks"
@@ -18655,16 +18733,18 @@ msgstr "coming soon"
 
 #. translators: %s: tên chuyên mục
 #: theme/setup/woocommerce.php:143
-#: theme/template-parts/editorial-journal-archive.php:227
+#: theme/template-parts/editorial-journal-archive.php:218
 #: theme/template-parts/editorial-template-archive.php:213
+#: theme/template-parts/journey/parts/newsletter.php:18
 #, php-format
 msgid "Đã hiển thị: %s"
 msgstr "Now showing: %s"
 
 #. translators: %s: tên chuyên mục
 #: theme/setup/woocommerce.php:144
-#: theme/template-parts/editorial-journal-archive.php:228
+#: theme/template-parts/editorial-journal-archive.php:219
 #: theme/template-parts/editorial-template-archive.php:214
+#: theme/template-parts/journey/parts/newsletter.php:19
 msgid "Không tải được, đang mở lại trang…"
 msgstr "Unable to load, reloading page…"
 
@@ -18677,8 +18757,9 @@ msgid "Lọc sản phẩm theo danh mục"
 msgstr "Filter products by category"
 
 #: theme/setup/woocommerce.php:204
-#: theme/template-parts/editorial-journal-archive.php:125
+#: theme/template-parts/editorial-journal-archive.php:128
 #: theme/template-parts/editorial-template-archive.php:83
+#: theme/template-parts/journey/parts/nav.php:37
 msgid "Tất cả"
 msgstr "All"
 
@@ -18694,11 +18775,11 @@ msgstr "View all products"
 msgid "Sản phẩm số — nhận file sau khi thanh toán"
 msgstr "Digital product — download files after checkout"
 
-#: theme/setup/woocommerce.php:391
+#: theme/setup/woocommerce.php:391 theme/setup/woocommerce.php:590
 msgid "Giảm số lượng"
 msgstr "Decrease quantity"
 
-#: theme/setup/woocommerce.php:397
+#: theme/setup/woocommerce.php:397 theme/setup/woocommerce.php:597
 msgid "Tăng số lượng"
 msgstr "Increase quantity"
 
@@ -18707,12 +18788,58 @@ msgid "Thông tin thêm"
 msgstr "Additional information"
 
 #. translators: %d: number of items in shopping cart
-#: theme/setup/woocommerce.php:473 theme/setup/woocommerce.php:474
+#: theme/setup/woocommerce.php:473 theme/setup/woocommerce.php:475
 #, php-format
 msgid "Giỏ hàng (%d sản phẩm)"
 msgid_plural "Giỏ hàng (%d sản phẩm)"
 msgstr[0] "Cart (%d item)"
 msgstr[1] "Cart (%d items)"
+
+#. translators: %d: number of items in shopping cart
+#: theme/setup/woocommerce.php:517
+#, php-format
+msgid "%d sản phẩm"
+msgid_plural "%d sản phẩm"
+msgstr[0] "%d item"
+msgstr[1] "%d items"
+
+#: theme/setup/woocommerce.php:528
+msgid "Giỏ hàng đang trống."
+msgstr "Your cart is empty."
+
+#: theme/setup/woocommerce.php:531
+msgid "Xem cửa hàng"
+msgstr "Browse shop"
+
+#. translators: %s: product name
+#: theme/setup/woocommerce.php:554
+#, php-format
+msgid "Xoá %s khỏi giỏ hàng"
+msgstr "Remove %s from cart"
+
+#: theme/setup/woocommerce.php:624
+msgid "Tạm tính"
+msgstr "Subtotal"
+
+#: theme/setup/woocommerce.php:633 theme/template-parts/cart-drawer.php:28
+msgid "Xem giỏ hàng"
+msgstr "View cart"
+
+#: theme/setup/woocommerce.php:638
+msgid "Phí vận chuyển tính ở bước thanh toán."
+msgstr "Shipping calculated at checkout."
+
+#: theme/setup/woocommerce.php:670
+msgid "Phiên làm việc đã hết hạn, vui lòng tải lại trang."
+msgstr "Session expired, please reload the page."
+
+#: theme/setup/woocommerce.php:677 theme/setup/woocommerce.php:688
+msgid "Giỏ hàng hiện không khả dụng."
+msgstr "Cart is currently unavailable."
+
+#: theme/setup/woocommerce.php:699
+msgid "Sản phẩm không còn trong giỏ hàng."
+msgstr "Item is no longer in your cart."
 
 #: theme/single-project.php:124
 msgid "Báo giá dự án"
@@ -18790,20 +18917,39 @@ msgstr "Post author"
 msgid "Viết bởi"
 msgstr "Written by"
 
-#: theme/template-parts/editorial-journal-archive.php:115
+#: theme/template-parts/cart-drawer.php:25
+#: theme/template-parts/cart-drawer.php:55
+msgid "Đang tải giỏ hàng…"
+msgstr "Loading cart…"
+
+#: theme/template-parts/cart-drawer.php:26
+msgid "Không tải được giỏ hàng. Vui lòng thử lại hoặc mở trang giỏ hàng."
+msgstr "Could not load cart. Please try again or open the cart page."
+
+#: theme/template-parts/cart-drawer.php:42
+msgid "Giỏ hàng"
+msgstr "Cart"
+
+#: theme/template-parts/cart-drawer.php:48
+msgid "Đóng giỏ hàng"
+msgstr "Close cart"
+
+#: theme/template-parts/editorial-journal-archive.php:118
 msgid "Lọc theo chuyên mục con"
 msgstr "Filter by subcategory"
 
-#: theme/template-parts/editorial-journal-archive.php:151
-#: theme/template-parts/editorial-journal-archive.php:162
+#: theme/template-parts/editorial-journal-archive.php:154
+#: theme/template-parts/editorial-journal-archive.php:165
 msgid "Tìm bài viết"
 msgstr "Search posts"
 
-#: theme/template-parts/editorial-journal-archive.php:158
+#: theme/template-parts/editorial-journal-archive.php:161
 msgid "Tìm bài viết…"
 msgstr "Search posts…"
 
-#: theme/template-parts/editorial-journal-archive.php:180
+#: theme/template-parts/editorial-journal-archive.php:183
+#: theme/template-parts/journey/layout-notebook.php:87
+#: theme/template-parts/journey/layout-regions.php:144
 #: block-gutenberg/featured-post-block/edit.js:126
 msgid "Bài nổi bật"
 msgstr "Featured post"
@@ -18815,6 +18961,86 @@ msgstr "Filter templates by category"
 #: theme/template-parts/editorial-template-archive.php:202
 msgid "Chưa có giao diện mẫu nào."
 msgstr "No templates yet."
+
+#: theme/template-parts/journey/layout-notebook.php:36
+msgid "Nhật ký rong ruổi"
+msgstr "Road Journal"
+
+#: theme/template-parts/journey/layout-notebook.php:68
+msgid "Ngày trên xe"
+msgstr "Days on the road"
+
+#: theme/template-parts/journey/layout-notebook.php:96
+#: theme/template-parts/journey/layout-regions.php:146
+msgid "Bài hành trình nổi bật"
+msgstr "Featured journey post"
+
+#: theme/template-parts/journey/layout-notebook.php:136
+#: theme/template-parts/journey/layout-regions.php:186
+msgid "Đọc nhật ký →"
+msgstr "Read journal →"
+
+#: theme/template-parts/journey/layout-notebook.php:167
+#: theme/template-parts/journey/layout-poster.php:166
+#: theme/template-parts/journey/layout-regions.php:215
+msgid "Chưa có hành trình nào trong mục này."
+msgstr "No journeys in this category yet."
+
+#: theme/template-parts/journey/layout-notebook.php:170
+#: theme/template-parts/journey/layout-poster.php:169
+#: theme/template-parts/journey/layout-regions.php:218
+msgid "Về trang Hành trình"
+msgstr "Back to Journeys"
+
+#. translators: 1: year (e.g. 2026), 2: formatted kilometers
+#: theme/template-parts/journey/layout-poster.php:43
+#, php-format
+msgid "Nhật ký · %1$s · %2$s km"
+msgstr "Journal · %1$s · %2$s km"
+
+#. translators: %s: year (e.g. 2026)
+#: theme/template-parts/journey/layout-poster.php:46
+#, php-format
+msgid "Nhật ký · %s"
+msgstr "Journal · %s"
+
+#: theme/template-parts/journey/layout-regions.php:39
+msgid "Nhật ký hành trình"
+msgstr "Travel Journal"
+
+#: theme/template-parts/journey/layout-regions.php:68
+msgid "Danh sách vùng hành trình"
+msgstr "Journey regions list"
+
+#. translators: %d: number of journey articles in a region
+#: theme/template-parts/journey/layout-regions.php:77
+#, php-format
+msgid "%d bài"
+msgid_plural "%d bài"
+msgstr[0] "%d story"
+msgstr[1] "%d stories"
+
+#. translators: %s: region name
+#: theme/template-parts/journey/layout-regions.php:143
+#, php-format
+msgid "Bài nổi bật · %s"
+msgstr "Featured · %s"
+
+#: theme/template-parts/journey/parts/nav.php:29
+msgid "Lọc hành trình theo vùng"
+msgstr "Filter journeys by region"
+
+#: theme/template-parts/journey/parts/pagination.php:21
+msgid "Phân trang hành trình"
+msgstr "Journey pagination"
+
+#: theme/template-parts/journey/parts/stats.php:18
+msgid "Ngày rong ruổi"
+msgstr "Days on the road"
+
+#: theme/template-parts/journey/parts/stats.php:42
+msgid "Km đã đi"
+msgstr "Km traveled"
 
 #: theme/template-parts/newsletter-form.php:29
 #: block-gutenberg/newsletter-block/edit.js:130
@@ -19047,22 +19273,18 @@ msgid "Nhập 2 đoạn giới thiệu ngắn về bạn và cách làm việc�
 msgstr "Enter 2 short paragraphs about yourself and how you work…"
 
 #: block-gutenberg/ai-translate-plugin/index.js:109
-#: resources/scripts/editor/ai-translate-block.js:90
 msgid "Lỗi không xác định."
 msgstr ""
 
 #: block-gutenberg/ai-translate-plugin/index.js:120
-#: resources/scripts/editor/ai-translate-block.js:99
 msgid "✅ Đã dịch thành công!"
 msgstr ""
 
 #: block-gutenberg/ai-translate-plugin/index.js:125
-#: resources/scripts/editor/ai-translate-block.js:105
 msgid "Lỗi kết nối. Vui lòng thử lại."
 msgstr ""
 
 #: block-gutenberg/ai-translate-plugin/index.js:132
-#: resources/scripts/editor/ai-translate-block.js:118
 msgid "✨ Dịch bằng AI"
 msgstr ""
 
@@ -19071,17 +19293,14 @@ msgid "Ngôn ngữ gốc"
 msgstr ""
 
 #: block-gutenberg/ai-translate-plugin/index.js:149
-#: resources/scripts/editor/ai-translate-block.js:124
 msgid "Ngôn ngữ đích"
 msgstr ""
 
 #: block-gutenberg/ai-translate-plugin/index.js:185
-#: resources/scripts/editor/ai-translate-block.js:171
 msgid "Đang dịch…"
 msgstr ""
 
 #: block-gutenberg/ai-translate-plugin/index.js:188
-#: resources/scripts/editor/ai-translate-block.js:181
 msgid "✨ Dịch ngay"
 msgstr ""
 
@@ -20657,11 +20876,6 @@ msgstr ""
 msgid "Mô tả…"
 msgstr ""
 
-#. translators: %s: target language label
-#: resources/scripts/editor/ai-translate-block.js:177
-msgid "✨ Dịch sang %s"
-msgstr "✨ Translate to %s"
-
 #: block-gutenberg/about-laca-block/block.json
 msgctxt "block title"
 msgid "La Cà Dev"
@@ -21735,6 +21949,9 @@ msgstr ""
 msgctxt "Space size name"
 msgid "24"
 msgstr ""
+
+#~ msgid "✨ Dịch sang %s"
+#~ msgstr "✨ Translate to %s"
 
 #~ msgid "Chia sẻ bài viết:"
 #~ msgstr "Share this post:"
