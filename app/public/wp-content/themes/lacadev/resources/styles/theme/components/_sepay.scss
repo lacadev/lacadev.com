@@ -1,0 +1,272 @@
+@use "../abstracts/variables" as *;
+
+// =============================================================================
+// SePay VietQR Payment Box — Minimal Monochrome Editorial
+// =============================================================================
+
+.ed-sepay {
+  margin: $sp8 0;
+  padding: $sp6;
+  background-color: $edPaper;
+  border: 1px solid $edLine;
+  border-top: 2px solid $edRule;
+  color: $edInk;
+  font-family: $edFontText;
+}
+
+.ed-sepay__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $sp2 $sp4;
+  padding-bottom: $sp4;
+  margin-bottom: $sp6;
+  border-bottom: 1px solid $edLine;
+}
+
+.ed-sepay__title {
+  margin: 0;
+  font-family: $edFontDisplay;
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  color: $edInk;
+}
+
+.ed-sepay__hold {
+  margin: 0;
+  color: $edMuted;
+}
+
+.ed-sepay__grid {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: $sp8;
+  align-items: start;
+}
+
+.ed-sepay__qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $sp3;
+}
+
+.ed-sepay__qr[hidden] {
+  display: none;
+}
+
+// Giữ nền trắng cố định cho khung QR để máy ảnh quét được trong cả chế độ tối.
+.ed-sepay__qr-frame {
+  padding: $sp2;
+  background-color: #ffffff;
+  border: 1px solid $edLine;
+  line-height: 0;
+}
+
+.ed-sepay__qr-img {
+  display: block;
+  width: 240px;
+  height: 240px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.ed-sepay__qr-caption {
+  margin: 0;
+  text-align: center;
+  color: $edMuted;
+}
+
+.ed-sepay__details {
+  min-width: 0;
+}
+
+.ed-sepay__dl {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid $edLine;
+}
+
+.ed-sepay__row {
+  display: grid;
+  grid-template-columns: minmax(128px, 180px) minmax(0, 1fr);
+  gap: $sp2 $sp4;
+  align-items: center;
+  padding: $sp3 0;
+  border-bottom: 1px solid $edLine;
+}
+
+.ed-sepay__row--code {
+  padding: $sp4;
+  margin-top: $sp3;
+  background-color: $edPaperAlt;
+  border: 1px solid $edRule;
+}
+
+.ed-sepay__dt {
+  margin: 0;
+  font-size: $fsSm;
+  font-weight: $medium;
+  color: $edMuted;
+}
+
+.ed-sepay__dd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $sp3;
+  margin: 0;
+  min-width: 0;
+}
+
+.ed-sepay__value {
+  font-size: $fsBase;
+  font-weight: $semiBold;
+  color: $edInk;
+  overflow-wrap: anywhere;
+}
+
+.ed-sepay__value--mono {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+}
+
+.ed-sepay__value--amount {
+  font-family: $edFontDisplay;
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  color: $edInk;
+}
+
+.ed-sepay__value--code {
+  font-family: $edFontDisplay;
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: $edAccentText;
+}
+
+.ed-sepay__copy {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 $sp4;
+  background-color: transparent;
+  color: $edInk;
+  border: 1px solid $edRule;
+  border-radius: 0;
+  font-family: $edFontText;
+  font-size: $fsSm;
+  font-weight: $semiBold;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $edInk;
+    color: $edPaper;
+    border-color: $edInk;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $edAccent;
+    outline-offset: 2px;
+  }
+
+  &.is-copied {
+    background-color: $edInk;
+    color: $edPaper;
+    border-color: $edInk;
+  }
+}
+
+.ed-sepay__note {
+  margin: $sp4 0 0;
+  font-size: $fsSm;
+  line-height: 1.6;
+  color: $edInkSoft;
+}
+
+.ed-sepay__status,
+.ed-sepay-paid-banner {
+  margin-top: $sp4;
+  padding: $sp3 $sp4;
+  border: 1px solid $edLine;
+  border-left: 3px solid $edRule;
+  background-color: $edPaperAlt;
+  font-size: $fsSm;
+  font-weight: $semiBold;
+  color: $edInk;
+}
+
+.ed-sepay__status--underpaid {
+  border-left-color: $edAccent;
+  background-color: $edTipBg;
+  color: $edAccentText;
+}
+
+.ed-sepay__status--paid,
+.ed-sepay-paid-banner {
+  border-color: $edRule;
+  border-left-width: 3px;
+  background-color: $edPaperAlt;
+  color: $edInk;
+}
+
+.ed-sepay[data-state="paid"] .ed-sepay__grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+// Khung gọn một cột khi hiển thị trong sidebar Client Portal (context = project).
+.ed-sepay[data-context="project"] {
+  margin: $sp5 0 0;
+  padding: $sp4;
+
+  .ed-sepay__header {
+    padding-bottom: $sp3;
+    margin-bottom: $sp4;
+  }
+
+  .ed-sepay__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $sp5;
+  }
+
+  .ed-sepay__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $sp1;
+  }
+
+  .ed-sepay__row--code {
+    padding: $sp3;
+  }
+}
+
+@media (max-width: $sm) {
+  .ed-sepay {
+    padding: $sp4;
+  }
+
+  .ed-sepay__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $sp6;
+  }
+
+  .ed-sepay__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $sp1;
+  }
+
+  .ed-sepay__row--code {
+    padding: $sp3;
+  }
+}

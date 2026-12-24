@@ -1404,6 +1404,23 @@
       text-transform: uppercase;
       color: $edMuted;
     }
+
+    a {
+      color: $edInk;
+      text-decoration: underline;
+      text-decoration-color: currentColor;
+      text-underline-offset: 3px;
+
+      &:hover {
+        color: $edAccentText;
+        text-decoration-color: $edAccent;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $edAccent;
+        outline-offset: 2px;
+      }
+    }
   }
 }
 

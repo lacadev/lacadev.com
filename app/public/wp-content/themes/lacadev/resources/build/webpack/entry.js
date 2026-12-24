@@ -6,6 +6,8 @@ const utils = require('../lib/utils');
 module.exports = {
   'theme': utils.srcScriptsPath('theme/index.js'),
   'shop': utils.srcStylesPath('theme/shop.scss'),
+  'sepay': utils.srcStylesPath('theme/sepay.scss'),
+  'sepay-blocks': utils.srcScriptsPath('theme/sepay-blocks.js'),
   'admin': utils.srcScriptsPath('admin/index.js'),
   'login': utils.srcScriptsPath('login/index.js'),
   'editor': utils.srcScriptsPath('editor/index.js'),

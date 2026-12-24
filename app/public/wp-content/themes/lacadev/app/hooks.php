@@ -635,6 +635,14 @@ add_action('after_setup_theme', function () {
     } catch (\Throwable $e) {
         error_log('[laca-dev-media-proxy] Không khởi động được: ' . $e->getMessage());
     }
+
+    try {
+        if (class_exists('\App\Features\SePay\SePay')) {
+            (new \App\Features\SePay\SePay())->boot();
+        }
+    } catch (\Throwable $e) {
+        error_log('[laca-sepay] Không khởi động được: ' . $e->getMessage());
+    }
 }, 20);
 
 /**

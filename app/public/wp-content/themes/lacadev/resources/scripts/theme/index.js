@@ -38,6 +38,7 @@ import {
 	initShopQuantityButtons,
 	initHeaderCartSync,
 } from './components/shop-qty.js';
+import { initSepayPayment } from './components/sepay-payment.js';
 import {
 	initBackToTop,
 	initCopyCode,
@@ -89,6 +90,7 @@ function initPageFeatures() {
 	initImageLightbox();
 	initPostAudio();
 	initNewsletterForms();
+	initSepayPayment();
 
 	setTimeout( () => ScrollTrigger.refresh(), 500 );
 }
