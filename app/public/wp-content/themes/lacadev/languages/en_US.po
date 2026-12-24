@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: La Cà Dev\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/lacadev\n"
-"POT-Creation-Date: 2026-12-24T09:45:16+00:00\n"
+"POT-Creation-Date: 2026-12-24T14:53:19+00:00\n"
 "PO-Revision-Date: 2026-02-26 18:19+0000\n"
 "Last-Translator: La Cà Dev\n"
 "Language-Team: English (United States)\n"
@@ -2297,7 +2297,7 @@ msgid "Xoá post type và file template?"
 msgstr ""
 
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:185
-#: theme/setup/woocommerce.php:612
+#: theme/setup/woocommerce.php:616
 msgid "Xoá"
 msgstr "Remove"
 
@@ -7753,7 +7753,7 @@ msgstr ""
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:204
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:812
 #: app/src/Features/ProjectManagement/ProjectFields.php:368
-#: theme/setup/woocommerce.php:630
+#: theme/setup/woocommerce.php:634
 msgid "Thanh toán"
 msgstr "Checkout"
 
@@ -13294,9 +13294,10 @@ msgstr ""
 
 #: app/src/Settings/LacaTools/ClientRequestHandler.php:409
 #: theme/setup/recaptcha.php:213 theme/setup/users/auth.php:50
-#: theme/setup/users/auth.php:96
+#: theme/setup/users/auth.php:96 theme/setup/woocommerce.php:677
+#: theme/setup/woocommerce.php:690
 msgid "Yêu cầu không hợp lệ."
-msgstr ""
+msgstr "Invalid request."
 
 #: app/src/Settings/LacaTools/ClientRequestHandler.php:417
 msgid "Không tìm thấy yêu cầu hỗ trợ."
@@ -18319,7 +18320,10 @@ msgstr "Region cover image"
 msgid ""
 "Dùng ở danh sách vùng (bố cục B) và làm ảnh rộng khi bố cục C có dưới 3 ảnh. "
 "Để trống sẽ lấy ảnh đầu bộ ảnh hoặc bài mới nhất."
-msgstr "Used in the region list (Layout B) and as the wide banner when Layout C has fewer than 3 images. Leave empty to use the first gallery image or latest post."
+msgstr ""
+"Used in the region list (Layout B) and as the wide banner when Layout C has "
+"fewer than 3 images. Leave empty to use the first gallery image or latest "
+"post."
 
 #: theme/setup/category_meta.php:43
 msgid "Bộ ảnh dải đầu"
@@ -18330,7 +18334,10 @@ msgid ""
 "Dùng cho bố cục C (Poster ảnh): chọn 3–5 ảnh, kéo để sắp thứ tự. Chú thích "
 "(caption) của ảnh sẽ hiện làm nhãn. Để trống sẽ lấy ảnh đại diện các bài "
 "trong danh mục."
-msgstr "For Layout C (Photo Poster): choose 3–5 images and drag to reorder. Each image caption appears as its strip label. Leave empty to use post featured images."
+msgstr ""
+"For Layout C (Photo Poster): choose 3–5 images and drag to reorder. Each "
+"image caption appears as its strip label. Leave empty to use post featured "
+"images."
 
 #: theme/setup/category_meta.php:47
 msgid "Thứ tự hiển thị"
@@ -18784,11 +18791,11 @@ msgstr "View all products"
 msgid "Sản phẩm số — nhận file sau khi thanh toán"
 msgstr "Digital product — download files after checkout"
 
-#: theme/setup/woocommerce.php:391 theme/setup/woocommerce.php:590
+#: theme/setup/woocommerce.php:391 theme/setup/woocommerce.php:594
 msgid "Giảm số lượng"
 msgstr "Decrease quantity"
 
-#: theme/setup/woocommerce.php:397 theme/setup/woocommerce.php:597
+#: theme/setup/woocommerce.php:397 theme/setup/woocommerce.php:601
 msgid "Tăng số lượng"
 msgstr "Increase quantity"
 
@@ -18805,48 +18812,48 @@ msgstr[0] "Cart (%d item)"
 msgstr[1] "Cart (%d items)"
 
 #. translators: %d: number of items in shopping cart
-#: theme/setup/woocommerce.php:517
+#: theme/setup/woocommerce.php:521
 #, php-format
 msgid "%d sản phẩm"
 msgid_plural "%d sản phẩm"
 msgstr[0] "%d item"
 msgstr[1] "%d items"
 
-#: theme/setup/woocommerce.php:528
+#: theme/setup/woocommerce.php:532
 msgid "Giỏ hàng đang trống."
 msgstr "Your cart is empty."
 
-#: theme/setup/woocommerce.php:531
+#: theme/setup/woocommerce.php:535
 msgid "Xem cửa hàng"
 msgstr "Browse shop"
 
 #. translators: %s: product name
-#: theme/setup/woocommerce.php:554
+#: theme/setup/woocommerce.php:558
 #, php-format
 msgid "Xoá %s khỏi giỏ hàng"
 msgstr "Remove %s from cart"
 
-#: theme/setup/woocommerce.php:624
+#: theme/setup/woocommerce.php:628
 msgid "Tạm tính"
 msgstr "Subtotal"
 
-#: theme/setup/woocommerce.php:633 theme/template-parts/cart-drawer.php:28
+#: theme/setup/woocommerce.php:637 theme/template-parts/cart-drawer.php:28
 msgid "Xem giỏ hàng"
 msgstr "View cart"
 
-#: theme/setup/woocommerce.php:638
+#: theme/setup/woocommerce.php:642
 msgid "Phí vận chuyển tính ở bước thanh toán."
 msgstr "Shipping calculated at checkout."
 
-#: theme/setup/woocommerce.php:670
-msgid "Phiên làm việc đã hết hạn, vui lòng tải lại trang."
-msgstr "Session expired, please reload the page."
-
-#: theme/setup/woocommerce.php:677 theme/setup/woocommerce.php:688
+#: theme/setup/woocommerce.php:698 theme/setup/woocommerce.php:716
 msgid "Giỏ hàng hiện không khả dụng."
 msgstr "Cart is currently unavailable."
 
-#: theme/setup/woocommerce.php:699
+#: theme/setup/woocommerce.php:709
+msgid "Phiên làm việc đã hết hạn, vui lòng tải lại trang."
+msgstr "Session expired, please reload the page."
+
+#: theme/setup/woocommerce.php:727
 msgid "Sản phẩm không còn trong giỏ hàng."
 msgstr "Item is no longer in your cart."
 
