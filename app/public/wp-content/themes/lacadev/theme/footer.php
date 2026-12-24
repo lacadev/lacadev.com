@@ -315,6 +315,8 @@ $hide_footer_cta = is_singular() && has_block('lacadev/cta-band-block', (int) ge
 </div>
 <!-- container-wrapper end -->
 
+<?php get_template_part('template-parts/cart-drawer'); ?>
+
 <?php wp_footer(); ?>
 </body>
 

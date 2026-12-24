@@ -85,7 +85,12 @@ export function initHeaderCartSync() {
 		const nextCount = next.querySelector( '.header__cart-count' );
 		const curCount = cartLink.querySelector( '.header__cart-count' );
 		if ( nextCount && curCount ) {
-			curCount.textContent = nextCount.textContent;
+			const countNum = parseInt( nextCount.textContent || '0', 10 ) || 0;
+			curCount.textContent = String( countNum );
+			curCount.classList.toggle(
+				'header__cart-count--empty',
+				countNum <= 0
+			);
 		}
 		const nextLabel = next.getAttribute( 'aria-label' );
 		if ( nextLabel ) {
@@ -149,6 +154,7 @@ export function initHeaderCartSync() {
 	if ( ! hasItemsCookie && ! syncedFromStorage && currentCount > 0 ) {
 		if ( countEl ) {
 			countEl.textContent = '0';
+			countEl.classList.add( 'header__cart-count--empty' );
 		}
 		if ( cartLink.dataset.emptyLabel ) {
 			cartLink.setAttribute( 'aria-label', cartLink.dataset.emptyLabel );

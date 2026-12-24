@@ -455,7 +455,7 @@ add_filter('woocommerce_output_related_products_args', static function (array $a
 add_filter('woocommerce_product_related_products_heading', static fn(): string => __('Sản phẩm liên quan', 'laca'));
 
 /**
- * Header Cart Icon Markup + AJAX Fragments (2.B.7).
+ * Header Cart Icon Markup, Mini-Cart Drawer Body Helper, AJAX Fragments & Update Endpoint.
  */
 function laca_ed_header_cart_markup(): string
 {
@@ -471,17 +471,178 @@ function laca_ed_header_cart_markup(): string
     $count = (WC()->cart instanceof \WC_Cart) ? (int) WC()->cart->get_cart_contents_count() : 0;
     /* translators: %d: number of items in shopping cart */
     $aria_label  = sprintf(_n('Giỏ hàng (%d sản phẩm)', 'Giỏ hàng (%d sản phẩm)', $count, 'laca'), $count);
+    /* translators: %d: number of items in shopping cart */
     $empty_label = sprintf(_n('Giỏ hàng (%d sản phẩm)', 'Giỏ hàng (%d sản phẩm)', 0, 'laca'), 0);
+    $count_class = 'header__cart-count' . ($count <= 0 ? ' header__cart-count--empty' : '');
 
-    $html  = '<a href="' . esc_url($cart_url) . '" class="header__cart" aria-label="' . esc_attr($aria_label) . '" data-empty-label="' . esc_attr($empty_label) . '" data-wc-ajax-fragments="' . esc_url(home_url('/?wc-ajax=get_refreshed_fragments')) . '">';
-    $html .= '<svg class="header__cart-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">';
-    $html .= '<path d="M6 7h12l1 13H5L6 7z"></path>';
-    $html .= '<path d="M9 7V6a3 3 0 0 1 6 0v1"></path>';
+    $html  = '<a href="' . esc_url($cart_url) . '" class="header__cart"';
+    $html .= ' aria-controls="ed-cart-drawer" aria-haspopup="dialog" aria-expanded="false"';
+    $html .= ' aria-label="' . esc_attr($aria_label) . '"';
+    $html .= ' data-empty-label="' . esc_attr($empty_label) . '"';
+    $html .= ' data-wc-ajax-fragments="' . esc_url(home_url('/?wc-ajax=get_refreshed_fragments')) . '"';
+    $html .= ' data-wc-ajax-update="' . esc_url(home_url('/?wc-ajax=laca_cart_update')) . '">';
+    $html .= '<svg class="header__cart-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">';
+    $html .= '<circle cx="8" cy="21" r="1"></circle>';
+    $html .= '<circle cx="19" cy="21" r="1"></circle>';
+    $html .= '<path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>';
     $html .= '</svg>';
-    $html .= '<span class="header__cart-count" aria-hidden="true">' . esc_html((string) $count) . '</span>';
+    $html .= '<span class="' . esc_attr($count_class) . '" aria-hidden="true">' . esc_html((string) $count) . '</span>';
     $html .= '</a>';
 
     return $html;
+}
+
+/**
+ * Render the mini-cart drawer body (always delivered fresh via WC fragments, never baked into cached page HTML).
+ */
+function laca_ed_mini_cart_body(): string
+{
+    if (!class_exists('WooCommerce') || !function_exists('WC') || laca_wc_is_coming_soon_for_visitor()) {
+        return '';
+    }
+
+    if (!WC()->cart instanceof \WC_Cart && function_exists('wc_load_cart')) {
+        wc_load_cart();
+    }
+
+    if (!WC()->cart instanceof \WC_Cart) {
+        return '';
+    }
+
+    $cart  = WC()->cart;
+    $count = (int) $cart->get_cart_contents_count();
+    $nonce = wp_create_nonce('laca_cart_drawer');
+
+    /* translators: %d: number of items in shopping cart */
+    $count_label = sprintf(_n('%d sản phẩm', '%d sản phẩm', $count, 'laca'), $count);
+
+    ob_start();
+    ?>
+    <div class="ed-cart-drawer__body" aria-live="polite" data-nonce="<?php echo esc_attr($nonce); ?>">
+        <p class="ed-cart-drawer__count ed-eyebrow"><?php echo esc_html($count_label); ?></p>
+
+        <?php if ($cart->is_empty()) :
+            $shop_url = function_exists('wc_get_page_permalink') ? (string) wc_get_page_permalink('shop') : '';
+            ?>
+            <div class="ed-cart-drawer__empty">
+                <p class="ed-cart-drawer__empty-text"><?php esc_html_e('Giỏ hàng đang trống.', 'laca'); ?></p>
+                <?php if ($shop_url !== '') : ?>
+                    <a class="ed-link" href="<?php echo esc_url($shop_url); ?>">
+                        <?php esc_html_e('Xem cửa hàng', 'laca'); ?>
+                    </a>
+                <?php endif; ?>
+            </div>
+        <?php else : ?>
+            <div class="ed-cart-drawer__scroll">
+                <ul class="ed-cart-drawer__list">
+                    <?php foreach ($cart->get_cart() as $cart_key => $cart_item) :
+                        $product = $cart_item['data'] ?? null;
+                        $qty     = isset($cart_item['quantity']) ? (int) $cart_item['quantity'] : 0;
+                        if (!$product instanceof \WC_Product || !$product->exists() || $qty <= 0) {
+                            continue;
+                        }
+
+                        $is_visible   = $product->is_visible();
+                        $permalink    = $is_visible ? (string) $product->get_permalink($cart_item) : '';
+                        $name         = (string) $product->get_name();
+                        $thumbnail    = (string) $product->get_image('thumbnail');
+                        $item_data    = function_exists('wc_get_formatted_cart_item_data') ? (string) wc_get_formatted_cart_item_data($cart_item) : '';
+                        $subtotal     = (string) $cart->get_product_subtotal($product, $qty);
+                        $max_qty      = (int) $product->get_max_purchase_quantity();
+                        $at_max       = $max_qty > 0 && $qty >= $max_qty;
+                        /* translators: %s: product name */
+                        $remove_label = sprintf(__('Xoá %s khỏi giỏ hàng', 'laca'), $name);
+                        ?>
+                        <li class="ed-cart-drawer__item" data-cart-key="<?php echo esc_attr($cart_key); ?>">
+                            <div class="ed-cart-drawer__thumb">
+                                <?php if ($permalink !== '') : ?>
+                                    <a href="<?php echo esc_url($permalink); ?>" tabindex="-1" aria-hidden="true">
+                                        <?php echo wp_kses_post($thumbnail); ?>
+                                    </a>
+                                <?php else : ?>
+                                    <?php echo wp_kses_post($thumbnail); ?>
+                                <?php endif; ?>
+                            </div>
+
+                            <div class="ed-cart-drawer__info">
+                                <div class="ed-cart-drawer__item-head">
+                                    <?php if ($permalink !== '') : ?>
+                                        <a href="<?php echo esc_url($permalink); ?>" class="ed-cart-drawer__name">
+                                            <?php echo esc_html($name); ?>
+                                        </a>
+                                    <?php else : ?>
+                                        <span class="ed-cart-drawer__name"><?php echo esc_html($name); ?></span>
+                                    <?php endif; ?>
+                                </div>
+
+                                <?php if ($item_data !== '') : ?>
+                                    <div class="ed-cart-drawer__meta">
+                                        <?php echo wp_kses_post($item_data); ?>
+                                    </div>
+                                <?php endif; ?>
+
+                                <div class="ed-cart-drawer__item-foot">
+                                    <div class="ed-cart-drawer__qty">
+                                        <button
+                                            type="button"
+                                            class="ed-cart-drawer__qty-btn"
+                                            data-cart-action="decrease"
+                                            aria-label="<?php esc_attr_e('Giảm số lượng', 'laca'); ?>"
+                                        >−</button>
+                                        <span class="ed-cart-drawer__qty-val" data-cart-qty><?php echo esc_html((string) $qty); ?></span>
+                                        <button
+                                            type="button"
+                                            class="ed-cart-drawer__qty-btn"
+                                            data-cart-action="increase"
+                                            aria-label="<?php esc_attr_e('Tăng số lượng', 'laca'); ?>"
+                                            <?php disabled($at_max); ?>
+                                        >+</button>
+                                    </div>
+
+                                    <div class="ed-cart-drawer__price-col">
+                                        <span class="ed-cart-drawer__line-total">
+                                            <?php echo wp_kses_post($subtotal); ?>
+                                        </span>
+                                        <button
+                                            type="button"
+                                            class="ed-cart-drawer__remove"
+                                            data-cart-action="remove"
+                                            aria-label="<?php echo esc_attr($remove_label); ?>"
+                                        >
+                                            <?php esc_html_e('Xoá', 'laca'); ?>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+
+            <div class="ed-cart-drawer__footer">
+                <div class="ed-cart-drawer__subtotal">
+                    <span class="ed-eyebrow"><?php esc_html_e('Tạm tính', 'laca'); ?></span>
+                    <strong class="ed-cart-drawer__subtotal-val"><?php echo wp_kses_post($cart->get_cart_subtotal()); ?></strong>
+                </div>
+
+                <div class="ed-cart-drawer__actions">
+                    <a href="<?php echo esc_url(wc_get_checkout_url()); ?>" class="ed-btn ed-btn--primary ed-cart-drawer__cta">
+                        <?php esc_html_e('Thanh toán', 'laca'); ?>
+                    </a>
+                    <a href="<?php echo esc_url(wc_get_cart_url()); ?>" class="ed-btn ed-btn--secondary ed-cart-drawer__cta">
+                        <?php esc_html_e('Xem giỏ hàng', 'laca'); ?>
+                    </a>
+                </div>
+
+                <p class="ed-cart-drawer__note">
+                    <?php esc_html_e('Phí vận chuyển tính ở bước thanh toán.', 'laca'); ?>
+                </p>
+            </div>
+        <?php endif; ?>
+    </div>
+    <?php
+
+    return trim((string) ob_get_clean());
 }
 
 add_filter('woocommerce_add_to_cart_fragments', static function (array $fragments): array {
@@ -489,5 +650,73 @@ add_filter('woocommerce_add_to_cart_fragments', static function (array $fragment
     if ($markup !== '') {
         $fragments['a.header__cart'] = $markup;
     }
+
+    $drawer_body = laca_ed_mini_cart_body();
+    if ($drawer_body !== '') {
+        $fragments['div.ed-cart-drawer__body'] = $drawer_body;
+    }
+
     return $fragments;
 });
+
+/**
+ * WC-AJAX endpoint for cart drawer quantity update & item removal.
+ * Runs in WC session context (bypasses full-page cache) and returns standard WC refreshed fragments.
+ */
+function laca_ed_wc_ajax_cart_update(): void
+{
+    if (!check_ajax_referer('laca_cart_drawer', 'nonce', false)) {
+        wp_send_json_error(
+            ['message' => __('Phiên làm việc đã hết hạn, vui lòng tải lại trang.', 'laca')],
+            403
+        );
+    }
+
+    if (!function_exists('WC')) {
+        wp_send_json_error(
+            ['message' => __('Giỏ hàng hiện không khả dụng.', 'laca')],
+            500
+        );
+    }
+
+    if (!WC()->cart instanceof \WC_Cart && function_exists('wc_load_cart')) {
+        wc_load_cart();
+    }
+
+    if (!WC()->cart instanceof \WC_Cart) {
+        wp_send_json_error(
+            ['message' => __('Giỏ hàng hiện không khả dụng.', 'laca')],
+            500
+        );
+    }
+
+    $cart_key = sanitize_text_field((string) wp_unslash($_POST['cart_key'] ?? ''));
+    $quantity = isset($_POST['quantity']) ? absint($_POST['quantity']) : 0;
+
+    $cart_items = WC()->cart->get_cart();
+    if ($cart_key === '' || !isset($cart_items[$cart_key])) {
+        wp_send_json_error(
+            ['message' => __('Sản phẩm không còn trong giỏ hàng.', 'laca')],
+            404
+        );
+    }
+
+    if ($quantity === 0) {
+        WC()->cart->remove_cart_item($cart_key);
+    } else {
+        $product = $cart_items[$cart_key]['data'] ?? null;
+        if ($product instanceof \WC_Product) {
+            $max_qty = (int) $product->get_max_purchase_quantity();
+            if ($max_qty > 0 && $quantity > $max_qty) {
+                $quantity = $max_qty;
+            }
+        }
+        WC()->cart->set_quantity($cart_key, $quantity, true);
+    }
+
+    WC()->cart->calculate_totals();
+    WC()->cart->maybe_set_cart_cookies();
+
+    \WC_AJAX::get_refreshed_fragments();
+}
+add_action('wc_ajax_laca_cart_update', 'laca_ed_wc_ajax_cart_update');

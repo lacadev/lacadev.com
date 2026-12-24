@@ -38,6 +38,7 @@ import {
 	initShopQuantityButtons,
 	initHeaderCartSync,
 } from './components/shop-qty.js';
+import { initCartDrawer } from './components/cart-drawer.js';
 import { initSepayPayment } from './components/sepay-payment.js';
 import {
 	initBackToTop,
@@ -151,6 +152,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	initArchiveInstantNav( initSwappedRegion ); // document-level delegation — must only run once
 	initShopQuantityButtons(); // document-level delegation — must only run once
 	initHeaderCartSync(); // page-cache-safe cart badge sync
+	initCartDrawer(); // slide-over cart drawer — persistent outside swap region
 
 	initPageFeatures();
 	initPageLoader( isMobile );

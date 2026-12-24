@@ -342,10 +342,10 @@ html {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: $edSpace1;
-    min-width: rem(44);
-    min-height: rem(44);
-    padding: 0 $edSpace2;
+    width: rem(44);
+    height: rem(44);
+    padding: 0;
+    margin-right: $edSpace1;
     color: $edInk;
     text-decoration: none;
     transition: color $edDurFast $edEase;
@@ -367,19 +367,29 @@ html {
     }
 
     &-count {
+      position: absolute;
+      top: rem(4);
+      right: rem(2);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: rem(20);
-      min-height: rem(20);
+      min-width: rem(18);
+      height: rem(18);
       padding: 0 $edSpace1;
       border-radius: $edRadiusPill;
+      background-color: $edAccent;
+      color: $edOnAccent;
       font-family: $edFontDisplay;
       font-size: $edFsXs;
       font-weight: $medium;
       line-height: 1;
-      letter-spacing: 0.04em;
-      color: currentColor;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+
+      &--empty {
+        display: none;
+      }
     }
   }
 

@@ -1,0 +1,441 @@
+@use "../abstracts/variables.scss" as *;
+@use "../abstracts/mixin.scss" as mix;
+@use "../../../../block-gutenberg/_shared/editorial-mixins" as *;
+
+// =============================================================================
+// Slide-over Cart Drawer (Minimal Monochrome Editorial — Pure --ed-* Tokens)
+// =============================================================================
+
+body.ed-cart-drawer-open {
+  overflow: hidden;
+}
+
+.ed-cart-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: $zDrawer;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+
+  body.admin-bar & {
+    top: 32px;
+
+    @include mix.maxWidth($sm) {
+      top: 46px;
+    }
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: color-mix(in srgb, var(--ed-ink) 40%, transparent);
+    opacity: 0;
+    transition: opacity $edDurFast $edEase;
+  }
+
+  &__panel {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: min(rem(420), 100vw);
+    height: 100%;
+    background-color: $edPaper;
+    color: $edInkSoft;
+    border-left: 1px solid $edLine;
+    border-radius: $edRadius;
+    box-shadow: none;
+    transform: translateX(100%);
+    transition: transform $edDur $edEase;
+    outline: none;
+
+    @include mix.maxWidth($sm) {
+      width: 100vw;
+      border-left: 0;
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+  }
+
+  &.is-open {
+    pointer-events: auto;
+
+    .ed-cart-drawer__backdrop {
+      opacity: 1;
+    }
+
+    .ed-cart-drawer__panel {
+      transform: translateX(0);
+    }
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $edSpace4;
+    padding: $edSpace5;
+    border-bottom: 1px solid $edLine;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    @include ed-type(h3);
+
+    margin: 0;
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+  }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(44);
+    height: rem(44);
+    margin: calc($edSpace2 * -1);
+    padding: 0;
+    border: 0;
+    border-radius: $edRadius;
+    background-color: transparent;
+    color: $edInk;
+    font-family: $edFontDisplay;
+    font-size: $edFsH3;
+    line-height: 1;
+    cursor: pointer;
+    transition: color $edDurFast $edEase;
+
+    &:hover {
+      color: $edAccentText;
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  &__count {
+    margin: 0;
+    padding: $edSpace4 $edSpace5 0;
+    flex-shrink: 0;
+  }
+
+  &__status,
+  &__error,
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $edSpace4;
+    padding: $edSpace6 $edSpace5;
+  }
+
+  &__status,
+  &__error-text,
+  &__empty-text {
+    @include ed-type(base);
+
+    margin: 0;
+  }
+
+  &__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: $edSpace4 $edSpace5;
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: rem(64) minmax(0, 1fr);
+    gap: $edSpace4;
+    padding: $edSpace4 0;
+    border-bottom: 1px solid $edLine;
+    transition: opacity $edDurFast $edEase;
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &[aria-busy="true"] {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+  }
+
+  &__thumb {
+    width: rem(64);
+    height: rem(64);
+    background-color: $edPaperAlt;
+    border-radius: $edRadius;
+    overflow: hidden;
+    flex-shrink: 0;
+
+    a,
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: $edRadius;
+    }
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace2;
+    min-width: 0;
+  }
+
+  &__item-head {
+    min-width: 0;
+    font-size: $edFsSm;
+    line-height: $edLhUi;
+  }
+
+  &__name {
+    @include ed-type(sm);
+    @include ed-link-underline;
+
+    font-weight: $semiBold;
+    color: $edInk;
+    display: inline;
+  }
+
+  &__meta {
+    @include ed-type(xs);
+
+    color: $edMuted;
+
+    dl.variation {
+      display: flex;
+      flex-wrap: wrap;
+      gap: $edSpace1 $edSpace2;
+      margin: 0;
+
+      dt,
+      dd {
+        margin: 0;
+        display: inline;
+      }
+
+      p {
+        margin: 0;
+        display: inline;
+      }
+    }
+  }
+
+  &__item-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $edSpace3;
+    margin-top: $edSpace2;
+  }
+
+  &__qty {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid $edLine;
+    border-radius: $edRadius;
+  }
+
+  &__qty-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(32);
+    height: rem(32);
+    padding: 0;
+    border: 0;
+    border-radius: $edRadius;
+    background-color: transparent;
+    color: $edInk;
+    font-family: $edFontDisplay;
+    font-size: $edFsSm;
+    line-height: 1;
+    cursor: pointer;
+    transition: color $edDurFast $edEase, background-color $edDurFast $edEase;
+
+    // 44x44px touch target while preserving 32x32 visual control
+    &::after {
+      content: "";
+      position: absolute;
+      inset: rem(-6);
+    }
+
+    &:hover:not(:disabled) {
+      background-color: $edPaperAlt;
+      color: $edAccentText;
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+
+    &:disabled {
+      color: $edMuted;
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  &__qty-val {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: rem(28);
+    padding: 0 $edSpace1;
+    font-family: $edFontText;
+    font-size: $edFsSm;
+    font-weight: $semiBold;
+    font-variant-numeric: tabular-nums;
+    color: $edInk;
+    text-align: center;
+  }
+
+  &__price-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: $edSpace1;
+  }
+
+  &__line-total {
+    font-family: $edFontText;
+    font-size: $edFsSm;
+    font-weight: $semiBold;
+    font-variant-numeric: tabular-nums;
+    color: $edInk;
+  }
+
+  &__remove {
+    position: relative;
+    padding: 0;
+    border: 0;
+    border-radius: $edRadius;
+    background-color: transparent;
+    font-family: $edFontDisplay;
+    font-size: $edFsXs;
+    font-weight: $regular;
+    line-height: $edLhUi;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $edMuted;
+    cursor: pointer;
+    transition: color $edDurFast $edEase;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: rem(-8) rem(-6);
+    }
+
+    &:hover {
+      color: $edAccentText;
+    }
+
+    &:focus-visible {
+      color: $edAccentText;
+
+      @include ed-focus-ring;
+    }
+  }
+
+  &__footer {
+    flex-shrink: 0;
+    padding: $edSpace5;
+    border-top: 1px solid $edLine;
+    background-color: $edPaper;
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace4;
+  }
+
+  &__subtotal {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: $edSpace4;
+  }
+
+  &__subtotal-val {
+    font-family: $edFontDisplay;
+    font-size: $edFsH3;
+    font-weight: $regular;
+    font-variant-numeric: tabular-nums;
+    color: $edInk;
+  }
+
+  &__line-total,
+  &__subtotal-val {
+    abbr,
+    u,
+    .woocommerce-Price-currencySymbol {
+      text-decoration: none;
+      border-bottom: 0;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace2;
+  }
+
+  &__cta {
+    width: 100%;
+  }
+
+  &__note {
+    @include ed-type(xs);
+
+    color: $edMuted;
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-cart-drawer__backdrop,
+  .ed-cart-drawer__panel,
+  .ed-cart-drawer__close,
+  .ed-cart-drawer__item,
+  .ed-cart-drawer__qty-btn,
+  .ed-cart-drawer__remove {
+    transition: none;
+  }
+}

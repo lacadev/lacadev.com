@@ -82,6 +82,11 @@ $shXs: 0 1px 2px rgba(15, 23, 42, 0.06);
 $shSm: 0 4px 10px rgba(15, 23, 42, 0.08);
 $shMd: 0 12px 30px rgba(15, 23, 42, 0.12);
 
+// Z-index scale
+$zHeader: 1000;
+$zOverlay: 1100;
+$zDrawer: 10000;
+
 // Editorial tokens
 $edInk: var(--ed-ink);
 $edInkSoft: var(--ed-ink-soft);
