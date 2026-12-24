@@ -23,6 +23,42 @@ if (!defined('ABSPATH')) {
 }
 
 $post_id = (int) get_the_ID();
+
+if (post_password_required($post_id)) {
+    $archive_url     = (string) get_post_type_archive_link('case_study');
+    $protected_title = (string) get_the_title($post_id);
+    ?>
+    <article class="ed-cs-single ed-cs-single--protected">
+        <header class="ed-cs-hero">
+            <div class="ed-wrap">
+                <nav class="ed-cs-hero__breadcrumb ed-meta" aria-label="<?php esc_attr_e('Đường dẫn trang', 'laca'); ?>">
+                    <a href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Trang chủ', 'laca'); ?></a>
+                    <span class="ed-cs-hero__bc-sep" aria-hidden="true">/</span>
+                    <?php if ($archive_url !== '') : ?>
+                        <a href="<?php echo esc_url($archive_url); ?>"><?php esc_html_e('Dự án tiêu biểu', 'laca'); ?></a>
+                        <span class="ed-cs-hero__bc-sep" aria-hidden="true">/</span>
+                    <?php endif; ?>
+                    <span aria-current="page"><?php echo esc_html($protected_title); ?></span>
+                </nav>
+
+                <h1 class="ed-cs-hero__title"><?php echo esc_html($protected_title); ?></h1>
+            </div>
+        </header>
+
+        <div class="ed-cs-content">
+            <div class="ed-wrap">
+                <div class="ed-reading-col">
+                    <div class="post-body ed-prose">
+                        <?php echo get_the_password_form($post_id); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress core password form ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </article>
+    <?php
+    return;
+}
+
 $meta    = function_exists('laca_cs_meta') ? laca_cs_meta($post_id) : [];
 $svc_map = function_exists('laca_cs_services_map') ? laca_cs_services_map() : [];
 
@@ -52,7 +88,7 @@ $eyebrow_line = implode(' · ', $eyebrow_parts);
 $client_display = function_exists('laca_cs_display_client') ? laca_cs_display_client($meta) : '';
 $duration       = (string) ($meta['duration'] ?? '');
 $year           = (string) ($meta['year'] ?? '');
-$site_url       = (string) ($meta['url'] ?? '');
+$site_url       = empty($meta['anonymous']) ? (string) ($meta['url'] ?? '') : '';
 $site_host      = $site_url !== '' ? (string) wp_parse_url($site_url, PHP_URL_HOST) : '';
 $stack          = is_array($meta['stack'] ?? null) ? $meta['stack'] : [];
 $metrics        = is_array($meta['metrics'] ?? null) ? $meta['metrics'] : [];
@@ -94,8 +130,11 @@ $related_posts  = function_exists('laca_cs_related') ? laca_cs_related($post_id,
 
 $archive_url = (string) get_post_type_archive_link('case_study');
 $bc_html     = function_exists('laca_seo_get_breadcrumbs') ? trim((string) laca_seo_get_breadcrumbs()) : '';
-if ($bc_html !== '' && function_exists('laca_cs_scrub_client')) {
-    $bc_html = laca_cs_scrub_client($bc_html, $meta);
+if ($bc_html !== '') {
+    $bc_html = wp_kses_post($bc_html);
+    if (function_exists('laca_cs_scrub_client_html') && !empty($meta['anonymous'])) {
+        $bc_html = laca_cs_scrub_client_html($bc_html, $meta);
+    }
 }
 
 $contact_url = '';
@@ -114,8 +153,8 @@ if ($contact_url === '') {
 ob_start();
 theContent();
 $body_html = (string) ob_get_clean();
-if (function_exists('laca_cs_scrub_client') && !empty($meta['anonymous'])) {
-    $body_html = laca_cs_scrub_client($body_html, $meta);
+if (function_exists('laca_cs_scrub_client_html') && !empty($meta['anonymous'])) {
+    $body_html = laca_cs_scrub_client_html($body_html, $meta);
 }
 ?>
 
@@ -124,7 +163,7 @@ if (function_exists('laca_cs_scrub_client') && !empty($meta['anonymous'])) {
         <div class="ed-wrap">
             <?php if ($bc_html !== '') : ?>
                 <div class="ed-cs-hero__breadcrumb ed-meta">
-                    <?php echo wp_kses_post($bc_html); ?>
+                    <?php echo $bc_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized with wp_kses_post + laca_cs_scrub_client_html ?>
                 </div>
             <?php else : ?>
                 <nav class="ed-cs-hero__breadcrumb ed-meta" aria-label="<?php esc_attr_e('Đường dẫn trang', 'laca'); ?>">
@@ -186,8 +225,10 @@ if (function_exists('laca_cs_scrub_client') && !empty($meta['anonymous'])) {
 
             <?php if (!empty($stack)) : ?>
                 <ul class="ed-cs-stack" aria-label="<?php esc_attr_e('Công nghệ sử dụng', 'laca'); ?>">
-                    <?php foreach ($stack as $tech) : ?>
-                        <li class="ed-cs-stack__item"><?php echo esc_html($tech); ?></li>
+                    <?php foreach ($stack as $tech) :
+                        $tech_disp = function_exists('laca_cs_scrub_client') ? laca_cs_scrub_client((string) $tech, $meta) : (string) $tech;
+                        ?>
+                        <li class="ed-cs-stack__item"><?php echo esc_html($tech_disp); ?></li>
                     <?php endforeach; ?>
                 </ul>
             <?php endif; ?>
@@ -216,8 +257,13 @@ if (function_exists('laca_cs_scrub_client') && !empty($meta['anonymous'])) {
             <div class="ed-wrap">
                 <div class="ed-cs-metrics__grid ed-cs-metrics__grid--<?php echo esc_attr((string) count($metrics)); ?>">
                     <?php foreach ($metrics as $m) :
-                        $after_fmt  = laca_cs_format_metric_value((string) $m['after'], (string) $m['unit']);
-                        $before_fmt = $m['before'] !== '' ? laca_cs_format_metric_value((string) $m['before'], (string) $m['unit']) : '';
+                        $m_before   = function_exists('laca_cs_scrub_client') ? laca_cs_scrub_client((string) $m['before'], $meta) : (string) $m['before'];
+                        $m_after    = function_exists('laca_cs_scrub_client') ? laca_cs_scrub_client((string) $m['after'], $meta) : (string) $m['after'];
+                        $m_unit     = function_exists('laca_cs_scrub_client') ? laca_cs_scrub_client((string) $m['unit'], $meta) : (string) $m['unit'];
+                        $m_label    = function_exists('laca_cs_scrub_client') ? laca_cs_scrub_client((string) $m['label'], $meta) : (string) $m['label'];
+                        $m_source   = function_exists('laca_cs_scrub_client') ? laca_cs_scrub_client((string) $m['source'], $meta) : (string) $m['source'];
+                        $after_fmt  = laca_cs_format_metric_value($m_after, $m_unit);
+                        $before_fmt = $m_before !== '' ? laca_cs_format_metric_value($m_before, $m_unit) : '';
                         ?>
                         <div class="ed-cs-metrics__card">
                             <div class="ed-cs-metrics__after"><?php echo esc_html($after_fmt); ?></div>
@@ -229,10 +275,10 @@ if (function_exists('laca_cs_scrub_client') && !empty($meta['anonymous'])) {
                                     ?>
                                 </div>
                             <?php endif; ?>
-                            <?php if ($m['label'] !== '') : ?>
-                                <div class="ed-cs-metrics__label"><?php echo esc_html((string) $m['label']); ?></div>
+                            <?php if ($m_label !== '') : ?>
+                                <div class="ed-cs-metrics__label"><?php echo esc_html($m_label); ?></div>
                             <?php endif; ?>
-                            <div class="ed-cs-metrics__source"><?php echo esc_html((string) $m['source']); ?></div>
+                            <div class="ed-cs-metrics__source"><?php echo esc_html($m_source); ?></div>
                         </div>
                     <?php endforeach; ?>
                 </div>
@@ -340,6 +386,10 @@ if (function_exists('laca_cs_scrub_client') && !empty($meta['anonymous'])) {
                     <?php foreach ($gallery_ids as $gid) :
                         $g_alt = trim((string) get_post_meta($gid, '_wp_attachment_image_alt', true));
                         $g_cap = trim((string) wp_get_attachment_caption($gid));
+                        if (function_exists('laca_cs_scrub_client') && !empty($meta['anonymous'])) {
+                            $g_alt = laca_cs_scrub_client($g_alt, $meta);
+                            $g_cap = laca_cs_scrub_client($g_cap, $meta);
+                        }
                         $g_attr = [
                             'alt'      => $g_alt,
                             'loading'  => 'lazy',

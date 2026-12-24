@@ -187,6 +187,7 @@ class case_study extends \App\Abstracts\AbstractPostType
             return;
         }
 
+        $query->set('has_password', false);
         $query->set('orderby', [
             'menu_order' => 'ASC',
             'date'       => 'DESC',

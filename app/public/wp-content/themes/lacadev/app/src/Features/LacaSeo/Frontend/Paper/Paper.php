@@ -113,6 +113,7 @@ class Paper
         }
 
         $title = wp_strip_all_tags(stripslashes($title), true);
+        $title = (string) apply_filters('laca_seo/frontend/title', $title);
         $title = esc_html($title);
         $title = convert_smilies($title);
 
@@ -126,8 +127,10 @@ class Paper
             return $this->description;
         }
 
-        $raw = $this->paper->description();
-        $this->description = trim(esc_attr(wp_strip_all_tags(stripslashes($raw), true)));
+        $raw   = $this->paper->description();
+        $clean = wp_strip_all_tags(stripslashes($raw), true);
+        $clean = (string) apply_filters('laca_seo/frontend/description', $clean);
+        $this->description = trim(esc_attr($clean));
         return $this->description;
     }
 
