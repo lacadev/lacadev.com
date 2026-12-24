@@ -29,15 +29,8 @@ const childEntries = {
   'theme': path.join(parentSrc, 'theme/index.js'),
   'admin': path.join(parentSrc, 'admin/index.js'),
   'login': path.join(parentSrc, 'login/index.js'),
-  // 'editor' vốn chỉ trỏ vào parent (Quicksand) — bundle thêm fonts.scss của
-  // child (Oswald/Afacad) để trang soạn thảo Gutenberg cũng load được các
-  // font riêng của site, không chỉ frontend. Cùng pattern với entry 'child'.
-  'editor': [
-    path.join(parentSrc, 'editor/index.js'),
-    utils.srcStylesPath('theme/base/_fonts.scss'),
-  ],
-  'editor-quote': path.join(childSrc, 'editor/quote-customization.js'),
-  // Child theme: SCSS override + custom JS (archive-gallery, etc.)
+  'editor': path.join(parentSrc, 'editor/index.js'),
+  // Child theme: SCSS override + custom JS
   // Dùng array entry để webpack bundle cả 2 vào dist/child.js + dist/styles/child.css
   'child': [
     utils.srcStylesPath('child.scss'),

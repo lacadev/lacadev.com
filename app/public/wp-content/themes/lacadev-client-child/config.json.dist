@@ -30,7 +30,7 @@
     }
   },
   "development": {
-    "url": "http://lixroastery.local",
+    "url": "http://example.local",
     "port": 3000
   },
   "release": {
