@@ -318,15 +318,76 @@ if (!function_exists('laca_journey_term_stats')) {
     }
 }
 
+if (!function_exists('laca_journey_term_gallery_ids')) {
+    /**
+     * Read and cache up to 5 image attachment IDs from `crb_journey_gallery` (Carbon Fields media_gallery).
+     *
+     * Uses `carbon_get_term_meta()` (media_gallery stores multi-key rows in termmeta),
+     * filters valid image attachments, and caches with the shared `laca_journey_cache_version()`.
+     *
+     * @param \WP_Term $term Term object.
+     * @return int[] Up to 5 valid image attachment IDs in admin-defined order.
+     */
+    function laca_journey_term_gallery_ids(\WP_Term $term): array
+    {
+        $ver       = laca_journey_cache_version();
+        $cache_key = 'gallery_' . (int) $term->term_id . '_' . sanitize_key($term->taxonomy) . '_v' . $ver;
+
+        $cached = wp_cache_get($cache_key, 'laca_journey');
+        if (is_array($cached)) {
+            return $cached;
+        }
+
+        $trans_key = 'laca_jg_' . (int) $term->term_id . '_' . $ver;
+        $trans     = get_transient($trans_key);
+        if (is_array($trans)) {
+            wp_cache_set($cache_key, $trans, 'laca_journey', HOUR_IN_SECONDS);
+            return $trans;
+        }
+
+        $ids = [];
+        if (function_exists('carbon_get_term_meta')) {
+            $raw = carbon_get_term_meta((int) $term->term_id, 'crb_journey_gallery');
+            if (is_array($raw) && !empty($raw)) {
+                $candidates = array_values(array_unique(array_filter(array_map('absint', $raw))));
+                if (!empty($candidates)) {
+                    _prime_post_caches($candidates, false, true);
+                    foreach ($candidates as $aid) {
+                        if ($aid > 0 && wp_attachment_is_image($aid)) {
+                            $ids[] = $aid;
+                            if (count($ids) >= 5) {
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        wp_cache_set($cache_key, $ids, 'laca_journey', HOUR_IN_SECONDS);
+        set_transient($trans_key, $ids, 6 * HOUR_IN_SECONDS);
+
+        return $ids;
+    }
+}
+
 if (!function_exists('laca_journey_term_cover_id')) {
     /**
-     * Resolve cover attachment ID for a journey term (`crb_journey_cover` or latest post thumbnail).
+     * Resolve cover attachment ID for a journey term:
+     * 1. `crb_journey_cover`
+     * 2. First image of `crb_journey_gallery`
+     * 3. Latest post featured thumbnail in the term (or descendants)
      */
     function laca_journey_term_cover_id(\WP_Term $term): int
     {
         $meta_id = (int) laca_journey_read_term_meta((int) $term->term_id, 'crb_journey_cover');
         if ($meta_id > 0) {
             return $meta_id;
+        }
+
+        $gallery_ids = laca_journey_term_gallery_ids($term);
+        if (!empty($gallery_ids)) {
+            return (int) $gallery_ids[0];
         }
 
         $summary = laca_journey_term_summary($term);
@@ -450,10 +511,7 @@ if (!function_exists('laca_journey_nav_terms')) {
             $order_val = ($raw_order !== '' && is_numeric($raw_order)) ? (int) $raw_order : null;
 
             $summary  = laca_journey_term_summary($item_term);
-            $cover_id = (int) laca_journey_read_term_meta((int) $item_term->term_id, 'crb_journey_cover');
-            if ($cover_id <= 0) {
-                $cover_id = (int) $summary['latest_thumb_id'];
-            }
+            $cover_id = laca_journey_term_cover_id($item_term);
             if ($cover_id > 0) {
                 $cover_ids[] = $cover_id;
             }
@@ -694,6 +752,104 @@ if (!function_exists('laca_journey_poster_strips')) {
         }
 
         return $strips;
+    }
+}
+
+if (!function_exists('laca_journey_poster_hero_media')) {
+    /**
+     * Resolve hero media for Layout C (Poster) following priority order:
+     * 1. Term `crb_journey_gallery` >= 3 images -> 3–5 strips (label = attachment caption).
+     * 2. Term `crb_journey_gallery` 1–2 images -> single wide banner (first gallery image).
+     * 3. Term `crb_journey_gallery` empty -> fallback to post/child strips (>= 3),
+     *    else `crb_journey_cover` if distinct from card thumbnails (--single),
+     *    else typography-only forest band (--minimal).
+     *
+     * Primes attachment post & meta caches once to prevent N+1 queries.
+     *
+     * @param \WP_Term   $term       Current term.
+     * @param \WP_Post[] $main_posts Main query posts rendered in the grid.
+     * @param array      $nav_terms  Nav terms returned by `laca_journey_nav_terms()`.
+     * @return array{
+     *     mode: string,
+     *     strips: array<int, array{img_id: int, label: string, url: string, alt: string}>,
+     *     single: ?array{img_id: int, label: string, url: string, alt: string}
+     * }
+     */
+    function laca_journey_poster_hero_media(\WP_Term $term, array $main_posts, array $nav_terms = []): array
+    {
+        $gallery_ids = laca_journey_term_gallery_ids($term);
+
+        if (!empty($gallery_ids)) {
+            _prime_post_caches($gallery_ids, false, true);
+
+            if (count($gallery_ids) >= 3) {
+                $strips = [];
+                foreach ($gallery_ids as $aid) {
+                    $strips[] = [
+                        'img_id' => (int) $aid,
+                        'label'  => trim((string) wp_get_attachment_caption($aid)),
+                        'url'    => '',
+                        'alt'    => trim((string) get_post_meta($aid, '_wp_attachment_image_alt', true)),
+                    ];
+                }
+                return [
+                    'mode'   => 'strips',
+                    'strips' => $strips,
+                    'single' => null,
+                ];
+            }
+
+            $first_id = (int) $gallery_ids[0];
+            return [
+                'mode'   => 'single',
+                'strips' => [],
+                'single' => [
+                    'img_id' => $first_id,
+                    'label'  => trim((string) wp_get_attachment_caption($first_id)),
+                    'url'    => '',
+                    'alt'    => trim((string) get_post_meta($first_id, '_wp_attachment_image_alt', true)),
+                ],
+            ];
+        }
+
+        // Gallery empty: keep existing fallback logic.
+        $strips = laca_journey_poster_strips($term, $main_posts, $nav_terms);
+        if (count($strips) >= 3) {
+            $strip_ids = array_values(array_unique(array_filter(array_map(
+                static fn(array $s): int => (int) ($s['img_id'] ?? 0),
+                $strips
+            ))));
+            if (!empty($strip_ids)) {
+                _prime_post_caches($strip_ids, false, true);
+            }
+            foreach ($strips as $idx => $s) {
+                $aid                 = (int) ($s['img_id'] ?? 0);
+                $strips[$idx]['alt'] = $aid > 0 ? trim((string) get_post_meta($aid, '_wp_attachment_image_alt', true)) : '';
+            }
+            return [
+                'mode'   => 'strips',
+                'strips' => $strips,
+                'single' => null,
+            ];
+        }
+
+        $single = laca_journey_poster_hero_cover($term, $main_posts);
+        if (is_array($single) && !empty($single['img_id'])) {
+            $aid = (int) $single['img_id'];
+            _prime_post_caches([$aid], false, true);
+            $single['alt'] = trim((string) get_post_meta($aid, '_wp_attachment_image_alt', true));
+            return [
+                'mode'   => 'single',
+                'strips' => [],
+                'single' => $single,
+            ];
+        }
+
+        return [
+            'mode'   => 'minimal',
+            'strips' => [],
+            'single' => null,
+        ];
     }
 }
 

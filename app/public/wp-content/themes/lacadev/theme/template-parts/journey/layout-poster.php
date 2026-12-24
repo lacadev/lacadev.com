@@ -46,16 +46,17 @@ if ($total_km > 0) {
     $vertical_label = sprintf(__('Nhật ký · %s', 'laca'), $latest_year);
 }
 
-$strips = function_exists('laca_journey_poster_strips')
-    ? laca_journey_poster_strips($current_term, $main_posts, $nav_terms)
-    : [];
+$hero_media = function_exists('laca_journey_poster_hero_media')
+    ? laca_journey_poster_hero_media($current_term, $main_posts, $nav_terms)
+    : ['mode' => 'minimal', 'strips' => [], 'single' => null];
+
+$hero_mode      = (string) ($hero_media['mode'] ?? 'minimal');
+$strips         = is_array($hero_media['strips'] ?? null) ? $hero_media['strips'] : [];
+$single_hero    = is_array($hero_media['single'] ?? null) ? $hero_media['single'] : null;
 $strip_count    = count($strips);
-$use_strips     = ($strip_count >= 3);
-$single_hero    = (!$use_strips && function_exists('laca_journey_poster_hero_cover'))
-    ? laca_journey_poster_hero_cover($current_term, $main_posts)
-    : null;
-$has_hero_media = ($use_strips || is_array($single_hero));
-$hero_modifier  = $use_strips ? 'ed-jp-hero--strips' : (is_array($single_hero) ? 'ed-jp-hero--single' : 'ed-jp-hero--minimal');
+$use_strips     = ($hero_mode === 'strips' && $strip_count >= 3);
+$has_hero_media = ($use_strips || ($hero_mode === 'single' && is_array($single_hero)));
+$hero_modifier  = $use_strips ? 'ed-jp-hero--strips' : ($has_hero_media ? 'ed-jp-hero--single' : 'ed-jp-hero--minimal');
 $post_count     = count($main_posts);
 ?>
 
@@ -71,12 +72,15 @@ $post_count     = count($main_posts);
                         style="--ed-jp-strip-cols: <?php echo esc_attr((string) $strip_count); ?>;"
                     >
                         <?php foreach ($strips as $s_idx => $strip) :
+                            $alt_text = trim((string) ($strip['alt'] ?? ''));
                             $img_attr = [
-                                'alt'             => '',
-                                'data-decorative' => '1',
-                                'loading'         => $s_idx < 2 ? 'eager' : 'lazy',
-                                'decoding'        => 'async',
+                                'alt'      => $alt_text,
+                                'loading'  => $s_idx === 0 ? 'eager' : 'lazy',
+                                'decoding' => 'async',
                             ];
+                            if ($alt_text === '') {
+                                $img_attr['data-decorative'] = '1';
+                            }
                             if ($s_idx === 0) {
                                 $img_attr['fetchpriority'] = 'high';
                             }
@@ -84,31 +88,43 @@ $post_count     = count($main_posts);
                                 ? getResponsiveImage((int) $strip['img_id'], 'tablet', $img_attr)
                                 : wp_get_attachment_image((int) $strip['img_id'], 'medium_large', false, $img_attr);
                             $offset_cls = ($s_idx % 2 === 1) ? ' is-offset' : '';
+                            $strip_url  = trim((string) ($strip['url'] ?? ''));
                             ?>
-                            <a class="ed-jp-strips__item<?php echo esc_attr($offset_cls); ?>" href="<?php echo esc_url((string) $strip['url']); ?>">
-                                <span class="ed-media ed-jp-strips__media">
-                                    <?php echo $img_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in getResponsiveImage ?>
-                                </span>
-                                <?php if (!empty($strip['label'])) : ?>
-                                    <span class="ed-jp-strips__label"><?php echo esc_html((string) $strip['label']); ?></span>
-                                <?php endif; ?>
-                            </a>
+                            <?php if ($strip_url !== '') : ?>
+                                <a class="ed-jp-strips__item<?php echo esc_attr($offset_cls); ?>" href="<?php echo esc_url($strip_url); ?>">
+                                    <span class="ed-media ed-jp-strips__media">
+                                        <?php echo $img_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in getResponsiveImage ?>
+                                    </span>
+                                    <?php if (!empty($strip['label'])) : ?>
+                                        <span class="ed-jp-strips__label"><?php echo esc_html((string) $strip['label']); ?></span>
+                                    <?php endif; ?>
+                                </a>
+                            <?php else : ?>
+                                <div class="ed-jp-strips__item<?php echo esc_attr($offset_cls); ?>">
+                                    <span class="ed-media ed-jp-strips__media">
+                                        <?php echo $img_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in getResponsiveImage ?>
+                                    </span>
+                                    <?php if (!empty($strip['label'])) : ?>
+                                        <span class="ed-jp-strips__label"><?php echo esc_html((string) $strip['label']); ?></span>
+                                    <?php endif; ?>
+                                </div>
+                            <?php endif; ?>
                         <?php endforeach; ?>
                     </div>
                 <?php elseif (is_array($single_hero)) :
+                    $hero_alt  = trim((string) ($single_hero['alt'] ?? ''));
+                    $hero_attr = [
+                        'alt'           => $hero_alt,
+                        'fetchpriority' => 'high',
+                        'loading'       => 'eager',
+                        'decoding'      => 'async',
+                    ];
+                    if ($hero_alt === '') {
+                        $hero_attr['data-decorative'] = '1';
+                    }
                     $hero_img = function_exists('getResponsiveImage')
-                        ? getResponsiveImage((int) $single_hero['img_id'], 'large', [
-                            'alt'             => '',
-                            'data-decorative' => '1',
-                            'fetchpriority'   => 'high',
-                            'loading'         => 'eager',
-                            'decoding'        => 'async',
-                        ])
-                        : wp_get_attachment_image((int) $single_hero['img_id'], 'large', false, [
-                            'alt'           => '',
-                            'fetchpriority' => 'high',
-                            'loading'       => 'eager',
-                        ]);
+                        ? getResponsiveImage((int) $single_hero['img_id'], 'large', $hero_attr)
+                        : wp_get_attachment_image((int) $single_hero['img_id'], 'large', false, $hero_attr);
                     ?>
                     <div class="ed-jp-hero__banner">
                         <div class="ed-media ed-jp-hero__banner-media">

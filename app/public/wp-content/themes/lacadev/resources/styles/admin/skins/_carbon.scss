@@ -643,3 +643,25 @@
   }
 }
 
+// 8. Term Meta Edit Form (term.php / edit-tags.php) — prevent field label overlap
+.term-php .cf-container-term-meta .cf-container__fields {
+  > .cf-field:not(.cf-field--has-width) {
+    > .cf-field__head {
+      width: 200px;
+      padding-right: 16px;
+      box-sizing: border-box;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 782px) {
+      > .cf-field__head {
+        position: static;
+        width: auto;
+        padding-right: 0;
+        margin-bottom: var(--laca-space-2);
+      }
+    }
+  }
+}
+
