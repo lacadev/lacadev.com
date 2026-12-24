@@ -1,7 +1,7 @@
 @use "../abstracts/variables.scss" as *;
 @use "../abstracts/mixin.scss" as mix;
 
-html[data-theme="light"] .footer-brand__logo--dark,
+html:not([data-theme="dark"]) .footer-brand__logo--dark,
 html[data-theme="dark"] .footer-brand__logo--light {
   display: none;
 }

@@ -2,7 +2,7 @@
 @use "../abstracts/mixin.scss" as mix;
 
 html {
-  &[data-theme="light"] {
+  &:not([data-theme="dark"]) {
     .header__logo {
       .header__logo-img--dark {
         display: none;

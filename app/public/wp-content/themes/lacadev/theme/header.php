@@ -68,7 +68,7 @@ if (!defined('ABSPATH')) {
             --bg-color-dark: <?php echo esc_html($laca_colors['bg']); ?>;
         }
 
-        html[data-theme="light"] .header__logo-img--dark,
+        html:not([data-theme="dark"]) .header__logo-img--dark,
         html[data-theme="dark"] .header__logo-img--light {
             display: none;
         }

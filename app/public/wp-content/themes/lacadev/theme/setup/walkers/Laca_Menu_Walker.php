@@ -58,13 +58,16 @@ class Laca_Menu_Walker extends Walker_Nav_Menu
     function start_el(&$output, $item, $depth = 0, $args = [], $id = 0)
     {
         $classes = empty($item->classes) ? [] : (array)$item->classes;
-        
+        $classes = (array) apply_filters('nav_menu_css_class', array_filter($classes), $item, $args, $depth);
+
         // Chỉ giữ lại class cần thiết cho trạng thái active/children và nhãn editorial.
         $allowed_classes = [
             'actived-menu',
             'current-menu-item',
             'current-menu-parent',
             'current-menu-ancestor',
+            'current-category-parent',
+            'current-category-ancestor',
             'current_page_item',
             'current_page_parent',
             'current_page_ancestor',
@@ -80,6 +83,8 @@ class Laca_Menu_Walker extends Walker_Nav_Menu
             'current-menu-item',
             'current-menu-parent',
             'current-menu-ancestor',
+            'current-category-parent',
+            'current-category-ancestor',
             'current_page_item',
             'current_page_parent',
             'current_page_ancestor',

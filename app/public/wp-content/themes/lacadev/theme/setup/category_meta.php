@@ -12,21 +12,37 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-Container::make('term_meta', __('Layout Settings', 'laca'))
+Container::make('term_meta', __('Cài đặt hiển thị chuyên mục', 'laca'))
     ->where('term_taxonomy', 'IN', array('category', 'blog_cat'))
     ->add_fields(array(
         Field::make('html', 'crb_archive_layout_info', '')
             ->set_html(
-                '<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;padding:14px 16px;margin:8px 0">'
-                . '<p style="margin:0 0 8px;font-weight:600;color:#0369a1">🔧 Cài đặt hiển thị chuyên mục</p>'
-                . '<p style="margin:0;font-size:13px;color:#374151">Chọn kiểu bố cục cho trang danh sách bài viết của chuyên mục (danh mục) này. '
-                . 'Chọn xong bấm <strong>Cập nhật</strong> để lưu, thay đổi sẽ áp dụng ngay cho trang archive của chuyên mục.</p>'
-                . '</div>'
+                '<div class="notice notice-info inline"><p><strong>'
+                . esc_html__('Cài đặt hiển thị chuyên mục', 'laca')
+                . '</strong> — '
+                . esc_html__('Chọn kiểu bố cục cho trang danh sách bài viết của chuyên mục này. Bấm Cập nhật để lưu, thay đổi sẽ áp dụng ngay cho trang danh mục.', 'laca')
+                . '</p></div>'
             ),
-        Field::make('select', 'crb_archive_layout', __('Archive Layout', 'laca'))
+        Field::make('select', 'crb_archive_layout', __('Bố cục trang danh mục', 'laca'))
             ->set_options(array(
-                'card' => __('Card Layout (Bản tin)', 'laca'),
-                'staggered' => __('Staggered Layout (So le)', 'laca'),
+                'card'      => __('Dạng thẻ (Bản tin)', 'laca'),
+                'staggered' => __('Dạng so le', 'laca'),
             ))
             ->set_default_value('card'),
+        Field::make('select', 'crb_journey_layout', __('Bố cục Hành trình', 'laca'))
+            ->set_options(array(
+                'inherit'  => __('Theo danh mục cha', 'laca'),
+                'notebook' => __('A — Sổ tay cung đường', 'laca'),
+                'regions'  => __('B — Dọc đất nước', 'laca'),
+                'poster'   => __('C — Poster ảnh', 'laca'),
+            ))
+            ->set_default_value('inherit')
+            ->set_help_text(__('Chỉ áp dụng cho danh mục thuộc Hành trình.', 'laca')),
+        Field::make('image', 'crb_journey_cover', __('Ảnh đại diện danh mục (Hành trình)', 'laca'))
+            ->set_help_text(__('Dùng ở danh sách vùng (bố cục B) và dải ảnh (bố cục C). Để trống sẽ lấy ảnh đại diện bài mới nhất trong danh mục.', 'laca')),
+        Field::make('text', 'crb_journey_order', __('Thứ tự hiển thị danh mục con (Hành trình)', 'laca'))
+            ->set_attribute('type', 'number')
+            ->set_attribute('min', '0')
+            ->set_attribute('step', '1')
+            ->set_help_text(__('Số nhỏ hiện trước (ví dụ xếp Bắc → Nam ở bố cục B). Để trống sẽ xếp theo tên.', 'laca')),
     ));

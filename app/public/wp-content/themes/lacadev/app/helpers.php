@@ -33,6 +33,9 @@ if (file_exists(APP_APP_HELPERS_DIR . 'layout-mode.php')) {
 if (file_exists(APP_APP_HELPERS_DIR . 'editorial.php')) {
     require_once APP_APP_HELPERS_DIR . 'editorial.php';
 }
+if (file_exists(APP_APP_HELPERS_DIR . 'journey.php')) {
+    require_once APP_APP_HELPERS_DIR . 'journey.php';
+}
 require_once APP_APP_SETUP_DIR . 'users/auth.php';
 require_once get_template_directory() . '/setup/admin-ui.php';
 

@@ -257,11 +257,9 @@ if (!function_exists('laca_ed_trip_meta')) {
 
         $result = [];
         foreach ($field_map as $key => $meta_name) {
-            $raw = function_exists('carbon_get_post_meta')
-                ? carbon_get_post_meta($post_id, $meta_name)
-                : get_post_meta($post_id, '_' . $meta_name, true);
-
-            $result[$key] = sanitize_text_field(trim((string) $raw));
+            // Read directly via get_post_meta so update_meta_cache() eliminates Carbon Fields N+1 SQL queries.
+            $raw = get_post_meta($post_id, '_' . $meta_name, true);
+            $result[$key] = is_scalar($raw) ? sanitize_text_field(trim((string) $raw)) : '';
         }
 
         return $result;
@@ -329,7 +327,7 @@ if (!function_exists('laca_ed_post_card')) {
      * Shared across journal-split, post-feed, featured-post, and related posts.
      *
      * @param int    $post_id Post ID.
-     * @param string $variant Card variant: 'row' | 'compact' | 'photo' | 'photo-sm'.
+     * @param string $variant Card variant: 'row' | 'compact' | 'photo' | 'photo-sm' | 'journey-row' | 'journey-tile' | 'journey-poster'.
      * @param array  $args    Optional overrides:
      *                        - 'ratio' (string): '3x4' (default for photo) | '16x9' | '4x3'
      *                        - 'heading_tag' (string): 'h2' | 'h3' (default) | 'h4'
@@ -344,7 +342,7 @@ if (!function_exists('laca_ed_post_card')) {
             return '';
         }
 
-        $allowed_variants = ['row', 'compact', 'photo', 'photo-sm'];
+        $allowed_variants = ['row', 'compact', 'photo', 'photo-sm', 'journey-row', 'journey-tile', 'journey-poster'];
         if (!in_array($variant, $allowed_variants, true)) {
             $variant = 'row';
         }
@@ -438,6 +436,181 @@ if (!function_exists('laca_ed_post_card')) {
             if ($reading_label !== '') {
                 $html .= '<div class="ed-card__reading ed-meta">' . esc_html($reading_label) . '</div>';
             }
+            $html .= '</article>';
+
+            return $html;
+        }
+
+        if ($variant === 'journey-row') {
+            $image_size = !empty($args['image_size']) ? sanitize_key((string) $args['image_size']) : 'tablet';
+            $thumb_id   = (int) get_post_thumbnail_id($post_id);
+            $trip_meta  = laca_ed_trip_meta($post_id);
+            $region_tag = function_exists('laca_journey_post_region_name')
+                ? laca_journey_post_region_name($post_id, $taxonomy)
+                : $term_name;
+            $loc_label  = !empty($trip_meta['location']) ? (string) $trip_meta['location'] : $region_tag;
+            $stats_html = function_exists('laca_journey_trip_stats_html')
+                ? laca_journey_trip_stats_html($post_id, ['days', 'distance', 'season'], 'cells')
+                : '';
+            $excerpt    = wp_trim_words(wp_strip_all_tags((string) get_the_excerpt($post_id)), 28, '…');
+            $index_num  = isset($args['index']) ? max(1, (int) $args['index']) : 0;
+            $is_reverse = !empty($args['reverse']);
+
+            if ($thumb_id > 0 && function_exists('getResponsivePostThumbnail')) {
+                $media_html = '<div class="ed-media ed-media--3x2 ed-card__media">'
+                    . getResponsivePostThumbnail($post_id, $image_size, [
+                        'alt'             => '',
+                        'data-decorative' => '1',
+                        'loading'         => 'lazy',
+                        'decoding'        => 'async',
+                    ])
+                    . '</div>';
+            } else {
+                $media_html = '<div class="ed-media ed-media--empty ed-media--3x2 ed-card__media">'
+                    . '<span>' . esc_html__('Chưa có ảnh', 'laca') . '</span>'
+                    . '</div>';
+            }
+
+            $card_cls = 'ed-card ed-card--journey-row' . ($is_reverse ? ' ed-card--journey-row-reverse' : '');
+            $html     = '<article class="' . esc_attr($card_cls) . '">';
+            $html    .= $media_html;
+            $html    .= '<div class="ed-card__body">';
+            if ($index_num > 0 || $loc_label !== '') {
+                $html .= '<div class="ed-card__row-meta">';
+                if ($index_num > 0) {
+                    $html .= '<span class="ed-card__index" aria-hidden="true">' . esc_html(sprintf('%02d', $index_num)) . '</span>';
+                }
+                if ($loc_label !== '') {
+                    $html .= '<span class="ed-card__loc ed-eyebrow">' . esc_html($loc_label) . '</span>';
+                }
+                $html .= '</div>';
+            }
+            $html .= '<' . $heading_tag . ' class="ed-card__title"><a class="ed-card__title-link" href="' . esc_url($permalink) . '">' . esc_html($title) . '</a></' . $heading_tag . '>';
+            if ($excerpt !== '') {
+                $html .= '<p class="ed-card__excerpt">' . esc_html($excerpt) . '</p>';
+            }
+            if ($stats_html !== '') {
+                $html .= $stats_html;
+            }
+            if (!empty($trip_meta['route'])) {
+                $html .= '<p class="ed-card__route">' . esc_html($trip_meta['route']) . '</p>';
+            }
+            $html .= '</div>';
+            $html .= '</article>';
+
+            return $html;
+        }
+
+        if ($variant === 'journey-poster') {
+            $allowed_slots = ['hero', 'side', 'half', 'full'];
+            $slot          = isset($args['slot']) && in_array($args['slot'], $allowed_slots, true)
+                ? (string) $args['slot']
+                : 'half';
+            $image_size    = !empty($args['image_size'])
+                ? sanitize_key((string) $args['image_size'])
+                : ($slot === 'hero' || $slot === 'full' ? 'desktop' : 'tablet');
+            $is_priority   = !empty($args['priority']);
+            $thumb_id      = (int) get_post_thumbnail_id($post_id);
+            $trip_meta     = laca_ed_trip_meta($post_id);
+            $region_tag    = function_exists('laca_journey_post_region_name')
+                ? laca_journey_post_region_name($post_id, $taxonomy)
+                : $term_name;
+            $loc_label     = !empty($trip_meta['location']) ? (string) $trip_meta['location'] : $region_tag;
+            $km_num        = function_exists('laca_journey_distance_km')
+                ? laca_journey_distance_km((string) ($trip_meta['distance'] ?? ''))
+                : 0;
+
+            $stamp_html = '';
+            if ($km_num > 0) {
+                $stamp_html = '<span class="ed-card__km-stamp">'
+                    . '<span class="ed-card__km-num">' . esc_html(number_format_i18n($km_num)) . '</span>'
+                    . '<span class="ed-card__km-unit">' . esc_html__('km', 'laca') . '</span>'
+                    . '</span>';
+            }
+
+            $img_attrs = [
+                'alt'             => '',
+                'data-decorative' => '1',
+                'loading'         => $is_priority ? 'eager' : 'lazy',
+                'decoding'        => 'async',
+            ];
+            if ($is_priority) {
+                $img_attrs['fetchpriority'] = 'high';
+            }
+
+            if ($thumb_id > 0 && function_exists('getResponsivePostThumbnail')) {
+                $media_html = '<div class="ed-media ed-card__media">'
+                    . getResponsivePostThumbnail($post_id, $image_size, $img_attrs)
+                    . $stamp_html
+                    . '</div>';
+            } else {
+                $media_html = '<div class="ed-media ed-media--empty ed-card__media">'
+                    . '<span>' . esc_html__('Chưa có ảnh', 'laca') . '</span>'
+                    . $stamp_html
+                    . '</div>';
+            }
+
+            $eyebrow_parts = array_filter([
+                $loc_label,
+                (string) ($trip_meta['days'] ?? ''),
+                (string) ($trip_meta['season'] ?? ''),
+            ], static fn($v) => trim($v) !== '');
+            $eyebrow_text = implode(' · ', $eyebrow_parts);
+
+            $card_cls = 'ed-card ed-card--journey-poster ed-card--poster-' . $slot;
+            $html     = '<article class="' . esc_attr($card_cls) . '">';
+            $html    .= $media_html;
+            $html    .= '<div class="ed-card__body">';
+            if ($eyebrow_text !== '') {
+                $html .= '<p class="ed-card__meta ed-eyebrow">' . esc_html($eyebrow_text) . '</p>';
+            }
+            $html .= '<' . $heading_tag . ' class="ed-card__title"><a class="ed-card__title-link" href="' . esc_url($permalink) . '">' . esc_html($title) . '</a></' . $heading_tag . '>';
+            $html .= '</div>';
+            $html .= '</article>';
+
+            return $html;
+        }
+
+        if ($variant === 'journey-tile') {
+            $image_size = !empty($args['image_size']) ? sanitize_key((string) $args['image_size']) : 'tablet';
+            $thumb_id   = (int) get_post_thumbnail_id($post_id);
+            $region_tag = function_exists('laca_journey_post_region_name')
+                ? laca_journey_post_region_name($post_id, $taxonomy)
+                : $term_name;
+            $trip_meta  = laca_ed_trip_meta($post_id);
+            $stats_html = function_exists('laca_journey_trip_stats_html')
+                ? laca_journey_trip_stats_html($post_id, ['days', 'distance', 'vehicle'], 'chips')
+                : '';
+
+            if ($thumb_id > 0 && function_exists('getResponsivePostThumbnail')) {
+                $media_inner = getResponsivePostThumbnail($post_id, $image_size, [
+                    'alt'             => '',
+                    'data-decorative' => '1',
+                    'loading'         => 'lazy',
+                    'decoding'        => 'async',
+                ]);
+                $media_html = '<div class="ed-media ed-media--4x3 ed-card__media">'
+                    . $media_inner
+                    . ($region_tag !== '' ? '<span class="ed-card__region-tag">' . esc_html($region_tag) . '</span>' : '')
+                    . '</div>';
+            } else {
+                $media_html = '<div class="ed-media ed-media--empty ed-media--4x3 ed-card__media">'
+                    . '<span>' . esc_html__('Chưa có ảnh', 'laca') . '</span>'
+                    . ($region_tag !== '' ? '<span class="ed-card__region-tag">' . esc_html($region_tag) . '</span>' : '')
+                    . '</div>';
+            }
+
+            $html  = '<article class="ed-card ed-card--journey-tile">';
+            $html .= $media_html;
+            $html .= '<div class="ed-card__body">';
+            if ($stats_html !== '') {
+                $html .= $stats_html;
+            }
+            $html .= '<' . $heading_tag . ' class="ed-card__title"><a class="ed-card__title-link" href="' . esc_url($permalink) . '">' . esc_html($title) . '</a></' . $heading_tag . '>';
+            if (!empty($trip_meta['route'])) {
+                $html .= '<p class="ed-card__route">' . esc_html($trip_meta['route']) . '</p>';
+            }
+            $html .= '</div>';
             $html .= '</article>';
 
             return $html;

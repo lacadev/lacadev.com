@@ -6,7 +6,7 @@
  * 1. `page-intro-block` (variant `journal-tabs`) — 2 notebook tabs
  * 2. Child term filter chips + blog-scoped search form (`get_search_form`)
  * 3. `featured-post-block` (page 1 only, uses first post of main query — 0 extra queries)
- * 4. Feed (`photo-grid` for `hanh-trinh` branch, `list` for others) via `laca_ed_post_card()` + chip pagination
+ * 4. Feed (`list`) via `laca_ed_post_card()` + chip pagination
  * 5. `newsletter-block`
  *
  * @package WPEmergeTheme
@@ -33,6 +33,10 @@ $craft_term   = get_term_by('slug', $craft_slug, $taxonomy);
 $journey_term = get_term_by('slug', $journey_slug, $taxonomy);
 
 $is_journey = function_exists('laca_ed_term_in_branch') && laca_ed_term_in_branch($current_term, $journey_slug);
+if ($is_journey) {
+    get_template_part('template-parts/journey/archive', null, $args);
+    return;
+}
 $is_craft   = function_exists('laca_ed_term_in_branch') && laca_ed_term_in_branch($current_term, $craft_slug);
 
 $tabs = [];
@@ -85,7 +89,6 @@ if ($paged === 1 && !empty($main_posts) && $main_posts[0] instanceof \WP_Post) {
 }
 
 $feed_posts = $featured_id > 0 ? array_slice($main_posts, 1) : $main_posts;
-$is_photo   = $is_journey;
 $search_id  = wp_unique_id('ed-archive-search-');
 ?>
 
@@ -185,29 +188,17 @@ $search_id  = wp_unique_id('ed-archive-search-');
         ]);
     endif; ?>
 
-    <section class="ed-section block-post-feed block-post-feed--<?php echo $is_photo ? 'photo-grid' : 'list'; ?>">
+    <section class="ed-section block-post-feed block-post-feed--list">
         <div class="ed-wrap">
             <?php if (!empty($feed_posts)) : ?>
-                <?php if ($is_photo) : ?>
-                    <div class="post-feed__grid">
-                        <?php foreach ($feed_posts as $post_obj) :
-                            echo laca_ed_post_card((int) $post_obj->ID, 'photo', [
-                                'ratio'       => '3x4',
-                                'heading_tag' => 'h2',
-                                'taxonomy'    => $taxonomy,
-                            ]);
-                        endforeach; ?>
-                    </div>
-                <?php else : ?>
-                    <div class="post-feed__list">
-                        <?php foreach ($feed_posts as $post_obj) :
-                            echo laca_ed_post_card((int) $post_obj->ID, 'row', [
-                                'heading_tag' => 'h2',
-                                'taxonomy'    => $taxonomy,
-                            ]);
-                        endforeach; ?>
-                    </div>
-                <?php endif; ?>
+                <div class="post-feed__list">
+                    <?php foreach ($feed_posts as $post_obj) :
+                        echo laca_ed_post_card((int) $post_obj->ID, 'row', [
+                            'heading_tag' => 'h2',
+                            'taxonomy'    => $taxonomy,
+                        ]);
+                    endforeach; ?>
+                </div>
             <?php elseif ($featured_id === 0) : ?>
                 <p class="post-feed__empty ed-meta"><?php esc_html_e('Chưa có bài viết nào.', 'laca'); ?></p>
             <?php endif; ?>

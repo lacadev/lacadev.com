@@ -1,0 +1,1377 @@
+@use "../abstracts/variables.scss" as *;
+@use "../abstracts/mixin.scss" as mix;
+@use "../../../../block-gutenberg/_shared/editorial-mixins" as *;
+
+// =============================================================================
+// Journey Archive System (`hanh-trinh` branch) — Pure --ed-* Tokens & Mixins
+// Shared chrome + Layout B (`regions` / Dọc đất nước)
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// 1. Compact 1-line Topbar (Breadcrumb + 2 Notebook Tabs)
+// -----------------------------------------------------------------------------
+
+.ed-journey-topbar {
+  padding-top: $edSpace6;
+  padding-bottom: $edSpace4;
+  border-bottom: 1px solid $edLine;
+
+  @include mix.maxWidth($sm) {
+    padding-top: $edSpace5;
+    padding-bottom: $edSpace3;
+  }
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $edSpace3 $edSpace5;
+  }
+
+  &__breadcrumb {
+    margin: 0;
+    min-width: 0;
+
+    .laca-breadcrumb,
+    ol,
+    ul,
+    p {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: $edSpace1 $edSpace2;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      color: $edMuted;
+      text-decoration: none;
+      transition: color $edDurFast $edEase;
+
+      &:hover {
+        color: $edAccentText;
+      }
+
+      &:focus-visible {
+        @include ed-focus-ring;
+      }
+    }
+  }
+
+  &__bc-sep {
+    color: $edMuted;
+  }
+
+  &__tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: $edSpace5;
+    flex-shrink: 0;
+
+    @include mix.maxWidth($sm) {
+      gap: $edSpace4;
+    }
+  }
+
+  &__tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: rem(36);
+    padding: $edSpace1 0;
+    font-family: $edFontDisplay;
+    font-size: $edFsSm;
+    font-weight: $regular;
+    line-height: $edLhUi;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $edMuted;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color $edDurFast $edEase, border-color $edDurFast $edEase;
+
+    &:hover {
+      color: $edInk;
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+
+    &.is-active {
+      color: $edInk;
+      border-bottom-color: $edAccent;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 2. Shared Aggregate Stats (`parts/stats.php`)
+// -----------------------------------------------------------------------------
+
+.ed-journey-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $edSpace4;
+  margin: $edSpace6 0 0;
+  padding: $edSpace5 0 0;
+  border-top: 2px solid $edRule;
+
+  @include mix.maxWidth($xs) {
+    gap: $edSpace3;
+    padding-top: $edSpace4;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace1;
+    margin: 0;
+    min-width: 0;
+  }
+
+  &__val {
+    margin: 0;
+    font-family: $edFontDisplay;
+    font-size: $edFsH2;
+    font-weight: $regular;
+    line-height: $edLhTight;
+    font-variant-numeric: tabular-nums;
+    color: $edInk;
+  }
+
+  &__label {
+    @include ed-eyebrow;
+
+    margin: 0;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 3. Shared Trip Stats (`laca_journey_trip_stats_html`)
+// -----------------------------------------------------------------------------
+
+.ed-trip-stats {
+  margin: 0;
+  padding: 0;
+
+  &--chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $edSpace2;
+
+    .ed-trip-stats__item {
+      display: inline-flex;
+      align-items: center;
+      margin: 0;
+      padding: $edSpace1 $edSpace2;
+      border: 1px solid $edLine;
+      border-radius: $edRadius;
+      background-color: $edPaperAlt;
+    }
+
+    .ed-trip-stats__value {
+      margin: 0;
+      font-family: $edFontText;
+      font-size: $edFsXs;
+      font-weight: $medium;
+      line-height: $edLhUi;
+      color: $edInkSoft;
+    }
+  }
+
+  &--cells {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(rem(120), 1fr));
+    gap: $edSpace3 $edSpace4;
+    padding: $edSpace3 0;
+    border-top: 1px solid $edLine;
+    border-bottom: 1px solid $edLine;
+
+    .ed-trip-stats__item {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace1;
+      margin: 0;
+    }
+
+    .ed-trip-stats__label {
+      @include ed-eyebrow;
+
+      margin: 0;
+    }
+
+    .ed-trip-stats__value {
+      margin: 0;
+      font-family: $edFontText;
+      font-size: $edFsSm;
+      font-weight: $semiBold;
+      line-height: $edLhUi;
+      color: $edInk;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 4. Shared Filter Chip Bar (`parts/nav.php`)
+// -----------------------------------------------------------------------------
+
+.ed-journey-nav {
+  padding-top: $edSpace5;
+  padding-bottom: $edSpace5;
+  border-top: 1px solid $edLine;
+  border-bottom: 1px solid $edLine;
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $edSpace2;
+  }
+
+  &__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: $edSpace1;
+  }
+
+  &__count {
+    opacity: 0.72;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 5. Card Variant: `journey-tile` (Layout B 2-col Grid)
+// -----------------------------------------------------------------------------
+
+.ed-card--journey-tile {
+  display: flex;
+  flex-direction: column;
+  gap: $edSpace4;
+
+  .ed-card__media {
+    position: relative;
+  }
+
+  .ed-card__region-tag {
+    position: absolute;
+    left: $edSpace3;
+    bottom: $edSpace3;
+    z-index: 2;
+    padding: $edSpace1 $edSpace2;
+    background-color: $edPaper;
+    color: $edInk;
+    border: 1px solid $edLine;
+    border-radius: $edRadius;
+
+    @include ed-eyebrow;
+  }
+
+  .ed-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace3;
+    min-width: 0;
+  }
+
+  .ed-card__title {
+    @include ed-type(h3);
+
+    margin: 0;
+  }
+
+  .ed-card__route {
+    @include ed-type(sm);
+
+    margin: 0;
+    color: $edMuted;
+
+    @include mix.limitLine(2);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 6. Layout B — "Dọc đất nước" (`.ed-journey--regions`)
+// -----------------------------------------------------------------------------
+
+.ed-jr-hero {
+  padding-top: $edSpace7;
+  padding-bottom: $edSpace7;
+
+  @include mix.maxWidth($sm) {
+    padding-top: $edSpace6;
+    padding-bottom: $edSpace6;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: $edSpace8;
+    align-items: start;
+
+    @include mix.maxWidth($md) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: $edSpace6;
+    }
+  }
+
+  &__intro {
+    min-width: 0;
+  }
+
+  &__eyebrow {
+    margin: 0 0 $edSpace3;
+  }
+
+  &__title {
+    @include ed-type(h1);
+
+    margin: 0;
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+  }
+
+  &__lead {
+    @include ed-type(lead);
+
+    margin: $edSpace4 0 0;
+    max-width: $edMeasure;
+  }
+
+  &__side {
+    min-width: 0;
+  }
+}
+
+// Vertical ordered region timeline (right column of Layout B hero)
+.ed-jr-regions {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 $edSpace6;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: rem(38);
+    bottom: rem(38);
+    left: rem(5);
+    width: 2px;
+    background-color: $edRule;
+
+    @include mix.maxWidth($xs) {
+      top: rem(32);
+      bottom: rem(32);
+    }
+  }
+
+  @include mix.maxWidth($xs) {
+    padding-left: $edSpace5;
+  }
+
+  &__item {
+    position: relative;
+    padding: $edSpace3 0;
+    border-bottom: 1px solid $edLine;
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    &.is-active .ed-jr-regions__dot {
+      background-color: $edAccent;
+      border-color: $edAccent;
+    }
+
+    &.is-active .ed-jr-regions__name {
+      color: $edAccentText;
+    }
+  }
+
+  &__dot {
+    position: absolute;
+    top: 50%;
+    left: calc($edSpace6 * -1);
+    width: rem(12);
+    height: rem(12);
+    transform: translateY(-50%);
+    border: 2px solid $edRule;
+    border-radius: $edRadiusPill;
+    background-color: $edPaper;
+    transition: background-color $edDurFast $edEase, border-color $edDurFast $edEase;
+
+    @include mix.maxWidth($xs) {
+      left: calc($edSpace5 * -1);
+    }
+  }
+
+  &__item:first-child &__dot {
+    top: rem(38);
+
+    @include mix.maxWidth($xs) {
+      top: rem(32);
+    }
+  }
+
+  &__item:last-child &__dot {
+    top: auto;
+    bottom: rem(38);
+    transform: translateY(50%);
+
+    @include mix.maxWidth($xs) {
+      bottom: rem(32);
+    }
+  }
+
+  &__link {
+    display: grid;
+    grid-template-columns: rem(120) minmax(0, 1fr);
+    gap: $edSpace4;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+
+    @include ed-card-hover(".ed-jr-regions__thumb", ".ed-jr-regions__name");
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+
+    @include mix.maxWidth($xs) {
+      grid-template-columns: rem(96) minmax(0, 1fr);
+      gap: $edSpace3;
+    }
+  }
+
+  &__item:hover &__dot,
+  &__item:focus-within &__dot {
+    border-color: $edAccent;
+  }
+
+  &__thumb {
+    width: rem(120);
+    height: rem(76);
+    flex-shrink: 0;
+
+    @include mix.maxWidth($xs) {
+      width: rem(96);
+      height: rem(64);
+    }
+
+    &.ed-media--empty {
+      min-height: 0;
+      padding: 0;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace1;
+    min-width: 0;
+  }
+
+  &__name {
+    @include ed-type(h3);
+
+    margin: 0;
+  }
+
+  &__meta {
+    @include ed-type(xs);
+
+    color: $edMuted;
+
+    @include mix.limitLine(2);
+  }
+}
+
+// Page-1 Horizontal Bordered Featured Card (7/12 media + 5/12 details)
+.ed-jr-featured {
+  padding-bottom: $edSpace7;
+
+  @include mix.maxWidth($sm) {
+    padding-bottom: $edSpace6;
+  }
+}
+
+.ed-jr-feat {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  border: 1px solid $edLine;
+  background-color: $edPaper;
+
+  @include mix.maxWidth($md) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &__media {
+    grid-column: span 7;
+    min-width: 0;
+
+    @include mix.maxWidth($md) {
+      grid-column: auto;
+    }
+
+    .ed-media {
+      height: 100%;
+    }
+  }
+
+  &__body {
+    grid-column: span 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: $edSpace4;
+    padding: $edSpace6;
+    min-width: 0;
+
+    @include mix.maxWidth($md) {
+      grid-column: auto;
+      padding: $edSpace5;
+      gap: $edSpace3;
+    }
+  }
+
+  &__eyebrow {
+    margin: 0;
+    color: $edAccentText;
+  }
+
+  &__title {
+    @include ed-type(h2);
+
+    margin: 0;
+  }
+
+  &__excerpt {
+    @include ed-type(base);
+
+    margin: 0;
+
+    @include mix.limitLine(3);
+  }
+
+  &__cta {
+    margin-top: $edSpace1;
+    color: $edInk;
+  }
+}
+
+// 2-column Grid Feed
+.ed-jr-feed {
+  padding-top: $edSpace7;
+  padding-bottom: $edSectionY;
+
+  @include mix.maxWidth($sm) {
+    padding-top: $edSpace6;
+  }
+}
+
+.ed-jr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $edSpace7 $edGridGap;
+
+  @include mix.maxWidth($sm) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $edSpace6;
+  }
+}
+
+// Empty State
+.ed-jr-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $edSpace4;
+  padding: $edSpace7 0;
+
+  &__text {
+    @include ed-type(lead);
+
+    margin: 0;
+    color: $edMuted;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 7. Layout A — "Sổ tay cung đường" (`.ed-journey--notebook`)
+// -----------------------------------------------------------------------------
+
+.ed-journey--notebook {
+  background-color: $edJPaper;
+
+  .ed-journey-topbar {
+    border-bottom-color: color-mix(in srgb, var(--ed-ink) 12%, transparent);
+
+    &__breadcrumb,
+    &__breadcrumb a,
+    &__bc-sep,
+    &__tab:not(.is-active) {
+      color: $edJMuted;
+    }
+
+    &__breadcrumb a:hover,
+    &__tab:hover {
+      color: $edInk;
+    }
+  }
+
+  .ed-eyebrow,
+  .ed-card__route,
+  .ed-trip-stats--cells .ed-trip-stats__label,
+  .ed-jr-empty__text {
+    color: $edJMuted;
+  }
+
+  .ed-journey-stats--notebook {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+    gap: $edSpace6;
+
+    @include mix.maxWidth($sm) {
+      gap: $edSpace4;
+      padding-top: $edSpace5;
+      border-top: 2px solid $edRule;
+    }
+
+    .ed-journey-stats__val {
+      color: $edJForest;
+    }
+
+    .ed-journey-stats__label {
+      color: $edJMuted;
+    }
+  }
+
+  .ed-journey-nav--notebook {
+    background-color: transparent;
+    border-top-color: color-mix(in srgb, var(--ed-ink) 14%, transparent);
+    border-bottom-color: color-mix(in srgb, var(--ed-ink) 14%, transparent);
+  }
+}
+
+.ed-jn-head {
+  padding-top: $edSpace7;
+  padding-bottom: $edSpace6;
+
+  @include mix.maxWidth($sm) {
+    padding-top: $edSpace6;
+    padding-bottom: $edSpace5;
+  }
+
+  &__grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: $edSpace6 $edSpace8;
+  }
+
+  &__intro {
+    flex: 1 1 rem(460);
+    min-width: 0;
+  }
+
+  &__eyebrow {
+    margin: 0 0 $edSpace3;
+  }
+
+  &__title {
+    @include ed-type(h1);
+
+    margin: 0;
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+  }
+
+  &__lead {
+    @include ed-type(lead);
+
+    margin: $edSpace4 0 0;
+    max-width: $edMeasure;
+  }
+
+  &__stats {
+    flex: 0 1 auto;
+
+    @include mix.maxWidth($sm) {
+      width: 100%;
+    }
+  }
+}
+
+// Layout A Page-1 Featured Post (21:9 desktop image + overlapping paper card)
+.ed-jn-featured {
+  padding-bottom: $edSpace7;
+
+  @include mix.maxWidth($sm) {
+    padding-bottom: $edSpace6;
+  }
+}
+
+.ed-jn-feat {
+  &__frame {
+    aspect-ratio: 21 / 9;
+
+    @include mix.maxWidth($sm) {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  &__box {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace4;
+    max-width: rem(660);
+    margin: rem(-140) 0 0 $edSpace6;
+    padding: $edSpace6 $edSpace6 $edSpace5;
+    background-color: $edJPaper;
+
+    @include mix.maxWidth($md) {
+      margin: rem(-96) 0 0 $edSpace5;
+      padding: $edSpace5;
+    }
+
+    @include mix.maxWidth($sm) {
+      max-width: none;
+      margin: 0;
+      padding: $edSpace5 0 0;
+      gap: $edSpace3;
+    }
+  }
+
+  &__eyebrow {
+    margin: 0;
+  }
+
+  &__title {
+    @include ed-type(h2);
+
+    margin: 0;
+  }
+
+  &__route {
+    @include ed-type(sm);
+
+    margin: 0;
+    color: $edInkSoft;
+  }
+
+  &__cta {
+    align-self: flex-start;
+    padding-bottom: $edSpace1;
+    border-bottom: 1px solid $edInk;
+    color: $edInk;
+  }
+
+  .ed-trip-stats--cells {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-color: color-mix(in srgb, var(--ed-ink) 14%, transparent);
+
+    @include mix.maxWidth($sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+// Layout A Alternating Feed Rows (`journey-row`)
+.ed-jn-feed {
+  padding-top: $edSpace6;
+  padding-bottom: $edSectionY;
+
+  @include mix.maxWidth($sm) {
+    padding-top: $edSpace5;
+  }
+}
+
+.ed-jn-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ed-card--journey-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: $edSpace7;
+  align-items: center;
+  padding: $edSpace7 0;
+  border-top: 1px solid color-mix(in srgb, var(--ed-ink) 14%, transparent);
+
+  &:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  @include mix.maxWidth($md) {
+    gap: $edSpace5;
+    padding: $edSpace6 0;
+  }
+
+  @include mix.maxWidth($sm) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $edSpace4;
+  }
+
+  &-reverse {
+    .ed-card__media {
+      order: 2;
+
+      @include mix.maxWidth($sm) {
+        order: 0;
+      }
+    }
+  }
+
+  .ed-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace3;
+    min-width: 0;
+  }
+
+  .ed-card__row-meta {
+    display: flex;
+    align-items: baseline;
+    gap: $edSpace4;
+  }
+
+  .ed-card__index {
+    font-family: $edFontDisplay;
+    font-size: $edFsH2;
+    font-weight: $regular;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: $edJClayText;
+  }
+
+  .ed-card__loc {
+    margin: 0;
+  }
+
+  .ed-card__title {
+    @include ed-type(h2);
+
+    margin: 0;
+  }
+
+  .ed-card__excerpt {
+    margin: 0;
+  }
+
+  .ed-trip-stats--cells {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-color: color-mix(in srgb, var(--ed-ink) 14%, transparent);
+
+    @include mix.maxWidth($sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .ed-card__route {
+    @include ed-type(sm);
+
+    margin: 0;
+  }
+}
+
+// Layout A Newsletter Band (Forest green surface, high-contrast light ink)
+.ed-journey--notebook ~ .block-newsletter {
+  --ed-ink: var(--ed-on-band);
+  --ed-ink-soft: var(--ed-on-band);
+  --ed-muted: var(--ed-on-band-muted);
+  --ed-line: color-mix(in srgb, var(--ed-on-band) 40%, transparent);
+  --ed-rule: var(--ed-on-band);
+  --ed-paper: var(--ed-j-forest-band);
+
+  background-color: $edJForestBand;
+  color: $edOnBand;
+  border-top-color: transparent;
+}
+
+// -----------------------------------------------------------------------------
+// 8. Layout C — "Poster ảnh" (`.ed-journey--poster`)
+// -----------------------------------------------------------------------------
+
+.ed-journey--poster {
+  background-color: $edPaper;
+
+  .ed-journey-nav--poster {
+    padding-top: $edSpace6;
+    padding-bottom: $edSpace4;
+    border-top: 0;
+    border-bottom: 1px solid $edLine;
+
+    .ed-journey-nav__chips {
+      gap: $edSpace3 $edSpace6;
+
+      @include mix.maxWidth($sm) {
+        gap: $edSpace2 $edSpace4;
+      }
+    }
+
+    .ed-chip {
+      padding: $edSpace1 0 $edSpace2;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      background-color: transparent;
+      font-family: $edFontDisplay;
+      font-size: $edFsH3;
+      line-height: $edLhTight;
+      letter-spacing: 0.02em;
+      color: $edMuted;
+
+      &:hover {
+        color: $edInk;
+        background-color: transparent;
+      }
+
+      &.is-active {
+        color: $edInk;
+        border-bottom-color: $edJClay;
+        background-color: transparent;
+      }
+    }
+  }
+}
+
+.ed-jp-hero {
+  background-color: $edJForestBand;
+  color: $edOnBand;
+  padding-top: $edSpace7;
+  padding-bottom: $edSpace7;
+
+  @include mix.maxWidth($sm) {
+    padding-top: $edSpace5;
+    padding-bottom: $edSpace6;
+  }
+
+  &__top {
+    display: flex;
+    align-items: stretch;
+    gap: $edSpace5;
+    min-width: 0;
+
+    @include mix.maxWidth($sm) {
+      display: block;
+    }
+  }
+
+  &__vert {
+    flex: none;
+    margin: 0;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: $edFontDisplay;
+    font-size: $edFsXs;
+    font-weight: $regular;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: $edOnBandMuted;
+
+    @include mix.maxWidth($sm) {
+      display: none;
+    }
+  }
+
+  &__banner {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  &__banner-media {
+    aspect-ratio: 21 / 9;
+
+    @include mix.maxWidth($sm) {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: $edSpace4 $edSpace6;
+    margin-top: $edSpace5;
+
+    @include mix.maxWidth($sm) {
+      margin-top: $edSpace4;
+    }
+  }
+
+  &--strips &__bottom {
+    margin-top: $edSpace6;
+    position: relative;
+    z-index: 2;
+
+    @include mix.maxWidth($sm) {
+      margin-top: $edSpace4;
+    }
+  }
+
+  &--minimal {
+    padding-top: $edSpace6;
+    padding-bottom: $edSpace6;
+
+    @include mix.maxWidth($sm) {
+      padding-top: $edSpace5;
+      padding-bottom: $edSpace5;
+    }
+
+    .ed-jp-hero__bottom {
+      flex: 1 1 auto;
+      margin-top: 0;
+    }
+  }
+
+  &__minimal-row {
+    display: flex;
+    align-items: center;
+    gap: $edSpace5;
+    min-width: 0;
+
+    @include mix.maxWidth($sm) {
+      display: block;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    max-width: 100%;
+    font-family: $edFontDisplay;
+    font-size: clamp(2.5rem, 8.5vw, 7.25rem);
+    font-weight: $semiBold;
+    line-height: 0.96;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    color: $edOnBand;
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring-on-band;
+    }
+  }
+
+  &__lead {
+    @include ed-type(lead);
+
+    margin: 0;
+    max-width: 36ch;
+    color: $edOnBandMuted;
+  }
+}
+
+// 5 staggered vertical photo strips (desktop grid -> mobile horizontal scroll-snap)
+.ed-jp-strips {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--ed-jp-strip-cols, 5), minmax(0, 1fr));
+  gap: $edSpace2;
+  height: rem(480);
+
+  @include mix.maxWidth($md) {
+    height: rem(380);
+  }
+
+  @include mix.maxWidth($sm) {
+    display: flex;
+    gap: $edSpace2;
+    height: rem(280);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  &__item {
+    position: relative;
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-decoration: none;
+
+    @include ed-card-hover(".ed-jp-strips__media");
+
+    &:focus-visible {
+      @include ed-focus-ring-on-band;
+    }
+
+    &.is-offset {
+      margin-top: $edSpace6;
+
+      @include mix.maxWidth($sm) {
+        margin-top: 0;
+      }
+    }
+
+    @include mix.maxWidth($sm) {
+      flex: 0 0 72%;
+      scroll-snap-align: start;
+    }
+  }
+
+  &__media {
+    width: 100%;
+    height: 100%;
+  }
+
+  &__label {
+    position: absolute;
+    left: $edSpace3;
+    bottom: $edSpace3;
+    z-index: 2;
+    padding: $edSpace1 $edSpace2;
+    background-color: $edJForestBand;
+    color: $edOnBand;
+    font-family: $edFontDisplay;
+    font-size: $edFsXs;
+    line-height: $edLhUi;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+}
+
+// Layout C 12-column Poster Grid + `journey-poster` Card
+.ed-jp-feed {
+  padding-top: $edSpace7;
+  padding-bottom: $edSectionY;
+
+  @include mix.maxWidth($sm) {
+    padding-top: $edSpace6;
+  }
+}
+
+.ed-jp-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: $edSpace7 $edGridGap;
+
+  @include mix.maxWidth($sm) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $edSpace6;
+  }
+}
+
+.ed-card--journey-poster {
+  display: flex;
+  flex-direction: column;
+  gap: $edSpace3;
+  min-width: 0;
+
+  .ed-card__media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+  }
+
+  .ed-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace2;
+    min-width: 0;
+  }
+
+  .ed-card__meta {
+    margin: 0;
+  }
+
+  .ed-card__title {
+    @include ed-type(h3);
+
+    margin: 0;
+  }
+
+  .ed-card__km-stamp {
+    position: absolute;
+    top: $edSpace4;
+    right: $edSpace4;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: rem(78);
+    height: rem(78);
+    border-radius: $edRadiusPill;
+    background-color: $edJClay;
+    color: $edOnAccent;
+    font-family: $edFontDisplay;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .ed-card__km-num {
+    font-size: $edFsH3;
+    font-weight: $semiBold;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ed-card__km-unit {
+    margin-top: $edSpace1;
+    font-size: $edFsXs;
+    letter-spacing: 0.12em;
+  }
+}
+
+.ed-card--poster-hero {
+  grid-column: span 7;
+  grid-row: span 2;
+
+  @include mix.maxWidth($md) {
+    grid-column: span 12;
+    grid-row: auto;
+  }
+
+  @include mix.maxWidth($sm) {
+    grid-column: 1 / -1;
+  }
+
+  .ed-card__media {
+    aspect-ratio: 4 / 3;
+    flex: 1 1 auto;
+
+    @include mix.maxWidth($md) {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  .ed-card__title {
+    @include ed-type(h2);
+  }
+
+  .ed-card__km-stamp {
+    width: rem(96);
+    height: rem(96);
+
+    @include mix.maxWidth($sm) {
+      width: rem(76);
+      height: rem(76);
+    }
+  }
+
+  .ed-card__km-num {
+    font-size: $edFsH2;
+
+    @include mix.maxWidth($sm) {
+      font-size: $edFsH3;
+    }
+  }
+}
+
+.ed-card--poster-side {
+  grid-column: span 5;
+
+  @include mix.maxWidth($md) {
+    grid-column: span 6;
+  }
+
+  @include mix.maxWidth($sm) {
+    grid-column: 1 / -1;
+  }
+
+  .ed-card__media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .ed-card__km-stamp {
+    top: $edSpace3;
+    right: $edSpace3;
+    width: rem(68);
+    height: rem(68);
+  }
+}
+
+.ed-card--poster-half {
+  grid-column: span 6;
+
+  @include mix.maxWidth($sm) {
+    grid-column: 1 / -1;
+  }
+
+  .ed-card__media {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.ed-card--poster-full {
+  grid-column: span 12;
+
+  @include mix.maxWidth($sm) {
+    grid-column: 1 / -1;
+  }
+
+  .ed-card__media {
+    aspect-ratio: 16 / 9;
+
+    @include mix.maxWidth($sm) {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  .ed-card__title {
+    @include ed-type(h2);
+  }
+
+  .ed-card__km-stamp {
+    width: rem(96);
+    height: rem(96);
+
+    @include mix.maxWidth($sm) {
+      width: rem(76);
+      height: rem(76);
+    }
+  }
+}
+
+// Layout C Newsletter Band (Clay-orange surface, dark ink >= 4.81:1 AA / 7.24:1 dark)
+.ed-journey--poster ~ .block-newsletter {
+  --ed-ink: var(--ed-on-accent);
+  --ed-ink-soft: var(--ed-on-accent);
+  --ed-muted: var(--ed-on-accent);
+  --ed-line: color-mix(in srgb, var(--ed-on-accent) 45%, transparent);
+  --ed-rule: var(--ed-on-accent);
+  --ed-paper: var(--ed-j-clay);
+
+  background-color: $edJClay;
+  color: $edOnAccent;
+  border-top-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-journey-topbar__tab,
+  .ed-journey-topbar__breadcrumb a,
+  .ed-jr-regions__dot {
+    transition: none;
+  }
+}

@@ -21,6 +21,14 @@
   --ed-on-band: #ffffff;
   --ed-on-band-muted: #c9c9c9;
 
+  // Journey editorial palette (light mode — WCAG AA verified)
+  --ed-j-paper: #f3eee4; /* warm paper surface for Layout A */
+  --ed-j-muted: #66615a; /* 5.31:1 WCAG AA on --ed-j-paper */
+  --ed-j-forest: #34503a; /* 7.71:1 on j-paper, 8.92:1 on white & with white text */
+  --ed-j-forest-band: #34503a; /* deep forest band surface (Layout C hero) */
+  --ed-j-clay: #c8662c; /* surface accent (4.81:1 with --ed-on-accent #121212) */
+  --ed-j-clay-text: #a94f1c; /* 4.75:1 WCAG AA text on --ed-j-paper, 5.49:1 on white */
+
   // Type scale (7 steps, fluid clamp in rem, base 16px)
   --ed-fs-xs: 0.75rem; /* 12px: eyebrow, meta, labels */
   --ed-fs-sm: 0.875rem; /* 14px: captions, secondary, buttons */
@@ -79,6 +87,14 @@ html[data-theme="dark"] {
   --ed-accent-text: #f0a066;
   --ed-tip-bg: #2a2017;
   --ed-band: #0b0b0a;
+
+  // Journey editorial palette (dark mode — WCAG AA verified)
+  --ed-j-paper: #1a1815; /* warm dark paper close to --ed-paper */
+  --ed-j-muted: #9d9a94; /* 6.31:1 WCAG AA on --ed-j-paper */
+  --ed-j-forest: #7fa886; /* 6.62:1 on j-paper, 6.89:1 on --ed-paper */
+  --ed-j-forest-band: #223727; /* 11.22:1 with #f2f0ec / #ffffff */
+  --ed-j-clay: #e8894c; /* 6.84:1 on j-paper, 7.24:1 with --ed-on-accent */
+  --ed-j-clay-text: #e8894c; /* 6.84:1 WCAG AA on --ed-j-paper */
 }
 
 @media (prefers-reduced-motion: reduce) {
