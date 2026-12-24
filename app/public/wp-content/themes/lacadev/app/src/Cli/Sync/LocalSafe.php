@@ -53,6 +53,10 @@ class LocalSafe
         self::neutralizeDiscordHub();
         $steps[] = __('Đã tắt chế độ cho phép gửi thông báo ngoài production trong Discord Hub.', 'laca');
 
+        // 3b. Vô hiệu hóa cấu hình và cổng SePay trên bản local
+        self::neutralizeSePay();
+        $steps[] = __('Đã xoá secret SePay, dữ liệu thử nghiệm và tắt cổng thanh toán SePay.', 'laca');
+
         // 4. Kiểm tra và ngắt SMTP thật nếu cần
         self::neutralizeSmtp();
         $steps[] = __('Đã kiểm tra cấu hình gửi email (SMTP).', 'laca');
@@ -74,10 +78,12 @@ class LocalSafe
         if ($anonymize) {
             $anonResult = self::anonymizeData();
             $steps[] = sprintf(
-                __('Đã ẩn danh dữ liệu: %d người dùng, %d đơn liên hệ, %d email log.', 'laca'),
+                /* translators: 1: users count, 2: contacts count, 3: email logs count, 4: SePay transactions count */
+                __('Đã ẩn danh dữ liệu: %1$d người dùng, %2$d đơn liên hệ, %3$d email log, %4$d giao dịch SePay.', 'laca'),
                 $anonResult['users'],
                 $anonResult['contacts'],
-                $anonResult['emails']
+                $anonResult['emails'],
+                $anonResult['sepay_tx']
             );
         }
 
@@ -182,6 +188,28 @@ class LocalSafe
         if (is_array($hubSettings)) {
             $hubSettings['allow_non_production'] = false;
             update_option('laca_discord_hub', $hubSettings);
+        }
+    }
+
+    /**
+     * Xoá secret/token SePay, dữ liệu kiểm thử/đối soát và tắt cổng thanh toán SePay trên local.
+     */
+    public static function neutralizeSePay(): void
+    {
+        $sepaySettings = get_option('laca_sepay_settings', []);
+        if (is_array($sepaySettings) && $sepaySettings !== []) {
+            $sepaySettings['webhook_secret_enc'] = '';
+            $sepaySettings['api_token_enc'] = '';
+            update_option('laca_sepay_settings', $sepaySettings, false);
+        }
+
+        delete_option('laca_sepay_last_test');
+        delete_option('laca_sepay_last_reconcile');
+
+        $gatewaySettings = get_option('woocommerce_laca_sepay_settings', []);
+        if (is_array($gatewaySettings) && $gatewaySettings !== []) {
+            $gatewaySettings['enabled'] = 'no';
+            update_option('woocommerce_laca_sepay_settings', $gatewaySettings);
         }
     }
 
@@ -350,10 +378,28 @@ class LocalSafe
             }
         }
 
+        // 4. Ẩn danh bảng giao dịch SePay laca_sepay_tx (giữ amount, status, object_* để test giao diện)
+        $tableSepay = $wpdb->prefix . 'laca_sepay_tx';
+        $sepayTxCount = 0;
+        if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $tableSepay)) === $tableSepay) {
+            $sepayTxCount = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$tableSepay}");
+            if ($sepayTxCount > 0) {
+                $wpdb->query(
+                    "UPDATE {$tableSepay}
+                     SET raw = NULL,
+                         content = CONCAT('anon-', id),
+                         account_number = '',
+                         reference_code = CONCAT('ref-', id)
+                     WHERE 1=1"
+                );
+            }
+        }
+
         return [
             'users'    => $anonCount,
             'contacts' => $contactCount,
             'emails'   => $emailLogCount,
+            'sepay_tx' => $sepayTxCount,
         ];
     }
 }

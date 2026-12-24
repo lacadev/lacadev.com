@@ -143,17 +143,25 @@ final class Reconciler
                 }
 
                 $reference = mb_substr(sanitize_text_field((string) ($apiTx['reference_number'] ?? ($apiTx['referenceCode'] ?? ''))), 0, 100);
-                if ($reference !== '' && $this->store->existsByRefAndAmount($reference, $amount)) {
-                    $skipped++;
-                    continue;
-                }
-
                 $gateway = (string) ($apiTx['bank_brand_name'] ?? ($apiTx['gateway'] ?? Settings::getBank()));
                 $accountNumber = (string) ($apiTx['account_number'] ?? ($apiTx['accountNumber'] ?? ''));
                 $subAccount = (string) ($apiTx['va'] ?? ($apiTx['sub_account'] ?? ($apiTx['subAccount'] ?? '')));
                 $code = array_key_exists('code', $apiTx) && $apiTx['code'] !== null ? (string) $apiTx['code'] : null;
                 $content = (string) ($apiTx['transaction_content'] ?? ($apiTx['content'] ?? ''));
                 $txDate = (string) ($apiTx['transaction_date'] ?? '');
+
+                $dedupTx = [
+                    'amount'           => $amount,
+                    'reference_code'   => $reference,
+                    'account_number'   => $accountNumber,
+                    'content'          => $content,
+                    'transaction_date' => $txDate,
+                ];
+
+                if ($this->store->findCrossSourceDuplicate($dedupTx, 'api', null) !== null) {
+                    $skipped++;
+                    continue;
+                }
 
                 $rowId = $this->store->insert([
                     'sepay_id'         => null,
@@ -177,6 +185,19 @@ final class Reconciler
                 }
 
                 $inserted++;
+
+                // Kiểm lại sau insert đề phòng dòng nguồn khác vừa chèn đồng thời.
+                if ($this->store->findCrossSourceDuplicate($dedupTx, 'api', $rowId) !== null) {
+                    $this->store->updateStatus($rowId, 'duplicate_ref');
+                    $skipped++;
+                    continue;
+                }
+
+                if ($this->store->hasInsufficientDedupData($dedupTx)) {
+                    $this->store->updateStatus($rowId, 'needs_review');
+                    $this->matcher->scheduleNotify($rowId, 'needs_review');
+                    continue;
+                }
                 $normalized = [
                     'id'              => 0,
                     'external_uuid'   => $uuid,

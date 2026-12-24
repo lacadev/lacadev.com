@@ -203,6 +203,7 @@ final class AdminPage
             'underpaid'      => __('Chuyển thiếu', 'laca'),
             'duplicate_paid' => __('Trùng (đã trả)', 'laca'),
             'duplicate_ref'  => __('Trùng mã tham chiếu', 'laca'),
+            'needs_review'   => __('Cần kiểm tra', 'laca'),
             'paid_cancelled' => __('Đơn đã huỷ', 'laca'),
             'other_account'  => __('Tài khoản khác', 'laca'),
             'ignored_out'    => __('Bỏ qua (tiền ra)', 'laca'),

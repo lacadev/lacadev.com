@@ -47,12 +47,8 @@ final class WebhookController
             return new \WP_REST_Response(['success' => false], 503);
         }
 
-        // 2. Giới hạn số lần xác thực sai theo IP (REMOTE_ADDR).
-        $rlKey = $this->rateLimitKey();
-        if ((int) get_transient($rlKey) > self::RATE_LIMIT_MAX_FAILS) {
-            return new \WP_REST_Response(['success' => false], 429);
-        }
-
+        // 2. Xác thực chữ ký TRƯỚC. Request ký đúng không bao giờ bị 429;
+        //    chỉ request xác thực sai mới đếm theo IP và trả 429 khi vượt ngưỡng.
         $raw = (string) $request->get_body();
         $authMode = Settings::getAuthMode();
         $verified = $authMode === Settings::AUTH_APIKEY
@@ -60,8 +56,16 @@ final class WebhookController
             : $this->verifyHmac($request, $raw, $secret);
 
         if (!$verified) {
+            $rlKey = $this->rateLimitKey();
             $fails = (int) get_transient($rlKey) + 1;
             set_transient($rlKey, $fails, self::RATE_LIMIT_WINDOW);
+
+            if ($fails > self::RATE_LIMIT_MAX_FAILS) {
+                error_log('[laca-sepay] Webhook rate-limited after auth failures (mode=' . $authMode . ')');
+
+                return new \WP_REST_Response(['success' => false], 429);
+            }
+
             error_log('[laca-sepay] Webhook authentication failed (mode=' . $authMode . ')');
 
             return new \WP_REST_Response(['success' => false], 401);
@@ -109,10 +113,25 @@ final class WebhookController
             return new \WP_REST_Response(['success' => true], 200);
         }
 
-        // 6b. Chống cộng trùng khi webhook đến SAU lượt đối soát API v2 cùng reference_code + amount.
-        $referenceCode = sanitize_text_field((string) ($data['referenceCode'] ?? ''));
-        if ($referenceCode !== '' && $this->store->existsByRefAndAmount($referenceCode, (int) $data['transferAmount'], $rowId)) {
+        // 6b. Chống cộng trùng chéo nguồn (webhook ↔ API v2) kể cả khi ngân hàng không trả referenceCode.
+        $dedupTx = [
+            'amount'           => (int) $data['transferAmount'],
+            'reference_code'   => (string) ($data['referenceCode'] ?? ''),
+            'account_number'   => (string) ($data['accountNumber'] ?? ''),
+            'content'          => array_key_exists('content', $data) && $data['content'] !== null ? (string) $data['content'] : '',
+            'transaction_date' => isset($data['transactionDate']) ? (string) $data['transactionDate'] : null,
+        ];
+
+        if ($this->store->findCrossSourceDuplicate($dedupTx, 'webhook', $rowId) !== null) {
             $this->store->updateStatus($rowId, 'duplicate_ref');
+
+            return new \WP_REST_Response(['success' => true], 200);
+        }
+
+        // Không đủ dữ liệu để kết luận chống trùng (ref rỗng VÀ content hoặc transactionDate rỗng) → needs_review.
+        if ($this->store->hasInsufficientDedupData($dedupTx)) {
+            $this->store->updateStatus($rowId, 'needs_review');
+            $this->matcher->scheduleNotify($rowId, 'needs_review');
 
             return new \WP_REST_Response(['success' => true], 200);
         }
@@ -198,6 +217,8 @@ final class WebhookController
 
     private function rateLimitKey(): string
     {
+        // WHY: Chỉ đọc REMOTE_ADDR, không tin X-Forwarded-For/CF-Connecting-IP vì client có thể giả mạo header
+        // để vượt rate limit. Request ký đúng không bao giờ đi vào nhánh đếm/429 nên không sợ khoá nhầm qua proxy.
         $ip = isset($_SERVER['REMOTE_ADDR']) && is_string($_SERVER['REMOTE_ADDR'])
             ? $_SERVER['REMOTE_ADDR']
             : 'unknown';

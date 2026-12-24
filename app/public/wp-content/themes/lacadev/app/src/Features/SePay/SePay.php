@@ -13,6 +13,7 @@ final class SePay
     public const CRON_CANCEL_EXPIRED = 'laca_sepay_cancel_expired';
     public const CRON_NOTIFY = 'laca_sepay_notify';
     public const CRON_RECONCILE = 'laca_sepay_reconcile';
+    public const CRON_PRUNE = 'laca_sepay_prune';
     public const META_EXPIRY_NOTED = '_laca_sepay_expiry_noted';
 
     private TransactionStore $store;
@@ -58,9 +59,15 @@ final class SePay
             wp_clear_scheduled_hook(self::CRON_RECONCILE);
         }
 
+        add_action(self::CRON_PRUNE, [$this, 'pruneOldTransactions']);
+        if (!wp_next_scheduled(self::CRON_PRUNE)) {
+            wp_schedule_event(time() + DAY_IN_SECONDS, 'daily', self::CRON_PRUNE);
+        }
+
         add_action('switch_theme', static function (): void {
             wp_clear_scheduled_hook(self::CRON_CANCEL_EXPIRED);
             wp_clear_scheduled_hook(self::CRON_RECONCILE);
+            wp_clear_scheduled_hook(self::CRON_PRUNE);
         });
 
         if (class_exists('WC_Payment_Gateway')) {
@@ -123,7 +130,7 @@ final class SePay
         }
 
         $status = (string) ($row['status'] ?? '');
-        if (!in_array($status, ['matched', 'underpaid', 'unmatched', 'paid_cancelled'], true)) {
+        if (!in_array($status, ['matched', 'underpaid', 'unmatched', 'paid_cancelled', 'needs_review'], true)) {
             return;
         }
 
@@ -175,6 +182,15 @@ final class SePay
                 $targetLabel,
                 $refLabel
             );
+        } elseif ($status === 'needs_review') {
+            $snippet = mb_substr(trim((string) ($row['content'] ?? '')), 0, 80);
+            $msg = sprintf(
+                /* translators: 1: formatted amount, 2: transfer content snippet, 3: gateway and reference code */
+                __('SePay: giao dịch cần kiểm tra %1$s (thiếu mã tham chiếu hoặc dữ liệu đối chiếu) — nội dung "%2$s" (%3$s)', 'laca'),
+                $amountStr,
+                $snippet !== '' ? $snippet : '—',
+                $refLabel
+            );
         } else {
             $snippet = mb_substr(trim((string) ($row['content'] ?? '')), 0, 80);
             $msg = sprintf(
@@ -192,6 +208,14 @@ final class SePay
             ['telegram', 'email'],
             $intro
         );
+    }
+
+    /**
+     * Cron hằng ngày đặt `raw = NULL` cho các dòng giao dịch cũ hơn 90 ngày (giữ lại các cột tóm tắt).
+     */
+    public function pruneOldTransactions(): void
+    {
+        $this->store->pruneOldRaw(90);
     }
 
     /**

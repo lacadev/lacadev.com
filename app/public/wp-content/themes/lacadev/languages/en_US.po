@@ -21345,3 +21345,12 @@ msgstr "[LacaDev SePay] Bank transfer notification"
 
 msgid "Trùng mã tham chiếu"
 msgstr "Duplicate reference"
+
+msgid "SePay: giao dịch cần kiểm tra %1$s (thiếu mã tham chiếu hoặc dữ liệu đối chiếu) — nội dung \"%2$s\" (%3$s)"
+msgstr "SePay: transaction needs review %1$s (missing reference code or reconciliation data) — content \"%2$s\" (%3$s)"
+
+msgid "Đã xoá secret SePay, dữ liệu thử nghiệm và tắt cổng thanh toán SePay."
+msgstr "Cleared SePay secrets, test data, and disabled the SePay payment gateway."
+
+msgid "Đã ẩn danh dữ liệu: %1$d người dùng, %2$d đơn liên hệ, %3$d email log, %4$d giao dịch SePay."
+msgstr "Anonymized data: %1$d users, %2$d contact submissions, %3$d email logs, %4$d SePay transactions."

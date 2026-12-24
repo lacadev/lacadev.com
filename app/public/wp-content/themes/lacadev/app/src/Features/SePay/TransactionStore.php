@@ -211,38 +211,161 @@ final class TransactionStore
     }
 
     /**
-     * Kiểm tra giao dịch đã tồn tại theo reference_code + amount (chống trùng giữa webhook và API v2).
+     * Tìm dòng trùng chéo nguồn (webhook ↔ api):
+     * - Khi có `reference_code`: đối chiếu `reference_code + amount`.
+     * - Khi `reference_code` rỗng: tìm dòng có `source` KHÁC, cùng `amount`, cùng `account_number` (đã chuẩn hoá),
+     *   `transaction_date` lệch ≤ 120 giây, và `content` giống hệt (sau khi gộp khoảng trắng).
+     *
+     * @param array<string,mixed> $tx
      */
-    public function existsByRefAndAmount(string $referenceCode, int $amount, ?int $excludeRowId = null): bool
+    public function findCrossSourceDuplicate(array $tx, string $source, ?int $excludeRowId = null): ?int
     {
         global $wpdb;
 
-        $cleanRef = trim($referenceCode);
-        if ($cleanRef === '' || $amount <= 0) {
-            return false;
+        $amount = max(0, (int) ($tx['amount'] ?? ($tx['transferAmount'] ?? 0)));
+        if ($amount <= 0) {
+            return null;
         }
 
         $table = $this->tableName();
+        $cleanRef = trim(sanitize_text_field((string) ($tx['reference_code'] ?? ($tx['referenceCode'] ?? ''))));
+
+        if ($cleanRef !== '') {
+            if ($excludeRowId !== null && $excludeRowId > 0) {
+                // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                $prepared = $wpdb->prepare(
+                    "SELECT id FROM {$table} WHERE reference_code = %s AND amount = %d AND id != %d LIMIT 1",
+                    $cleanRef,
+                    $amount,
+                    $excludeRowId
+                );
+            } else {
+                // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                $prepared = $wpdb->prepare(
+                    "SELECT id FROM {$table} WHERE reference_code = %s AND amount = %d LIMIT 1",
+                    $cleanRef,
+                    $amount
+                );
+            }
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+            $found = $wpdb->get_var($prepared);
+
+            return $found !== null ? (int) $found : null;
+        }
+
+        $cleanSource = sanitize_key($source);
+        $contentNorm = self::normalizeContent((string) ($tx['content'] ?? ($tx['transaction_content'] ?? '')));
+        $txDate = $this->normalizeDatetime($tx['transaction_date'] ?? ($tx['transactionDate'] ?? null));
+        if ($cleanSource === '' || $contentNorm === '' || $txDate === null) {
+            return null;
+        }
+
+        $accountNorm = Settings::sanitizeAccount((string) ($tx['account_number'] ?? ($tx['accountNumber'] ?? '')));
+
         if ($excludeRowId !== null && $excludeRowId > 0) {
             // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
             $prepared = $wpdb->prepare(
-                "SELECT id FROM {$table} WHERE reference_code = %s AND amount = %d AND id != %d LIMIT 1",
-                $cleanRef,
+                "SELECT id, account_number, content FROM {$table}
+                 WHERE source != %s
+                   AND amount = %d
+                   AND transaction_date IS NOT NULL
+                   AND ABS(TIMESTAMPDIFF(SECOND, transaction_date, %s)) <= 120
+                   AND id != %d
+                 LIMIT 50",
+                $cleanSource,
                 $amount,
+                $txDate,
                 $excludeRowId
             );
         } else {
             // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
             $prepared = $wpdb->prepare(
-                "SELECT id FROM {$table} WHERE reference_code = %s AND amount = %d LIMIT 1",
-                $cleanRef,
-                $amount
+                "SELECT id, account_number, content FROM {$table}
+                 WHERE source != %s
+                   AND amount = %d
+                   AND transaction_date IS NOT NULL
+                   AND ABS(TIMESTAMPDIFF(SECOND, transaction_date, %s)) <= 120
+                 LIMIT 50",
+                $cleanSource,
+                $amount,
+                $txDate
             );
         }
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-        $found = $wpdb->get_var($prepared);
 
-        return $found !== null;
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+        $candidates = $wpdb->get_results($prepared, ARRAY_A);
+        if (!is_array($candidates) || $candidates === []) {
+            return null;
+        }
+
+        foreach ($candidates as $cand) {
+            $candAcc = Settings::sanitizeAccount((string) ($cand['account_number'] ?? ''));
+            $candContent = self::normalizeContent((string) ($cand['content'] ?? ''));
+            if ($candAcc === $accountNorm && $candContent === $contentNorm) {
+                return (int) $cand['id'];
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Kiểm tra giao dịch thiếu dữ liệu để chống trùng chéo nguồn:
+     * reference_code rỗng VÀ (content rỗng HOẶC transaction_date rỗng/không hợp lệ).
+     *
+     * @param array<string,mixed> $tx
+     */
+    public function hasInsufficientDedupData(array $tx): bool
+    {
+        $cleanRef = trim(sanitize_text_field((string) ($tx['reference_code'] ?? ($tx['referenceCode'] ?? ''))));
+        if ($cleanRef !== '') {
+            return false;
+        }
+
+        $contentNorm = self::normalizeContent((string) ($tx['content'] ?? ($tx['transaction_content'] ?? '')));
+        $txDate = $this->normalizeDatetime($tx['transaction_date'] ?? ($tx['transactionDate'] ?? null));
+
+        return $contentNorm === '' || $txDate === null;
+    }
+
+    /**
+     * Kiểm tra giao dịch đã tồn tại theo reference_code + amount (chống trùng giữa webhook và API v2).
+     */
+    public function existsByRefAndAmount(string $referenceCode, int $amount, ?int $excludeRowId = null): bool
+    {
+        return $this->findCrossSourceDuplicate(
+            ['reference_code' => $referenceCode, 'amount' => $amount],
+            'webhook',
+            $excludeRowId
+        ) !== null;
+    }
+
+    /**
+     * Xoá payload `raw` của các dòng cũ hơn `$days` ngày (giữ lại các cột tóm tắt).
+     */
+    public function pruneOldRaw(int $days = 90): int
+    {
+        global $wpdb;
+
+        $table = $this->tableName();
+        $cutoff = wp_date('Y-m-d H:i:s', time() - max(1, $days) * DAY_IN_SECONDS);
+
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+        $prepared = $wpdb->prepare(
+            "UPDATE {$table} SET raw = NULL WHERE raw IS NOT NULL AND created_at < %s",
+            $cutoff
+        );
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+        $affected = $wpdb->query($prepared);
+
+        return is_int($affected) ? $affected : 0;
+    }
+
+    public static function normalizeContent(string $content): string
+    {
+        $collapsed = preg_replace('/\s+/u', ' ', trim($content));
+
+        return is_string($collapsed) ? $collapsed : trim($content);
     }
 
     /**
