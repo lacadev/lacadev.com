@@ -433,9 +433,31 @@ class ProjectFields
 
     private function addTabFinance(Container $container): void
     {
+        $projectId = absint($_GET['post'] ?? ($_POST['post_ID'] ?? 0));
+        if ($projectId > 0) {
+            $prefix = class_exists(\App\Features\SePay\Settings::class)
+                ? \App\Features\SePay\Settings::getProjectPrefix()
+                : 'DA';
+            $rawCode = $prefix . $projectId;
+            $transferCode = class_exists(\App\Features\SePay\QrBuilder::class)
+                ? \App\Features\SePay\QrBuilder::buildTransferContent($rawCode)
+                : $rawCode;
+            /* translators: %s: SePay bank transfer code for this project */
+            $sepayCodeHtml = '<div style="background:#f7f7f5;border:1px solid #e9e9e9;padding:10px 14px;margin:4px 0;font-size:13px;color:#121212;">'
+                . '<strong>' . esc_html(sprintf(__('Mã chuyển khoản SePay: %s', 'laca'), $transferCode)) . '</strong>'
+                . '</div>';
+        } else {
+            $sepayCodeHtml = '<div style="background:#f7f7f5;border:1px solid #e9e9e9;padding:10px 14px;margin:4px 0;font-size:13px;color:#767676;">'
+                . esc_html__('Mã chuyển khoản SePay sẽ hiển thị sau khi lưu dự án.', 'laca')
+                . '</div>';
+        }
+
         $container->add_tab(__('Tài chính', 'laca'), [
             Field::make('html', 'finance_tab_info', '')
                 ->set_html('<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;padding:14px 16px;margin:8px 0"><p style="margin:0 0 8px;font-weight:600;color:#0369a1">💰 Tài chính dự án</p><p style="margin:0;font-size:13px;color:#374151">Quản lý giá trị hợp đồng, phí bảo trì hàng năm và lịch sử thanh toán. Trạng thái thanh toán sẽ tự động cập nhật dựa theo lịch sử nhập bên dưới.</p></div>'),
+
+            Field::make('html', 'sepay_project_code', '')
+                ->set_html($sepayCodeHtml),
 
             Field::make('text', 'price_build', __('Giá build', 'laca'))
                 ->set_width(33.33)

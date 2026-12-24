@@ -535,13 +535,38 @@ class ClientPortalEndpoint
             'overdue'  => 'Quá hạn thanh toán',
         ];
 
-        return [
+        $remaining = max(0, $total - $paid);
+        $info = [
             'status'       => sanitize_key($status),
             'status_label' => $statusLabels[$status] ?? ucfirst($status),
             'total'        => $total,
             'paid'         => $paid,
-            'remaining'    => max(0, $total - $paid),
+            'remaining'    => $remaining,
         ];
+
+        if (
+            $remaining > 0
+            && class_exists(\App\Features\SePay\Settings::class)
+            && class_exists(\App\Features\SePay\QrBuilder::class)
+            && \App\Features\SePay\Settings::isConfigured()
+        ) {
+            $code = \App\Features\SePay\QrBuilder::buildProjectCode($projectId);
+            $content = \App\Features\SePay\QrBuilder::buildTransferContent($code);
+            $qrUrl = \App\Features\SePay\QrBuilder::buildUrl($remaining, $content);
+
+            if ($qrUrl !== '') {
+                $info['transfer'] = [
+                    'bank_label' => \App\Features\SePay\Settings::getBankLabel(),
+                    'account'    => \App\Features\SePay\Settings::getEffectiveAccount(),
+                    'holder'     => \App\Features\SePay\Settings::getAccountHolder(),
+                    'amount'     => $remaining,
+                    'content'    => $content,
+                    'qr_url'     => $qrUrl,
+                ];
+            }
+        }
+
+        return $info;
     }
 
     private function isPublicLog(string $type): bool

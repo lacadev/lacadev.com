@@ -388,6 +388,21 @@ add_filter('body_class', function($classes) {
                             <strong class="cp-stat__value"><?php echo esc_html(number_format((float) $payment['remaining'], 0, ',', '.')); ?>đ</strong>
                         </article>
                     </div>
+                    <?php if (!empty($payment['transfer']) && is_array($payment['transfer'])): ?>
+                        <div class="cp-sepay">
+                            <?php
+                            get_template_part('template-parts/sepay-payment-box', null, [
+                                'amount'     => (int) ($payment['transfer']['amount'] ?? 0),
+                                'content'    => (string) ($payment['transfer']['content'] ?? ''),
+                                'qr_url'     => (string) ($payment['transfer']['qr_url'] ?? ''),
+                                'bank_label' => (string) ($payment['transfer']['bank_label'] ?? ''),
+                                'account'    => (string) ($payment['transfer']['account'] ?? ''),
+                                'holder'     => (string) ($payment['transfer']['holder'] ?? ''),
+                                'context'    => 'project',
+                            ]);
+                            ?>
+                        </div>
+                    <?php endif; ?>
                 </section>
                 <?php endif; ?>
 
