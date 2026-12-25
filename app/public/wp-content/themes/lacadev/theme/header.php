@@ -218,13 +218,6 @@ if (!defined('ABSPATH')) {
                         }
                         ?>
 
-                        <!-- Editorial primary CTA -->
-                        <?php if ($contact_url !== '') : ?>
-                            <a href="<?php echo esc_url($contact_url); ?>" class="header__cta ed-btn ed-btn--secondary ed-btn--sm">
-                                <?php esc_html_e('Bắt đầu dự án', 'laca'); ?>
-                            </a>
-                        <?php endif; ?>
-
                         <!-- Mobile menu trigger -->
                         <div class="header__menu-mobile">
                             <button
