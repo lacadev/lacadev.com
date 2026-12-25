@@ -23,31 +23,13 @@ if (!$current_term instanceof \WP_Term) {
 $taxonomy  = $current_term->taxonomy;
 $post_type = ($taxonomy === 'blog_cat' && post_type_exists('blog')) ? 'blog' : 'post';
 
-$craft_term   = get_term_by('slug', 'ghi-chep-nghe', $taxonomy);
-$journey_term = get_term_by('slug', 'hanh-trinh', $taxonomy);
-$is_root      = ($current_term->slug === 'hanh-trinh');
+$craft_term   = function_exists('laca_ed_notebook_root') ? laca_ed_notebook_root('craft', $taxonomy) : get_term_by('slug', 'ghi-chep-nghe', $taxonomy);
+$journey_term = function_exists('laca_ed_notebook_root') ? laca_ed_notebook_root('journey', $taxonomy) : get_term_by('slug', 'hanh-trinh', $taxonomy);
+$is_root      = ($journey_term instanceof \WP_Term && (int) $current_term->term_id === (int) $journey_term->term_id);
 
-$tabs = [];
-if ($craft_term instanceof \WP_Term) {
-    $craft_link = get_term_link($craft_term);
-    if (!is_wp_error($craft_link)) {
-        $tabs[] = [
-            'label'  => (string) $craft_term->name,
-            'href'   => (string) $craft_link,
-            'active' => false,
-        ];
-    }
-}
-if ($journey_term instanceof \WP_Term) {
-    $journey_link = get_term_link($journey_term);
-    if (!is_wp_error($journey_link)) {
-        $tabs[] = [
-            'label'  => (string) $journey_term->name,
-            'href'   => (string) $journey_link,
-            'active' => true,
-        ];
-    }
-}
+$tabs = function_exists('laca_ed_notebook_tabs')
+    ? laca_ed_notebook_tabs('journey', $taxonomy)
+    : [];
 
 $layout = function_exists('laca_journey_layout')
     ? laca_journey_layout($current_term)
@@ -115,7 +97,6 @@ $featured_post = ($paged === 1 && !empty($main_posts) && $main_posts[0] instance
     : null;
 $feed_posts = $featured_post instanceof \WP_Post ? array_slice($main_posts, 1) : $main_posts;
 
-$bc_html      = function_exists('laca_seo_get_breadcrumbs') ? trim((string) laca_seo_get_breadcrumbs()) : '';
 $journey_url  = ($journey_term instanceof \WP_Term && !is_wp_error(get_term_link($journey_term)))
     ? (string) get_term_link($journey_term)
     : home_url('/');
@@ -147,52 +128,13 @@ $context = [
     data-ed-swap="archive"
     data-journey-layout="<?php echo esc_attr($layout); ?>"
 >
-    <div class="ed-journey-topbar">
-        <div class="ed-wrap">
-            <div class="ed-journey-topbar__inner">
-                <?php if ($bc_html !== '') : ?>
-                    <div class="ed-journey-topbar__breadcrumb ed-meta">
-                        <?php echo wp_kses_post($bc_html); ?>
-                    </div>
-                <?php else : ?>
-                    <nav class="ed-journey-topbar__breadcrumb ed-meta" aria-label="<?php esc_attr_e('Đường dẫn trang', 'laca'); ?>">
-                        <a href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Trang chủ', 'laca'); ?></a>
-                        <span class="ed-journey-topbar__bc-sep" aria-hidden="true">/</span>
-                        <span aria-current="page"><?php echo esc_html($current_term->name); ?></span>
-                    </nav>
-                <?php endif; ?>
-
-                <?php if (!empty($tabs)) : ?>
-                    <nav class="ed-journey-topbar__tabs" aria-label="<?php esc_attr_e('Chuyển cuốn sổ ghi chép', 'laca'); ?>">
-                        <?php foreach ($tabs as $tab) : ?>
-                            <?php if ($tab['active'] && $is_root) : ?>
-                                <span class="ed-journey-topbar__tab is-active" aria-current="page">
-                                    <?php echo esc_html($tab['label']); ?>
-                                </span>
-                            <?php elseif ($tab['active']) : ?>
-                                <a
-                                    class="ed-journey-topbar__tab is-active"
-                                    href="<?php echo esc_url($tab['href']); ?>"
-                                    aria-current="true"
-                                    data-ed-nav="tab"
-                                >
-                                    <?php echo esc_html($tab['label']); ?>
-                                </a>
-                            <?php else : ?>
-                                <a
-                                    class="ed-journey-topbar__tab"
-                                    href="<?php echo esc_url($tab['href']); ?>"
-                                    data-ed-nav="tab"
-                                >
-                                    <?php echo esc_html($tab['label']); ?>
-                                </a>
-                            <?php endif; ?>
-                        <?php endforeach; ?>
-                    </nav>
-                <?php endif; ?>
-            </div>
-        </div>
-    </div>
+    <?php
+    get_template_part('template-parts/archive/notebook-topbar', null, [
+        'current_term' => $current_term,
+        'tabs'         => $tabs,
+        'is_root'      => $is_root,
+    ]);
+    ?>
 
     <?php get_template_part('template-parts/journey/layout-' . $render_layout, null, $context); ?>
 </div>

@@ -529,6 +529,15 @@ if (!function_exists('laca_ed_post_card')) {
         }
 
         if ($variant === 'compact') {
+            if (!empty($args['meta']) && $args['meta'] === 'date') {
+                $html  = '<article class="ed-card ed-card--compact ed-card--compact-date">';
+                $html .= '<' . $heading_tag . ' class="ed-card__title"><a class="ed-card__title-link" href="' . esc_url($permalink) . '">' . esc_html($title) . '</a></' . $heading_tag . '>';
+                $html .= '<time class="ed-card__date ed-caption" datetime="' . esc_attr($date_iso) . '">' . esc_html($date_display) . '</time>';
+                $html .= '</article>';
+
+                return $html;
+            }
+
             $compact_meta = implode(' | ', array_filter([$term_name, $date_display], static fn($v) => $v !== ''));
             $html         = '<article class="ed-card ed-card--compact">';
             if ($compact_meta !== '') {
@@ -849,6 +858,270 @@ add_action('trashed_post', static function (int $post_id): void {
     }
 }, 20, 1);
 
+if (!function_exists('laca_ed_notebook_root')) {
+    /**
+     * Resolve the root WP_Term of one of the two editorial notebooks (`craft` | `journey`)
+     * in the requested or current Polylang language, falling back to the VI root term.
+     *
+     * @param string      $key      Notebook key: 'craft' (ghi-chep-nghe) or 'journey' (hanh-trinh).
+     * @param string      $taxonomy Taxonomy name (default 'category').
+     * @param string|null $lang     Optional Polylang language slug; null uses current language.
+     * @return \WP_Term|null
+     */
+    function laca_ed_notebook_root(string $key, string $taxonomy = 'category', ?string $lang = null): ?\WP_Term
+    {
+        static $cache = [];
+
+        $slug_map = [
+            'craft'   => 'ghi-chep-nghe',
+            'journey' => 'hanh-trinh',
+        ];
+        if (!isset($slug_map[$key])) {
+            return null;
+        }
+
+        $target_lang = $lang;
+        if ($target_lang === null || $target_lang === '') {
+            $target_lang = function_exists('pll_current_language')
+                ? (string) pll_current_language('slug')
+                : '';
+        }
+
+        $cache_key = $key . '|' . $taxonomy . '|' . $target_lang;
+        if (array_key_exists($cache_key, $cache)) {
+            return $cache[$cache_key];
+        }
+
+        // Look up VI root term without Polylang current-language filtering so EN requests still find it.
+        $vi_terms = get_terms([
+            'taxonomy'   => $taxonomy,
+            'slug'       => $slug_map[$key],
+            'hide_empty' => false,
+            'number'     => 1,
+            'lang'       => '',
+        ]);
+
+        $vi_term = (is_array($vi_terms) && !empty($vi_terms) && $vi_terms[0] instanceof \WP_Term)
+            ? $vi_terms[0]
+            : null;
+
+        if (!$vi_term instanceof \WP_Term) {
+            $cache[$cache_key] = null;
+            return null;
+        }
+
+        $resolved = $vi_term;
+        if ($target_lang !== '' && function_exists('pll_get_term')) {
+            $tr_id = (int) pll_get_term((int) $vi_term->term_id, $target_lang);
+            if ($tr_id > 0) {
+                $tr_term = get_term($tr_id, $taxonomy);
+                if ($tr_term instanceof \WP_Term) {
+                    $resolved = $tr_term;
+                }
+            }
+        }
+
+        $cache[$cache_key] = $resolved;
+        return $resolved;
+    }
+}
+
+if (!function_exists('laca_ed_term_in_notebook')) {
+    /**
+     * Check whether a WP_Term is the root of notebook `$key` (in its own language) or a descendant of it.
+     */
+    function laca_ed_term_in_notebook(\WP_Term $term, string $key): bool
+    {
+        $term_lang = function_exists('pll_get_term_language')
+            ? (string) pll_get_term_language((int) $term->term_id)
+            : '';
+
+        $root = laca_ed_notebook_root($key, $term->taxonomy, $term_lang !== '' ? $term_lang : null);
+        if (!$root instanceof \WP_Term) {
+            return false;
+        }
+
+        if ((int) $term->term_id === (int) $root->term_id) {
+            return true;
+        }
+
+        $ancestor_ids = get_ancestors((int) $term->term_id, $term->taxonomy, 'taxonomy');
+        if (empty($ancestor_ids)) {
+            return false;
+        }
+
+        return in_array((int) $root->term_id, array_map('intval', $ancestor_ids), true);
+    }
+}
+
+if (!function_exists('laca_ed_is_notebook_root')) {
+    /**
+     * Return 'craft' or 'journey' if `$term` is the exact root term of that notebook in its language, else null.
+     */
+    function laca_ed_is_notebook_root(\WP_Term $term): ?string
+    {
+        $term_lang = function_exists('pll_get_term_language')
+            ? (string) pll_get_term_language((int) $term->term_id)
+            : '';
+
+        foreach (['craft', 'journey'] as $key) {
+            $root = laca_ed_notebook_root($key, $term->taxonomy, $term_lang !== '' ? $term_lang : null);
+            if ($root instanceof \WP_Term && (int) $root->term_id === (int) $term->term_id) {
+                return $key;
+            }
+        }
+
+        return null;
+    }
+}
+
+if (!function_exists('laca_ed_blog_page_id')) {
+    /**
+     * Resolve the `page_for_posts` page ID in the requested or current Polylang language.
+     *
+     * @param string|null $lang Optional Polylang language slug; null uses current language.
+     * @return int Page ID or 0 when not configured / not translated for target language.
+     */
+    function laca_ed_blog_page_id(?string $lang = null): int
+    {
+        $base_id = (int) get_option('page_for_posts');
+        if ($base_id <= 0) {
+            return 0;
+        }
+
+        if (function_exists('pll_get_post')) {
+            $target_lang = ($lang !== null && $lang !== '')
+                ? $lang
+                : (function_exists('pll_current_language') ? (string) pll_current_language('slug') : '');
+
+            if ($target_lang !== '') {
+                $tr_id = (int) pll_get_post($base_id, $target_lang);
+                if ($tr_id > 0) {
+                    return $tr_id;
+                }
+                // If on non-default language without a translation, do not link to VI page.
+                $default_lang = function_exists('pll_default_language') ? (string) pll_default_language('slug') : '';
+                if ($default_lang !== '' && $target_lang !== $default_lang) {
+                    return 0;
+                }
+            }
+        }
+
+        return $base_id;
+    }
+}
+
+if (!function_exists('laca_ed_notebook_tabs')) {
+    /**
+     * Build the shared 3-tab list for Blog hub & the 2 editorial notebooks:
+     * [Blog page (when page_for_posts > 0), Craft notebook, Journey notebook].
+     *
+     * @param string $active_key Active tab key: 'blog' | 'craft' | 'journey' | ''.
+     * @param string $taxonomy   Taxonomy name (default 'category').
+     * @return array<int, array{key: string, label: string, href: string, active: bool}>
+     */
+    function laca_ed_notebook_tabs(string $active_key = '', string $taxonomy = 'category'): array
+    {
+        $tabs = [];
+
+        $blog_id = laca_ed_blog_page_id();
+        if ($blog_id > 0) {
+            $blog_url   = get_permalink($blog_id);
+            $blog_title = trim(wp_strip_all_tags((string) get_the_title($blog_id)));
+            if (is_string($blog_url) && $blog_url !== '' && $blog_title !== '') {
+                $tabs[] = [
+                    'key'    => 'blog',
+                    'label'  => $blog_title,
+                    'href'   => $blog_url,
+                    'active' => ($active_key === 'blog'),
+                ];
+            }
+        }
+
+        $craft_term = laca_ed_notebook_root('craft', $taxonomy);
+        if ($craft_term instanceof \WP_Term) {
+            $craft_link = get_term_link($craft_term);
+            if (!is_wp_error($craft_link)) {
+                $tabs[] = [
+                    'key'    => 'craft',
+                    'label'  => (string) $craft_term->name,
+                    'href'   => (string) $craft_link,
+                    'active' => ($active_key === 'craft'),
+                ];
+            }
+        }
+
+        $journey_term = laca_ed_notebook_root('journey', $taxonomy);
+        if ($journey_term instanceof \WP_Term) {
+            $journey_link = get_term_link($journey_term);
+            if (!is_wp_error($journey_link)) {
+                $tabs[] = [
+                    'key'    => 'journey',
+                    'label'  => (string) $journey_term->name,
+                    'href'   => (string) $journey_link,
+                    'active' => ($active_key === 'journey'),
+                ];
+            }
+        }
+
+        return $tabs;
+    }
+}
+
+if (!function_exists('laca_ed_branch_term_count')) {
+    /**
+     * Count published posts in a notebook root term + its descendants using WP term counts (0 post queries).
+     *
+     * @param \WP_Term $root Root term.
+     * @return int
+     */
+    function laca_ed_branch_term_count(\WP_Term $root): int
+    {
+        $total = (int) $root->count;
+        $children = get_terms([
+            'taxonomy'   => $root->taxonomy,
+            'child_of'   => (int) $root->term_id,
+            'hide_empty' => false,
+        ]);
+        if (is_array($children)) {
+            foreach ($children as $child) {
+                if ($child instanceof \WP_Term) {
+                    $total += (int) $child->count;
+                }
+            }
+        }
+        return $total;
+    }
+}
+
+if (!function_exists('laca_ed_post_in_notebook')) {
+    /**
+     * Check whether a post belongs to notebook `$key` ('craft' | 'journey') in any language.
+     */
+    function laca_ed_post_in_notebook(int $post_id, string $key): bool
+    {
+        if ($post_id <= 0) {
+            return false;
+        }
+
+        $post_type = get_post_type($post_id);
+        $taxonomy  = ($post_type === 'blog' && taxonomy_exists('blog_cat')) ? 'blog_cat' : 'category';
+        $terms     = get_the_terms($post_id, $taxonomy);
+
+        if (!is_array($terms) || empty($terms)) {
+            return false;
+        }
+
+        foreach ($terms as $term) {
+            if ($term instanceof \WP_Term && laca_ed_term_in_notebook($term, $key)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+
 if (!function_exists('laca_ed_term_in_branch')) {
     /**
      * Check whether a WP_Term matches `$root_slug` or descends from it.
@@ -989,8 +1262,8 @@ add_filter('laca_seo/frontend/breadcrumb/items', static function (array $crumbs)
         if (
             $term instanceof \WP_Term
             && (int) $term->parent > 0
-            && function_exists('laca_ed_term_in_branch')
-            && (laca_ed_term_in_branch($term, 'ghi-chep-nghe') || laca_ed_term_in_branch($term, 'hanh-trinh'))
+            && function_exists('laca_ed_term_in_notebook')
+            && (laca_ed_term_in_notebook($term, 'craft') || laca_ed_term_in_notebook($term, 'journey'))
         ) {
             $ancestor_ids = array_reverse(get_ancestors((int) $term->term_id, $term->taxonomy, 'taxonomy'));
             if (!empty($ancestor_ids)) {

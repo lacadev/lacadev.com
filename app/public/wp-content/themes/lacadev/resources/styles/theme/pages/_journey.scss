@@ -8,9 +8,10 @@
 // =============================================================================
 
 // -----------------------------------------------------------------------------
-// 1. Compact 1-line Topbar (Breadcrumb + 2 Notebook Tabs)
+// 1. Compact 1-line Topbar (Breadcrumb + 2 Notebook Tabs — shared Craft & Journey)
 // -----------------------------------------------------------------------------
 
+.ed-notebook-topbar,
 .ed-journey-topbar {
   padding-top: $edSpace6;
   padding-bottom: $edSpace4;
@@ -27,12 +28,19 @@
     align-items: center;
     justify-content: space-between;
     gap: $edSpace3 $edSpace5;
+
+    @include mix.maxWidth($sm) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $edSpace2;
+    }
   }
 
   &__breadcrumb,
   &__breadcrumb.ed-meta {
     margin: 0;
     min-width: 0;
+    max-width: 100%;
     letter-spacing: 0;
     text-transform: none;
 
@@ -47,6 +55,27 @@
       margin: 0;
       padding: 0;
       list-style: none;
+    }
+
+    @include mix.maxWidth($sm) {
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      .laca-breadcrumb,
+      ol,
+      ul,
+      p {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      li {
+        display: inline;
+      }
     }
 
     a {
@@ -75,7 +104,17 @@
     flex-shrink: 0;
 
     @include mix.maxWidth($sm) {
+      display: flex;
+      width: 100%;
+      max-width: 100%;
       gap: $edSpace4;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
     }
   }
 
@@ -83,6 +122,8 @@
     position: relative;
     display: inline-flex;
     align-items: center;
+    white-space: nowrap;
+    flex-shrink: 0;
     min-height: rem(36);
     padding: $edSpace1 0;
     font-family: $edFontDisplay;
@@ -149,6 +190,17 @@
     @include ed-eyebrow;
 
     margin: 0;
+  }
+
+  &--craft {
+    @include mix.maxWidth($xs) {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+      gap: $edSpace3 $edSpace4;
+
+      .ed-journey-stats__val {
+        font-size: $edFsH3;
+      }
+    }
   }
 }
 
@@ -222,8 +274,8 @@
 // -----------------------------------------------------------------------------
 
 .ed-journey-nav {
-  padding-top: $edSpace5;
-  padding-bottom: $edSpace5;
+  padding-top: $edSpace4;
+  padding-bottom: $edSpace4;
   border-top: 1px solid $edLine;
   border-bottom: 1px solid $edLine;
 
@@ -231,13 +283,28 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: $edSpace2;
+    gap: $edSpace2 $edSpace5;
+
+    @include mix.maxWidth($sm) {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      max-width: 100%;
+      gap: $edSpace2 $edSpace4;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
   }
 
   &__chip {
     display: inline-flex;
     align-items: center;
     gap: $edSpace1;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 
   &__count {
@@ -352,6 +419,27 @@
 
   &__side {
     min-width: 0;
+  }
+}
+
+// Craft Notebook single-column 8/12 hero (reuses `.ed-jr-hero` spacing, typography & stats)
+.ed-notebook-hero {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: $edGridGap;
+
+    @include mix.maxWidth($md) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__intro {
+    grid-column: span 8;
+
+    @include mix.maxWidth($md) {
+      grid-column: auto;
+    }
   }
 }
 

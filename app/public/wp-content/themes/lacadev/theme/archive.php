@@ -3,9 +3,107 @@
  * App Layout: layouts/app.php
  *
  * This is the template that is used for displaying all posts by default.
+ * Post tag / author / date archives render with the unified editorial notebook shell.
  *
  * @package WPEmergeTheme
  */
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+$queried_post_type = get_query_var('post_type');
+$is_core_post_arch = (empty($queried_post_type) || $queried_post_type === 'post');
+
+if ($is_core_post_arch && (is_tag() || is_author() || is_date())) {
+    global $wp_query;
+
+    if (is_tag()) {
+        $arch_eyebrow = __('Thẻ', 'laca');
+        $arch_lead    = trim(wp_strip_all_tags((string) term_description()));
+        $arch_term    = get_queried_object() instanceof \WP_Term ? get_queried_object() : null;
+    } elseif (is_author()) {
+        $arch_eyebrow = __('Tác giả', 'laca');
+        $arch_lead    = '';
+        $arch_term    = null;
+    } else {
+        $arch_eyebrow = __('Lưu trữ', 'laca');
+        $arch_lead    = '';
+        $arch_term    = null;
+    }
+
+    $arch_title = trim(wp_strip_all_tags((string) get_the_archive_title()));
+    $blog_id    = function_exists('laca_ed_blog_page_id') ? laca_ed_blog_page_id() : (int) get_option('page_for_posts');
+    $blog_label = ($blog_id > 0 && trim((string) get_the_title($blog_id)) !== '')
+        ? trim((string) get_the_title($blog_id))
+        : __('Blog', 'laca');
+
+    $tabs       = function_exists('laca_ed_notebook_tabs') ? laca_ed_notebook_tabs('', 'category') : [];
+    $paged      = max(1, (int) get_query_var('paged'));
+    $main_posts = !empty($wp_query->posts) && is_array($wp_query->posts) ? $wp_query->posts : [];
+    ?>
+    <div class="ed-journal-archive ed-blog-archive" data-ed-swap="archive">
+        <?php
+        get_template_part('template-parts/archive/notebook-topbar', null, [
+            'current_term' => $arch_term,
+            'title'        => $arch_title,
+            'tabs'         => $tabs,
+            'is_root'      => false,
+        ]);
+
+        get_template_part('template-parts/archive/notebook-hero', null, [
+            'eyebrow' => $arch_eyebrow,
+            'title'   => $arch_title,
+            'lead'    => $arch_lead,
+            'stats'   => false,
+        ]);
+        ?>
+
+        <section class="ed-archive-toolbar">
+            <div class="ed-wrap">
+                <div class="ed-archive-toolbar__inner">
+                    <?php
+                    get_template_part('template-parts/archive/notebook-search', null, [
+                        'root'        => 'all',
+                        'scope_label' => $blog_label,
+                        'post_type'   => 'post',
+                    ]);
+                    ?>
+                </div>
+            </div>
+        </section>
+
+        <?php
+        get_template_part('template-parts/archive/notebook-feed', null, [
+            'main_posts' => $main_posts,
+            'paged'      => $paged,
+            'taxonomy'   => 'category',
+            'post_type'  => 'post',
+            'wp_query'   => $wp_query,
+            'featured'   => false,
+        ]);
+        ?>
+    </div>
+
+    <div
+        class="screen-reader-text"
+        aria-live="polite"
+        data-ed-nav-live
+        data-loading-text="<?php esc_attr_e('Đang tải…', 'laca'); ?>"
+        data-loaded-text="<?php /* translators: %s: tên chuyên mục */ esc_attr_e('Đã hiển thị: %s', 'laca'); ?>"
+        data-error-text="<?php esc_attr_e('Không tải được, đang mở lại trang…', 'laca'); ?>"
+    ></div>
+
+    <?php
+    echo render_block([
+        'blockName'    => 'lacadev/newsletter-block',
+        'attrs'        => [],
+        'innerBlocks'  => [],
+        'innerHTML'    => '',
+        'innerContent' => [],
+    ]);
+    return;
+}
 
 theBreadcrumb();
 

@@ -136,7 +136,15 @@ if (!function_exists('laca_journey_layout')) {
             return $own;
         }
 
-        if ($term->slug !== 'hanh-trinh') {
+        $term_lang    = function_exists('pll_get_term_language') ? (string) pll_get_term_language((int) $term->term_id) : '';
+        $journey_root = function_exists('laca_ed_notebook_root')
+            ? laca_ed_notebook_root('journey', $term->taxonomy, $term_lang !== '' ? $term_lang : null)
+            : null;
+        $is_root = ($journey_root instanceof \WP_Term)
+            ? ((int) $term->term_id === (int) $journey_root->term_id)
+            : ($term->slug === 'hanh-trinh');
+
+        if (!$is_root) {
             $ancestor_ids = get_ancestors((int) $term->term_id, $term->taxonomy, 'taxonomy');
             foreach ($ancestor_ids as $ancestor_id) {
                 $ancestor = get_term((int) $ancestor_id, $term->taxonomy);
@@ -147,13 +155,16 @@ if (!function_exists('laca_journey_layout')) {
                 if (in_array($anc_val, $allowed, true)) {
                     return $anc_val;
                 }
-                if ($ancestor->slug === 'hanh-trinh') {
+                $anc_is_root = ($journey_root instanceof \WP_Term)
+                    ? ((int) $ancestor->term_id === (int) $journey_root->term_id)
+                    : ($ancestor->slug === 'hanh-trinh');
+                if ($anc_is_root) {
                     break;
                 }
             }
         }
 
-        return $term->slug === 'hanh-trinh' ? 'regions' : 'notebook';
+        return $is_root ? 'regions' : 'notebook';
     }
 }
 
@@ -657,14 +668,21 @@ if (!function_exists('laca_journey_post_region_name')) {
             return '';
         }
 
+        $post_lang    = function_exists('pll_get_post_language') ? (string) pll_get_post_language($post_id) : '';
+        $journey_root = function_exists('laca_ed_notebook_root')
+            ? laca_ed_notebook_root('journey', $taxonomy, $post_lang !== '' ? $post_lang : null)
+            : null;
+        $root_id = $journey_root instanceof \WP_Term ? (int) $journey_root->term_id : 0;
+
         $best       = null;
         $best_depth = -1;
         foreach ($terms as $t) {
             if (!$t instanceof \WP_Term) {
                 continue;
             }
-            $depth = count(get_ancestors((int) $t->term_id, $taxonomy, 'taxonomy'));
-            if ($t->slug !== 'hanh-trinh' && $depth > $best_depth) {
+            $is_root = $root_id > 0 ? ((int) $t->term_id === $root_id) : ($t->slug === 'hanh-trinh');
+            $depth   = count(get_ancestors((int) $t->term_id, $taxonomy, 'taxonomy'));
+            if (!$is_root && $depth > $best_depth) {
                 $best       = $t;
                 $best_depth = $depth;
             } elseif ($best === null) {
