@@ -3,7 +3,7 @@
  * Journey Archive Part — Filter Chip Bar + Shared Notebook Search.
  *
  * Preserves `data-ed-nav="chip"` instant swap and shares `.ed-archive-toolbar__inner`
- * layout with the Craft notebook toolbar across all 3 variants (`regions|notebook|poster`).
+ * layout uniformly across all Journey archive categories.
  *
  * @package WPEmergeTheme
  */
@@ -18,7 +18,6 @@ $journey_term = isset($args['journey_term']) && $args['journey_term'] instanceof
 $post_type    = !empty($args['post_type']) ? (string) $args['post_type'] : 'post';
 $all_active   = !empty($args['all_active']);
 $all_count    = isset($args['all_count']) ? (int) $args['all_count'] : 0;
-$variant      = !empty($args['variant']) ? sanitize_key((string) $args['variant']) : 'regions';
 
 if (empty($nav_terms) && !$journey_term instanceof \WP_Term) {
     return;
@@ -29,7 +28,7 @@ $all_link = ($all_term instanceof \WP_Term && !is_wp_error(get_term_link($all_te
     : '';
 ?>
 
-<section class="ed-archive-toolbar ed-journey-nav ed-journey-nav--<?php echo esc_attr($variant); ?>">
+<section class="ed-archive-toolbar ed-journey-nav">
     <div class="ed-wrap">
         <div class="ed-archive-toolbar__inner">
             <?php if (!empty($nav_terms)) : ?>

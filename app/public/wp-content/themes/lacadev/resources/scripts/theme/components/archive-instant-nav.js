@@ -167,6 +167,34 @@ function announceLive( state, label = '' ) {
 }
 
 /**
+ * Scroll the active filter chip into the center of its horizontally scrollable
+ * toolbar rail when it overflows outside the visible area.
+ *
+ * @param {Document|Element} root Container to inspect.
+ */
+function scrollActiveChipIntoView( root = document ) {
+	const chipBar = root.querySelector( '.ed-archive-toolbar__chips' );
+	if ( ! chipBar || chipBar.scrollWidth <= chipBar.clientWidth ) {
+		return;
+	}
+	const activeChip = chipBar.querySelector(
+		'.ed-chip.is-active, .ed-chip[aria-current="page"]'
+	);
+	if ( ! activeChip ) {
+		return;
+	}
+	const barRect = chipBar.getBoundingClientRect();
+	const chipRect = activeChip.getBoundingClientRect();
+	if ( chipRect.left < barRect.left || chipRect.right > barRect.right ) {
+		activeChip.scrollIntoView( {
+			block: 'nearest',
+			inline: 'center',
+			behavior: prefersReducedMotion() ? 'instant' : 'smooth',
+		} );
+	}
+}
+
+/**
  * Fall back to native browser navigation.
  *
  * @param {string}  url       Target URL.
@@ -576,6 +604,18 @@ function handleScrollAndFocus( newSwapEl, options ) {
 		}
 	}
 
+	if ( navType === 'chip' ) {
+		scrollActiveChipIntoView( newSwapEl );
+		const h1 = newSwapEl.querySelector( 'h1' );
+		if ( h1 ) {
+			if ( ! h1.hasAttribute( 'tabindex' ) ) {
+				h1.setAttribute( 'tabindex', '-1' );
+			}
+			h1.focus( { preventScroll: true } );
+			return;
+		}
+	}
+
 	// Restore focus to the corresponding chip/link in the new DOM (matched by normalized href).
 	const normTarget = normalizeUrl( finalUrl );
 	const navLinks = newSwapEl.querySelectorAll( NAV_LINK_SELECTOR );
@@ -796,6 +836,7 @@ export function initArchiveInstantNav( onSwapped ) {
 
 	// Only take over scroll restoration when the current page uses archive swap.
 	if ( document.querySelector( SWAP_SELECTOR ) ) {
+		scrollActiveChipIntoView( document );
 		if ( 'scrollRestoration' in window.history ) {
 			window.history.scrollRestoration = 'manual';
 		}
