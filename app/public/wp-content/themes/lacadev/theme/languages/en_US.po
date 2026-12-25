@@ -18195,17 +18195,9 @@ msgstr ""
 msgid "Gửi yêu cầu dự án"
 msgstr "Send a project inquiry"
 
-#: theme/footer.php:169
-msgid "Liên kết dịch vụ"
-msgstr "Service links"
-
 #: theme/footer.php:186
 msgid "Viết"
 msgstr "Writing"
-
-#: theme/footer.php:187
-msgid "Liên kết bài viết"
-msgstr "Writing links"
 
 #: theme/footer.php:246
 msgid "Cùng nhau viết nên hành trình mới"
@@ -18867,10 +18859,6 @@ msgstr ""
 #: theme/setup/theme-options.php:27
 msgid "Kiểu footer"
 msgstr "Footer style"
-
-#: theme/setup/theme-options.php:29
-msgid "Editorial: nền mực, 4 cột (mặc định)"
-msgstr "Editorial: dark ink band, 4 columns (default)"
 
 #: theme/setup/theme-options.php:30
 msgid "Cổ điển: nền sáng, 3 cột như bản cũ"
@@ -22818,3 +22806,12 @@ msgid "%s bình luận"
 msgid_plural "%s bình luận"
 msgstr[0] "%s comment"
 msgstr[1] "%s comments"
+
+msgid "%1$s của %2$s"
+msgstr "%2$s on %1$s"
+
+msgid "Editorial: gọn, logo + liên hệ (mặc định)"
+msgstr "Editorial: compact, logo + contact (default)"
+
+msgid "Mỗi tháng 1–2 bài, huỷ bất cứ lúc nào."
+msgstr "1–2 posts a month, unsubscribe anytime."

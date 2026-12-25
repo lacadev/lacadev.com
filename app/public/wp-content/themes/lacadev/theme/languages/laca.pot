@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-25T14:10:25+00:00\n"
+"POT-Creation-Date: 2026-12-25T16:44:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -104,7 +104,6 @@ msgstr ""
 #: app/src/Features/LacaSeo/Admin/views/general.php:14
 #: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:844
 #: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1619
-#: block-gutenberg/service-index-block/build/index.js:2
 #: block-gutenberg/service-index-block/edit.js:288
 msgid "Đường dẫn"
 msgstr ""
@@ -112,20 +111,13 @@ msgstr ""
 #: app/helpers/case-study.php:719
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:344
 #: app/src/Features/SePay/Gateway.php:59
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:112
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:60
 #: block-gutenberg/journal-split-block/edit.js:64
-#: block-gutenberg/milestones-block/build/index.js:2
 #: block-gutenberg/milestones-block/edit.js:188
-#: block-gutenberg/product-grid-block/build/index.js:1
 #: block-gutenberg/product-grid-block/edit.js:86
-#: block-gutenberg/service-block/build/index.js:1
 #: block-gutenberg/service-block/edit.js:245
-#: block-gutenberg/values-block/build/index.js:2
 #: block-gutenberg/values-block/edit.js:177
-#: block-gutenberg/work-showcase-block/build/index.js:1
 #: block-gutenberg/work-showcase-block/edit.js:88
 msgid "Tiêu đề"
 msgstr ""
@@ -144,7 +136,6 @@ msgstr ""
 #: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:283
 #: theme/page_templates/template-contact.php:168
 #: theme/template-parts/loop-post.php:39
-#: block-gutenberg/values-block/build/index.js:2
 #: block-gutenberg/values-block/edit.js:192
 msgid "Nội dung"
 msgstr ""
@@ -240,11 +231,8 @@ msgstr ""
 #: theme/template-parts/journey/layout-notebook.php:114
 #: theme/template-parts/journey/layout-regions.php:164
 #: theme/template-parts/journey/mini/notebook.php:58
-#: block-gutenberg/about-split-block/build/index.js:1
 #: block-gutenberg/about-split-block/edit.js:179
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:271
-#: block-gutenberg/photo-essay-block/build/index.js:2
 #: block-gutenberg/photo-essay-block/edit.js:306
 msgid "Chưa có ảnh"
 msgstr ""
@@ -267,23 +255,23 @@ msgstr ""
 msgid "km"
 msgstr ""
 
-#: app/helpers/editorial.php:1186
+#: app/helpers/editorial.php:1211
 msgid "Đoạn mở đầu (Lead)"
 msgstr ""
 
-#: app/helpers/editorial.php:1214
+#: app/helpers/editorial.php:1239
 msgid "← Trước"
 msgstr ""
 
-#: app/helpers/editorial.php:1215
+#: app/helpers/editorial.php:1240
 msgid "Sau →"
 msgstr ""
 
-#: app/helpers/editorial.php:1222
+#: app/helpers/editorial.php:1247
 msgid "Phân trang"
 msgstr ""
 
-#: app/helpers/editorial.php:1328
+#: app/helpers/editorial.php:1353
 #: app/src/PostTypes/template.php:26
 #: app/src/PostTypes/template.php:27
 #: theme/template-parts/editorial-template-archive.php:27
@@ -330,14 +318,12 @@ msgstr ""
 #: block-gutenberg/trip-facts-block/render.php:29
 #: theme/setup/post_trip_meta.php:34
 #: theme/single-case_study.php:207
-#: block-gutenberg/trip-facts-block/build/index.js:1
 #: block-gutenberg/trip-facts-block/edit.js:13
 msgid "Thời gian"
 msgstr ""
 
 #: app/helpers/journey.php:599
 #: block-gutenberg/trip-facts-block/render.php:30
-#: block-gutenberg/trip-facts-block/build/index.js:1
 #: block-gutenberg/trip-facts-block/edit.js:14
 msgid "Quãng đường"
 msgstr ""
@@ -345,7 +331,6 @@ msgstr ""
 #: app/helpers/journey.php:600
 #: block-gutenberg/trip-facts-block/render.php:31
 #: theme/setup/post_trip_meta.php:41
-#: block-gutenberg/trip-facts-block/build/index.js:1
 #: block-gutenberg/trip-facts-block/edit.js:15
 msgid "Phương tiện"
 msgstr ""
@@ -1211,7 +1196,7 @@ msgstr ""
 #: app/src/Features/ContactForm/NewsletterHandler.php:205
 #: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:28
 #: app/src/Settings/AdminSettings.php:1831
-#: theme/comments.php:92
+#: theme/comments.php:95
 #: theme/page_templates/template-contact.php:53
 msgid "Email"
 msgstr ""
@@ -2160,7 +2145,7 @@ msgstr ""
 #: app/src/Features/DiscordHub/Monitors/UpdateMonitor.php:134
 #: app/src/Features/FrontendChatbot/ChatbotLead.php:109
 #: app/src/Features/FrontendChatbot/ChatbotLead.php:121
-#: theme/comments.php:88
+#: theme/comments.php:91
 msgid "Tên"
 msgstr ""
 
@@ -2333,9 +2318,7 @@ msgstr ""
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:265
 #: app/src/Features/GoogleServices/views/partials/google-report.php:520
 #: app/src/Features/GoogleServices/views/search-console.php:188
-#: block-gutenberg/block-seo-faq/build/index.js:2
 #: block-gutenberg/block-seo-faq/edit.js:193
-#: block-gutenberg/block-seo-howto/build/index.js:2
 #: block-gutenberg/block-seo-howto/edit.js:155
 msgid "Hiển thị"
 msgstr ""
@@ -2555,7 +2538,6 @@ msgstr ""
 #: app/src/Features/FrontendChatbot/ChatbotLead.php:121
 #: app/src/Features/GoogleServices/GoogleDashboardService.php:729
 #: block-gutenberg/pricing-block/render.php:39
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:395
 msgid "Liên hệ"
 msgstr ""
@@ -2876,7 +2858,7 @@ msgstr ""
 
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:620
 #: app/src/Features/GoogleServices/views/partials/google-report.php:954
-#: theme/comments.php:36
+#: theme/comments.php:37
 msgid "Đóng"
 msgstr ""
 
@@ -4260,7 +4242,6 @@ msgstr ""
 #: theme/single-case_study.php:173
 #: theme/template-parts/archive/notebook-topbar.php:37
 #: theme/template-parts/breadcrumb.php:24
-#: block-gutenberg/page-intro-block/build/index.js:3
 #: block-gutenberg/page-intro-block/edit.js:510
 msgid "Đường dẫn trang"
 msgstr ""
@@ -4446,7 +4427,6 @@ msgstr ""
 #: app/src/Features/GoogleServices/views/partials/pagespeed-panel.php:108
 #: app/src/Features/GoogleServices/views/partials/pagespeed-panel.php:183
 #: block-gutenberg/service-index-block/render.php:100
-#: block-gutenberg/service-index-block/build/index.js:2
 #: block-gutenberg/service-index-block/edit.js:383
 msgid "Chi tiết"
 msgstr ""
@@ -5914,7 +5894,6 @@ msgstr ""
 #: theme/single-case_study.php:174
 #: theme/template-parts/archive/notebook-topbar.php:38
 #: theme/template-parts/breadcrumb.php:25
-#: block-gutenberg/page-intro-block/build/index.js:3
 #: block-gutenberg/page-intro-block/edit.js:512
 msgid "Trang chủ"
 msgstr ""
@@ -6120,7 +6099,6 @@ msgstr ""
 #: theme/page_templates/template-contact.php:83
 #: theme/page_templates/template-contact.php:95
 #: theme/setup/post_trip_meta.php:28
-#: block-gutenberg/trip-facts-block/build/index.js:1
 #: block-gutenberg/trip-facts-block/edit.js:11
 msgid "Địa điểm"
 msgstr ""
@@ -7207,13 +7185,9 @@ msgstr ""
 
 #: app/src/Features/ProjectManagement/FleetPage.php:123
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:610
-#: block-gutenberg/blog-block/build/index.js:1
 #: block-gutenberg/blog-block/edit.js:255
-#: block-gutenberg/product-grid-block/build/index.js:1
 #: block-gutenberg/product-grid-block/edit.js:118
-#: block-gutenberg/project-block/build/index.js:1
 #: block-gutenberg/project-block/edit.js:215
-#: block-gutenberg/staggered-blog-block/build/index.js:1
 #: block-gutenberg/staggered-blog-block/edit.js:255
 msgid "Mới nhất"
 msgstr ""
@@ -7351,7 +7325,7 @@ msgstr ""
 
 #: app/src/Features/ProjectManagement/FleetPage.php:722
 #: app/src/Features/ProjectManagement/FleetPage.php:821
-#: theme/comments.php:33
+#: theme/comments.php:34
 msgid "Lỗi"
 msgstr ""
 
@@ -7551,7 +7525,6 @@ msgstr ""
 
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:635
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:1048
-#: block-gutenberg/route-timeline-block/build/index.js:2
 #: block-gutenberg/route-timeline-block/edit.js:62
 #: block-gutenberg/route-timeline-block/edit.js:253
 msgid "Ngày"
@@ -7708,7 +7681,6 @@ msgid "Client"
 msgstr ""
 
 #: app/src/Features/ProjectManagement/ProjectAdminColumns.php:55
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:270
 msgid "Ảnh"
 msgstr ""
@@ -7799,14 +7771,10 @@ msgid "Tính năng kỹ thuật"
 msgstr ""
 
 #: app/src/Features/ProjectManagement/ProjectFields.php:255
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:70
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:193
 #: block-gutenberg/pricing-block/edit.js:382
-#: block-gutenberg/product-grid-block/build/index.js:1
 #: block-gutenberg/product-grid-block/edit.js:93
-#: block-gutenberg/service-index-block/build/index.js:2
 #: block-gutenberg/service-index-block/edit.js:258
 #: block-gutenberg/service-index-block/edit.js:370
 msgid "Mô tả ngắn"
@@ -8857,9 +8825,7 @@ msgstr ""
 #: app/src/Features/SePay/Gateway.php:66
 #: app/src/Settings/Security/MalwareScanner.php:589
 #: theme/setup/woocommerce.php:418
-#: block-gutenberg/milestones-block/build/index.js:2
 #: block-gutenberg/milestones-block/edit.js:203
-#: block-gutenberg/stats-block/build/index.js:2
 #: block-gutenberg/stats-block/edit.js:212
 msgid "Mô tả"
 msgstr ""
@@ -9114,9 +9080,7 @@ msgstr ""
 #: block-gutenberg/work-showcase-block/render.php:17
 #: theme/single-case_study.php:42
 #: theme/single-case_study.php:177
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:114
-#: block-gutenberg/work-showcase-block/build/index.js:1
 #: block-gutenberg/work-showcase-block/edit.js:90
 msgid "Dự án tiêu biểu"
 msgstr ""
@@ -9228,7 +9192,6 @@ msgstr ""
 
 #: app/src/PostTypes/case_study.php:279
 #: block-gutenberg/service-index-block/render.php:15
-#: block-gutenberg/service-index-block/build/index.js:2
 #: block-gutenberg/service-index-block/edit.js:321
 msgid "Dịch vụ chính"
 msgstr ""
@@ -9489,8 +9452,6 @@ msgstr ""
 
 #: app/src/PostTypes/service.php:27
 #: block-gutenberg/service-feature-block/render.php:25
-#: theme/footer.php:168
-#: block-gutenberg/page-intro-block/build/index.js:4
 #: block-gutenberg/page-intro-block/edit.js:584
 msgid "Dịch vụ"
 msgstr ""
@@ -10902,7 +10863,6 @@ msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:196
 #: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:284
-#: theme/footer.php:204
 msgid "Kết nối"
 msgstr ""
 
@@ -13431,28 +13391,18 @@ msgstr ""
 #: theme/archive.php:92
 #: theme/home.php:116
 #: theme/setup/woocommerce.php:142
-#: theme/template-parts/editorial-journal-archive.php:172
+#: theme/template-parts/editorial-journal-archive.php:171
 #: theme/template-parts/editorial-template-archive.php:212
-#: theme/template-parts/journey/parts/newsletter.php:17
-#: block-gutenberg/blog-block/build/index.js:1
+#: theme/template-parts/journey/parts/newsletter.php:19
 #: block-gutenberg/blog-block/edit.js:366
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:238
-#: block-gutenberg/featured-post-block/build/index.js:1
 #: block-gutenberg/featured-post-block/edit.js:144
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:201
-#: block-gutenberg/post-feed-block/build/index.js:1
 #: block-gutenberg/post-feed-block/edit.js:150
-#: block-gutenberg/product-grid-block/build/index.js:1
 #: block-gutenberg/product-grid-block/edit.js:181
-#: block-gutenberg/project-block/build/index.js:1
 #: block-gutenberg/project-block/edit.js:285
-#: block-gutenberg/service-block/build/index.js:1
 #: block-gutenberg/service-block/edit.js:331
-#: block-gutenberg/staggered-blog-block/build/index.js:1
 #: block-gutenberg/staggered-blog-block/edit.js:363
-#: block-gutenberg/work-showcase-block/build/index.js:1
 #: block-gutenberg/work-showcase-block/edit.js:202
 msgid "Đang tải…"
 msgstr ""
@@ -14931,7 +14881,7 @@ msgid "Đang mở khoá…"
 msgstr ""
 
 #: app/src/Settings/Security/SecurityManager.php:160
-#: theme/comments.php:28
+#: theme/comments.php:29
 #: theme/template-parts/newsletter-form.php:53
 msgid "Đang gửi…"
 msgstr ""
@@ -14947,13 +14897,11 @@ msgid "Kiểm tra header"
 msgstr ""
 
 #: app/src/Settings/Security/SecurityManager.php:164
-#: block-gutenberg/workflow-block/build/index.js:1
 #: block-gutenberg/workflow-block/edit.js:108
 msgid "Header"
 msgstr ""
 
 #: app/src/Settings/Security/SecurityManager.php:165
-#: block-gutenberg/stats-block/build/index.js:2
 #: block-gutenberg/stats-block/edit.js:185
 msgid "Giá trị"
 msgstr ""
@@ -16518,7 +16466,6 @@ msgid "Content"
 msgstr ""
 
 #: block-gutenberg/about-split-block/render.php:17
-#: block-gutenberg/about-split-block/build/index.js:1
 #: block-gutenberg/about-split-block/edit.js:192
 msgid "Đứng sau La Cà Dev"
 msgstr ""
@@ -16528,7 +16475,7 @@ msgid "Mục lục"
 msgstr ""
 
 #: block-gutenberg/blog-block/render.php:95
-#: theme/archive.php:163
+#: theme/archive.php:156
 #: theme/index.php:36
 #: theme/template-parts/comment-single.php:35
 #, php-format
@@ -16536,7 +16483,7 @@ msgid "%s ago"
 msgstr ""
 
 #: block-gutenberg/blog-block/render.php:106
-#: theme/archive.php:174
+#: theme/archive.php:167
 #: theme/index.php:47
 #, php-format
 msgid "By %s"
@@ -16548,26 +16495,22 @@ msgid "Chưa có bài viết phù hợp để hiển thị."
 msgstr ""
 
 #: block-gutenberg/case-study-showcase-block/render.php:39
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:186
 msgid "Xem case study"
 msgstr ""
 
-#: block-gutenberg/case-study-showcase-block/render.php:108
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
+#: block-gutenberg/case-study-showcase-block/render.php:110
 #: block-gutenberg/case-study-showcase-block/edit.js:243
 msgid "Chưa có dự án (case study) nào được xuất bản. Khối này sẽ tự ẩn ngoài trang."
 msgstr ""
 
 #: block-gutenberg/cta-band-block/render.php:18
-#: theme/footer.php:245
-#: block-gutenberg/cta-band-block/build/index.js:1
+#: theme/footer.php:105
 #: block-gutenberg/cta-band-block/edit.js:119
 msgid "Có dự án cần làm?"
 msgstr ""
 
 #: block-gutenberg/cta-band-block/render.php:26
-#: block-gutenberg/cta-band-block/build/index.js:1
 #: block-gutenberg/cta-band-block/edit.js:75
 #: block-gutenberg/cta-band-block/edit.js:158
 msgid "Gửi yêu cầu"
@@ -16578,30 +16521,24 @@ msgid "Chưa có bài viết phù hợp để hiển thị nổi bật. Khối n
 msgstr ""
 
 #: block-gutenberg/hero-editorial-block/render.php:18
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:208
 msgid "Làm web, dựng thương hiệu, rồi lên đường"
 msgstr ""
 
 #: block-gutenberg/hero-editorial-block/render.php:27
 #: theme/header.php:267
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:82
 #: block-gutenberg/hero-editorial-block/edit.js:251
 msgid "Bắt đầu dự án"
 msgstr ""
 
 #: block-gutenberg/journal-split-block/render.php:19
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:66
 msgid "Ghi chép"
 msgstr ""
 
 #: block-gutenberg/journal-split-block/render.php:25
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:87
-#: block-gutenberg/page-intro-block/build/index.js:1
-#: block-gutenberg/page-intro-block/build/index.js:3
 #: block-gutenberg/page-intro-block/edit.js:124
 #: block-gutenberg/page-intro-block/edit.js:437
 msgid "Ghi chép nghề"
@@ -16609,9 +16546,7 @@ msgstr ""
 
 #: block-gutenberg/journal-split-block/render.php:32
 #: theme/template-parts/journey/mini/poster.php:35
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:122
-#: block-gutenberg/page-intro-block/build/index.js:1
 #: block-gutenberg/page-intro-block/edit.js:125
 msgid "Hành trình"
 msgstr ""
@@ -16619,7 +16554,6 @@ msgstr ""
 #: block-gutenberg/journal-split-block/render.php:47
 #: block-gutenberg/product-grid-block/render.php:132
 #: block-gutenberg/work-showcase-block/render.php:135
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:185
 msgid "Xem tất cả"
 msgstr ""
@@ -16629,34 +16563,29 @@ msgid "Chưa có bài viết trong các chuyên mục đã chọn. Khối này s
 msgstr ""
 
 #: block-gutenberg/logo-strip-block/render.php:22
-#: block-gutenberg/logo-strip-block/build/index.js:1
-#: block-gutenberg/logo-strip-block/build/index.js:2
 #: block-gutenberg/logo-strip-block/edit.js:138
 #: block-gutenberg/logo-strip-block/edit.js:340
 msgid "Đã làm cùng"
 msgstr ""
 
 #: block-gutenberg/logo-strip-block/render.php:53
-#: block-gutenberg/logo-strip-block/build/index.js:2
 #: block-gutenberg/logo-strip-block/edit.js:346
 msgid "Chưa có khách hàng nào. Hãy thêm mục trong thanh cài đặt bên phải — khối sẽ tự ẩn ngoài trang khi rỗng."
 msgstr ""
 
 #: block-gutenberg/milestones-block/render.php:42
-#: block-gutenberg/milestones-block/build/index.js:2
 #: block-gutenberg/milestones-block/edit.js:260
 msgid "Chưa có dấu mốc nào. Hãy thêm mục trong thanh cài đặt bên phải — khối sẽ tự ẩn ngoài trang khi rỗng."
 msgstr ""
 
 #: block-gutenberg/newsletter-block/render.php:18
-#: block-gutenberg/newsletter-block/build/index.js:1
+#: theme/footer.php:113
 #: block-gutenberg/newsletter-block/edit.js:105
 msgid "Nhận bài viết mới qua email"
 msgstr ""
 
 #: block-gutenberg/newsletter-block/render.php:24
 #: theme/template-parts/newsletter-form.php:25
-#: block-gutenberg/newsletter-block/build/index.js:1
 #: block-gutenberg/newsletter-block/edit.js:73
 #: block-gutenberg/newsletter-block/edit.js:142
 msgid "Đăng ký"
@@ -16664,7 +16593,6 @@ msgstr ""
 
 #. translators: 1: sub-category name, 2: notebook name
 #: block-gutenberg/page-intro-block/render.php:122
-#: block-gutenberg/page-intro-block/build/index.js:4
 #: block-gutenberg/page-intro-block/edit.js:529
 #, php-format,js-format
 msgid "%1$s — %2$s"
@@ -16672,13 +16600,11 @@ msgstr ""
 
 #: block-gutenberg/page-intro-block/render.php:131
 #: theme/template-parts/archive/notebook-topbar.php:45
-#: block-gutenberg/page-intro-block/build/index.js:4
 #: block-gutenberg/page-intro-block/edit.js:546
 msgid "Chuyển cuốn sổ ghi chép"
 msgstr ""
 
 #: block-gutenberg/page-intro-block/render.php:163
-#: block-gutenberg/page-intro-block/build/index.js:4
 #: block-gutenberg/page-intro-block/edit.js:625
 msgid "Mục lục nhanh"
 msgstr ""
@@ -16694,20 +16620,17 @@ msgid "Chưa có bài viết nào."
 msgstr ""
 
 #: block-gutenberg/pricing-block/render.php:15
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:312
 msgid "Bảng giá tham khảo"
 msgstr ""
 
 #: block-gutenberg/pricing-block/render.php:41
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:245
 #: block-gutenberg/pricing-block/edit.js:426
 msgid "Trao đổi gói này"
 msgstr ""
 
 #: block-gutenberg/pricing-block/render.php:77
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:352
 msgid "Nhiều người chọn"
 msgstr ""
@@ -16719,7 +16642,6 @@ msgstr ""
 #: block-gutenberg/product-grid-block/render.php:26
 #: theme/setup/woocommerce.php:160
 #: theme/woocommerce/coming-soon/coming-soon-store-only.php:49
-#: block-gutenberg/product-grid-block/build/index.js:1
 #: block-gutenberg/product-grid-block/edit.js:88
 msgid "Cửa hàng"
 msgstr ""
@@ -16736,21 +16658,18 @@ msgid "Giảm giá"
 msgstr ""
 
 #: block-gutenberg/profile-hero-block/render.php:35
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:73
 #: block-gutenberg/profile-hero-block/edit.js:152
 msgid "Copy email"
 msgstr ""
 
 #: block-gutenberg/profile-hero-block/render.php:40
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:74
 #: block-gutenberg/profile-hero-block/edit.js:174
 msgid "Nhắn Zalo"
 msgstr ""
 
 #: block-gutenberg/profile-hero-block/render.php:46
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:75
 #: block-gutenberg/profile-hero-block/edit.js:226
 msgid "Tải hồ sơ PDF"
@@ -16769,7 +16688,6 @@ msgid "Chưa có dự án nào phù hợp để hiển thị."
 msgstr ""
 
 #: block-gutenberg/route-timeline-block/render.php:15
-#: block-gutenberg/route-timeline-block/build/index.js:2
 #: block-gutenberg/route-timeline-block/edit.js:230
 msgid "Lịch trình chi tiết"
 msgstr ""
@@ -16779,110 +16697,91 @@ msgid "Vui lòng chọn các dịch vụ trong thanh cấu hình bên phải."
 msgstr ""
 
 #: block-gutenberg/service-feature-block/render.php:70
-#: block-gutenberg/service-feature-block/build/index.js:2
 #: block-gutenberg/service-feature-block/edit.js:299
 msgid "Phù hợp:"
 msgstr ""
 
 #: block-gutenberg/service-feature-block/render.php:86
-#: block-gutenberg/service-feature-block/build/index.js:2
 #: block-gutenberg/service-feature-block/edit.js:325
 msgid "Bạn nhận được"
 msgstr ""
 
 #: block-gutenberg/service-index-block/render.php:27
-#: block-gutenberg/page-intro-block/build/index.js:2
 #: block-gutenberg/page-intro-block/edit.js:289
-#: block-gutenberg/service-index-block/build/index.js:1
 #: block-gutenberg/service-index-block/edit.js:19
 msgid "Tối ưu SEO"
 msgstr ""
 
 #: block-gutenberg/service-index-block/render.php:28
-#: block-gutenberg/service-index-block/build/index.js:1
 #: block-gutenberg/service-index-block/edit.js:20
 msgid "Cấu trúc kỹ thuật, schema dữ liệu có cấu trúc và tối ưu nội dung bền vững."
 msgstr ""
 
 #: block-gutenberg/service-index-block/render.php:29
-#: block-gutenberg/service-index-block/build/index.js:1
 #: block-gutenberg/service-index-block/edit.js:24
 msgid "Technical SEO, Schema, Core Web Vitals"
 msgstr ""
 
 #: block-gutenberg/service-index-block/render.php:33
-#: block-gutenberg/service-index-block/build/index.js:1
-#: block-gutenberg/service-index-block/build/index.js:2
 #: block-gutenberg/service-index-block/edit.js:28
 #: block-gutenberg/service-index-block/edit.js:245
 msgid "Website WordPress"
 msgstr ""
 
 #: block-gutenberg/service-index-block/render.php:34
-#: block-gutenberg/service-index-block/build/index.js:1
 #: block-gutenberg/service-index-block/edit.js:29
 msgid "Thiết kế & lập trình theme chuẩn hiệu năng, nhẹ, dễ quản trị và mở rộng lâu dài."
 msgstr ""
 
 #: block-gutenberg/service-index-block/render.php:35
-#: block-gutenberg/service-index-block/build/index.js:1
 #: block-gutenberg/service-index-block/edit.js:33
 msgid "Custom Theme, Gutenberg, Tốc độ"
 msgstr ""
 
 #: block-gutenberg/service-index-block/render.php:39
-#: block-gutenberg/service-index-block/build/index.js:1
 #: block-gutenberg/service-index-block/edit.js:37
 msgid "Thiết kế thương hiệu"
 msgstr ""
 
 #: block-gutenberg/service-index-block/render.php:40
-#: block-gutenberg/service-index-block/build/index.js:1
 #: block-gutenberg/service-index-block/edit.js:38
 msgid "Hệ thống nhận diện tối giản, nhất quán từ logo, chữ viết tới giao diện số."
 msgstr ""
 
 #: block-gutenberg/service-index-block/render.php:41
-#: block-gutenberg/service-index-block/build/index.js:1
 #: block-gutenberg/service-index-block/edit.js:42
 msgid "Logo, Visual System, Brand Guide"
 msgstr ""
 
 #: block-gutenberg/shop-teaser-block/render.php:20
 #: theme/woocommerce/coming-soon/coming-soon-store-only.php:20
-#: block-gutenberg/shop-teaser-block/build/index.js:1
 #: block-gutenberg/shop-teaser-block/edit.js:102
 msgid "Góc cửa hàng nhỏ của La Cà Dev"
 msgstr ""
 
 #: block-gutenberg/shop-teaser-block/render.php:26
 #: theme/woocommerce/coming-soon/coming-soon-store-only.php:22
-#: block-gutenberg/shop-teaser-block/build/index.js:1
 #: block-gutenberg/shop-teaser-block/edit.js:54
 #: block-gutenberg/shop-teaser-block/edit.js:143
 msgid "Nhận thông báo"
 msgstr ""
 
 #: block-gutenberg/shop-teaser-block/render.php:64
-#: block-gutenberg/shop-teaser-block/build/index.js:1
 #: block-gutenberg/shop-teaser-block/edit.js:126
 msgid "Vào cửa hàng"
 msgstr ""
 
 #: block-gutenberg/stats-block/render.php:40
-#: block-gutenberg/stats-block/build/index.js:2
 #: block-gutenberg/stats-block/edit.js:272
 msgid "Chưa có con số nào. Hãy thêm mục trong thanh cài đặt bên phải — khối sẽ tự ẩn ngoài trang khi rỗng."
 msgstr ""
 
 #: block-gutenberg/tech-list-block/render.php:47
-#: block-gutenberg/tech-list-block/build/index.js:2
 #: block-gutenberg/tech-list-block/edit.js:366
 msgid "Chưa có công cụ nào. Hãy thêm mục trong thanh cài đặt bên phải — khối sẽ tự ẩn ngoài trang khi rỗng."
 msgstr ""
 
 #: block-gutenberg/tip-box-block/render.php:23
-#: block-gutenberg/tip-box-block/build/index.js:1
 #: block-gutenberg/tip-box-block/edit.js:45
 msgid "Lưu ý nhỏ"
 msgstr ""
@@ -16890,34 +16789,29 @@ msgstr ""
 #: block-gutenberg/trip-facts-block/render.php:28
 #: theme/setup/post_trip_meta.php:31
 #: theme/template-parts/journey/parts/stats.php:35
-#: block-gutenberg/trip-facts-block/build/index.js:1
 #: block-gutenberg/trip-facts-block/edit.js:12
 msgid "Cung đường"
 msgstr ""
 
 #: block-gutenberg/trip-facts-block/render.php:32
 #: theme/setup/post_trip_meta.php:44
-#: block-gutenberg/trip-facts-block/build/index.js:1
 #: block-gutenberg/trip-facts-block/edit.js:16
 msgid "Chi phí ước tính"
 msgstr ""
 
 #: block-gutenberg/trip-facts-block/render.php:33
 #: theme/setup/post_trip_meta.php:47
-#: block-gutenberg/trip-facts-block/build/index.js:1
 #: block-gutenberg/trip-facts-block/edit.js:17
 msgid "Mùa đi đẹp nhất"
 msgstr ""
 
 #: block-gutenberg/trip-facts-block/render.php:79
 #: theme/setup/post_trip_meta.php:19
-#: block-gutenberg/trip-facts-block/build/index.js:1
 #: block-gutenberg/trip-facts-block/edit.js:84
 msgid "Thông tin chuyến đi"
 msgstr ""
 
 #: block-gutenberg/values-block/render.php:40
-#: block-gutenberg/values-block/build/index.js:2
 #: block-gutenberg/values-block/edit.js:249
 msgid "Chưa có nguyên tắc nào. Hãy thêm mục trong thanh cài đặt bên phải — khối sẽ tự ẩn ngoài trang khi rỗng."
 msgstr ""
@@ -16953,7 +16847,7 @@ msgstr ""
 
 #: theme/archive-case_study.php:60
 #: theme/setup/woocommerce.php:204
-#: theme/template-parts/editorial-journal-archive.php:123
+#: theme/template-parts/editorial-journal-archive.php:122
 #: theme/template-parts/editorial-template-archive.php:83
 #: theme/template-parts/journey/parts/nav.php:44
 msgid "Tất cả"
@@ -16972,9 +16866,9 @@ msgstr ""
 #: theme/archive.php:93
 #: theme/home.php:117
 #: theme/setup/woocommerce.php:143
-#: theme/template-parts/editorial-journal-archive.php:173
+#: theme/template-parts/editorial-journal-archive.php:172
 #: theme/template-parts/editorial-template-archive.php:213
-#: theme/template-parts/journey/parts/newsletter.php:18
+#: theme/template-parts/journey/parts/newsletter.php:20
 #, php-format
 msgid "Đã hiển thị: %s"
 msgstr ""
@@ -16984,9 +16878,9 @@ msgstr ""
 #: theme/archive.php:94
 #: theme/home.php:118
 #: theme/setup/woocommerce.php:144
-#: theme/template-parts/editorial-journal-archive.php:174
+#: theme/template-parts/editorial-journal-archive.php:173
 #: theme/template-parts/editorial-template-archive.php:214
-#: theme/template-parts/journey/parts/newsletter.php:19
+#: theme/template-parts/journey/parts/newsletter.php:21
 msgid "Không tải được, đang mở lại trang…"
 msgstr ""
 
@@ -17004,12 +16898,12 @@ msgstr ""
 msgid "Blog"
 msgstr ""
 
-#: theme/archive.php:192
+#: theme/archive.php:185
 msgid "Chưa có bài viết nào trong mục này."
 msgstr ""
 
 #. translators: %s: comment count
-#: theme/comments.php:19
+#: theme/comments.php:20
 #: theme/template-parts/post-hero.php:89
 #, php-format
 msgid "%s bình luận"
@@ -17017,100 +16911,100 @@ msgid_plural "%s bình luận"
 msgstr[0] ""
 msgstr[1] ""
 
-#: theme/comments.php:21
-#: theme/comments.php:146
+#: theme/comments.php:22
+#: theme/comments.php:151
 #: theme/template-parts/post-hero.php:91
 msgid "Bình luận"
 msgstr ""
 
-#: theme/comments.php:27
-#: theme/comments.php:150
+#: theme/comments.php:28
+#: theme/comments.php:155
 msgid "Gửi bình luận"
 msgstr ""
 
-#: theme/comments.php:29
+#: theme/comments.php:30
 msgid "Vui lòng nhập nội dung bình luận."
 msgstr ""
 
-#: theme/comments.php:30
+#: theme/comments.php:31
 msgid "Vui lòng nhập tên của bạn."
 msgstr ""
 
-#: theme/comments.php:31
+#: theme/comments.php:32
 msgid "Vui lòng nhập email của bạn."
 msgstr ""
 
-#: theme/comments.php:32
+#: theme/comments.php:33
 msgid "Email không hợp lệ."
 msgstr ""
 
-#: theme/comments.php:34
+#: theme/comments.php:35
 msgid "Đã gửi bình luận"
 msgstr ""
 
-#: theme/comments.php:35
+#: theme/comments.php:36
 msgid "Bình luận của bạn đã được ghi nhận."
 msgstr ""
 
-#: theme/comments.php:37
+#: theme/comments.php:38
 msgid "Có lỗi xảy ra khi gửi bình luận. Vui lòng thử lại sau."
 msgstr ""
 
-#: theme/comments.php:38
+#: theme/comments.php:39
 msgid "Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng."
 msgstr ""
 
-#: theme/comments.php:56
+#: theme/comments.php:59
 msgid "Bình luận cũ hơn"
 msgstr ""
 
-#: theme/comments.php:57
+#: theme/comments.php:60
 msgid "Bình luận mới hơn"
 msgstr ""
 
-#: theme/comments.php:63
+#: theme/comments.php:66
 msgid "Bài viết này đã đóng bình luận."
 msgstr ""
 
-#: theme/comments.php:80
+#: theme/comments.php:83
 msgid "Được bảo vệ bởi reCAPTCHA —"
 msgstr ""
 
-#: theme/comments.php:81
+#: theme/comments.php:84
 msgid "Quyền riêng tư"
 msgstr ""
 
-#: theme/comments.php:82
+#: theme/comments.php:85
 msgid "Điều khoản"
 msgstr ""
 
 #. translators: %s: login URL
-#: theme/comments.php:104
+#: theme/comments.php:107
 #, php-format
 msgid "<a href=\"%s\">Đăng nhập</a> để gửi bình luận."
 msgstr ""
 
 #. translators: 1: edit profile URL, 2: user display name, 3: logout URL
-#: theme/comments.php:113
+#: theme/comments.php:116
 #, php-format
 msgid "Đăng nhập với tên <a href=\"%1$s\">%2$s</a>. <a href=\"%3$s\">Đăng xuất?</a>"
 msgstr ""
 
-#: theme/comments.php:134
+#: theme/comments.php:139
 msgid "Viết bình luận"
 msgstr ""
 
 #. translators: %s: author name being replied to
-#: theme/comments.php:136
+#: theme/comments.php:141
 #, php-format
 msgid "Trả lời %s"
 msgstr ""
 
-#: theme/comments.php:137
+#: theme/comments.php:142
 msgid "Huỷ trả lời"
 msgstr ""
 
-#: theme/comments.php:140
+#: theme/comments.php:145
 msgid "Email của bạn sẽ không hiển thị công khai."
 msgstr ""
 
@@ -17124,44 +17018,41 @@ msgstr ""
 msgid "Thiết kế & lập trình WordPress tinh gọn, tối ưu SEO — cùng ghi chép nghề và nhật ký hành trình."
 msgstr ""
 
-#: theme/footer.php:155
-msgid "Gửi yêu cầu dự án"
-msgstr ""
-
-#: theme/footer.php:169
-msgid "Liên kết dịch vụ"
-msgstr ""
-
-#: theme/footer.php:186
-msgid "Viết"
-msgstr ""
-
-#: theme/footer.php:187
-msgid "Liên kết bài viết"
-msgstr ""
-
-#: theme/footer.php:246
+#: theme/footer.php:106
 msgid "Cùng nhau viết nên hành trình mới"
 msgstr ""
 
-#: theme/footer.php:265
-#: theme/footer.php:296
-msgid "Bảo lưu mọi quyền."
+#: theme/footer.php:114
+msgid "Mỗi tháng 1–2 bài, huỷ bất cứ lúc nào."
 msgstr ""
 
-#: theme/footer.php:270
-#: theme/footer.php:301
+#: theme/footer.php:179
+msgid "Gửi yêu cầu dự án"
+msgstr ""
+
+#. translators: 1: social network name, 2: site name
+#: theme/footer.php:191
+#, php-format
+msgid "%1$s của %2$s"
+msgstr ""
+
+#: theme/footer.php:213
+#: theme/footer.php:244
 #: theme/page_templates/template-contact.php:189
 msgid "Chính sách bảo mật"
 msgstr ""
 
-#: theme/footer.php:273
-#: theme/footer.php:304
+#: theme/footer.php:216
+#: theme/footer.php:247
 msgid "Điều khoản sử dụng"
 msgstr ""
 
-#: theme/footer.php:281
+#: theme/footer.php:224
 msgid "Menu chân trang"
+msgstr ""
+
+#: theme/footer.php:239
+msgid "Bảo lưu mọi quyền."
 msgstr ""
 
 #: theme/functions.php:627
@@ -17538,19 +17429,16 @@ msgid "Theo danh mục cha"
 msgstr ""
 
 #: theme/setup/category_meta.php:35
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:151
 msgid "A — Sổ tay cung đường"
 msgstr ""
 
 #: theme/setup/category_meta.php:36
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:155
 msgid "B — Dọc đất nước"
 msgstr ""
 
 #: theme/setup/category_meta.php:37
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:159
 msgid "C — Poster ảnh"
 msgstr ""
@@ -17812,7 +17700,7 @@ msgid "Kiểu footer"
 msgstr ""
 
 #: theme/setup/theme-options.php:29
-msgid "Editorial: nền mực, 4 cột (mặc định)"
+msgid "Editorial: gọn, logo + liên hệ (mặc định)"
 msgstr ""
 
 #: theme/setup/theme-options.php:30
@@ -18066,7 +17954,6 @@ msgid "Lĩnh vực"
 msgstr ""
 
 #: theme/single-case_study.php:214
-#: block-gutenberg/milestones-block/build/index.js:2
 #: block-gutenberg/milestones-block/edit.js:180
 msgid "Năm"
 msgstr ""
@@ -18214,7 +18101,6 @@ msgstr ""
 #: theme/template-parts/archive/notebook-feed.php:41
 #: theme/template-parts/journey/layout-notebook.php:87
 #: theme/template-parts/journey/layout-regions.php:144
-#: block-gutenberg/featured-post-block/build/index.js:1
 #: block-gutenberg/featured-post-block/edit.js:129
 msgid "Bài nổi bật"
 msgstr ""
@@ -18287,7 +18173,7 @@ msgstr ""
 msgid "Đóng giỏ hàng"
 msgstr ""
 
-#: theme/template-parts/editorial-journal-archive.php:113
+#: theme/template-parts/editorial-journal-archive.php:112
 msgid "Lọc theo chuyên mục con"
 msgstr ""
 
@@ -18318,25 +18204,25 @@ msgid "Đọc nhật ký →"
 msgstr ""
 
 #: theme/template-parts/journey/layout-notebook.php:171
-#: theme/template-parts/journey/layout-poster.php:198
+#: theme/template-parts/journey/layout-poster.php:197
 #: theme/template-parts/journey/layout-regions.php:220
 msgid "Chưa có hành trình nào trong mục này."
 msgstr ""
 
 #: theme/template-parts/journey/layout-notebook.php:174
-#: theme/template-parts/journey/layout-poster.php:201
+#: theme/template-parts/journey/layout-poster.php:200
 #: theme/template-parts/journey/layout-regions.php:223
 msgid "Về trang Hành trình"
 msgstr ""
 
 #. translators: 1: year (e.g. 2026), 2: formatted kilometers
-#: theme/template-parts/journey/layout-poster.php:43
+#: theme/template-parts/journey/layout-poster.php:42
 #, php-format
 msgid "Nhật ký · %1$s · %2$s km"
 msgstr ""
 
 #. translators: %s: year (e.g. 2026)
-#: theme/template-parts/journey/layout-poster.php:46
+#: theme/template-parts/journey/layout-poster.php:45
 #, php-format
 msgid "Nhật ký · %s"
 msgstr ""
@@ -18389,9 +18275,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: theme/template-parts/newsletter-form.php:29
-#: block-gutenberg/newsletter-block/build/index.js:1
 #: block-gutenberg/newsletter-block/edit.js:132
-#: block-gutenberg/shop-teaser-block/build/index.js:1
 #: block-gutenberg/shop-teaser-block/edit.js:134
 msgid "Email của bạn…"
 msgstr ""
@@ -18532,129 +18416,97 @@ msgstr ""
 msgid "Cửa hàng đang được hoàn thiện và sẽ sớm mở bán."
 msgstr ""
 
-#: block-gutenberg/about-laca-block/build/index.js:1
 #: block-gutenberg/about-laca-block/edit.js:152
 msgid "Xem trước La Cà Dev"
 msgstr ""
 
-#: block-gutenberg/about-laca-block/build/index.js:1
 #: block-gutenberg/about-laca-block/edit.js:182
 msgid "Cấu hình Ảnh nền"
 msgstr ""
 
-#: block-gutenberg/about-laca-block/build/index.js:1
 #: block-gutenberg/about-laca-block/edit.js:194
 msgid "Xóa ảnh"
 msgstr ""
 
-#: block-gutenberg/about-laca-block/build/index.js:1
-#: block-gutenberg/about-laca-block/edit.js:206
-msgid "Thay đổi ảnh"
-msgstr ""
-
-#: block-gutenberg/about-laca-block/build/index.js:1
 #: block-gutenberg/about-laca-block/edit.js:205
 msgid "Chọn ảnh nền"
 msgstr ""
 
-#: block-gutenberg/about-laca-block/build/index.js:1
+#: block-gutenberg/about-laca-block/edit.js:206
+msgid "Thay đổi ảnh"
+msgstr ""
+
 #: block-gutenberg/about-laca-block/edit.js:235
 msgid "Nhập nội dung giới thiệu…"
 msgstr ""
 
-#: block-gutenberg/about-split-block/build/index.js:1
 #: block-gutenberg/about-split-block/edit.js:63
 msgid "Xem trước Giới thiệu"
 msgstr ""
 
-#: block-gutenberg/about-split-block/build/index.js:1
 #: block-gutenberg/about-split-block/edit.js:78
 msgid "Bố cục & Ảnh chân dung"
 msgstr ""
 
-#: block-gutenberg/about-split-block/build/index.js:1
 #: block-gutenberg/about-split-block/edit.js:82
 msgid "Vị trí ảnh"
 msgstr ""
 
-#: block-gutenberg/about-split-block/build/index.js:1
 #: block-gutenberg/about-split-block/edit.js:85
-#: block-gutenberg/button-block/build/index.js:1
 #: block-gutenberg/button-block/edit.js:126
 msgid "Trái"
 msgstr ""
 
-#: block-gutenberg/about-split-block/build/index.js:1
 #: block-gutenberg/about-split-block/edit.js:86
-#: block-gutenberg/button-block/build/index.js:1
 #: block-gutenberg/button-block/edit.js:128
 msgid "Phải"
 msgstr ""
 
-#: block-gutenberg/about-split-block/build/index.js:1
 #: block-gutenberg/about-split-block/edit.js:110
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:104
 msgid "Đổi ảnh chân dung"
 msgstr ""
 
-#: block-gutenberg/about-split-block/build/index.js:1
 #: block-gutenberg/about-split-block/edit.js:111
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:105
 msgid "Chọn ảnh chân dung"
 msgstr ""
 
-#: block-gutenberg/about-split-block/build/index.js:1
 #: block-gutenberg/about-split-block/edit.js:127
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:156
-#: block-gutenberg/logo-strip-block/build/index.js:2
 #: block-gutenberg/logo-strip-block/edit.js:278
-#: block-gutenberg/photo-essay-block/build/index.js:2
 #: block-gutenberg/photo-essay-block/edit.js:237
 msgid "Gỡ ảnh"
 msgstr ""
 
-#: block-gutenberg/about-split-block/build/index.js:1
 #: block-gutenberg/about-split-block/edit.js:137
 msgid "Liên kết xem thêm"
 msgstr ""
 
-#: block-gutenberg/about-split-block/build/index.js:1
 #: block-gutenberg/about-split-block/edit.js:141
-#: block-gutenberg/service-index-block/build/index.js:1
 #: block-gutenberg/service-index-block/edit.js:141
 msgid "Chữ liên kết"
 msgstr ""
 
-#: block-gutenberg/about-split-block/build/index.js:1
 #: block-gutenberg/about-split-block/edit.js:143
 msgid "Đọc thêm về mình"
 msgstr ""
 
-#: block-gutenberg/about-split-block/build/index.js:1
 #: block-gutenberg/about-split-block/edit.js:149
-#: block-gutenberg/service-feature-block/build/index.js:1
 #: block-gutenberg/service-feature-block/edit.js:141
-#: block-gutenberg/service-index-block/build/index.js:1
 #: block-gutenberg/service-index-block/edit.js:149
 msgid "Đường dẫn liên kết"
 msgstr ""
 
-#: block-gutenberg/about-split-block/build/index.js:1
 #: block-gutenberg/about-split-block/edit.js:152
 msgid "Để trống sẽ dẫn về trang /gioi-thieu/."
 msgstr ""
 
-#: block-gutenberg/about-split-block/build/index.js:1
 #: block-gutenberg/about-split-block/edit.js:173
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:81
 msgid "Ảnh chân dung"
 msgstr ""
 
-#: block-gutenberg/about-split-block/build/index.js:1
 #: block-gutenberg/about-split-block/edit.js:207
 msgid "Nhập 2 đoạn giới thiệu ngắn về bạn và cách làm việc…"
 msgstr ""
@@ -18698,2356 +18550,1777 @@ msgstr ""
 msgid "✨ Dịch ngay"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:86
-#: block-gutenberg/block-seo-faq/build/index.js:36
 msgid "Cài đặt FAQ"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:90
-#: block-gutenberg/block-seo-faq/build/index.js:38
 msgid "Thẻ tiêu đề câu hỏi"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:105
-#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:83
-#: block-gutenberg/block-seo-faq/build/index.js:51
-#: block-gutenberg/block-seo-toc/build/index.js:28
 msgid "Kiểu danh sách"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:109
-#: block-gutenberg/block-seo-faq/build/index.js:54
 msgid "Không có (Mặc định)"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:113
-#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:91
-#: block-gutenberg/block-seo-faq/build/index.js:55
-#: block-gutenberg/block-seo-toc/build/index.js:32
 msgid "Số thứ tự (OL)"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:117
-#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:87
-#: block-gutenberg/block-seo-faq/build/index.js:56
-#: block-gutenberg/block-seo-toc/build/index.js:31
 msgid "Dấu chấm (UL)"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:126
 msgid "Câu hỏi thường gặp"
 msgstr ""
 
 #. translators: %d: item number in repeater
 #. translators: %d: item number (1-based)
-#: block-gutenberg/block-seo-faq/build/index.js:2
 #: block-gutenberg/block-seo-faq/edit.js:134
-#: block-gutenberg/block-seo-howto/build/index.js:2
 #: block-gutenberg/block-seo-howto/edit.js:96
-#: block-gutenberg/logo-strip-block/build/index.js:2
 #: block-gutenberg/logo-strip-block/edit.js:149
-#: block-gutenberg/marquee-block/build/index.js:2
 #: block-gutenberg/marquee-block/edit.js:90
-#: block-gutenberg/milestones-block/build/index.js:2
 #: block-gutenberg/milestones-block/edit.js:126
-#: block-gutenberg/page-intro-block/build/index.js:2
-#: block-gutenberg/page-intro-block/build/index.js:3
 #: block-gutenberg/page-intro-block/edit.js:204
 #: block-gutenberg/page-intro-block/edit.js:352
-#: block-gutenberg/photo-essay-block/build/index.js:2
 #: block-gutenberg/photo-essay-block/edit.js:185
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:122
-#: block-gutenberg/process-block/build/index.js:2
 #: block-gutenberg/process-block/edit.js:111
-#: block-gutenberg/route-timeline-block/build/index.js:2
 #: block-gutenberg/route-timeline-block/edit.js:101
-#: block-gutenberg/service-feature-block/build/index.js:2
 #: block-gutenberg/service-feature-block/edit.js:159
-#: block-gutenberg/service-index-block/build/index.js:2
 #: block-gutenberg/service-index-block/edit.js:180
-#: block-gutenberg/stats-block/build/index.js:2
 #: block-gutenberg/stats-block/edit.js:131
-#: block-gutenberg/tech-list-block/build/index.js:2
 #: block-gutenberg/tech-list-block/edit.js:155
-#: block-gutenberg/values-block/build/index.js:2
 #: block-gutenberg/values-block/edit.js:123
-#: block-gutenberg/workflow-block/build/index.js:2
 #: block-gutenberg/workflow-block/edit.js:129
 #, js-format
 msgid "Mục %d"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:2
 #: block-gutenberg/block-seo-faq/edit.js:162
-#: block-gutenberg/block-seo-howto/build/index.js:2
 #: block-gutenberg/block-seo-howto/edit.js:124
-#: block-gutenberg/logo-strip-block/build/index.js:2
 #: block-gutenberg/logo-strip-block/edit.js:175
-#: block-gutenberg/milestones-block/build/index.js:2
 #: block-gutenberg/milestones-block/edit.js:152
-#: block-gutenberg/page-intro-block/build/index.js:2
-#: block-gutenberg/page-intro-block/build/index.js:3
 #: block-gutenberg/page-intro-block/edit.js:234
 #: block-gutenberg/page-intro-block/edit.js:382
-#: block-gutenberg/photo-essay-block/build/index.js:2
 #: block-gutenberg/photo-essay-block/edit.js:216
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:151
-#: block-gutenberg/process-block/build/index.js:2
 #: block-gutenberg/process-block/edit.js:143
-#: block-gutenberg/route-timeline-block/build/index.js:2
 #: block-gutenberg/route-timeline-block/edit.js:130
-#: block-gutenberg/service-feature-block/build/index.js:2
 #: block-gutenberg/service-feature-block/edit.js:187
-#: block-gutenberg/service-index-block/build/index.js:2
 #: block-gutenberg/service-index-block/edit.js:209
-#: block-gutenberg/stats-block/build/index.js:2
 #: block-gutenberg/stats-block/edit.js:157
-#: block-gutenberg/tech-list-block/build/index.js:2
 #: block-gutenberg/tech-list-block/edit.js:188
-#: block-gutenberg/values-block/build/index.js:2
 #: block-gutenberg/values-block/edit.js:149
 msgid "Lên"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:2
 #: block-gutenberg/block-seo-faq/edit.js:171
-#: block-gutenberg/block-seo-howto/build/index.js:2
 #: block-gutenberg/block-seo-howto/edit.js:133
-#: block-gutenberg/logo-strip-block/build/index.js:2
 #: block-gutenberg/logo-strip-block/edit.js:184
-#: block-gutenberg/milestones-block/build/index.js:2
 #: block-gutenberg/milestones-block/edit.js:161
-#: block-gutenberg/page-intro-block/build/index.js:2
-#: block-gutenberg/page-intro-block/build/index.js:3
 #: block-gutenberg/page-intro-block/edit.js:252
 #: block-gutenberg/page-intro-block/edit.js:400
-#: block-gutenberg/photo-essay-block/build/index.js:2
 #: block-gutenberg/photo-essay-block/edit.js:225
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:160
-#: block-gutenberg/process-block/build/index.js:2
 #: block-gutenberg/process-block/edit.js:154
-#: block-gutenberg/route-timeline-block/build/index.js:2
 #: block-gutenberg/route-timeline-block/edit.js:139
-#: block-gutenberg/service-feature-block/build/index.js:2
 #: block-gutenberg/service-feature-block/edit.js:199
-#: block-gutenberg/service-index-block/build/index.js:2
 #: block-gutenberg/service-index-block/edit.js:218
-#: block-gutenberg/stats-block/build/index.js:2
 #: block-gutenberg/stats-block/edit.js:166
-#: block-gutenberg/tech-list-block/build/index.js:2
 #: block-gutenberg/tech-list-block/edit.js:200
-#: block-gutenberg/values-block/build/index.js:2
 #: block-gutenberg/values-block/edit.js:158
 msgid "Xuống"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:2
 #: block-gutenberg/block-seo-faq/edit.js:183
-#: block-gutenberg/block-seo-faq/build/index.js:94
 msgid "Xóa câu hỏi"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:2
 #: block-gutenberg/block-seo-faq/edit.js:213
-#: block-gutenberg/block-seo-faq/build/index.js:99
 msgid "+ Thêm câu hỏi"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:2
 #: block-gutenberg/block-seo-faq/edit.js:224
-#: block-gutenberg/block-seo-faq/build/index.js:69
 msgid "Tiêu đề FAQ…"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:2
 #: block-gutenberg/block-seo-faq/edit.js:259
 #: block-gutenberg/block-seo-faq/edit.js:306
-#: block-gutenberg/block-seo-faq/build/index.js:79
 msgid "Nhập câu hỏi…"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:2
 #: block-gutenberg/block-seo-faq/edit.js:286
 #: block-gutenberg/block-seo-faq/edit.js:328
-#: block-gutenberg/block-seo-faq/build/index.js:86
 msgid "Nhập câu trả lời…"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:74
-#: block-gutenberg/block-seo-howto/build/index.js:36
 msgid "Cài đặt HowTo"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:78
-#: block-gutenberg/block-seo-howto/build/index.js:38
 msgid "Tổng thời gian (ISO 8601, vd PT30M)"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:88
 msgid "Các bước thực hiện"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:2
 #: block-gutenberg/block-seo-howto/edit.js:145
-#: block-gutenberg/block-seo-howto/build/index.js:84
 msgid "Xóa bước"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:2
 #: block-gutenberg/block-seo-howto/edit.js:175
-#: block-gutenberg/workflow-block/build/index.js:2
 #: block-gutenberg/workflow-block/edit.js:220
-#: block-gutenberg/block-seo-howto/build/index.js:89
 msgid "+ Thêm bước"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:2
 #: block-gutenberg/block-seo-howto/edit.js:186
-#: block-gutenberg/block-seo-howto/build/index.js:51
 msgid "Tiêu đề hướng dẫn (How To)…"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:2
 #: block-gutenberg/block-seo-howto/edit.js:194
-#: block-gutenberg/block-seo-howto/build/index.js:58
 msgid "Mô tả tổng quan…"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:2
 #: block-gutenberg/block-seo-howto/edit.js:214
-#: block-gutenberg/process-block/build/index.js:2
 #: block-gutenberg/process-block/edit.js:283
-#: block-gutenberg/workflow-block/build/index.js:2
 #: block-gutenberg/workflow-block/edit.js:269
-#: block-gutenberg/block-seo-howto/build/index.js:69
 msgid "Tiêu đề bước…"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:2
 #: block-gutenberg/block-seo-howto/edit.js:226
-#: block-gutenberg/block-seo-howto/build/index.js:76
 msgid "Nội dung chi tiết bước…"
 msgstr ""
 
-#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:63
-#: block-gutenberg/block-seo-toc/build/index.js:12
 msgid "Cài đặt Mục lục (TOC)"
 msgstr ""
 
-#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:67
-#: block-gutenberg/block-seo-toc/build/index.js:14
 msgid "Thẻ tiêu đề"
 msgstr ""
 
-#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:106
-#: block-gutenberg/block-seo-toc/build/index.js:45
 msgid "Tiêu đề mục lục…"
 msgstr ""
 
-#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:125
-#: block-gutenberg/block-seo-toc/build/index.js:49
 msgid "Mục lục sẽ tự động quét danh sách heading trong bài viết ngoài frontend."
 msgstr ""
 
-#: block-gutenberg/blog-block/build/index.js:1
 #: block-gutenberg/blog-block/edit.js:110
 msgid "Xem trước danh sách bài viết"
 msgstr ""
 
-#: block-gutenberg/blog-block/build/index.js:1
-#: block-gutenberg/blog-block/edit.js:177
-msgid "Cấu hình Blog"
-msgstr ""
-
-#: block-gutenberg/blog-block/build/index.js:1
-#: block-gutenberg/blog-block/edit.js:179
-#: block-gutenberg/project-block/build/index.js:1
-#: block-gutenberg/project-block/edit.js:157
-#: block-gutenberg/service-block/build/index.js:1
-#: block-gutenberg/service-block/edit.js:150
-#: block-gutenberg/staggered-blog-block/build/index.js:1
-#: block-gutenberg/staggered-blog-block/edit.js:179
-msgid "Post Type"
-msgstr ""
-
-#: block-gutenberg/blog-block/build/index.js:1
-#: block-gutenberg/blog-block/edit.js:193
-#: block-gutenberg/service-block/build/index.js:1
-#: block-gutenberg/service-block/edit.js:186
-#: block-gutenberg/staggered-blog-block/build/index.js:1
-#: block-gutenberg/staggered-blog-block/edit.js:193
-msgid "Taxonomy (lọc)"
-msgstr ""
-
-#: block-gutenberg/blog-block/build/index.js:1
-#: block-gutenberg/blog-block/edit.js:196
-#: block-gutenberg/service-block/build/index.js:1
-#: block-gutenberg/service-block/edit.js:189
-#: block-gutenberg/staggered-blog-block/build/index.js:1
-#: block-gutenberg/staggered-blog-block/edit.js:196
-msgid "Không lọc"
-msgstr ""
-
-#: block-gutenberg/blog-block/build/index.js:1
-#: block-gutenberg/blog-block/edit.js:208
-#: block-gutenberg/project-block/build/index.js:1
-#: block-gutenberg/project-block/edit.js:188
-msgid "Tiêu đề block"
-msgstr ""
-
-#: block-gutenberg/blog-block/build/index.js:1
-#: block-gutenberg/blog-block/edit.js:215
-#: block-gutenberg/process-block/build/index.js:1
-#: block-gutenberg/process-block/edit.js:98
-#: block-gutenberg/project-block/build/index.js:1
-#: block-gutenberg/project-block/edit.js:195
-#: block-gutenberg/service-block/build/index.js:1
-#: block-gutenberg/service-block/edit.js:252
-msgid "Mô tả block"
-msgstr ""
-
-#: block-gutenberg/blog-block/build/index.js:1
-#: block-gutenberg/blog-block/edit.js:224
-#: block-gutenberg/service-block/build/index.js:1
-#: block-gutenberg/service-block/edit.js:165
-#: block-gutenberg/staggered-blog-block/build/index.js:1
-#: block-gutenberg/staggered-blog-block/edit.js:224
-msgid "Chế độ hiển thị"
-msgstr ""
-
-#: block-gutenberg/blog-block/build/index.js:1
-#: block-gutenberg/blog-block/edit.js:228
-#: block-gutenberg/service-block/build/index.js:1
-#: block-gutenberg/service-block/edit.js:173
-#: block-gutenberg/staggered-blog-block/build/index.js:1
-#: block-gutenberg/staggered-blog-block/edit.js:228
-msgid "Tự động (Auto)"
-msgstr ""
-
-#: block-gutenberg/blog-block/build/index.js:1
-#: block-gutenberg/blog-block/edit.js:232
-#: block-gutenberg/service-block/build/index.js:1
-#: block-gutenberg/service-block/edit.js:169
-#: block-gutenberg/staggered-blog-block/build/index.js:1
-#: block-gutenberg/staggered-blog-block/edit.js:232
-msgid "Thủ công (Manual)"
-msgstr ""
-
-#: block-gutenberg/blog-block/build/index.js:1
-#: block-gutenberg/blog-block/edit.js:245
-#: block-gutenberg/service-block/build/index.js:1
-#: block-gutenberg/service-block/edit.js:206
-msgid "Lọc theo taxonomy:"
-msgstr ""
-
-#: block-gutenberg/blog-block/build/index.js:1
 #: block-gutenberg/blog-block/edit.js:137
-#: block-gutenberg/staggered-blog-block/build/index.js:1
 #: block-gutenberg/staggered-blog-block/edit.js:137
 msgid "Chọn taxonomy để bật bộ lọc."
 msgstr ""
 
-#: block-gutenberg/blog-block/build/index.js:1
+#: block-gutenberg/blog-block/edit.js:177
+msgid "Cấu hình Blog"
+msgstr ""
+
+#: block-gutenberg/blog-block/edit.js:179
+#: block-gutenberg/project-block/edit.js:157
+#: block-gutenberg/service-block/edit.js:150
+#: block-gutenberg/staggered-blog-block/edit.js:179
+msgid "Post Type"
+msgstr ""
+
+#: block-gutenberg/blog-block/edit.js:193
+#: block-gutenberg/service-block/edit.js:186
+#: block-gutenberg/staggered-blog-block/edit.js:193
+msgid "Taxonomy (lọc)"
+msgstr ""
+
+#: block-gutenberg/blog-block/edit.js:196
+#: block-gutenberg/service-block/edit.js:189
+#: block-gutenberg/staggered-blog-block/edit.js:196
+msgid "Không lọc"
+msgstr ""
+
+#: block-gutenberg/blog-block/edit.js:208
+#: block-gutenberg/project-block/edit.js:188
+msgid "Tiêu đề block"
+msgstr ""
+
+#: block-gutenberg/blog-block/edit.js:215
+#: block-gutenberg/process-block/edit.js:98
+#: block-gutenberg/project-block/edit.js:195
+#: block-gutenberg/service-block/edit.js:252
+msgid "Mô tả block"
+msgstr ""
+
+#: block-gutenberg/blog-block/edit.js:224
+#: block-gutenberg/service-block/edit.js:165
+#: block-gutenberg/staggered-blog-block/edit.js:224
+msgid "Chế độ hiển thị"
+msgstr ""
+
+#: block-gutenberg/blog-block/edit.js:228
+#: block-gutenberg/service-block/edit.js:173
+#: block-gutenberg/staggered-blog-block/edit.js:228
+msgid "Tự động (Auto)"
+msgstr ""
+
+#: block-gutenberg/blog-block/edit.js:232
+#: block-gutenberg/service-block/edit.js:169
+#: block-gutenberg/staggered-blog-block/edit.js:232
+msgid "Thủ công (Manual)"
+msgstr ""
+
+#: block-gutenberg/blog-block/edit.js:245
+#: block-gutenberg/service-block/edit.js:206
+msgid "Lọc theo taxonomy:"
+msgstr ""
+
 #: block-gutenberg/blog-block/edit.js:251
-#: block-gutenberg/product-grid-block/build/index.js:1
 #: block-gutenberg/product-grid-block/edit.js:114
-#: block-gutenberg/project-block/build/index.js:1
 #: block-gutenberg/project-block/edit.js:212
-#: block-gutenberg/staggered-blog-block/build/index.js:1
 #: block-gutenberg/staggered-blog-block/edit.js:251
 msgid "Sắp xếp theo"
 msgstr ""
 
-#: block-gutenberg/blog-block/build/index.js:1
 #: block-gutenberg/blog-block/edit.js:259
-#: block-gutenberg/project-block/build/index.js:1
 #: block-gutenberg/project-block/edit.js:217
-#: block-gutenberg/staggered-blog-block/build/index.js:1
 #: block-gutenberg/staggered-blog-block/edit.js:259
 msgid "Ngẫu nhiên"
 msgstr ""
 
-#: block-gutenberg/blog-block/build/index.js:1
 #: block-gutenberg/blog-block/edit.js:263
 msgid "Nhiều bình luận nhất (Proxy Popularity)"
 msgstr ""
 
-#: block-gutenberg/blog-block/build/index.js:1
 #: block-gutenberg/blog-block/edit.js:275
-#: block-gutenberg/staggered-blog-block/build/index.js:1
 #: block-gutenberg/staggered-blog-block/edit.js:272
 msgid "Số lượng bài viết"
 msgstr ""
 
-#: block-gutenberg/blog-block/build/index.js:1
 #: block-gutenberg/blog-block/edit.js:290
-#: block-gutenberg/service-block/build/index.js:1
 #: block-gutenberg/service-block/edit.js:289
 msgid "Chọn nội dung hiển thị:"
 msgstr ""
 
-#: block-gutenberg/blog-block/build/index.js:1
 #: block-gutenberg/blog-block/edit.js:330
-#: block-gutenberg/project-block/build/index.js:1
 #: block-gutenberg/project-block/edit.js:252
-#: block-gutenberg/service-block/build/index.js:1
 #: block-gutenberg/service-block/edit.js:261
-#: block-gutenberg/staggered-blog-block/build/index.js:1
 #: block-gutenberg/staggered-blog-block/edit.js:327
 msgid "Cấu hình Button:"
 msgstr ""
 
-#: block-gutenberg/blog-block/build/index.js:1
 #: block-gutenberg/blog-block/edit.js:333
-#: block-gutenberg/project-block/build/index.js:1
 #: block-gutenberg/project-block/edit.js:255
-#: block-gutenberg/service-block/build/index.js:1
 #: block-gutenberg/service-block/edit.js:264
-#: block-gutenberg/staggered-blog-block/build/index.js:1
 #: block-gutenberg/staggered-blog-block/edit.js:330
 msgid "Nội dung button"
 msgstr ""
 
-#: block-gutenberg/blog-block/build/index.js:1
 #: block-gutenberg/blog-block/edit.js:343
-#: block-gutenberg/service-block/build/index.js:1
 #: block-gutenberg/service-block/edit.js:274
-#: block-gutenberg/staggered-blog-block/build/index.js:1
 #: block-gutenberg/staggered-blog-block/edit.js:340
 msgid "Nhập URL (chọn page hoặc nhập thủ công):"
 msgstr ""
 
-#: block-gutenberg/button-block/build/index.js:1
 #: block-gutenberg/button-block/edit.js:47
 msgid "Xem trước nút bấm"
 msgstr ""
 
-#: block-gutenberg/button-block/build/index.js:1
 #: block-gutenberg/button-block/edit.js:69
 msgid "Cấu hình Button"
 msgstr ""
 
-#: block-gutenberg/button-block/build/index.js:1
 #: block-gutenberg/button-block/edit.js:71
 msgid "Nội dung nút"
 msgstr ""
 
-#: block-gutenberg/button-block/build/index.js:1
 #: block-gutenberg/button-block/edit.js:82
 msgid "Liên kết (URL):"
 msgstr ""
 
-#: block-gutenberg/button-block/build/index.js:1
 #: block-gutenberg/button-block/edit.js:93
 msgid "Kiểu dáng"
 msgstr ""
 
-#: block-gutenberg/button-block/build/index.js:1
 #: block-gutenberg/button-block/edit.js:97
 msgid "Tiêu chuẩn (Primary)"
 msgstr ""
 
-#: block-gutenberg/button-block/build/index.js:1
 #: block-gutenberg/button-block/edit.js:101
 msgid "Đường nét (Outline)"
 msgstr ""
 
-#: block-gutenberg/button-block/build/index.js:1
 #: block-gutenberg/button-block/edit.js:105
 msgid "Tối giản (Minimal)"
 msgstr ""
 
-#: block-gutenberg/button-block/build/index.js:1
 #: block-gutenberg/button-block/edit.js:109
 msgid "Gương thần (Glass)"
 msgstr ""
 
-#: block-gutenberg/button-block/build/index.js:1
 #: block-gutenberg/button-block/edit.js:113
 msgid "Gạch chân (Text only)"
 msgstr ""
 
-#: block-gutenberg/button-block/build/index.js:1
 #: block-gutenberg/button-block/edit.js:123
 msgid "Căn lề"
 msgstr ""
 
-#: block-gutenberg/button-block/build/index.js:1
 #: block-gutenberg/button-block/edit.js:127
 msgid "Giữa"
 msgstr ""
 
-#: block-gutenberg/button-block/build/index.js:1
 #: block-gutenberg/button-block/edit.js:136
 msgid "Mở trong"
 msgstr ""
 
-#: block-gutenberg/button-block/build/index.js:1
 #: block-gutenberg/button-block/edit.js:140
 msgid "Trang hiện tại (_self)"
 msgstr ""
 
-#: block-gutenberg/button-block/build/index.js:1
 #: block-gutenberg/button-block/edit.js:144
 msgid "Trang mới (_blank)"
 msgstr ""
 
-#: block-gutenberg/button-block/build/index.js:1
 #: block-gutenberg/button-block/edit.js:154
 msgid "Độ rộng tối đa (Full width)"
 msgstr ""
 
-#: block-gutenberg/button-block/build/index.js:1
 #: block-gutenberg/button-block/edit.js:162
 msgid "Khoảng cách trên (px)"
 msgstr ""
 
-#: block-gutenberg/button-block/build/index.js:1
 #: block-gutenberg/button-block/edit.js:172
 msgid "Khoảng cách dưới (px)"
 msgstr ""
 
-#: block-gutenberg/button-block/build/index.js:1
 #: block-gutenberg/button-block/edit.js:207
 msgid "Thêm tên nút…"
 msgstr ""
 
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:56
 msgid "Xem trước Dự án tiêu biểu (case study)"
 msgstr ""
 
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:99
 msgid "Nguồn dữ liệu (Case Study)"
 msgstr ""
 
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:103
 msgid "Nhãn trên tiêu đề (tùy chọn)"
 msgstr ""
 
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:105
 msgid "Case study"
 msgstr ""
 
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:119
-#: block-gutenberg/work-showcase-block/build/index.js:1
 #: block-gutenberg/work-showcase-block/edit.js:95
 msgid "Chế độ chọn dự án"
 msgstr ""
 
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:123
-#: block-gutenberg/work-showcase-block/build/index.js:1
 #: block-gutenberg/work-showcase-block/edit.js:99
 msgid "Mới nhất (tự động)"
 msgstr ""
 
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:127
 msgid "Chọn thủ công (tối đa 3)"
 msgstr ""
 
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:136
-#: block-gutenberg/work-showcase-block/build/index.js:1
 #: block-gutenberg/work-showcase-block/edit.js:116
 msgid "Số lượng hiển thị"
 msgstr ""
 
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:149
 msgid "Chọn case study (tối đa 3)"
 msgstr ""
 
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:153
 msgid "Chưa có case study nào được xuất bản."
 msgstr ""
 
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:184
 msgid "Nhãn nút xem chi tiết"
 msgstr ""
 
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:193
 msgid "Liên kết xem tất cả (tùy chọn)"
 msgstr ""
 
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:195
 msgid "Xem tất cả case study"
 msgstr ""
 
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:203
-#: block-gutenberg/logo-strip-block/build/index.js:2
 #: block-gutenberg/logo-strip-block/edit.js:304
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:235
 msgid "Nền hiển thị"
 msgstr ""
 
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:207
-#: block-gutenberg/logo-strip-block/build/index.js:2
 #: block-gutenberg/logo-strip-block/edit.js:308
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:239
 msgid "Bề mặt"
 msgstr ""
 
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:211
-#: block-gutenberg/logo-strip-block/build/index.js:2
 #: block-gutenberg/logo-strip-block/edit.js:312
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:243
 msgid "Mặc định (giấy)"
 msgstr ""
 
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:215
-#: block-gutenberg/logo-strip-block/build/index.js:2
 #: block-gutenberg/logo-strip-block/edit.js:316
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:247
 msgid "Giấy phụ (alt)"
 msgstr ""
 
-#: block-gutenberg/case-study-showcase-block/build/index.js:1
 #: block-gutenberg/case-study-showcase-block/edit.js:219
-#: block-gutenberg/logo-strip-block/build/index.js:2
 #: block-gutenberg/logo-strip-block/edit.js:320
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:251
 msgid "Nền mực tối (ink)"
 msgstr ""
 
-#: block-gutenberg/cta-band-block/build/index.js:1
 #: block-gutenberg/cta-band-block/edit.js:36
 msgid "Xem trước Dải CTA"
 msgstr ""
 
-#: block-gutenberg/cta-band-block/build/index.js:1
 #: block-gutenberg/cta-band-block/edit.js:51
 msgid "Bố cục & Liên kết"
 msgstr ""
 
-#: block-gutenberg/cta-band-block/build/index.js:1
 #: block-gutenberg/cta-band-block/edit.js:55
-#: block-gutenberg/photo-essay-block/build/index.js:1
 #: block-gutenberg/photo-essay-block/edit.js:130
 msgid "Kiểu bố cục"
 msgstr ""
 
-#: block-gutenberg/cta-band-block/build/index.js:1
 #: block-gutenberg/cta-band-block/edit.js:59
 msgid "Xếp dọc (Trang chủ)"
 msgstr ""
 
-#: block-gutenberg/cta-band-block/build/index.js:1
 #: block-gutenberg/cta-band-block/edit.js:63
 msgid "Ngang 2 cột (Trang Dịch vụ)"
 msgstr ""
 
-#: block-gutenberg/cta-band-block/build/index.js:1
 #: block-gutenberg/cta-band-block/edit.js:73
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:80
 msgid "Chữ nút chính"
 msgstr ""
 
-#: block-gutenberg/cta-band-block/build/index.js:1
 #: block-gutenberg/cta-band-block/edit.js:81
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:88
 msgid "Đường dẫn nút chính"
 msgstr ""
 
-#: block-gutenberg/cta-band-block/build/index.js:1
 #: block-gutenberg/cta-band-block/edit.js:89
 msgid "Chữ nút phụ (tùy chọn)"
 msgstr ""
 
-#: block-gutenberg/cta-band-block/build/index.js:1
 #: block-gutenberg/cta-band-block/edit.js:91
 msgid "Xem các dự án đã làm"
 msgstr ""
 
-#: block-gutenberg/cta-band-block/build/index.js:1
 #: block-gutenberg/cta-band-block/edit.js:92
 msgid "Để trống sẽ ẩn nút phụ."
 msgstr ""
 
-#: block-gutenberg/cta-band-block/build/index.js:1
 #: block-gutenberg/cta-band-block/edit.js:98
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:108
 msgid "Đường dẫn nút phụ"
 msgstr ""
 
-#: block-gutenberg/cta-band-block/build/index.js:1
 #: block-gutenberg/cta-band-block/edit.js:148
-#: block-gutenberg/milestones-block/build/index.js:2
 #: block-gutenberg/milestones-block/edit.js:298
-#: block-gutenberg/newsletter-block/build/index.js:1
 #: block-gutenberg/newsletter-block/edit.js:118
-#: block-gutenberg/tech-list-block/build/index.js:2
 #: block-gutenberg/tech-list-block/edit.js:407
-#: block-gutenberg/values-block/build/index.js:2
 #: block-gutenberg/values-block/edit.js:290
 msgid "Mô tả ngắn (tùy chọn)…"
 msgstr ""
 
-#: block-gutenberg/featured-post-block/build/index.js:1
 #: block-gutenberg/featured-post-block/edit.js:55
 msgid "Xem trước Bài viết nổi bật"
 msgstr ""
 
-#: block-gutenberg/featured-post-block/build/index.js:1
 #: block-gutenberg/featured-post-block/edit.js:67
 msgid "— Chọn bài viết —"
 msgstr ""
 
-#: block-gutenberg/featured-post-block/build/index.js:1
 #: block-gutenberg/featured-post-block/edit.js:78
 msgid "Nguồn bài viết nổi bật"
 msgstr ""
 
-#: block-gutenberg/featured-post-block/build/index.js:1
 #: block-gutenberg/featured-post-block/edit.js:82
 msgid "Chế độ chọn bài"
 msgstr ""
 
-#: block-gutenberg/featured-post-block/build/index.js:1
 #: block-gutenberg/featured-post-block/edit.js:86
 msgid "Bài mới nhất trong chuyên mục"
 msgstr ""
 
-#: block-gutenberg/featured-post-block/build/index.js:1
 #: block-gutenberg/featured-post-block/edit.js:93
 msgid "Chọn bài thủ công"
 msgstr ""
 
-#: block-gutenberg/featured-post-block/build/index.js:1
 #: block-gutenberg/featured-post-block/edit.js:102
-#: block-gutenberg/post-feed-block/build/index.js:1
 #: block-gutenberg/post-feed-block/edit.js:90
 msgid "Slug chuyên mục"
 msgstr ""
 
-#: block-gutenberg/featured-post-block/build/index.js:1
 #: block-gutenberg/featured-post-block/edit.js:105
 msgid "Slug chuyên mục, ví dụ ghi-chep-nghe hoặc hanh-trinh. Để trống sẽ lấy bài mới nhất toàn site."
 msgstr ""
 
-#: block-gutenberg/featured-post-block/build/index.js:1
 #: block-gutenberg/featured-post-block/edit.js:117
 msgid "Chọn bài viết"
 msgstr ""
 
-#: block-gutenberg/featured-post-block/build/index.js:1
 #: block-gutenberg/featured-post-block/edit.js:127
 msgid "Nhãn nổi bật (tùy chọn)"
 msgstr ""
 
-#: block-gutenberg/featured-post-block/build/index.js:1
 #: block-gutenberg/featured-post-block/edit.js:130
 msgid "Để trống sẽ ẩn nhãn."
 msgstr ""
 
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:61
 msgid "Xem trước Hero Editorial"
 msgstr ""
 
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:76
 msgid "Nút hành động (CTA)"
 msgstr ""
 
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:91
 msgid "Để trống sẽ dẫn về trang /lien-he/."
 msgstr ""
 
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:100
 msgid "Chữ nút phụ"
 msgstr ""
 
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:102
 msgid "Xem dịch vụ"
 msgstr ""
 
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:111
-#: block-gutenberg/service-index-block/build/index.js:1
 #: block-gutenberg/service-index-block/edit.js:152
 msgid "Để trống sẽ dẫn về trang /dich-vu/."
 msgstr ""
 
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:122
 msgid "Ảnh Hero (4:5) & Chú thích"
 msgstr ""
 
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:142
 msgid "Đổi ảnh Hero"
 msgstr ""
 
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:143
 msgid "Chọn ảnh Hero"
 msgstr ""
 
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:164
 msgid "Chú thích dưới ảnh"
 msgstr ""
 
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:166
 msgid "Hà Giang — Đèo Mã Pí Lèng"
 msgstr ""
 
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:175
 msgid "Chữ liên kết chú thích"
 msgstr ""
 
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:177
 msgid "Đọc nhật ký hành trình"
 msgstr ""
 
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:183
 msgid "Đường dẫn liên kết chú thích"
 msgstr ""
 
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:186
 msgid "Chỉ hiển thị liên kết khi nhập URL."
 msgstr ""
 
-#: block-gutenberg/hero-editorial-block/build/index.js:1
 #: block-gutenberg/hero-editorial-block/edit.js:238
 msgid "Thiết kế & phát triển website WordPress tinh gọn, tối ưu SEO, cùng ghi chép nghề và nhật ký những chuyến đi."
 msgstr ""
 
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:45
 msgid "Xem trước Hai cuốn sổ"
 msgstr ""
 
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:72
 msgid "Một bên là bài học từ công việc làm web, một bên là nhật ký từ những cung đường."
 msgstr ""
 
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:81
 msgid "Cột trái — Ghi chép nghề"
 msgstr ""
 
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:85
 msgid "Tiêu đề cột trái"
 msgstr ""
 
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:93
 msgid "Slug chuyên mục cột trái"
 msgstr ""
 
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:96
 msgid "Slug chuyên mục (gồm cả mục con), ví dụ: ghi-chep-nghe."
 msgstr ""
 
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:105
 msgid "Số bài cột trái"
 msgstr ""
 
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:116
 msgid "Cột phải — Hành trình"
 msgstr ""
 
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:120
 msgid "Tiêu đề cột phải"
 msgstr ""
 
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:128
 msgid "Slug chuyên mục cột phải"
 msgstr ""
 
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:131
 msgid "Slug chuyên mục (gồm cả mục con), ví dụ: hanh-trinh."
 msgstr ""
 
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:140
-#: block-gutenberg/post-feed-block/build/index.js:1
 #: block-gutenberg/post-feed-block/edit.js:67
 msgid "Kiểu hiển thị"
 msgstr ""
 
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:144
 msgid "Mặc định — 1 ảnh lớn + 2 ảnh nhỏ"
 msgstr ""
 
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:163
 msgid "Dùng lại bố cục của trang danh mục Hành trình, thu gọn vừa 1 cột."
 msgstr ""
 
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:173
 msgid "Số bài"
 msgstr ""
 
-#: block-gutenberg/journal-split-block/build/index.js:1
 #: block-gutenberg/journal-split-block/edit.js:183
 msgid "Chữ liên kết \"Xem thêm\""
 msgstr ""
 
-#: block-gutenberg/logo-strip-block/build/index.js:1
 #: block-gutenberg/logo-strip-block/edit.js:70
 msgid "Xem trước Khách hàng"
 msgstr ""
 
-#: block-gutenberg/logo-strip-block/build/index.js:1
 #: block-gutenberg/logo-strip-block/edit.js:132
 msgid "Danh sách khách hàng"
 msgstr ""
 
-#: block-gutenberg/logo-strip-block/build/index.js:1
 #: block-gutenberg/logo-strip-block/edit.js:136
 msgid "Nhãn tiêu đề"
 msgstr ""
 
-#: block-gutenberg/logo-strip-block/build/index.js:2
 #: block-gutenberg/logo-strip-block/edit.js:196
-#: block-gutenberg/marquee-block/build/index.js:2
 #: block-gutenberg/marquee-block/edit.js:150
-#: block-gutenberg/milestones-block/build/index.js:2
 #: block-gutenberg/milestones-block/edit.js:173
-#: block-gutenberg/service-feature-block/build/index.js:2
 #: block-gutenberg/service-feature-block/edit.js:215
-#: block-gutenberg/stats-block/build/index.js:2
 #: block-gutenberg/stats-block/edit.js:178
-#: block-gutenberg/tech-list-block/build/index.js:2
 #: block-gutenberg/tech-list-block/edit.js:209
 #: block-gutenberg/tech-list-block/edit.js:296
-#: block-gutenberg/values-block/build/index.js:2
 #: block-gutenberg/values-block/edit.js:170
-#: block-gutenberg/workflow-block/build/index.js:2
 #: block-gutenberg/workflow-block/edit.js:186
 msgid "Xóa"
 msgstr ""
 
-#: block-gutenberg/logo-strip-block/build/index.js:2
 #: block-gutenberg/logo-strip-block/edit.js:204
 msgid "Tên thương hiệu / khách hàng"
 msgstr ""
 
-#: block-gutenberg/logo-strip-block/build/index.js:2
 #: block-gutenberg/logo-strip-block/edit.js:217
 msgid "Liên kết (tùy chọn)"
 msgstr ""
 
-#: block-gutenberg/logo-strip-block/build/index.js:2
 #: block-gutenberg/logo-strip-block/edit.js:252
 msgid "Đổi logo"
 msgstr ""
 
-#: block-gutenberg/logo-strip-block/build/index.js:2
 #: block-gutenberg/logo-strip-block/edit.js:256
 msgid "Chọn ảnh logo"
 msgstr ""
 
-#: block-gutenberg/logo-strip-block/build/index.js:2
 #: block-gutenberg/logo-strip-block/edit.js:299
 msgid "+ Thêm khách hàng"
 msgstr ""
 
-#: block-gutenberg/logo-strip-block/build/index.js:2
 #: block-gutenberg/logo-strip-block/edit.js:367
 msgid "Tên khách"
 msgstr ""
 
-#: block-gutenberg/marquee-block/build/index.js:1
 #: block-gutenberg/marquee-block/edit.js:35
 msgid "Xem trước Marquee"
 msgstr ""
 
-#: block-gutenberg/marquee-block/build/index.js:1
 #: block-gutenberg/marquee-block/edit.js:84
 msgid "Cài đặt Marquee Brands"
 msgstr ""
 
-#: block-gutenberg/marquee-block/build/index.js:2
 #: block-gutenberg/marquee-block/edit.js:124
-#: block-gutenberg/workflow-block/build/index.js:2
 #: block-gutenberg/workflow-block/edit.js:159
 msgid "Di chuyển lên"
 msgstr ""
 
-#: block-gutenberg/marquee-block/build/index.js:2
 #: block-gutenberg/marquee-block/edit.js:138
-#: block-gutenberg/workflow-block/build/index.js:2
 #: block-gutenberg/workflow-block/edit.js:171
 msgid "Di chuyển xuống"
 msgstr ""
 
-#: block-gutenberg/marquee-block/build/index.js:2
 #: block-gutenberg/marquee-block/edit.js:154
 msgid "Tên thương hiệu"
 msgstr ""
 
-#: block-gutenberg/marquee-block/build/index.js:2
 #: block-gutenberg/marquee-block/edit.js:168
 msgid "URL (Tùy chọn)"
 msgstr ""
 
-#: block-gutenberg/marquee-block/build/index.js:2
 #: block-gutenberg/marquee-block/edit.js:187
 msgid "Thêm thương hiệu"
 msgstr ""
 
-#: block-gutenberg/marquee-block/build/index.js:2
 #: block-gutenberg/marquee-block/edit.js:195
 msgid "Chưa có mục nào. Thêm thương hiệu ở thanh cài đặt bên phải."
 msgstr ""
 
-#: block-gutenberg/marquee-block/build/index.js:2
 #: block-gutenberg/marquee-block/edit.js:210
 msgid "Tên thương hiệu…"
 msgstr ""
 
-#: block-gutenberg/milestones-block/build/index.js:1
 #: block-gutenberg/milestones-block/edit.js:62
 msgid "Xem trước Dấu mốc"
 msgstr ""
 
-#: block-gutenberg/milestones-block/build/index.js:1
 #: block-gutenberg/milestones-block/edit.js:115
 msgid "Danh sách dấu mốc"
 msgstr ""
 
-#: block-gutenberg/milestones-block/build/index.js:2
 #: block-gutenberg/milestones-block/edit.js:190
 msgid "Ra mắt La Cà Dev"
 msgstr ""
 
-#: block-gutenberg/milestones-block/build/index.js:2
 #: block-gutenberg/milestones-block/edit.js:206
 msgid "Mô tả ngắn gọn dấu mốc…"
 msgstr ""
 
-#: block-gutenberg/milestones-block/build/index.js:2
 #: block-gutenberg/milestones-block/edit.js:224
 msgid "+ Thêm dấu mốc"
 msgstr ""
 
-#: block-gutenberg/milestones-block/build/index.js:2
 #: block-gutenberg/milestones-block/edit.js:229
-#: block-gutenberg/stats-block/build/index.js:2
 #: block-gutenberg/stats-block/edit.js:241
-#: block-gutenberg/tech-list-block/build/index.js:2
 #: block-gutenberg/tech-list-block/edit.js:335
-#: block-gutenberg/values-block/build/index.js:2
 #: block-gutenberg/values-block/edit.js:218
 msgid "Giao diện"
 msgstr ""
 
-#: block-gutenberg/milestones-block/build/index.js:2
 #: block-gutenberg/milestones-block/edit.js:233
-#: block-gutenberg/newsletter-block/build/index.js:1
 #: block-gutenberg/newsletter-block/edit.js:54
-#: block-gutenberg/service-feature-block/build/index.js:1
 #: block-gutenberg/service-feature-block/edit.js:115
-#: block-gutenberg/stats-block/build/index.js:2
 #: block-gutenberg/stats-block/edit.js:245
-#: block-gutenberg/tech-list-block/build/index.js:2
 #: block-gutenberg/tech-list-block/edit.js:339
-#: block-gutenberg/values-block/build/index.js:2
 #: block-gutenberg/values-block/edit.js:222
 msgid "Màu nền khối"
 msgstr ""
 
-#: block-gutenberg/milestones-block/build/index.js:2
 #: block-gutenberg/milestones-block/edit.js:237
-#: block-gutenberg/newsletter-block/build/index.js:1
 #: block-gutenberg/newsletter-block/edit.js:62
-#: block-gutenberg/service-feature-block/build/index.js:1
 #: block-gutenberg/service-feature-block/edit.js:119
-#: block-gutenberg/stats-block/build/index.js:2
 #: block-gutenberg/stats-block/edit.js:249
-#: block-gutenberg/tech-list-block/build/index.js:2
 #: block-gutenberg/tech-list-block/edit.js:343
-#: block-gutenberg/values-block/build/index.js:2
 #: block-gutenberg/values-block/edit.js:226
 msgid "Nền giấy trắng"
 msgstr ""
 
-#: block-gutenberg/milestones-block/build/index.js:2
 #: block-gutenberg/milestones-block/edit.js:241
-#: block-gutenberg/newsletter-block/build/index.js:1
 #: block-gutenberg/newsletter-block/edit.js:58
-#: block-gutenberg/service-feature-block/build/index.js:1
 #: block-gutenberg/service-feature-block/edit.js:123
-#: block-gutenberg/stats-block/build/index.js:2
 #: block-gutenberg/stats-block/edit.js:253
-#: block-gutenberg/tech-list-block/build/index.js:2
 #: block-gutenberg/tech-list-block/edit.js:347
-#: block-gutenberg/values-block/build/index.js:2
 #: block-gutenberg/values-block/edit.js:230
 msgid "Nền giấy phụ (--alt)"
 msgstr ""
 
-#: block-gutenberg/milestones-block/build/index.js:2
 #: block-gutenberg/milestones-block/edit.js:245
-#: block-gutenberg/stats-block/build/index.js:2
 #: block-gutenberg/stats-block/edit.js:257
-#: block-gutenberg/tech-list-block/build/index.js:2
 #: block-gutenberg/tech-list-block/edit.js:351
-#: block-gutenberg/values-block/build/index.js:2
 #: block-gutenberg/values-block/edit.js:234
 msgid "Nền mực tối (--ink)"
 msgstr ""
 
-#: block-gutenberg/milestones-block/build/index.js:2
 #: block-gutenberg/milestones-block/edit.js:275
-#: block-gutenberg/tech-list-block/build/index.js:2
 #: block-gutenberg/tech-list-block/edit.js:381
-#: block-gutenberg/values-block/build/index.js:2
 #: block-gutenberg/values-block/edit.js:264
 msgid "Nhãn nhỏ (tùy chọn)"
 msgstr ""
 
-#: block-gutenberg/milestones-block/build/index.js:2
 #: block-gutenberg/milestones-block/edit.js:288
 msgid "Vài dấu mốc"
 msgstr ""
 
-#: block-gutenberg/milestones-block/build/index.js:2
 #: block-gutenberg/milestones-block/edit.js:334
 msgid "Tiêu đề dấu mốc"
 msgstr ""
 
-#: block-gutenberg/milestones-block/build/index.js:2
 #: block-gutenberg/milestones-block/edit.js:351
 msgid "Mô tả dấu mốc…"
 msgstr ""
 
-#: block-gutenberg/newsletter-block/build/index.js:1
 #: block-gutenberg/newsletter-block/edit.js:35
 msgid "Xem trước Đăng ký nhận tin"
 msgstr ""
 
-#: block-gutenberg/newsletter-block/build/index.js:1
 #: block-gutenberg/newsletter-block/edit.js:50
 msgid "Cài đặt Newsletter"
 msgstr ""
 
-#: block-gutenberg/newsletter-block/build/index.js:1
 #: block-gutenberg/newsletter-block/edit.js:71
-#: block-gutenberg/shop-teaser-block/build/index.js:1
 #: block-gutenberg/shop-teaser-block/edit.js:52
 msgid "Chữ nút đăng ký"
 msgstr ""
 
-#: block-gutenberg/newsletter-block/build/index.js:1
 #: block-gutenberg/newsletter-block/edit.js:79
 msgid "Ghi chú nhỏ dưới form (tùy chọn)"
 msgstr ""
 
-#: block-gutenberg/newsletter-block/build/index.js:1
 #: block-gutenberg/newsletter-block/edit.js:84
 msgid "Chỉ gửi khi có bài mới. Hủy bất cứ lúc nào."
 msgstr ""
 
-#: block-gutenberg/newsletter-block/build/index.js:1
 #: block-gutenberg/newsletter-block/edit.js:88
 msgid "Để trống sẽ ẩn ghi chú."
 msgstr ""
 
-#: block-gutenberg/page-intro-block/build/index.js:1
 #: block-gutenberg/page-intro-block/edit.js:58
 msgid "Xem trước Mở đầu trang"
 msgstr ""
 
-#: block-gutenberg/page-intro-block/build/index.js:1
 #: block-gutenberg/page-intro-block/edit.js:156
 msgid "Cài đặt Page Intro"
 msgstr ""
 
-#: block-gutenberg/page-intro-block/build/index.js:1
 #: block-gutenberg/page-intro-block/edit.js:160
 msgid "Biến thể hiển thị"
 msgstr ""
 
-#: block-gutenberg/page-intro-block/build/index.js:1
 #: block-gutenberg/page-intro-block/edit.js:164
 msgid "Mặc định (H1 + Chip neo)"
 msgstr ""
 
-#: block-gutenberg/page-intro-block/build/index.js:1
 #: block-gutenberg/page-intro-block/edit.js:168
 msgid "Journal Tabs (2 tab cuốn sổ)"
 msgstr ""
 
-#: block-gutenberg/page-intro-block/build/index.js:1
 #: block-gutenberg/page-intro-block/edit.js:180
 msgid "Hiển thị Breadcrumb"
 msgstr ""
 
-#: block-gutenberg/page-intro-block/build/index.js:1
 #: block-gutenberg/page-intro-block/edit.js:190
 msgid "Chip neo mục (Anchors)"
 msgstr ""
 
-#: block-gutenberg/page-intro-block/build/index.js:1
 #: block-gutenberg/page-intro-block/edit.js:194
 msgid "Hiển thị hàng chip neo giúp nhảy nhanh tới các mục trên trang."
 msgstr ""
 
-#: block-gutenberg/page-intro-block/build/index.js:2
 #: block-gutenberg/page-intro-block/edit.js:274
 msgid "Xóa chip"
 msgstr ""
 
-#: block-gutenberg/page-intro-block/build/index.js:2
 #: block-gutenberg/page-intro-block/edit.js:284
-#: block-gutenberg/shop-teaser-block/build/index.js:1
 #: block-gutenberg/shop-teaser-block/edit.js:46
 msgid "Nhãn chip"
 msgstr ""
 
-#: block-gutenberg/page-intro-block/build/index.js:2
 #: block-gutenberg/page-intro-block/edit.js:304
 msgid "Đường dẫn neo"
 msgstr ""
 
-#: block-gutenberg/page-intro-block/build/index.js:2
 #: block-gutenberg/page-intro-block/edit.js:310
 msgid "Khớp với anchorId của khối Dịch vụ chi tiết, ví dụ: #seo, #wp, #design."
 msgstr ""
 
-#: block-gutenberg/page-intro-block/build/index.js:2
 #: block-gutenberg/page-intro-block/edit.js:337
 msgid "+ Thêm chip neo"
 msgstr ""
 
-#: block-gutenberg/page-intro-block/build/index.js:2
 #: block-gutenberg/page-intro-block/edit.js:344
 msgid "Tab sổ ghi chép"
 msgstr ""
 
-#: block-gutenberg/page-intro-block/build/index.js:3
 #: block-gutenberg/page-intro-block/edit.js:422
 msgid "Xóa tab"
 msgstr ""
 
-#: block-gutenberg/page-intro-block/build/index.js:3
 #: block-gutenberg/page-intro-block/edit.js:432
 msgid "Tên tab"
 msgstr ""
 
-#: block-gutenberg/page-intro-block/build/index.js:3
 #: block-gutenberg/page-intro-block/edit.js:452
 msgid "Đường dẫn tab"
 msgstr ""
 
-#: block-gutenberg/page-intro-block/build/index.js:3
 #: block-gutenberg/page-intro-block/edit.js:469
 msgid "Đang chọn (Active)"
 msgstr ""
 
-#: block-gutenberg/page-intro-block/build/index.js:3
 #: block-gutenberg/page-intro-block/edit.js:499
 msgid "+ Thêm tab"
 msgstr ""
 
-#: block-gutenberg/page-intro-block/build/index.js:4
 #: block-gutenberg/page-intro-block/edit.js:612
 msgid "Đoạn dẫn ngắn giới thiệu trang (tùy chọn)…"
 msgstr ""
 
-#: block-gutenberg/photo-essay-block/build/index.js:1
 #: block-gutenberg/photo-essay-block/edit.js:66
 msgid "Xem trước Phóng sự ảnh"
 msgstr ""
 
-#: block-gutenberg/photo-essay-block/build/index.js:1
 #: block-gutenberg/photo-essay-block/edit.js:126
 msgid "Bố cục & Thư viện ảnh"
 msgstr ""
 
-#: block-gutenberg/photo-essay-block/build/index.js:1
 #: block-gutenberg/photo-essay-block/edit.js:134
 msgid "1 ngang 21:9 + 2 dọc 4:5 (wide-2tall)"
 msgstr ""
 
-#: block-gutenberg/photo-essay-block/build/index.js:1
 #: block-gutenberg/photo-essay-block/edit.js:141
 msgid "Lưới 3 cột 4:5 (grid-3)"
 msgstr ""
 
-#: block-gutenberg/photo-essay-block/build/index.js:1
 #: block-gutenberg/photo-essay-block/edit.js:145
 msgid "1 ảnh ngang rộng 21:9 (single-wide)"
 msgstr ""
 
-#: block-gutenberg/photo-essay-block/build/index.js:1
 #: block-gutenberg/photo-essay-block/edit.js:173
 msgid "Chọn lại / Thêm ảnh"
 msgstr ""
 
-#: block-gutenberg/photo-essay-block/build/index.js:1
 #: block-gutenberg/photo-essay-block/edit.js:174
 msgid "Chọn ảnh phóng sự"
 msgstr ""
 
-#: block-gutenberg/photo-essay-block/build/index.js:2
 #: block-gutenberg/photo-essay-block/edit.js:244
 msgid "Chú thích (tùy chọn)"
 msgstr ""
 
-#: block-gutenberg/photo-essay-block/build/index.js:2
 #: block-gutenberg/photo-essay-block/edit.js:249
 msgid "Nhập chú thích dưới ảnh…"
 msgstr ""
 
-#: block-gutenberg/photo-essay-block/build/index.js:2
 #: block-gutenberg/photo-essay-block/edit.js:269
 msgid "Chưa chọn ảnh nào. Mở cột cài đặt bên phải để chọn ảnh cho phóng sự."
 msgstr ""
 
-#: block-gutenberg/post-feed-block/build/index.js:1
 #: block-gutenberg/post-feed-block/edit.js:42
 msgid "Xem trước Danh sách bài viết"
 msgstr ""
 
-#: block-gutenberg/post-feed-block/build/index.js:1
 #: block-gutenberg/post-feed-block/edit.js:57
 msgid "Cài đặt danh sách bài viết"
 msgstr ""
 
-#: block-gutenberg/post-feed-block/build/index.js:1
 #: block-gutenberg/post-feed-block/edit.js:61
 msgid "Tiêu đề mục (tùy chọn)"
 msgstr ""
 
-#: block-gutenberg/post-feed-block/build/index.js:1
 #: block-gutenberg/post-feed-block/edit.js:63
 msgid "Tiêu đề mục (tùy chọn)…"
 msgstr ""
 
-#: block-gutenberg/post-feed-block/build/index.js:1
 #: block-gutenberg/post-feed-block/edit.js:71
 msgid "Danh sách dòng (Ghi chép nghề)"
 msgstr ""
 
-#: block-gutenberg/post-feed-block/build/index.js:1
 #: block-gutenberg/post-feed-block/edit.js:78
 msgid "Lưới ảnh 3:4 (Hành trình)"
 msgstr ""
 
-#: block-gutenberg/post-feed-block/build/index.js:1
 #: block-gutenberg/post-feed-block/edit.js:93
 msgid "Slug chuyên mục, ví dụ ghi-chep-nghe hoặc hanh-trinh (bao gồm mục con). Để trống để lấy tất cả."
 msgstr ""
 
-#: block-gutenberg/post-feed-block/build/index.js:1
 #: block-gutenberg/post-feed-block/edit.js:102
 msgid "Số bài viết"
 msgstr ""
 
-#: block-gutenberg/post-feed-block/build/index.js:1
 #: block-gutenberg/post-feed-block/edit.js:109
 msgid "Hiển thị phân trang"
 msgstr ""
 
-#: block-gutenberg/post-feed-block/build/index.js:1
 #: block-gutenberg/post-feed-block/edit.js:111
 msgid "Chỉ nên bật khi dùng trong trang lưu trữ (archive)."
 msgstr ""
 
-#: block-gutenberg/post-feed-block/build/index.js:1
 #: block-gutenberg/post-feed-block/edit.js:120
 msgid "Chữ liên kết xem thêm (tùy chọn)"
 msgstr ""
 
-#: block-gutenberg/post-feed-block/build/index.js:1
 #: block-gutenberg/post-feed-block/edit.js:125
 msgid "Xem tất cả bài viết"
 msgstr ""
 
-#: block-gutenberg/post-feed-block/build/index.js:1
 #: block-gutenberg/post-feed-block/edit.js:126
-#: block-gutenberg/service-feature-block/build/index.js:1
 #: block-gutenberg/service-feature-block/edit.js:135
 msgid "Để trống sẽ ẩn liên kết."
 msgstr ""
 
-#: block-gutenberg/post-feed-block/build/index.js:1
 #: block-gutenberg/post-feed-block/edit.js:132
 msgid "Đường dẫn xem thêm"
 msgstr ""
 
-#: block-gutenberg/pricing-block/build/index.js:1
 #: block-gutenberg/pricing-block/edit.js:52
 msgid "Xem trước Bảng giá"
 msgstr ""
 
-#: block-gutenberg/pricing-block/build/index.js:1
 #: block-gutenberg/pricing-block/edit.js:107
 msgid "Các gói dịch vụ"
 msgstr ""
 
-#: block-gutenberg/pricing-block/build/index.js:1
 #: block-gutenberg/pricing-block/edit.js:111
 msgid "Giá không có giá trị mặc định: để trống sẽ tự hiển thị \"Liên hệ\"."
 msgstr ""
 
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:172
 msgid "Xóa gói"
 msgstr ""
 
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:182
 #: block-gutenberg/pricing-block/edit.js:365
 msgid "Tên gói"
 msgstr ""
 
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:184
 msgid "Gói Tiêu chuẩn"
 msgstr ""
 
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:205
 msgid "Mức giá"
 msgstr ""
 
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:207
 msgid "Để trống = Liên hệ"
 msgstr ""
 
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:211
 msgid "Để trống nếu muốn hiển thị \"Liên hệ\"."
 msgstr ""
 
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:224
 msgid "Danh sách hạng mục (mỗi dòng 1 ý)"
 msgstr ""
 
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:230
 msgid "Xuống dòng để tách từng hạng mục."
 msgstr ""
 
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:243
 msgid "Chữ nút"
 msgstr ""
 
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:258
 msgid "Đường dẫn nút"
 msgstr ""
 
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:273
 msgid "Gói nổi bật (\"Nhiều người chọn\")"
 msgstr ""
 
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:297
 msgid "+ Thêm gói dịch vụ"
 msgstr ""
 
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:322
 msgid "Ghi chú ngắn về chi phí hoặc cách báo giá (tùy chọn)…"
 msgstr ""
 
-#: block-gutenberg/pricing-block/build/index.js:2
 #: block-gutenberg/pricing-block/edit.js:332
 msgid "Chưa có gói nào. Bấm \"+ Thêm gói dịch vụ\" ở cột cài đặt bên phải để thêm các gói."
 msgstr ""
 
-#: block-gutenberg/process-block/build/index.js:1
-#: block-gutenberg/process-block/edit.js:91
-msgid "Cài đặt Quy trình"
-msgstr ""
-
-#: block-gutenberg/process-block/build/index.js:1
-#: block-gutenberg/process-block/edit.js:93
-#: block-gutenberg/workflow-block/build/index.js:1
-#: block-gutenberg/workflow-block/edit.js:117
-msgid "Tiêu đề chính"
-msgstr ""
-
-#: block-gutenberg/process-block/build/index.js:2
-#: block-gutenberg/process-block/edit.js:163
-#: block-gutenberg/service-index-block/build/index.js:2
-#: block-gutenberg/service-index-block/edit.js:230
-msgid "Xóa mục"
-msgstr ""
-
-#: block-gutenberg/process-block/build/index.js:2
-#: block-gutenberg/process-block/edit.js:170
-msgid "Số thứ tự"
-msgstr ""
-
-#: block-gutenberg/process-block/build/index.js:2
-#: block-gutenberg/process-block/edit.js:177
-msgid "Mốc thời gian (tùy chọn)"
-msgstr ""
-
-#: block-gutenberg/process-block/build/index.js:2
-#: block-gutenberg/process-block/edit.js:182
-msgid "Ví dụ: Tuần 1"
-msgstr ""
-
-#: block-gutenberg/process-block/build/index.js:2
-#: block-gutenberg/process-block/edit.js:191
-#: block-gutenberg/workflow-block/build/index.js:2
-#: block-gutenberg/workflow-block/edit.js:193
-msgid "Tiêu đề bước"
-msgstr ""
-
-#: block-gutenberg/process-block/build/index.js:2
-#: block-gutenberg/process-block/edit.js:205
-#: block-gutenberg/workflow-block/build/index.js:2
-#: block-gutenberg/workflow-block/edit.js:203
-msgid "Mô tả bước"
-msgstr ""
-
-#: block-gutenberg/process-block/build/index.js:2
 #: block-gutenberg/process-block/edit.js:61
 msgid "Bước mới"
 msgstr ""
 
-#: block-gutenberg/process-block/build/index.js:2
+#: block-gutenberg/process-block/edit.js:91
+msgid "Cài đặt Quy trình"
+msgstr ""
+
+#: block-gutenberg/process-block/edit.js:93
+#: block-gutenberg/workflow-block/edit.js:117
+msgid "Tiêu đề chính"
+msgstr ""
+
+#: block-gutenberg/process-block/edit.js:163
+#: block-gutenberg/service-index-block/edit.js:230
+msgid "Xóa mục"
+msgstr ""
+
+#: block-gutenberg/process-block/edit.js:170
+msgid "Số thứ tự"
+msgstr ""
+
+#: block-gutenberg/process-block/edit.js:177
+msgid "Mốc thời gian (tùy chọn)"
+msgstr ""
+
+#: block-gutenberg/process-block/edit.js:182
+msgid "Ví dụ: Tuần 1"
+msgstr ""
+
+#: block-gutenberg/process-block/edit.js:191
+#: block-gutenberg/workflow-block/edit.js:193
+msgid "Tiêu đề bước"
+msgstr ""
+
+#: block-gutenberg/process-block/edit.js:205
+#: block-gutenberg/workflow-block/edit.js:203
+msgid "Mô tả bước"
+msgstr ""
+
 #: block-gutenberg/process-block/edit.js:222
 msgid "Thêm bước quy trình"
 msgstr ""
 
-#: block-gutenberg/process-block/build/index.js:2
 #: block-gutenberg/process-block/edit.js:237
 msgid "Tiêu đề quy trình…"
 msgstr ""
 
-#: block-gutenberg/process-block/build/index.js:2
 #: block-gutenberg/process-block/edit.js:246
 msgid "Mô tả quy trình…"
 msgstr ""
 
-#: block-gutenberg/process-block/build/index.js:2
 #: block-gutenberg/process-block/edit.js:295
 msgid "Mô tả bước…"
 msgstr ""
 
-#: block-gutenberg/product-grid-block/build/index.js:1
 #: block-gutenberg/product-grid-block/edit.js:59
 msgid "Xem trước Lưới sản phẩm"
 msgstr ""
 
-#: block-gutenberg/product-grid-block/build/index.js:1
 #: block-gutenberg/product-grid-block/edit.js:82
 msgid "Cài đặt lưới sản phẩm"
 msgstr ""
 
-#: block-gutenberg/product-grid-block/build/index.js:1
 #: block-gutenberg/product-grid-block/edit.js:95
 msgid "Mô tả ngắn cho bộ sưu tập sản phẩm (để trống sẽ ẩn)…"
 msgstr ""
 
-#: block-gutenberg/product-grid-block/build/index.js:1
 #: block-gutenberg/product-grid-block/edit.js:106
 msgid "Số sản phẩm hiển thị"
 msgstr ""
 
-#: block-gutenberg/product-grid-block/build/index.js:1
 #: block-gutenberg/product-grid-block/edit.js:122
 msgid "Giá thấp đến cao"
 msgstr ""
 
-#: block-gutenberg/product-grid-block/build/index.js:1
 #: block-gutenberg/product-grid-block/edit.js:126
 msgid "Giá cao đến thấp"
 msgstr ""
 
-#: block-gutenberg/product-grid-block/build/index.js:1
 #: block-gutenberg/product-grid-block/edit.js:130
 msgid "Bán chạy nhất"
 msgstr ""
 
-#: block-gutenberg/product-grid-block/build/index.js:1
 #: block-gutenberg/product-grid-block/edit.js:134
 msgid "Tên A → Z"
 msgstr ""
 
-#: block-gutenberg/product-grid-block/build/index.js:1
 #: block-gutenberg/product-grid-block/edit.js:146
 msgid "Lọc theo danh mục sản phẩm (để trống = tất cả)"
 msgstr ""
 
-#: block-gutenberg/product-grid-block/build/index.js:1
 #: block-gutenberg/product-grid-block/edit.js:164
 msgid "Sau khi cài và bật WooCommerce, danh sách danh mục sản phẩm sẽ hiện tại đây để bạn lọc."
 msgstr ""
 
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:62
 msgid "Xem trước Mở đầu hồ sơ"
 msgstr ""
 
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:121
 msgid "Dùng ảnh mặc định"
 msgstr ""
 
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:134
 msgid "Nút hành động nhanh"
 msgstr ""
 
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:138
 msgid "Hiện nút Copy email"
 msgstr ""
 
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:139
 msgid "Lấy email từ Cài đặt giao diện (Theme Options)."
 msgstr ""
 
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:150
 msgid "Nhãn nút Copy email"
 msgstr ""
 
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:160
 msgid "Hiện nút Zalo"
 msgstr ""
 
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:161
 msgid "Lấy số từ tùy chọn Zalo hoặc Số điện thoại; tự ẩn nếu trống."
 msgstr ""
 
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:172
 msgid "Nhãn nút Zalo"
 msgstr ""
 
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:198
 msgid "Đổi file PDF hồ sơ"
 msgstr ""
 
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:199
 msgid "Chọn file PDF hồ sơ"
 msgstr ""
 
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:215
 msgid "Gỡ PDF"
 msgstr ""
 
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:224
 msgid "Nhãn nút tải PDF"
 msgstr ""
 
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:282
 msgid "La Cà Dev — WordPress · SEO · Thương hiệu"
 msgstr ""
 
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:296
 msgid "Làm web gọn, dựng thương hiệu rõ ràng."
 msgstr ""
 
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:310
 msgid "Viết một câu ngắn mô tả công việc và giá trị mang lại…"
 msgstr ""
 
-#: block-gutenberg/profile-hero-block/build/index.js:1
 #: block-gutenberg/profile-hero-block/edit.js:347
 msgid "Dòng trạng thái (tùy chọn), vd: Đang nhận dự án từ tháng 1/2027"
 msgstr ""
 
-#: block-gutenberg/project-block/build/index.js:1
 #: block-gutenberg/project-block/edit.js:96
 msgid "Xem trước dự án"
 msgstr ""
 
-#: block-gutenberg/project-block/build/index.js:1
-#: block-gutenberg/project-block/edit.js:155
-msgid "Cấu hình Project Block"
-msgstr ""
-
-#: block-gutenberg/project-block/build/index.js:1
-#: block-gutenberg/project-block/edit.js:170
-msgid "Taxonomy (Tab)"
-msgstr ""
-
-#: block-gutenberg/project-block/build/index.js:1
-#: block-gutenberg/project-block/edit.js:174
-msgid "Không dùng tab"
-msgstr ""
-
-#: block-gutenberg/project-block/build/index.js:1
-#: block-gutenberg/project-block/edit.js:206
-msgid "Chọn danh mục hiển thị (Tab)"
-msgstr ""
-
-#: block-gutenberg/project-block/build/index.js:1
 #: block-gutenberg/project-block/edit.js:123
 msgid "Chọn taxonomy để bật tab."
 msgstr ""
 
-#: block-gutenberg/project-block/build/index.js:1
+#: block-gutenberg/project-block/edit.js:155
+msgid "Cấu hình Project Block"
+msgstr ""
+
+#: block-gutenberg/project-block/edit.js:170
+msgid "Taxonomy (Tab)"
+msgstr ""
+
+#: block-gutenberg/project-block/edit.js:174
+msgid "Không dùng tab"
+msgstr ""
+
+#: block-gutenberg/project-block/edit.js:206
+msgid "Chọn danh mục hiển thị (Tab)"
+msgstr ""
+
 #: block-gutenberg/project-block/edit.js:221
 msgid "Dự án thực tế"
 msgstr ""
 
-#: block-gutenberg/project-block/build/index.js:1
 #: block-gutenberg/project-block/edit.js:231
 msgid "Số lượng hiển thị (Desktop)"
 msgstr ""
 
-#: block-gutenberg/project-block/build/index.js:1
 #: block-gutenberg/project-block/edit.js:241
 msgid "Số lượng hiển thị (Mobile)"
 msgstr ""
 
-#: block-gutenberg/project-block/build/index.js:1
 #: block-gutenberg/project-block/edit.js:265
 msgid "Nhập URL:"
 msgstr ""
 
-#: block-gutenberg/route-timeline-block/build/index.js:1
 #: block-gutenberg/route-timeline-block/edit.js:41
 msgid "Xem trước Lịch trình chặng đường"
 msgstr ""
 
-#: block-gutenberg/route-timeline-block/build/index.js:1
 #: block-gutenberg/route-timeline-block/edit.js:93
 msgid "Các ngày / chặng đường"
 msgstr ""
 
-#: block-gutenberg/route-timeline-block/build/index.js:2
 #: block-gutenberg/route-timeline-block/edit.js:151
 msgid "Xóa ngày"
 msgstr ""
 
-#: block-gutenberg/route-timeline-block/build/index.js:2
 #: block-gutenberg/route-timeline-block/edit.js:161
 msgid "Nhãn ngày"
 msgstr ""
 
-#: block-gutenberg/route-timeline-block/build/index.js:2
 #: block-gutenberg/route-timeline-block/edit.js:163
 msgid "Ngày 1"
 msgstr ""
 
-#: block-gutenberg/route-timeline-block/build/index.js:2
 #: block-gutenberg/route-timeline-block/edit.js:172
 msgid "Chặng đi"
 msgstr ""
 
-#: block-gutenberg/route-timeline-block/build/index.js:2
 #: block-gutenberg/route-timeline-block/edit.js:174
 msgid "Hà Giang → Quản Bạ → Yên Minh"
 msgstr ""
 
-#: block-gutenberg/route-timeline-block/build/index.js:2
 #: block-gutenberg/route-timeline-block/edit.js:183
 msgid "Quãng đường (tùy chọn)"
 msgstr ""
 
-#: block-gutenberg/route-timeline-block/build/index.js:2
 #: block-gutenberg/route-timeline-block/edit.js:198
 msgid "Ghi chú (tùy chọn)"
 msgstr ""
 
-#: block-gutenberg/route-timeline-block/build/index.js:2
 #: block-gutenberg/route-timeline-block/edit.js:219
 msgid "+ Thêm ngày"
 msgstr ""
 
-#: block-gutenberg/route-timeline-block/build/index.js:2
 #: block-gutenberg/route-timeline-block/edit.js:236
 msgid "Chưa có ngày nào. Bấm \"+ Thêm ngày\" ở cột cài đặt bên phải để thêm chặng đường."
 msgstr ""
 
-#: block-gutenberg/route-timeline-block/build/index.js:2
 #: block-gutenberg/route-timeline-block/edit.js:266
 msgid "Tên chặng đường"
 msgstr ""
 
-#: block-gutenberg/service-block/build/index.js:1
 #: block-gutenberg/service-block/edit.js:120
 msgid "Xem trước danh sách dịch vụ"
 msgstr ""
 
-#: block-gutenberg/service-block/build/index.js:1
 #: block-gutenberg/service-block/edit.js:148
 msgid "Cấu hình Dịch vụ"
 msgstr ""
 
-#: block-gutenberg/service-feature-block/build/index.js:1
 #: block-gutenberg/service-feature-block/edit.js:52
 msgid "Xem trước Chi tiết dịch vụ"
 msgstr ""
 
-#: block-gutenberg/service-feature-block/build/index.js:1
 #: block-gutenberg/service-feature-block/edit.js:99
 msgid "Cài đặt Dịch vụ"
 msgstr ""
 
-#: block-gutenberg/service-feature-block/build/index.js:1
 #: block-gutenberg/service-feature-block/edit.js:103
 msgid "Anchor ID"
 msgstr ""
 
-#: block-gutenberg/service-feature-block/build/index.js:1
 #: block-gutenberg/service-feature-block/edit.js:106
 msgid "ID neo cho chip đầu trang, ví dụ: seo, wp, design."
 msgstr ""
 
-#: block-gutenberg/service-feature-block/build/index.js:1
 #: block-gutenberg/service-feature-block/edit.js:132
 msgid "Chữ liên kết (tùy chọn)"
 msgstr ""
 
-#: block-gutenberg/service-feature-block/build/index.js:1
 #: block-gutenberg/service-feature-block/edit.js:134
 msgid "Trao đổi về dịch vụ này"
 msgstr ""
 
-#: block-gutenberg/service-feature-block/build/index.js:1
 #: block-gutenberg/service-feature-block/edit.js:151
 msgid "Danh sách \"Bạn nhận được\""
 msgstr ""
 
-#: block-gutenberg/service-feature-block/build/index.js:2
 #: block-gutenberg/service-feature-block/edit.js:223
 #: block-gutenberg/service-feature-block/edit.js:347
 msgid "Hạng mục"
 msgstr ""
 
-#: block-gutenberg/service-feature-block/build/index.js:2
 #: block-gutenberg/service-feature-block/edit.js:228
 msgid "Kiểm toán kỹ thuật & cấu trúc URL…"
 msgstr ""
 
-#: block-gutenberg/service-feature-block/build/index.js:2
 #: block-gutenberg/service-feature-block/edit.js:246
 msgid "+ Thêm hạng mục"
 msgstr ""
 
-#: block-gutenberg/service-feature-block/build/index.js:2
 #: block-gutenberg/service-feature-block/edit.js:266
 msgid "01 · Nhãn nhỏ (tùy chọn)"
 msgstr ""
 
-#: block-gutenberg/service-feature-block/build/index.js:2
 #: block-gutenberg/service-feature-block/edit.js:279
-#: block-gutenberg/service-index-block/build/index.js:2
 #: block-gutenberg/service-index-block/edit.js:240
 #: block-gutenberg/service-index-block/edit.js:351
 msgid "Tên dịch vụ"
 msgstr ""
 
-#: block-gutenberg/service-feature-block/build/index.js:2
 #: block-gutenberg/service-feature-block/edit.js:289
 msgid "Mô tả dịch vụ (tùy chọn)…"
 msgstr ""
 
-#: block-gutenberg/service-feature-block/build/index.js:2
 #: block-gutenberg/service-feature-block/edit.js:306
 msgid "Đối tượng phù hợp (tùy chọn)…"
 msgstr ""
 
-#: block-gutenberg/service-index-block/build/index.js:1
 #: block-gutenberg/service-index-block/edit.js:80
 msgid "Xem trước Danh mục dịch vụ"
 msgstr ""
 
-#: block-gutenberg/service-index-block/build/index.js:1
 #: block-gutenberg/service-index-block/edit.js:137
 msgid "Liên kết tiêu đề"
 msgstr ""
 
-#: block-gutenberg/service-index-block/build/index.js:1
 #: block-gutenberg/service-index-block/edit.js:143
 msgid "Tất cả dịch vụ"
 msgstr ""
 
-#: block-gutenberg/service-index-block/build/index.js:1
 #: block-gutenberg/service-index-block/edit.js:163
 msgid "Danh sách dịch vụ"
 msgstr ""
 
-#: block-gutenberg/service-index-block/build/index.js:1
 #: block-gutenberg/service-index-block/edit.js:168
 msgid "Đang hiển thị 3 dịch vụ mẫu mặc định. Bấm nút bên dưới để tùy chỉnh danh sách riêng."
 msgstr ""
 
-#: block-gutenberg/service-index-block/build/index.js:2
 #: block-gutenberg/service-index-block/edit.js:270
 msgid "Thẻ nổi bật (phân cách dấu phẩy)"
 msgstr ""
 
-#: block-gutenberg/service-index-block/build/index.js:2
 #: block-gutenberg/service-index-block/edit.js:275
 msgid "Custom Theme, Gutenberg, SEO"
 msgstr ""
 
-#: block-gutenberg/service-index-block/build/index.js:2
 #: block-gutenberg/service-index-block/edit.js:279
 msgid "Mỗi từ khóa cách nhau bởi dấu phẩy sẽ hiển thị thành 1 chip nhỏ."
 msgstr ""
 
-#: block-gutenberg/service-index-block/build/index.js:2
 #: block-gutenberg/service-index-block/edit.js:306
 msgid "Thêm dịch vụ"
 msgstr ""
 
-#: block-gutenberg/shop-teaser-block/build/index.js:1
 #: block-gutenberg/shop-teaser-block/edit.js:27
 msgid "Xem trước Cửa hàng sắp mở"
 msgstr ""
 
-#: block-gutenberg/shop-teaser-block/build/index.js:1
 #: block-gutenberg/shop-teaser-block/edit.js:42
 msgid "Cài đặt Shop Teaser"
 msgstr ""
 
-#: block-gutenberg/shop-teaser-block/build/index.js:1
 #: block-gutenberg/shop-teaser-block/edit.js:48
 msgid "Sắp mở"
 msgstr ""
 
-#: block-gutenberg/shop-teaser-block/build/index.js:1
 #: block-gutenberg/shop-teaser-block/edit.js:60
 msgid "Ghi chú nhỏ dưới form"
 msgstr ""
 
-#: block-gutenberg/shop-teaser-block/build/index.js:1
 #: block-gutenberg/shop-teaser-block/edit.js:62
 msgid "Chỉ gửi khi mở cửa hàng. Không spam."
 msgstr ""
 
-#: block-gutenberg/shop-teaser-block/build/index.js:1
 #: block-gutenberg/shop-teaser-block/edit.js:69
 msgid "Đường dẫn cửa hàng (khi bật WooCommerce)"
 msgstr ""
 
-#: block-gutenberg/shop-teaser-block/build/index.js:1
 #: block-gutenberg/shop-teaser-block/edit.js:75
 msgid "Khi WooCommerce đã kích hoạt và trường này có URL, form email sẽ tự chuyển thành nút \"Vào cửa hàng\"."
 msgstr ""
 
-#: block-gutenberg/shop-teaser-block/build/index.js:1
 #: block-gutenberg/shop-teaser-block/edit.js:115
 msgid "Theme WordPress tối giản, bộ block editorial và vài món đồ đi đường mình tự chọn. Để lại email để nhận tin ngày mở bán."
 msgstr ""
 
-#: block-gutenberg/slogan-block/build/index.js:1
 #: block-gutenberg/slogan-block/edit.js:26
 msgid "Xem trước Slogan"
 msgstr ""
 
-#: block-gutenberg/slogan-block/build/index.js:1
 #: block-gutenberg/slogan-block/edit.js:40
 msgid "Cấu hình Slogan"
 msgstr ""
 
-#: block-gutenberg/slogan-block/build/index.js:1
 #: block-gutenberg/slogan-block/edit.js:42
 msgid "Nội dung Slogan (Hỗ trợ HTML)"
 msgstr ""
 
-#: block-gutenberg/slogan-block/build/index.js:1
 #: block-gutenberg/slogan-block/edit.js:47
 msgid "Bạn có thể nhập thẻ <span> để tạo hiệu ứng outline. Ví dụ: La Cà <span>Dev</span>"
 msgstr ""
 
-#: block-gutenberg/slogan-block/build/index.js:1
 #: block-gutenberg/slogan-block/edit.js:60
 msgid "Nhập slogan của bạn…"
 msgstr ""
 
-#: block-gutenberg/staggered-blog-block/build/index.js:1
 #: block-gutenberg/staggered-blog-block/edit.js:110
 msgid "Xem trước danh sách so le"
 msgstr ""
 
-#: block-gutenberg/staggered-blog-block/build/index.js:1
 #: block-gutenberg/staggered-blog-block/edit.js:177
 msgid "Cấu hình Staggered Blog"
 msgstr ""
 
-#: block-gutenberg/staggered-blog-block/build/index.js:1
 #: block-gutenberg/staggered-blog-block/edit.js:208
 msgid "Tiêu đề block (Tùy chọn)"
 msgstr ""
 
-#: block-gutenberg/staggered-blog-block/build/index.js:1
 #: block-gutenberg/staggered-blog-block/edit.js:215
 msgid "Mô tả block (Tùy chọn)"
 msgstr ""
 
-#: block-gutenberg/staggered-blog-block/build/index.js:1
 #: block-gutenberg/staggered-blog-block/edit.js:245
 msgid "Lọc theo chuyên mục:"
 msgstr ""
 
-#: block-gutenberg/staggered-blog-block/build/index.js:1
 #: block-gutenberg/staggered-blog-block/edit.js:263
 msgid "Phổ biến nhất"
 msgstr ""
 
-#: block-gutenberg/staggered-blog-block/build/index.js:1
 #: block-gutenberg/staggered-blog-block/edit.js:287
 msgid "Chọn bài viết hiển thị:"
 msgstr ""
 
-#: block-gutenberg/statement-block/build/index.js:1
 #: block-gutenberg/statement-block/edit.js:24
 msgid "Xem trước tuyên ngôn"
 msgstr ""
 
-#: block-gutenberg/statement-block/build/index.js:1
 #: block-gutenberg/statement-block/edit.js:38
 msgid "Cài đặt Statement"
 msgstr ""
 
-#: block-gutenberg/statement-block/build/index.js:1
 #: block-gutenberg/statement-block/edit.js:40
 msgid "Phụ đề"
 msgstr ""
 
-#: block-gutenberg/statement-block/build/index.js:1
 #: block-gutenberg/statement-block/edit.js:47
 msgid "Tuyên ngôn"
 msgstr ""
 
-#: block-gutenberg/statement-block/build/index.js:1
 #: block-gutenberg/statement-block/edit.js:62
 msgid "Nhập phụ đề…"
 msgstr ""
 
-#: block-gutenberg/statement-block/build/index.js:1
 #: block-gutenberg/statement-block/edit.js:70
 msgid "Nhập tuyên ngôn…"
 msgstr ""
 
-#: block-gutenberg/stats-block/build/index.js:1
 #: block-gutenberg/stats-block/edit.js:55
 msgid "Xem trước Con số"
 msgstr ""
 
-#: block-gutenberg/stats-block/build/index.js:1
 #: block-gutenberg/stats-block/edit.js:110
 msgid "Danh sách con số"
 msgstr ""
 
-#: block-gutenberg/stats-block/build/index.js:1
-#: block-gutenberg/stats-block/build/index.js:2
 #: block-gutenberg/stats-block/edit.js:114
 #: block-gutenberg/stats-block/edit.js:288
 msgid "Tiêu đề khối (tùy chọn)"
 msgstr ""
 
-#: block-gutenberg/stats-block/build/index.js:1
 #: block-gutenberg/stats-block/edit.js:116
 msgid "Để trống nếu không cần tiêu đề"
 msgstr ""
 
-#: block-gutenberg/stats-block/build/index.js:2
 #: block-gutenberg/stats-block/edit.js:197
 msgid "Đơn vị / Hậu tố (tùy chọn)"
 msgstr ""
 
-#: block-gutenberg/stats-block/build/index.js:2
 #: block-gutenberg/stats-block/edit.js:202
 msgid "năm"
 msgstr ""
 
-#: block-gutenberg/stats-block/build/index.js:2
 #: block-gutenberg/stats-block/edit.js:214
 msgid "website đã bàn giao"
 msgstr ""
 
-#: block-gutenberg/stats-block/build/index.js:2
 #: block-gutenberg/stats-block/edit.js:236
 msgid "+ Thêm con số"
 msgstr ""
 
-#: block-gutenberg/stats-block/build/index.js:2
 #: block-gutenberg/stats-block/edit.js:340
 msgid "Mô tả con số…"
 msgstr ""
 
-#: block-gutenberg/tech-list-block/build/index.js:1
 #: block-gutenberg/tech-list-block/edit.js:85
 msgid "Xem trước Danh sách công cụ"
 msgstr ""
 
-#: block-gutenberg/tech-list-block/build/index.js:1
 #: block-gutenberg/tech-list-block/edit.js:145
 msgid "Danh sách công cụ"
 msgstr ""
 
-#: block-gutenberg/tech-list-block/build/index.js:2
 #: block-gutenberg/tech-list-block/edit.js:214
 msgid "Tên công cụ"
 msgstr ""
 
-#: block-gutenberg/tech-list-block/build/index.js:2
 #: block-gutenberg/tech-list-block/edit.js:234
 msgid "Biểu tượng/Logo (tùy chọn)"
 msgstr ""
 
-#: block-gutenberg/tech-list-block/build/index.js:2
 #: block-gutenberg/tech-list-block/edit.js:282
 msgid "Đổi"
 msgstr ""
 
-#: block-gutenberg/tech-list-block/build/index.js:2
 #: block-gutenberg/tech-list-block/edit.js:309
 msgid "Chọn biểu tượng"
 msgstr ""
 
-#: block-gutenberg/tech-list-block/build/index.js:2
 #: block-gutenberg/tech-list-block/edit.js:330
 msgid "+ Thêm công cụ"
 msgstr ""
 
-#: block-gutenberg/tech-list-block/build/index.js:2
 #: block-gutenberg/tech-list-block/edit.js:394
 msgid "Mình làm việc với"
 msgstr ""
 
-#: block-gutenberg/tech-list-block/build/index.js:2
 #: block-gutenberg/tech-list-block/edit.js:444
 msgid "Tên công cụ…"
 msgstr ""
 
-#: block-gutenberg/tip-box-block/build/index.js:1
 #: block-gutenberg/tip-box-block/edit.js:25
 msgid "Xem trước Hộp lưu ý"
 msgstr ""
 
-#: block-gutenberg/tip-box-block/build/index.js:1
 #: block-gutenberg/tip-box-block/edit.js:55
 #: block-gutenberg/tip-box-block/edit.js:68
 msgid "Nhập từng dòng lưu ý…"
 msgstr ""
 
-#: block-gutenberg/trip-facts-block/build/index.js:1
 #: block-gutenberg/trip-facts-block/edit.js:36
 msgid "Xem trước Thông tin chuyến đi"
 msgstr ""
 
-#: block-gutenberg/trip-facts-block/build/index.js:1
 #: block-gutenberg/trip-facts-block/edit.js:62
 msgid "Ẩn / hiện từng ô thông tin"
 msgstr ""
 
-#: block-gutenberg/trip-facts-block/build/index.js:1
 #: block-gutenberg/trip-facts-block/edit.js:66
 msgid "Các trường để trống trong hộp \"Thông tin chuyến đi\" của bài viết sẽ tự động ẩn ngoài frontend."
 msgstr ""
 
-#: block-gutenberg/trip-facts-block/build/index.js:1
 #: block-gutenberg/trip-facts-block/edit.js:74
 msgid "Ẩn:"
 msgstr ""
 
-#: block-gutenberg/trip-facts-block/build/index.js:1
 #: block-gutenberg/trip-facts-block/edit.js:87
 msgid "Nhập \"Thông tin chuyến đi\" ở khung meta bên dưới/bên phải trình soạn thảo. Các ô có dữ liệu sẽ tự động hiển thị tại đây."
 msgstr ""
 
-#: block-gutenberg/trip-facts-block/build/index.js:1
 #: block-gutenberg/trip-facts-block/edit.js:101
 msgid "(Tự động từ meta)"
 msgstr ""
 
-#: block-gutenberg/values-block/build/index.js:1
 #: block-gutenberg/values-block/edit.js:62
 msgid "Xem trước Nguyên tắc"
 msgstr ""
 
-#: block-gutenberg/values-block/build/index.js:1
 #: block-gutenberg/values-block/edit.js:115
 msgid "Danh sách nguyên tắc"
 msgstr ""
 
-#: block-gutenberg/values-block/build/index.js:2
 #: block-gutenberg/values-block/edit.js:179
 msgid "Gọn trước, đẹp sau"
 msgstr ""
 
-#: block-gutenberg/values-block/build/index.js:2
 #: block-gutenberg/values-block/edit.js:195
 msgid "Mô tả ngắn gọn nguyên tắc…"
 msgstr ""
 
-#: block-gutenberg/values-block/build/index.js:2
 #: block-gutenberg/values-block/edit.js:213
 msgid "+ Thêm nguyên tắc"
 msgstr ""
 
-#: block-gutenberg/values-block/build/index.js:2
 #: block-gutenberg/values-block/edit.js:277
 msgid "Bốn nguyên tắc"
 msgstr ""
 
-#: block-gutenberg/values-block/build/index.js:2
 #: block-gutenberg/values-block/edit.js:323
 msgid "Tiêu đề nguyên tắc"
 msgstr ""
 
-#: block-gutenberg/values-block/build/index.js:2
 #: block-gutenberg/values-block/edit.js:340
 msgid "Mô tả nguyên tắc…"
 msgstr ""
 
-#: block-gutenberg/work-showcase-block/build/index.js:1
 #: block-gutenberg/work-showcase-block/edit.js:61
 msgid "Xem trước Dự án tiêu biểu"
 msgstr ""
 
-#: block-gutenberg/work-showcase-block/build/index.js:1
 #: block-gutenberg/work-showcase-block/edit.js:84
 msgid "Nguồn dữ liệu (CPT Template)"
 msgstr ""
 
-#: block-gutenberg/work-showcase-block/build/index.js:1
 #: block-gutenberg/work-showcase-block/edit.js:103
 msgid "Chọn thủ công"
 msgstr ""
 
-#: block-gutenberg/work-showcase-block/build/index.js:1
 #: block-gutenberg/work-showcase-block/edit.js:107
 msgid "Frontend chỉ hiển thị bài Giao diện mẫu có \"Đã làm thực tế = Có\"."
 msgstr ""
 
-#: block-gutenberg/work-showcase-block/build/index.js:1
 #: block-gutenberg/work-showcase-block/edit.js:129
 msgid "Chọn dự án mẫu"
 msgstr ""
 
-#: block-gutenberg/work-showcase-block/build/index.js:1
 #: block-gutenberg/work-showcase-block/edit.js:133
 msgid "Chưa có bài Giao diện mẫu nào được xuất bản."
 msgstr ""
 
-#: block-gutenberg/work-showcase-block/build/index.js:1
 #: block-gutenberg/work-showcase-block/edit.js:160
 msgid "Hiển thị chip lọc danh mục"
 msgstr ""
 
-#: block-gutenberg/work-showcase-block/build/index.js:1
 #: block-gutenberg/work-showcase-block/edit.js:162
 msgid "Tự động ẩn nếu có ít hơn 2 danh mục template_cat."
 msgstr ""
 
-#: block-gutenberg/work-showcase-block/build/index.js:1
 #: block-gutenberg/work-showcase-block/edit.js:174
 msgid "Lọc theo danh mục (để trống = tất cả)"
 msgstr ""
 
-#: block-gutenberg/workflow-block/build/index.js:1
 #: block-gutenberg/workflow-block/edit.js:42
 msgid "Xem trước Quy trình làm việc"
 msgstr ""
 
-#: block-gutenberg/workflow-block/build/index.js:1
 #: block-gutenberg/workflow-block/edit.js:97
 msgid "Màu nền"
 msgstr ""
 
-#: block-gutenberg/workflow-block/build/index.js:1
 #: block-gutenberg/workflow-block/edit.js:104
 msgid "Background color"
 msgstr ""
 
-#: block-gutenberg/workflow-block/build/index.js:1
 #: block-gutenberg/workflow-block/edit.js:110
 msgid "Sub tiêu đề (nhỏ phía trên)"
 msgstr ""
 
-#: block-gutenberg/workflow-block/build/index.js:1
 #: block-gutenberg/workflow-block/edit.js:123
 msgid "Các bước — Steps"
 msgstr ""
 
-#: block-gutenberg/workflow-block/build/index.js:2
 #: block-gutenberg/workflow-block/edit.js:235
 msgid "Sub tiêu đề…"
 msgstr ""
 
-#: block-gutenberg/workflow-block/build/index.js:2
 #: block-gutenberg/workflow-block/edit.js:243
 msgid "Tiêu đề…"
 msgstr ""
 
-#: block-gutenberg/workflow-block/build/index.js:2
 #: block-gutenberg/workflow-block/edit.js:282
 msgid "Mô tả…"
 msgstr ""
