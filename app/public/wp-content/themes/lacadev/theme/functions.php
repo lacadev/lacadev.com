@@ -403,7 +403,23 @@ function laca_load_textdomain($locale = ''): void
 {
     $locale = $locale ?: determine_locale();
     unload_textdomain('laca');
-    $mofile = APP_THEME_DIR . 'languages' . DIRECTORY_SEPARATOR . $locale . '.mo';
+
+    $lang_dir = APP_THEME_DIR . 'languages' . DIRECTORY_SEPARATOR;
+    $mofile   = $lang_dir . $locale . '.mo';
+
+    // Polylang có thể trả locale rút gọn (vd. 'en') trong khi file là 'en_US.mo'.
+    if (!is_readable($mofile) && strpos($locale, '_') === false) {
+        $us_candidate = $lang_dir . $locale . '_US.mo';
+        if (is_readable($us_candidate)) {
+            $mofile = $us_candidate;
+        } else {
+            $matches = glob($lang_dir . $locale . '_*.mo');
+            if (!empty($matches) && is_readable($matches[0])) {
+                $mofile = $matches[0];
+            }
+        }
+    }
+
     if (is_readable($mofile)) {
         load_textdomain('laca', $mofile, $locale);
     } else {
@@ -411,6 +427,11 @@ function laca_load_textdomain($locale = ''): void
     }
 }
 add_action('change_locale', 'laca_load_textdomain');
+add_action('pll_language_defined', static function ($slug, $curlang): void {
+    if (is_object($curlang) && !empty($curlang->locale)) {
+        laca_load_textdomain((string) $curlang->locale);
+    }
+}, 10, 2);
 
 add_action('after_setup_theme', function () {
     // Load textdomain
