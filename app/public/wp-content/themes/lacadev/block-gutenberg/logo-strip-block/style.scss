@@ -1,0 +1,256 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
+
+.block-logo-strip {
+  .logo-strip {
+    &__eyebrow {
+      margin: 0 0 $edSpace4;
+    }
+
+    &__grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid $edLine;
+      border-bottom: 1px solid $edLine;
+
+      &--cols-1 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      &--cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      &--cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      &--cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      &--cols-5 {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      @include mix.maxWidth($md) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      @include mix.maxWidth($sm) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    &__item {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: rem(76);
+      padding: $edSpace4 $edSpace4;
+      border-bottom: 1px solid $edLine;
+      border-right: 1px solid $edLine;
+
+      &:last-child {
+        border-right: 0;
+      }
+    }
+
+    &__grid--cols-3 &__item {
+      &:nth-child(3n) {
+        border-right: 0;
+      }
+
+      &:nth-last-child(-n + 3) {
+        border-bottom: 0;
+      }
+
+      @include mix.maxWidth($sm) {
+        &:nth-child(3n) {
+          border-right: 1px solid $edLine;
+        }
+
+        &:nth-child(2n) {
+          border-right: 0;
+        }
+
+        &:nth-last-child(-n + 3) {
+          border-bottom: 1px solid $edLine;
+        }
+
+        &:nth-last-child(-n + 2) {
+          border-bottom: 0;
+        }
+      }
+    }
+
+    &__grid--cols-4 &__item {
+      &:nth-child(4n) {
+        border-right: 0;
+      }
+
+      &:nth-last-child(-n + 4) {
+        border-bottom: 0;
+      }
+
+      @include mix.maxWidth($md) {
+        &:nth-child(4n) {
+          border-right: 1px solid $edLine;
+        }
+
+        &:nth-child(3n) {
+          border-right: 0;
+        }
+
+        &:nth-last-child(-n + 4) {
+          border-bottom: 1px solid $edLine;
+        }
+
+        &:nth-last-child(-n + 3) {
+          border-bottom: 0;
+        }
+      }
+
+      @include mix.maxWidth($sm) {
+        &:nth-child(3n) {
+          border-right: 1px solid $edLine;
+        }
+
+        &:nth-child(2n) {
+          border-right: 0;
+        }
+
+        &:nth-last-child(-n + 3) {
+          border-bottom: 1px solid $edLine;
+        }
+
+        &:nth-last-child(-n + 2) {
+          border-bottom: 0;
+        }
+      }
+    }
+
+    &__grid--cols-2 &__item {
+      &:nth-child(2n) {
+        border-right: 0;
+      }
+
+      &:nth-last-child(-n + 2) {
+        border-bottom: 0;
+      }
+    }
+
+    &__grid--cols-1 &__item {
+      border-right: 0;
+      border-bottom: 0;
+    }
+
+    &__grid--cols-5 &__item {
+      &:nth-child(5n) {
+        border-right: 0;
+      }
+
+      &:nth-last-child(-n + 5) {
+        border-bottom: 0;
+      }
+
+      @include mix.maxWidth($md) {
+        &:nth-child(5n) {
+          border-right: 1px solid $edLine;
+        }
+
+        &:nth-child(3n) {
+          border-right: 0;
+        }
+
+        &:nth-last-child(-n + 5) {
+          border-bottom: 1px solid $edLine;
+        }
+      }
+
+      @include mix.maxWidth($sm) {
+        &:nth-child(3n) {
+          border-right: 1px solid $edLine;
+        }
+
+        &:nth-child(2n) {
+          border-right: 0;
+        }
+      }
+    }
+
+    &__cell,
+    &__link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: rem(44);
+      text-align: center;
+      text-decoration: none;
+      color: $edInkSoft;
+      transition: color $edDurFast $edEase;
+    }
+
+    &__link:hover {
+      color: $edInk;
+    }
+
+    &__link:focus-visible {
+      @include ed-focus-ring;
+    }
+
+    &__img {
+      display: block;
+      max-height: rem(36);
+      max-width: rem(140);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: grayscale(1);
+      opacity: 0.68;
+      transition: filter $edDurFast $edEase, opacity $edDurFast $edEase;
+
+      .logo-strip__item:hover & {
+        filter: grayscale(0);
+        opacity: 1;
+      }
+    }
+
+    &__name {
+      display: block;
+      margin: 0;
+      color: $edInkSoft;
+      line-height: $edLhUi;
+      transition: color $edDurFast $edEase;
+
+      .logo-strip__item:hover & {
+        color: $edInk;
+      }
+    }
+  }
+
+  &.ed-section--ink {
+    .logo-strip__grid,
+    .logo-strip__item {
+      border-color: $edOnBandMuted;
+    }
+
+    .logo-strip__name,
+    .logo-strip__cell,
+    .logo-strip__link {
+      color: $edOnBandMuted;
+    }
+
+    .logo-strip__item:hover .logo-strip__name,
+    .logo-strip__link:hover {
+      color: $edOnBand;
+    }
+  }
+}

@@ -17,6 +17,7 @@ $page_id             = (int) get_queried_object_id();
 $has_editorial_intro = $page_id > 0 && (
     has_block('lacadev/page-intro-block', $page_id)
     || has_block('lacadev/hero-editorial-block', $page_id)
+    || has_block('lacadev/profile-hero-block', $page_id)
 );
 
 if (!is_front_page() && is_page() && !$has_editorial_intro) :

@@ -1,0 +1,102 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/profile-hero-block",
+	"title": "Editorial: Mở đầu hồ sơ",
+	"description": "Khối mở đầu hồ sơ căn giữa gồm chân dung tròn, dòng giới thiệu, tiêu đề H1, mô tả ngắn, nút nhanh (Copy email, Zalo, PDF) và dòng trạng thái nhận dự án.",
+	"category": "lacadev-blocks",
+	"icon": "id-alt",
+	"editorScript": "lacadev-block-profile-hero-block-editor",
+	"editorStyle": "lacadev-block-profile-hero-block-editor",
+	"style": "lacadev-block-profile-hero-block",
+	"keywords": [
+		"profile",
+		"portfolio",
+		"hero",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"portraitId": {
+			"type": "number",
+			"default": 0
+		},
+		"portraitUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"eyebrow": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"lead": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"showCopyEmail": {
+			"type": "boolean",
+			"default": true
+		},
+		"copyEmailLabel": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"showZalo": {
+			"type": "boolean",
+			"default": true
+		},
+		"zaloLabel": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"pdfId": {
+			"type": "number",
+			"default": 0
+		},
+		"pdfUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"pdfLabel": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"availabilityNote": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"surface": {
+			"type": "string",
+			"default": "default"
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

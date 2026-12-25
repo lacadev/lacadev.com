@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/logo-strip-block",
+	"title": "Editorial: Khách hàng",
+	"description": "Dải logo hoặc tên khách hàng/đối tác (4–8 mục) chia lưới đều với đường kẻ mảnh trên dưới, ảnh xám chuyển màu khi di chuột.",
+	"category": "lacadev-blocks",
+	"icon": "images-alt2",
+	"editorScript": "lacadev-block-logo-strip-block-editor",
+	"editorStyle": "lacadev-block-logo-strip-block-editor",
+	"style": "lacadev-block-logo-strip-block",
+	"keywords": [
+		"logo",
+		"clients",
+		"partners",
+		"portfolio",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		},
+		"surface": {
+			"type": "string",
+			"default": "default"
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

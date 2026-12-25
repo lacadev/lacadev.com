@@ -1,0 +1,76 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/case-study-showcase-block",
+	"title": "Editorial: Dự án tiêu biểu (case study)",
+	"description": "Hiển thị tối đa 3 dự án từ CPT case_study với ảnh lớn 16:9, tiêu đề, 1–2 chỉ số kết quả có nguồn và liên kết xem chi tiết.",
+	"category": "lacadev-blocks",
+	"icon": "portfolio",
+	"editorScript": "lacadev-block-case-study-showcase-block-editor",
+	"editorStyle": "lacadev-block-case-study-showcase-block-editor",
+	"style": "lacadev-block-case-study-showcase-block",
+	"keywords": [
+		"case study",
+		"portfolio",
+		"projects",
+		"showcase",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"mode": {
+			"type": "string",
+			"default": "latest"
+		},
+		"postIds": {
+			"type": "array",
+			"default": []
+		},
+		"count": {
+			"type": "number",
+			"default": 3
+		},
+		"ctaLabel": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"archiveLinkText": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"surface": {
+			"type": "string",
+			"default": "default"
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}
