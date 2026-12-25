@@ -158,7 +158,7 @@ class NotebookSearchEndpoint
         }
 
         $scope_key = $is_all ? 'all' : (string) $root_id;
-        $cache_key = 'ns2_' . md5(mb_strtolower($q, 'UTF-8') . '|' . $scope_key . '|' . $lang);
+        $cache_key = 'ns3_' . md5(mb_strtolower($q, 'UTF-8') . '|' . $scope_key . '|' . $lang);
         $cached    = wp_cache_get($cache_key, self::CACHE_GROUP);
         if (is_array($cached)) {
             $resp = new WP_REST_Response($cached, 200);
@@ -189,6 +189,7 @@ class NotebookSearchEndpoint
         $base_args = [
             'post_type'           => $post_type,
             'post_status'         => 'publish',
+            'has_password'        => false,
             'no_found_rows'       => true,
             'fields'              => 'ids',
             'ignore_sticky_posts' => true,
@@ -304,7 +305,7 @@ class NotebookSearchEndpoint
         foreach ($ordered as $entry) {
             $pid  = (int) $entry['id'];
             $post = get_post($pid);
-            if (!$post instanceof WP_Post) {
+            if (!$post instanceof WP_Post || $post->post_password !== '' || post_password_required($post)) {
                 continue;
             }
 

@@ -41,7 +41,7 @@ $cta_label = !empty($attributes['ctaLabel'])
 $archive_link_text = isset($attributes['archiveLinkText']) ? trim((string) $attributes['archiveLinkText']) : '';
 
 $cache_ver = function_exists('laca_cs_cache_version') ? laca_cs_cache_version() : 1;
-$cache_key = 'cs_showcase_v' . $cache_ver . '_' . md5(wp_json_encode([
+$cache_key = 'cs_showcase2_v' . $cache_ver . '_' . md5(wp_json_encode([
     'mode'    => $mode,
     'postIds' => $post_ids,
     'count'   => $count,
@@ -52,6 +52,7 @@ if (false === $cached_ids || !is_array($cached_ids)) {
     $query_args = [
         'post_type'              => 'case_study',
         'post_status'            => 'publish',
+        'has_password'           => false,
         'no_found_rows'          => true,
         'ignore_sticky_posts'    => true,
         'update_post_meta_cache' => false,
@@ -80,6 +81,7 @@ if (!empty($cached_ids)) {
     $posts_q = new \WP_Query([
         'post_type'              => 'case_study',
         'post_status'            => 'publish',
+        'has_password'           => false,
         'post__in'               => $cached_ids,
         'posts_per_page'         => count($cached_ids),
         'orderby'                => 'post__in',
@@ -149,13 +151,19 @@ $anchor_attr = !empty($attributes['anchor'])
 
         <div class="cs-showcase__list">
             <?php foreach ($posts as $cs_post) :
+                if (!$cs_post instanceof \WP_Post || $cs_post->post_password !== '' || post_password_required($cs_post)) {
+                    continue;
+                }
                 $pid        = (int) $cs_post->ID;
                 $permalink  = (string) get_permalink($pid);
-                $post_title = (string) get_the_title($pid);
                 $meta       = function_exists('laca_cs_meta') ? laca_cs_meta($pid) : [];
+                $scrub      = static function (string $val) use ($meta): string {
+                    return function_exists('laca_cs_scrub_client') ? laca_cs_scrub_client($val, $meta) : $val;
+                };
+                $post_title = $scrub((string) get_the_title($pid));
                 $client     = function_exists('laca_cs_display_client') ? laca_cs_display_client($meta) : '';
                 $year       = (string) ($meta['year'] ?? '');
-                $outcome    = (string) ($meta['outcome'] ?? '');
+                $outcome    = $scrub((string) ($meta['outcome'] ?? ''));
                 $metrics    = !empty($meta['metrics']) && is_array($meta['metrics']) ? array_slice($meta['metrics'], 0, 2) : [];
 
                 $meta_parts = array_values(array_filter([$client, $year], static fn($s) => $s !== ''));
@@ -170,16 +178,16 @@ $anchor_attr = !empty($attributes['anchor'])
                             aria-hidden="true"
                         >
                             <?php
+                            $thumb_attrs = [
+                                'alt'             => '',
+                                'data-decorative' => '1',
+                                'loading'         => 'lazy',
+                                'decoding'        => 'async',
+                            ];
                             if (function_exists('getResponsivePostThumbnail')) {
-                                echo getResponsivePostThumbnail($pid, 'large', [
-                                    'loading'  => 'lazy',
-                                    'decoding' => 'async',
-                                ]);
+                                echo getResponsivePostThumbnail($pid, 'large', $thumb_attrs);
                             } else {
-                                echo get_the_post_thumbnail($pid, 'large', [
-                                    'loading'  => 'lazy',
-                                    'decoding' => 'async',
-                                ]);
+                                echo get_the_post_thumbnail($pid, 'large', $thumb_attrs);
                             }
                             ?>
                         </a>
@@ -207,13 +215,15 @@ $anchor_attr = !empty($attributes['anchor'])
                                 <?php if (!empty($metrics)) : ?>
                                     <ul class="cs-showcase__metrics<?php echo count($metrics) === 1 ? ' cs-showcase__metrics--single' : ''; ?>">
                                         <?php foreach ($metrics as $metric) :
-                                            $after = (string) ($metric['after'] ?? '');
-                                            $unit  = (string) ($metric['unit'] ?? '');
-                                            $label = (string) ($metric['label'] ?? '');
+                                            $after = $scrub((string) ($metric['after'] ?? ''));
+                                            $unit  = $scrub((string) ($metric['unit'] ?? ''));
+                                            $label = $scrub((string) ($metric['label'] ?? ''));
                                             if ($after === '') {
                                                 continue;
                                             }
-                                            $val_text = $unit !== '' ? $after . (preg_match('/^[%×x]/u', $unit) ? $unit : ' ' . $unit) : $after;
+                                            $val_text = function_exists('laca_cs_format_metric_value')
+                                                ? laca_cs_format_metric_value($after, $unit)
+                                                : ($unit !== '' ? $after . (preg_match('/^[%×x]/u', $unit) ? $unit : ' ' . $unit) : $after);
                                             ?>
                                             <li class="cs-showcase__metric">
                                                 <span class="cs-showcase__metric-value"><?php echo esc_html($val_text); ?></span>
