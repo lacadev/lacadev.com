@@ -271,7 +271,7 @@ class case_study extends \App\Abstracts\AbstractPostType
                     ->set_help_text(__('Hiển thị thay tên khách khi bật ẩn danh.', 'laca')),
                 Field::make('text', 'cs_year', __('Năm thực hiện', 'laca'))
                     ->set_width(25)
-                    ->set_attribute('maxlength', '4')
+                    ->set_attribute('maxLength', '4')
                     ->set_attribute('placeholder', '2026'),
                 Field::make('text', 'cs_duration', __('Thời gian', 'laca'))
                     ->set_width(25)
@@ -295,7 +295,7 @@ class case_study extends \App\Abstracts\AbstractPostType
                     ->set_help_text(__('Ngăn cách bằng dấu phẩy.', 'laca')),
                 Field::make('textarea', 'cs_outcome', __('Kết quả nổi bật', 'laca'))
                     ->set_rows(2)
-                    ->set_attribute('maxlength', '180')
+                    ->set_attribute('maxLength', '180')
                     ->set_help_text(__('1 câu ngắn (≤ 140 ký tự), hiện dưới H1 và trên thẻ dự án.', 'laca')),
                 Field::make('complex', 'cs_metrics', __('Số liệu đo được', 'laca'))
                     ->set_max(4)
