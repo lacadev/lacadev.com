@@ -2,9 +2,9 @@
 /**
  * Shared Editorial Journal Archive Partial (`Ghi chép nghề` / `Work notes` branch).
  *
- * Uses the same topbar, hero rhythm, stats bar, and toolbar + AJAX search as the Journey branch:
- * 1. `archive/notebook-topbar.php` — breadcrumb left + 2 notebook tabs right
- * 2. `archive/notebook-hero.php` — eyebrow + H1 + lead + 3 stats (Bài viết · Chủ đề · Cập nhật)
+ * Uses the same topbar, hero rhythm, and toolbar + AJAX search as the Journey branch:
+ * 1. `archive/notebook-topbar.php` — breadcrumb left + notebook tabs right
+ * 2. `archive/notebook-hero.php` — eyebrow + H1 + lead (no stats)
  * 3. `ed-archive-toolbar` — child topic chips left + `archive/notebook-search.php` right
  * 4. `featured-post-block` (page 1 only, uses first post of main query — 0 extra queries)
  * 5. Feed (`list`) via `laca_ed_post_card()` + chip pagination
@@ -54,34 +54,6 @@ if (!is_array($child_terms)) {
 
 $paged      = max(1, (int) get_query_var('paged'));
 $main_posts = !empty($wp_query->posts) && is_array($wp_query->posts) ? $wp_query->posts : [];
-
-// Hero stats (zero extra queries on page 1)
-$post_count  = (int) $wp_query->found_posts;
-$topic_count = count($child_terms);
-$latest_date = '';
-if ($paged === 1 && !empty($main_posts) && $main_posts[0] instanceof \WP_Post) {
-    $latest_date = (string) get_the_date('d/m/Y', (int) $main_posts[0]->ID);
-} elseif ($post_count > 0) {
-    $latest_q = new \WP_Query([
-        'post_type'           => $post_type,
-        'post_status'         => 'publish',
-        'posts_per_page'      => 1,
-        'fields'              => 'ids',
-        'no_found_rows'       => true,
-        'ignore_sticky_posts' => true,
-        'tax_query'           => [
-            [
-                'taxonomy'         => $taxonomy,
-                'field'            => 'term_id',
-                'terms'            => [(int) $current_term->term_id],
-                'include_children' => true,
-            ],
-        ],
-    ]);
-    if (!empty($latest_q->posts)) {
-        $latest_date = (string) get_the_date('d/m/Y', (int) $latest_q->posts[0]);
-    }
-}
 ?>
 
 <div class="ed-journal-archive" data-ed-swap="archive">
@@ -97,9 +69,7 @@ if ($paged === 1 && !empty($main_posts) && $main_posts[0] instanceof \WP_Post) {
         'root_term'    => $active_root,
         'taxonomy'     => $taxonomy,
         'is_root'      => $is_root,
-        'post_count'   => $post_count,
-        'topic_count'  => $topic_count,
-        'latest_date'  => $latest_date,
+        'stats'        => false,
     ]);
     ?>
 
