@@ -143,12 +143,12 @@ export default function Edit( { attributes, setAttributes } ) {
 									</span>
 								</div>
 								{ note && (
-									<p className="ed-nl-form__note ed-meta">
+									<p className="ed-nl-form__note ed-caption">
 										{ note }
 									</p>
 								) }
 								<p
-									className="ed-nl-form__status ed-meta"
+									className="ed-nl-form__status ed-caption"
 									aria-hidden="true"
 								/>
 							</div>

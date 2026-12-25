@@ -200,7 +200,7 @@ $search_id  = wp_unique_id('ed-archive-search-');
                     endforeach; ?>
                 </div>
             <?php elseif ($featured_id === 0) : ?>
-                <p class="post-feed__empty ed-meta"><?php esc_html_e('Chưa có bài viết nào.', 'laca'); ?></p>
+                <p class="post-feed__empty ed-caption"><?php esc_html_e('Chưa có bài viết nào.', 'laca'); ?></p>
             <?php endif; ?>
 
             <?php if (function_exists('laca_ed_pagination')) : ?>

@@ -41,10 +41,9 @@
 
     .section-title {
       font-family: $edFontDisplay;
-      font-weight: $regular;
-      line-height: 1.2;
-      letter-spacing: 0.01em;
-      text-transform: uppercase;
+      font-weight: $semiBold;
+      line-height: $edLhTight;
+      letter-spacing: -0.015em;
       color: $edInk;
       margin: 0 0 rem(16);
 
@@ -103,7 +102,7 @@
         color: $edMuted;
         font-family: $edFontDisplay;
         font-size: rem(12);
-        font-weight: $regular;
+        font-weight: $medium;
         margin-bottom: rem(4);
         text-transform: uppercase;
         letter-spacing: 0.06em;
@@ -137,9 +136,8 @@
       min-height: rem(44);
       font-family: $edFontDisplay;
       font-size: rem(14);
-      font-weight: $regular;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-weight: $medium;
+      letter-spacing: 0;
       color: $edInk;
       text-decoration: none;
       border-bottom: 1px solid currentColor;
@@ -197,7 +195,7 @@
         gap: rem(4);
         font-family: $edFontDisplay;
         font-size: rem(12);
-        font-weight: $regular;
+        font-weight: $medium;
         letter-spacing: 0.06em;
         text-transform: uppercase;
         color: $edInk;
@@ -308,9 +306,8 @@
       border-radius: 0;
       font-family: $edFontDisplay;
       font-size: rem(14);
-      font-weight: $regular;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-weight: $medium;
+      letter-spacing: 0;
       cursor: pointer;
       position: relative;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;

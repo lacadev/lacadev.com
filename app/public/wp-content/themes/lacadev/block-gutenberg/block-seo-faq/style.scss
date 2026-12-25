@@ -30,8 +30,7 @@
   .rank-math-question,
   .lacadev-faq-question {
     font-family: $edFontDisplay;
-    font-weight: $regular;
-    text-transform: uppercase;
+    font-weight: $semiBold;
     color: $edInk;
     margin-bottom: rem(8);
   }
@@ -58,10 +57,9 @@
 
     .lacadev-faq-main-title {
       font-family: $edFontDisplay;
-      font-weight: $regular;
-      line-height: 1.15;
-      letter-spacing: 0.01em;
-      text-transform: uppercase;
+      font-weight: $semiBold;
+      line-height: $edLhTight;
+      letter-spacing: -0.015em;
       text-wrap: balance;
       color: $edInk;
       padding-bottom: rem(16);
@@ -104,10 +102,9 @@
       margin: 0;
       font-family: $edFontDisplay;
       font-size: rem(18);
-      font-weight: $regular;
+      font-weight: $semiBold;
       line-height: 1.35;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
+      letter-spacing: -0.01em;
       color: $edInk;
       cursor: pointer;
       list-style: none;

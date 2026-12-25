@@ -75,7 +75,7 @@
   .ed-card__metric-val {
     font-family: $edFontDisplay;
     font-size: $edFsH3;
-    font-weight: $regular;
+    font-weight: $semiBold;
     line-height: 1;
     font-variant-numeric: tabular-nums;
     color: $edAccentText;
@@ -137,8 +137,11 @@
     padding-bottom: $edSpace5;
   }
 
-  &__breadcrumb {
+  &__breadcrumb,
+  &__breadcrumb.ed-meta {
     margin: 0 0 $edSpace4;
+    letter-spacing: 0;
+    text-transform: none;
 
     .laca-breadcrumb,
     ol,
@@ -322,7 +325,7 @@
   &__after {
     font-family: $edFontDisplay;
     font-size: $edFsH2;
-    font-weight: $regular;
+    font-weight: $semiBold;
     line-height: 1.05;
     font-variant-numeric: tabular-nums;
     color: $edInk;

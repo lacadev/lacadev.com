@@ -312,7 +312,7 @@ export default function Edit( { attributes, setAttributes } ) {
 											) }
 										</div>
 										{ img.caption && (
-											<figcaption className="photo-essay__caption ed-meta">
+											<figcaption className="photo-essay__caption ed-caption">
 												<RichText
 													tagName="span"
 													value={ img.caption }

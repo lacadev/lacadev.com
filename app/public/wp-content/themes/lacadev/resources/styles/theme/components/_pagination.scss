@@ -34,10 +34,9 @@
       color: $edInk;
       font-family: $edFontDisplay;
       font-size: $edFsSm;
-      font-weight: $regular;
+      font-weight: $medium;
       line-height: 1;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      letter-spacing: 0;
       text-decoration: none;
       transition: background-color $edDurFast $edEase, border-color $edDurFast $edEase, color $edDurFast $edEase;
       cursor: pointer;

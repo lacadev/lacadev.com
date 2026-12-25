@@ -76,7 +76,7 @@ $anchor_attr = !empty($attributes['anchor'])
                         ?>
                     </div>
                     <?php if ($item['caption'] !== '') : ?>
-                        <figcaption class="photo-essay__caption ed-meta">
+                        <figcaption class="photo-essay__caption ed-caption">
                             <?php echo esc_html($item['caption']); ?>
                         </figcaption>
                     <?php endif; ?>

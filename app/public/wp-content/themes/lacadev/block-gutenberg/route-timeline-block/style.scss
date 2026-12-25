@@ -8,10 +8,9 @@
   .route-tl {
     &__heading {
       font-family: $edFontDisplay;
-      font-weight: $regular;
-      line-height: 1.2;
-      letter-spacing: 0.01em;
-      text-transform: uppercase;
+      font-weight: $semiBold;
+      line-height: $edLhTight;
+      letter-spacing: -0.015em;
       color: $edInk;
       padding-bottom: rem(12);
       border-bottom: 2px solid $edRule;
@@ -68,10 +67,9 @@
     &__title {
       font-family: $edFontDisplay;
       font-size: rem(18);
-      font-weight: $regular;
+      font-weight: $semiBold;
       line-height: 1.3;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
+      letter-spacing: -0.01em;
       color: $edInk;
       margin: 0;
     }

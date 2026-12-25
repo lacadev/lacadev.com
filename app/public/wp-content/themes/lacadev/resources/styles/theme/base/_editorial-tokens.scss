@@ -34,12 +34,12 @@
   --ed-fs-sm: 0.875rem; /* 14px: captions, secondary, buttons */
   --ed-fs-base: clamp(1.0625rem, 1.03rem + 0.16vw, 1.125rem); /* 17px -> 18px: body */
   --ed-fs-lead: clamp(1.1875rem, 1.13rem + 0.28vw, 1.3125rem); /* 19px -> 21px: lead / hero intro */
-  --ed-fs-h3: clamp(1.25rem, 1.14rem + 0.55vw, 1.5rem); /* 20px -> 24px */
-  --ed-fs-h2: clamp(1.625rem, 1.35rem + 1.35vw, 2.25rem); /* 26px -> 36px */
-  --ed-fs-h1: clamp(2.125rem, 1.52rem + 3vw, 3.5rem); /* 34px -> 56px */
+  --ed-fs-h3: clamp(1.1875rem, 1.12rem + 0.35vw, 1.375rem); /* 19px -> 22px */
+  --ed-fs-h2: clamp(1.5rem, 1.3rem + 1vw, 2rem); /* 24px -> 32px */
+  --ed-fs-h1: clamp(2rem, 1.55rem + 2.2vw, 3rem); /* 32px -> 48px */
 
   // Line-height & reading measure
-  --ed-lh-tight: 1.15; /* Oswald display headings */
+  --ed-lh-tight: 1.2; /* Display headings (Be Vietnam Pro) */
   --ed-lh-body: 1.7; /* Long-form article body */
   --ed-lh-ui: 1.4; /* UI controls, eyebrow, meta */
   --ed-measure: 68ch;

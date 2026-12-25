@@ -119,7 +119,7 @@ $anchor_attr = !empty($attributes['anchor'])
                 <?php echo laca_ed_pagination($query, $paged); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper ?>
             <?php endif; ?>
         <?php else : ?>
-            <p class="post-feed__empty ed-meta"><?php esc_html_e('Chưa có bài viết nào.', 'laca'); ?></p>
+            <p class="post-feed__empty ed-caption"><?php esc_html_e('Chưa có bài viết nào.', 'laca'); ?></p>
         <?php endif; ?>
     </div>
 </section>

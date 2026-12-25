@@ -19,6 +19,8 @@
       align-items: center;
       gap: rem(8);
       margin-bottom: rem(20);
+      letter-spacing: 0;
+      text-transform: none;
 
       a {
         color: $edMuted;
@@ -76,10 +78,9 @@
       min-height: rem(44);
       font-family: $edFontDisplay;
       font-size: $edFsSm;
-      font-weight: $regular;
+      font-weight: $medium;
       line-height: $edLhUi;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      letter-spacing: 0;
       color: $edMuted;
       margin: 0;
       padding: $edSpace2 rem(2);

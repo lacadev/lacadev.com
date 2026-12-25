@@ -1,4 +1,5 @@
 @use "../../resources/styles/theme/abstracts/variables" as *;
+@use "../_shared/editorial-mixins" as *;
 
 .block-trip-facts {
   margin: rem(40) 0;
@@ -19,12 +20,8 @@
 
     &__label {
       margin: 0 0 rem(6);
-      font-family: $edFontDisplay;
-      font-size: rem(12);
-      font-weight: $regular;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: $edMuted;
+
+      @include ed-eyebrow;
     }
 
     &__value {

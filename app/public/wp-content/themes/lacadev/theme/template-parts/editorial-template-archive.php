@@ -199,7 +199,7 @@ if (!empty($main_posts)) {
                     <?php echo laca_ed_pagination($wp_query, $paged); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper ?>
                 <?php endif; ?>
             <?php else : ?>
-                <p class="ed-template-grid__empty ed-meta"><?php esc_html_e('Chưa có giao diện mẫu nào.', 'laca'); ?></p>
+                <p class="ed-template-grid__empty ed-caption"><?php esc_html_e('Chưa có giao diện mẫu nào.', 'laca'); ?></p>
             <?php endif; ?>
         </div>
     </section>

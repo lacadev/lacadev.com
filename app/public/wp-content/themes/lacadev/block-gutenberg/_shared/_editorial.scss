@@ -4,7 +4,7 @@
 @forward "./editorial-mixins";
 
 // =============================================================================
-// Shared Editorial System (Minimal Monochrome — Oswald + Quicksand)
+// Shared Editorial System (Minimal Monochrome — Be Vietnam Pro + Quicksand)
 // Loaded ONCE in resources/styles/theme/index.scss and editor/index.scss.
 // Individual blocks MUST NOT @use this file — use _editorial-mixins.scss instead.
 // =============================================================================
@@ -38,7 +38,8 @@ section.ed-section,
     }
 
     .ed-meta,
-    .ed-eyebrow {
+    .ed-eyebrow,
+    .ed-caption {
       color: $edOnBandMuted;
     }
 
@@ -106,10 +107,9 @@ section.ed-section,
     min-height: rem(44);
     font-family: $edFontDisplay;
     font-size: $edFsSm;
-    font-weight: $regular;
+    font-weight: $medium;
     line-height: $edLhUi;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0;
 
     @include ed-link-underline;
   }
@@ -118,6 +118,10 @@ section.ed-section,
 .ed-eyebrow,
 .ed-meta {
   @include ed-eyebrow;
+}
+
+.ed-caption {
+  @include ed-caption;
 }
 
 .ed-chip {
@@ -129,10 +133,10 @@ section.ed-section,
   padding: $edSpace2 rem(2);
   font-family: $edFontDisplay;
   font-size: $edFsSm;
-  font-weight: $regular;
+  font-weight: $medium;
   line-height: $edLhUi;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: $edMuted;
   background-color: transparent;
   border: 0;
@@ -178,10 +182,10 @@ section.ed-section,
   padding: $edSpace2 $edSpace5;
   font-family: $edFontDisplay;
   font-size: $edFsSm;
-  font-weight: $regular;
+  font-weight: $medium;
   line-height: $edLhUi;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   border-radius: $edRadius;
   border: 1px solid $edInk;
   text-decoration: none !important;
@@ -240,10 +244,10 @@ section.ed-section,
   min-height: rem(44);
   font-family: $edFontDisplay;
   font-size: $edFsSm;
-  font-weight: $regular;
+  font-weight: $medium;
   line-height: $edLhUi;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 
   @include ed-link-underline;
 
@@ -461,7 +465,7 @@ section.ed-section,
 
 // =============================================================================
 // Shared Editorial Newsletter Form (theme/template-parts/newsletter-form.php)
-// Lix style: underline input + uppercase text submit button
+// Underline input + text submit button
 // =============================================================================
 
 .ed-nl-form {
@@ -518,8 +522,7 @@ section.ed-section,
     font-family: $edFontDisplay;
     font-size: rem(14);
     font-weight: $medium;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0;
 
     &:hover {
       background-color: transparent;
@@ -544,20 +547,11 @@ section.ed-section,
 
   &__note {
     margin: rem(10) 0 0;
-    font-family: $edFontText;
-    font-size: rem(12);
-    letter-spacing: 0;
-    text-transform: none;
-    color: $edMuted;
   }
 
   &__status {
     margin: rem(10) 0 0;
     min-height: rem(18);
-    font-family: $edFontText;
-    font-size: rem(13);
-    letter-spacing: 0;
-    text-transform: none;
 
     &:empty {
       display: none;
@@ -688,10 +682,9 @@ section.ed-section,
       padding: rem(8) rem(14);
       font-family: $edFontDisplay;
       font-size: rem(14);
-      font-weight: $regular;
+      font-weight: $medium;
       line-height: 1;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      letter-spacing: 0;
       color: $edInk;
       background-color: transparent;
       border: 1px solid $edLine;
@@ -740,6 +733,8 @@ section.ed-section,
 
   &__bc {
     margin-bottom: rem(16);
+    letter-spacing: 0;
+    text-transform: none;
 
     .laca-seo-breadcrumb,
     .rank-math-breadcrumb {
@@ -751,9 +746,9 @@ section.ed-section,
         margin: 0;
         font-family: $edFontDisplay;
         font-size: rem(12);
-        font-weight: $regular;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
+        font-weight: $medium;
+        letter-spacing: 0;
+        text-transform: none;
         color: $edMuted;
       }
 
@@ -783,10 +778,9 @@ section.ed-section,
 
   &__title.post-title {
     font-family: $edFontDisplay;
-    font-weight: $regular;
-    line-height: 1.15;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
+    font-weight: $semiBold;
+    line-height: $edLhTight;
+    letter-spacing: -0.02em;
     text-wrap: balance;
     color: $edInk;
     margin: 0 0 rem(16);
@@ -800,12 +794,9 @@ section.ed-section,
     justify-content: flex-start;
     align-items: center;
     gap: rem(8);
-    font-family: $edFontDisplay;
-    font-size: rem(12);
-    font-weight: $regular;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: $edMuted;
+
+    @include ed-eyebrow;
+
     opacity: 1;
   }
 
@@ -1095,9 +1086,8 @@ section.ed-section,
         .author-name {
           font-family: $edFontDisplay;
           font-size: $edFsSm;
-          font-weight: $regular;
-          letter-spacing: 0.04em;
-          text-transform: uppercase;
+          font-weight: $medium;
+          letter-spacing: 0;
           color: $edInk;
         }
       }
@@ -1207,9 +1197,8 @@ section.ed-section,
       border-radius: $edRadius;
       font-family: $edFontDisplay;
       font-size: $edFsSm;
-      font-weight: $regular;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-weight: $medium;
+      letter-spacing: 0;
       cursor: pointer;
       transition: background-color $edDurFast $edEase, color $edDurFast $edEase;
 
@@ -1388,10 +1377,9 @@ section.ed-section,
   &__name {
     font-family: $edFontDisplay;
     font-size: $edFsSm;
-    font-weight: $regular;
+    font-weight: $medium;
     line-height: $edLhUi;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: $edInk;
     margin: 0;
   }
@@ -1593,9 +1581,8 @@ section.ed-section,
   padding: rem(4) rem(10);
   font-family: $edFontDisplay;
   font-size: rem(11);
-  font-weight: $regular;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: $medium;
+  letter-spacing: 0;
   background-color: $edPaper;
   color: $edInk;
   border: 1px solid $edLine;
@@ -1739,9 +1726,8 @@ p.is-style-lead {
   &__name {
     font-family: $edFontDisplay;
     font-size: $edFsSm;
-    font-weight: $regular;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-weight: $medium;
+    letter-spacing: 0;
     line-height: $edLhUi;
     color: $edInk;
     margin: 0;

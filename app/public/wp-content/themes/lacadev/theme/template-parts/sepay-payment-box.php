@@ -80,7 +80,7 @@ $copied_announce = __('Đã sao chép %s', 'laca');
     <div class="ed-sepay__header">
         <h2 class="ed-sepay__title"><?php esc_html_e('Chuyển khoản ngân hàng', 'laca'); ?></h2>
         <?php if ($context === 'order' && $hold_hours > 0) : ?>
-            <p class="ed-sepay__hold ed-meta">
+            <p class="ed-sepay__hold ed-caption">
                 <?php
                 echo esc_html(
                     sprintf(
@@ -108,7 +108,7 @@ $copied_announce = __('Đã sao chép %s', 'laca');
                         class="ed-sepay__qr-img"
                     >
                 </div>
-                <p class="ed-sepay__qr-caption ed-meta">
+                <p class="ed-sepay__qr-caption ed-caption">
                     <?php esc_html_e('Mở ứng dụng ngân hàng để quét mã VietQR', 'laca'); ?>
                 </p>
             </div>

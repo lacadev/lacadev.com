@@ -2,7 +2,7 @@
 /**
  * Unified Editorial Page Header for standard pages and archives without `page-intro-block`.
  *
- * Renders left-aligned Oswald uppercase H1 inside `.ed-wrap` with a 1px bottom border.
+ * Renders left-aligned Be Vietnam Pro H1 inside `.ed-wrap` with a 1px bottom border.
  *
  * @package LacaDev
  */

@@ -696,8 +696,7 @@ html[data-theme="dark"] .badge {
       column-gap: 0.625rem;
       font-size: 0.9688rem;
       font-weight: $bold;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
+      letter-spacing: 0;
       color: #1a1a1a;
       padding-bottom: 0.375rem;
       margin: 0 0 1.125rem;
@@ -1293,10 +1292,9 @@ html[data-theme="dark"] .badge {
     border: 1px solid rgba(0,0,0,0.16);
     background: #fff;
     color: #1a1a1a;
-    font-weight: $extraBold;
+    font-weight: $semiBold;
     font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     cursor: pointer;
     text-decoration: none;
     transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;

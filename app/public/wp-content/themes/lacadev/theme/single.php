@@ -3,7 +3,7 @@
  * App Layout: layouts/app.php
  *
  * Single post template (Minimal Monochrome Editorial).
- * - Unified header (`post-hero.php`): breadcrumb meta, H1 Oswald uppercase 36→28px in 760px col,
+ * - Unified header (`post-hero.php`): breadcrumb meta, H1 Be Vietnam Pro in 760px col,
  *   meta line, and square featured image below title.
  * - Craft posts (`!is_journey`): optional sticky author sidebar at >= 1200px (circular portrait + 2 lines).
  * - Journey posts (`hanh-trinh` branch): centered 760px reading column without sidebar or ez-toc.

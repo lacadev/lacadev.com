@@ -29,9 +29,12 @@
     gap: $edSpace3 $edSpace5;
   }
 
-  &__breadcrumb {
+  &__breadcrumb,
+  &__breadcrumb.ed-meta {
     margin: 0;
     min-width: 0;
+    letter-spacing: 0;
+    text-transform: none;
 
     .laca-breadcrumb,
     ol,
@@ -84,10 +87,9 @@
     padding: $edSpace1 0;
     font-family: $edFontDisplay;
     font-size: $edFsSm;
-    font-weight: $regular;
+    font-weight: $medium;
     line-height: $edLhUi;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: $edMuted;
     text-decoration: none;
     border-bottom: 2px solid transparent;
@@ -137,7 +139,7 @@
     margin: 0;
     font-family: $edFontDisplay;
     font-size: $edFsH2;
-    font-weight: $regular;
+    font-weight: $semiBold;
     line-height: $edLhTight;
     font-variant-numeric: tabular-nums;
     color: $edInk;
@@ -865,7 +867,7 @@
   .ed-card__index {
     font-family: $edFontDisplay;
     font-size: $edFsH2;
-    font-weight: $regular;
+    font-weight: $semiBold;
     line-height: 1;
     font-variant-numeric: tabular-nums;
     color: $edJClayText;
@@ -943,8 +945,9 @@
       background-color: transparent;
       font-family: $edFontDisplay;
       font-size: $edFsH3;
+      font-weight: $medium;
       line-height: $edLhTight;
-      letter-spacing: 0.02em;
+      letter-spacing: 0;
       color: $edMuted;
 
       &:hover {
@@ -990,8 +993,8 @@
     transform: rotate(180deg);
     font-family: $edFontDisplay;
     font-size: $edFsXs;
-    font-weight: $regular;
-    letter-spacing: 0.18em;
+    font-weight: $medium;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: $edOnBandMuted;
 
@@ -1067,11 +1070,10 @@
     margin: 0;
     max-width: 100%;
     font-family: $edFontDisplay;
-    font-size: clamp(2.5rem, 8.5vw, 7.25rem);
+    font-size: clamp(2.25rem, 6.2vw, 5.25rem);
     font-weight: $semiBold;
-    line-height: 0.96;
-    letter-spacing: -0.01em;
-    text-transform: uppercase;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
     overflow-wrap: anywhere;
     color: $edOnBand;
 
@@ -1157,8 +1159,9 @@
     color: $edOnBand;
     font-family: $edFontDisplay;
     font-size: $edFsXs;
+    font-weight: $medium;
     line-height: $edLhUi;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
 }

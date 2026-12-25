@@ -647,7 +647,7 @@ add_action('wp_head', function() {
 
     // 4. Preload important fonts (qua filter lacadev_preload_fonts)
     $default_preload_fonts = [];
-    foreach (['Oswald-Regular*.woff2', 'Quicksand-Regular*.woff2'] as $pattern) {
+    foreach (['BeVietnamPro-SemiBold*.woff2', 'Quicksand-Regular*.woff2'] as $pattern) {
         $matches = glob($dist_path . 'fonts/' . $pattern);
         if (!empty($matches) && is_file($matches[0])) {
             $default_preload_fonts[] = 'fonts/' . basename($matches[0]);

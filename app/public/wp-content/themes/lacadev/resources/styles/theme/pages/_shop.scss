@@ -3,7 +3,7 @@
 @use "../../../../block-gutenberg/_shared/editorial-mixins" as *;
 
 // =============================================================================
-// WooCommerce Editorial Shop Styles (Minimal Monochrome — Oswald + Quicksand)
+// WooCommerce Editorial Shop Styles (Minimal Monochrome — Be Vietnam Pro + Quicksand)
 // Covers: Shop & Product Category Archive, Single Product, Notices,
 //         Cart & Checkout Blocks, Order Received, My Account, Coming Soon.
 // =============================================================================
@@ -83,9 +83,8 @@
     color: $edInk !important;
     font-family: $edFontDisplay;
     font-size: rem(13);
-    font-weight: $regular;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-weight: $medium;
+    letter-spacing: 0;
     text-decoration: none !important;
     transition: background-color 0.15s ease, color 0.15s ease;
 
@@ -133,12 +132,8 @@
   .woocommerce-result-count {
     margin: 0;
     float: none;
-    font-family: $edFontDisplay;
-    font-size: rem(12);
-    font-weight: $regular;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: $edMuted;
+
+    @include ed-eyebrow;
   }
 
   .woocommerce-ordering {
@@ -149,10 +144,9 @@
       min-height: rem(44);
       padding: rem(8) rem(28) rem(8) 0;
       font-family: $edFontDisplay;
-      font-size: rem(12);
-      font-weight: $regular;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-size: rem(13);
+      font-weight: $medium;
+      letter-spacing: 0;
       color: $edInk;
       background-color: transparent;
       border: 0;
@@ -468,9 +462,8 @@
       margin: 0;
       font-family: $edFontDisplay;
       font-size: rem(12);
-      font-weight: $regular;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-weight: $medium;
+      letter-spacing: 0;
       color: $edMuted;
     }
 
@@ -504,10 +497,9 @@
   .product_title.entry-title {
     margin: 0;
     font-family: $edFontDisplay;
-    font-weight: $regular;
-    line-height: 1.15;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
+    font-weight: $semiBold;
+    line-height: $edLhTight;
+    letter-spacing: -0.02em;
     text-wrap: balance;
     color: $edInk;
 
@@ -552,11 +544,8 @@
 
   .stock {
     margin: 0;
-    font-family: $edFontDisplay;
-    font-size: rem(12);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: $edMuted;
+
+    @include ed-eyebrow;
 
     &.out-of-stock {
       color: $edAccentText;
@@ -591,12 +580,7 @@
         text-align: left;
 
         label {
-          font-family: $edFontDisplay;
-          font-size: rem(12);
-          font-weight: $regular;
-          letter-spacing: 0.06em;
-          text-transform: uppercase;
-          color: $edMuted;
+          @include ed-eyebrow;
         }
       }
 
@@ -635,8 +619,8 @@
         .reset_variations {
           font-family: $edFontDisplay;
           font-size: rem(12);
-          letter-spacing: 0.06em;
-          text-transform: uppercase;
+          font-weight: $medium;
+          letter-spacing: 0;
           color: $edMuted;
           text-decoration: underline;
           text-underline-offset: 3px;
@@ -750,9 +734,8 @@
     color: $edPaper;
     font-family: $edFontDisplay;
     font-size: rem(14);
-    font-weight: $regular;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-weight: $medium;
+    letter-spacing: 0;
     cursor: pointer;
     transition: background-color 0.15s ease, color 0.15s ease;
 
@@ -787,11 +770,8 @@
     margin-top: rem(8);
     padding-top: rem(16);
     border-top: 1px solid $edLine;
-    font-family: $edFontDisplay;
-    font-size: rem(12);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: $edMuted;
+
+    @include ed-eyebrow;
 
     a {
       color: $edInkSoft;
@@ -842,12 +822,8 @@
     th {
       width: 36%;
       padding-right: rem(24);
-      font-family: $edFontDisplay;
-      font-size: rem(12);
-      font-weight: $regular;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: $edMuted;
+
+      @include ed-eyebrow;
     }
 
     td {
@@ -905,11 +881,8 @@
 
       .meta {
         margin: 0;
-        font-family: $edFontDisplay;
-        font-size: rem(12);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: $edMuted;
+
+        @include ed-eyebrow;
 
         .woocommerce-review__author {
           font-weight: $medium;
@@ -985,9 +958,8 @@
       margin-bottom: rem(16);
       font-family: $edFontDisplay;
       font-size: rem(16);
-      font-weight: $regular;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      font-weight: $semiBold;
+      letter-spacing: -0.01em;
       color: $edInk;
     }
 
@@ -1068,11 +1040,8 @@
       label {
         display: block;
         margin-bottom: rem(6);
-        font-family: $edFontDisplay;
-        font-size: rem(12);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: $edMuted;
+
+        @include ed-eyebrow;
       }
 
       input[type="text"],
@@ -1105,8 +1074,8 @@
         color: $edPaper;
         font-family: $edFontDisplay;
         font-size: rem(14);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
+        font-weight: $medium;
+        letter-spacing: 0;
         cursor: pointer;
 
         &:hover {
@@ -1125,10 +1094,9 @@
 
   > h2 {
     font-family: $edFontDisplay;
-    font-weight: $regular;
-    line-height: 1.15;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
+    font-weight: $semiBold;
+    line-height: $edLhTight;
+    letter-spacing: -0.015em;
     color: $edInk;
     padding-bottom: rem(16);
     border-bottom: 2px solid $edRule;
@@ -1185,9 +1153,8 @@
   .wc-block-components-checkout-step__title,
   .wc-block-components-order-summary__button-text {
     font-family: $edFontDisplay !important;
-    font-weight: $regular !important;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
+    font-weight: $semiBold !important;
+    letter-spacing: -0.01em;
     color: $edInk !important;
   }
 
@@ -1199,20 +1166,15 @@
   }
 
   .wc-block-cart-items__header {
-    font-family: $edFontDisplay;
-    font-size: rem(12);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: $edMuted;
+    @include ed-eyebrow;
   }
 
   .wc-block-components-product-name,
   a.wc-block-components-product-name {
     font-family: $edFontDisplay;
     font-size: rem(16);
-    font-weight: $regular;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
+    font-weight: $semiBold;
+    letter-spacing: -0.01em;
     color: $edInk !important;
     text-decoration: none !important;
 
@@ -1284,6 +1246,7 @@
   .wc-block-components-combobox-control label {
     font-family: $edFontDisplay !important;
     font-size: rem(12) !important;
+    font-weight: $medium !important;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: $edMuted !important;
@@ -1310,9 +1273,8 @@
     box-shadow: none !important;
     font-family: $edFontDisplay !important;
     font-size: rem(14) !important;
-    font-weight: $regular !important;
-    letter-spacing: 0.06em !important;
-    text-transform: uppercase !important;
+    font-weight: $medium !important;
+    letter-spacing: 0 !important;
     transition: background-color 0.15s ease, color 0.15s ease;
 
     &:hover:not(:disabled) {
@@ -1328,7 +1290,7 @@
 
   .wc-block-cart__empty-cart__title {
     font-family: $edFontDisplay;
-    text-transform: uppercase;
+    font-weight: $semiBold;
     color: $edInk;
   }
 }
@@ -1341,8 +1303,7 @@
   h2,
   h3 {
     font-family: $edFontDisplay;
-    font-weight: $regular;
-    text-transform: uppercase;
+    font-weight: $semiBold;
     color: $edInk;
     padding-bottom: rem(12);
     border-bottom: 2px solid $edRule;
@@ -1363,11 +1324,8 @@
       margin: 0;
       padding: 0;
       border: 0;
-      font-family: $edFontDisplay;
-      font-size: rem(12);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: $edMuted;
+
+      @include ed-eyebrow;
 
       strong {
         display: block;
@@ -1394,12 +1352,7 @@
     }
 
     th {
-      font-family: $edFontDisplay;
-      font-size: rem(12);
-      font-weight: $regular;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: $edMuted;
+      @include ed-eyebrow;
     }
 
     a {
@@ -1458,9 +1411,8 @@
         padding: rem(10) 0;
         font-family: $edFontDisplay;
         font-size: rem(14);
-        font-weight: $regular;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
+        font-weight: $medium;
+        letter-spacing: 0;
         color: $edMuted;
         text-decoration: none;
         border-bottom: 1px solid transparent;
@@ -1513,8 +1465,7 @@
     h2,
     h3 {
       font-family: $edFontDisplay;
-      font-weight: $regular;
-      text-transform: uppercase;
+      font-weight: $semiBold;
       color: $edInk;
       margin: 0 0 rem(20);
     }
@@ -1532,12 +1483,7 @@
       }
 
       th {
-        font-family: $edFontDisplay;
-        font-size: rem(12);
-        font-weight: $regular;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: $edMuted;
+        @include ed-eyebrow;
       }
     }
 
@@ -1567,11 +1513,8 @@
     label {
       display: block;
       margin-bottom: rem(6);
-      font-family: $edFontDisplay;
-      font-size: rem(12);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: $edMuted;
+
+      @include ed-eyebrow;
     }
 
     .button,
@@ -1587,9 +1530,8 @@
       color: $edPaper;
       font-family: $edFontDisplay;
       font-size: rem(14);
-      font-weight: $regular;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-weight: $medium;
+      letter-spacing: 0;
       text-decoration: none;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease;
@@ -1616,11 +1558,8 @@
     label {
       display: block;
       margin-bottom: rem(6);
-      font-family: $edFontDisplay;
-      font-size: rem(12);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: $edMuted;
+
+      @include ed-eyebrow;
     }
 
     input[type="text"],
@@ -1652,8 +1591,8 @@
       color: $edPaper;
       font-family: $edFontDisplay;
       font-size: rem(14);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-weight: $medium;
+      letter-spacing: 0;
       cursor: pointer;
 
       &:hover {

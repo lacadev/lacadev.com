@@ -12,6 +12,11 @@
     padding-bottom: rem(8);
   }
 
+  .ed-breadcrumb {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
   .laca-seo-breadcrumb,
   .rank-math-breadcrumb {
     margin: 0;
@@ -24,10 +29,10 @@
       margin: 0;
       font-family: $edFontDisplay;
       font-size: rem(12);
-      font-weight: $regular;
+      font-weight: $medium;
       line-height: 1.4;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      letter-spacing: 0;
+      text-transform: none;
       color: $edMuted;
     }
 

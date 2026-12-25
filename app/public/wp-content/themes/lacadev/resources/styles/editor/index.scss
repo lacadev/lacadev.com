@@ -29,7 +29,7 @@
 
 // Zero-specificity default heading font so editorial classes (.ed-h1..h3, .work-sc__title, etc.) win cleanly
 :where(.editor-styles-wrapper, .block-editor-writing-flow) :where(h1, h2, h3, h4, h5, h6) {
-  font-family: $primaryFont;
+  font-family: $edFontDisplay;
 }
 
 // Editorial & full-bleed sections manage their own .ed-wrap/.container (max-width: 1240px) and span full width on frontend.

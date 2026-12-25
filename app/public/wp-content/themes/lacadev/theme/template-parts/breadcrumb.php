@@ -2,7 +2,7 @@
 /**
  * Shared Editorial Breadcrumb Partial.
  *
- * Renders Oswald 12px muted breadcrumb separated by `/`, aligned inside `.ed-wrap`.
+ * Renders Be Vietnam Pro 12px muted breadcrumb separated by `/`, aligned inside `.ed-wrap`.
  *
  * @package WPEmergeTheme
  */

@@ -78,8 +78,8 @@ $hp_id    = wp_unique_id('ed-nl-hp-');
     </div>
 
     <?php if ($note !== '') : ?>
-        <p class="ed-nl-form__note ed-meta"><?php echo esc_html($note); ?></p>
+        <p class="ed-nl-form__note ed-caption"><?php echo esc_html($note); ?></p>
     <?php endif; ?>
 
-    <p class="ed-nl-form__status ed-meta" role="status" aria-live="polite"></p>
+    <p class="ed-nl-form__status ed-caption" role="status" aria-live="polite"></p>
 </form>

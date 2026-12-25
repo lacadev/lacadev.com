@@ -22,10 +22,9 @@
 
   .page-title {
     font-family: $edFontDisplay;
-    font-weight: $regular;
-    line-height: 1.15;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
+    font-weight: $semiBold;
+    line-height: $edLhTight;
+    letter-spacing: -0.02em;
     text-wrap: balance;
     color: $edInk;
     max-width: rem(920);
@@ -63,6 +62,7 @@
 .meta-item--viewcount {
   font-family: $edFontDisplay;
   font-size: rem(12);
+  font-weight: $medium;
   color: $edMuted;
   letter-spacing: 0.06em;
   text-transform: uppercase;

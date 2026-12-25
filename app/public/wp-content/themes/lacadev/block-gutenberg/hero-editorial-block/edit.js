@@ -275,7 +275,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							</div>
 							{ ( imageCaption ||
 								( captionLinkText && captionLinkUrl ) ) && (
-								<figcaption className="hero-ed__caption ed-meta">
+								<figcaption className="hero-ed__caption ed-caption">
 									{ imageCaption && (
 										<span>{ imageCaption }</span>
 									) }

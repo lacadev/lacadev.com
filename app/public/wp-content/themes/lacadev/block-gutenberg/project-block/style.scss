@@ -144,9 +144,8 @@
       color: $edMuted;
       font-family: $edFontDisplay;
       font-size: $edFsSm;
-      font-weight: $regular;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-weight: $medium;
+      letter-spacing: 0;
       cursor: pointer;
       transition: color $edDurFast $edEase, border-color $edDurFast $edEase;
 

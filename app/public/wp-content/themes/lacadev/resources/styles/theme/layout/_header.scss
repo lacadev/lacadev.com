@@ -238,8 +238,7 @@ html {
       font-family: $edFontDisplay;
       font-size: $edFsSm;
       line-height: 1;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      letter-spacing: 0;
       text-decoration: none;
       transition: color $edDurFast $edEase;
     }
@@ -447,9 +446,9 @@ html {
     &-label {
       font-family: $edFontDisplay;
       font-size: rem(12);
-      font-weight: $regular;
+      font-weight: $medium;
       line-height: 1;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: $edMuted;
       margin-bottom: rem(16);
@@ -474,9 +473,8 @@ html {
     &-social-link {
       font-family: $edFontDisplay;
       font-size: rem(14);
-      font-weight: $regular;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-weight: $medium;
+      letter-spacing: 0;
       color: $edInkSoft;
       text-decoration: none;
 
@@ -509,7 +507,7 @@ body.menu-open {
 }
 
 // =============================================================================
-// HEADER NAVIGATION STYLES (MINIMAL EDITORIAL — OSWALD UPPERCASE)
+// HEADER NAVIGATION STYLES (MINIMAL EDITORIAL — BE VIETNAM PRO)
 // =============================================================================
 
 .header__menu-list,
@@ -563,10 +561,9 @@ body.menu-open {
     padding: $edSpace2 0;
     font-family: $edFontDisplay;
     font-size: $edFsSm;
-    font-weight: $regular;
+    font-weight: $medium;
     line-height: $edLhUi;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: $edInk;
     white-space: nowrap;
     text-decoration: none;
@@ -634,7 +631,7 @@ body.menu-open {
   color: $edMuted;
   font-family: $edFontDisplay;
   font-size: $edFsXs;
-  font-weight: $regular;
+  font-weight: $medium;
   line-height: 1;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -683,9 +680,8 @@ body.menu-open {
     border-radius: 0;
     font-family: $edFontDisplay;
     font-size: rem(14);
-    font-weight: $regular;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-weight: $medium;
+    letter-spacing: 0;
     line-height: 1.35;
     color: $edInkSoft;
     text-decoration: none;
@@ -757,7 +753,7 @@ body.menu-open {
   h4 {
     transition: opacity 0.1s ease-in-out;
     font-family: $edFontDisplay;
-    font-weight: $regular;
+    font-weight: $semiBold;
     margin: 0;
     color: $edInk;
     opacity: 0.1;
@@ -765,15 +761,10 @@ body.menu-open {
   }
 
   h2 {
-    text-transform: uppercase;
-
     @include mix.resFont(1.25, 3.125);
   }
 
   h4 {
-    text-transform: uppercase;
-    letter-spacing: 0.2vw;
-
     @include mix.resFont(1.125, 1.875);
   }
 }

@@ -283,7 +283,7 @@ body.has-client-portal {
   color: var(--cp-text);
   font-family: $edFontDisplay;
   font-size: $edFsH3;
-  font-weight: $regular;
+  font-weight: $semiBold;
 }
 
 .cp-stat-grid {
@@ -314,7 +314,7 @@ body.has-client-portal {
     align-self: end;
     font-family: $edFontDisplay;
     font-size: $edFsH3;
-    font-weight: $regular;
+    font-weight: $semiBold;
     line-height: $edLhTight;
     color: var(--cp-text);
     overflow-wrap: anywhere;
@@ -486,9 +486,8 @@ body.has-client-portal {
     color: var(--cp-on-dark);
     font-family: $edFontDisplay;
     font-size: $edFsSm;
-    font-weight: $regular;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-weight: $medium;
+    letter-spacing: 0;
     cursor: pointer;
     transition: background-color $edDurFast $edEase, color $edDurFast $edEase;
 
@@ -895,9 +894,8 @@ body.has-client-portal {
     background-color: var(--cp-dark);
     color: var(--cp-on-dark);
     font-family: $edFontDisplay;
-    font-weight: $regular;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-weight: $medium;
+    letter-spacing: 0;
     cursor: pointer;
 
     &:hover {

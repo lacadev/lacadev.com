@@ -110,11 +110,10 @@ class MobileStickyCta
             padding: 8px 10px;
             border-radius: 0;
             text-decoration: none;
-            font-family: "Oswald", "Oswald Fallback", sans-serif;
+            font-family: "Be Vietnam Pro", sans-serif;
             font-size: 13px;
-            font-weight: 400;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
+            font-weight: 500;
+            letter-spacing: 0;
             border: 1px solid var(--ed-ink, #121212);
             transition: background-color .15s ease, color .15s ease;
         }

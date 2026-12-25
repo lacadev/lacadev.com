@@ -15,9 +15,8 @@ html[data-theme="dark"] .footer-brand__logo--light {
   .footer-title {
     font-family: $edFontDisplay;
     font-size: rem(14);
-    font-weight: $medium;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-weight: $semiBold;
+    letter-spacing: 0;
     color: $edInk;
     margin: 0 0 rem(16);
   }
@@ -43,10 +42,9 @@ html[data-theme="dark"] .footer-brand__logo--light {
       min-height: rem(44);
       font-family: $edFontDisplay;
       font-size: rem(14);
-      font-weight: $regular;
+      font-weight: $medium;
       line-height: 1.4;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      letter-spacing: 0;
       color: $edInkSoft;
       text-decoration: none;
       transition: color 0.15s ease;
@@ -127,8 +125,8 @@ html[data-theme="dark"] .footer-brand__logo--light {
     .cta-label {
       font-family: $edFontDisplay;
       font-size: rem(12);
-      font-weight: $regular;
-      letter-spacing: 0.08em;
+      font-weight: $medium;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: $edMuted;
       margin: 0 0 rem(10);
@@ -137,10 +135,9 @@ html[data-theme="dark"] .footer-brand__logo--light {
     .cta-main-link {
       display: inline-block;
       font-family: $edFontDisplay;
-      font-weight: $regular;
-      line-height: 1.15;
-      letter-spacing: 0.01em;
-      text-transform: uppercase;
+      font-weight: $semiBold;
+      line-height: $edLhTight;
+      letter-spacing: -0.015em;
       color: $edInk;
       text-decoration: none;
       border-bottom: 1px solid currentColor;
@@ -201,9 +198,8 @@ html[data-theme="dark"] .footer-brand__logo--light {
     &__name {
       font-family: $edFontDisplay;
       font-size: rem(20);
-      font-weight: $regular;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      font-weight: $semiBold;
+      letter-spacing: -0.01em;
       color: $edInk;
     }
 
@@ -223,8 +219,6 @@ html[data-theme="dark"] .footer-brand__logo--light {
       a {
         font-family: $edFontText;
         font-size: rem(14);
-        text-transform: none;
-        letter-spacing: 0;
         min-height: rem(44);
         color: $edInkSoft;
         text-decoration: none !important;
@@ -272,9 +266,8 @@ html[data-theme="dark"] .footer-brand__logo--light {
         min-height: rem(44);
         font-family: $edFontDisplay;
         font-size: rem(13);
-        font-weight: $regular;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
+        font-weight: $medium;
+        letter-spacing: 0;
         color: $edMuted;
         text-decoration: none;
         transition: color 0.15s ease;

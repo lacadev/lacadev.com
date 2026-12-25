@@ -43,10 +43,9 @@
     &__col-title {
       font-family: $edFontDisplay;
       font-size: rem(18);
-      font-weight: $regular;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      line-height: 1.2;
+      font-weight: $semiBold;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
       color: $edInk;
       margin: 0;
     }
@@ -305,11 +304,10 @@
         .ed-jp-mini__title {
           margin: 0;
           font-family: $edFontDisplay;
-          font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+          font-size: clamp(1.5rem, 2.6vw, 2.25rem);
           font-weight: $semiBold;
-          line-height: 1;
-          letter-spacing: -0.01em;
-          text-transform: uppercase;
+          line-height: 1.1;
+          letter-spacing: -0.02em;
           overflow-wrap: anywhere;
           color: $edOnBand;
         }

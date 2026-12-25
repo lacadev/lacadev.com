@@ -10,28 +10,25 @@
   @if $step == h1 {
     font-family: $edFontDisplay;
     font-size: $edFsH1;
-    font-weight: $regular;
+    font-weight: $semiBold;
     line-height: $edLhTight;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
+    letter-spacing: -0.02em;
     text-wrap: balance;
     color: $edInk;
   } @else if $step == h2 {
     font-family: $edFontDisplay;
     font-size: $edFsH2;
-    font-weight: $regular;
+    font-weight: $semiBold;
     line-height: $edLhTight;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
+    letter-spacing: -0.015em;
     text-wrap: balance;
     color: $edInk;
   } @else if $step == h3 {
     font-family: $edFontDisplay;
     font-size: $edFsH3;
-    font-weight: $regular;
+    font-weight: $semiBold;
     line-height: $edLhTight;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
+    letter-spacing: -0.01em;
     color: $edInk;
   } @else if $step == lead {
     font-family: $edFontText;
@@ -64,10 +61,21 @@
 @mixin ed-eyebrow {
   font-family: $edFontDisplay;
   font-size: $edFsXs;
-  font-weight: $regular;
+  font-weight: $medium;
   line-height: $edLhUi;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  color: $edMuted;
+}
+
+/// Caption / note sentence text (normal case, Quicksand 14px)
+@mixin ed-caption {
+  font-family: $edFontText;
+  font-size: $edFsSm;
+  font-weight: $regular;
+  line-height: $edLhUi;
+  letter-spacing: 0;
+  text-transform: none;
   color: $edMuted;
 }
 

@@ -3,8 +3,8 @@
  * Single Post Hero Partial (Minimal Monochrome Editorial).
  *
  * Unified for both Journey (`hanh-trinh`) and Craft (`ghi-chep-nghe`) / standard posts:
- * - Breadcrumb meta (Oswald 12px `--ed-muted`, `/` separator)
- * - H1 Oswald uppercase 36→28px inside 760px reading column
+ * - Breadcrumb meta (Be Vietnam Pro 12px `--ed-muted`, `/` separator)
+ * - H1 Be Vietnam Pro SemiBold inside 760px reading column
  * - Meta line below (`CHUYÊN MỤC | NGÀY | X PHÚT ĐỌC`, or `ĐỊA ĐIỂM | NGÀY | X PHÚT ĐỌC`)
  * - Featured image below title with square corners (eager LCP)
  *

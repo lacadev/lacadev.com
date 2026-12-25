@@ -121,7 +121,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							) ) }
 						</ListTag>
 					) : (
-						<p className="ed-meta">
+						<p className="ed-caption">
 							{ __(
 								'Mục lục sẽ tự động quét danh sách heading trong bài viết ngoài frontend.',
 								'laca'

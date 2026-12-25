@@ -97,7 +97,7 @@ $anchor_attr = !empty($attributes['anchor'])
                 </div>
 
                 <?php if ($image_caption !== '' || $show_caption_link) : ?>
-                    <figcaption class="hero-ed__caption ed-meta">
+                    <figcaption class="hero-ed__caption ed-caption">
                         <?php if ($image_caption !== '') : ?>
                             <span><?php echo esc_html($image_caption); ?></span>
                         <?php endif; ?>

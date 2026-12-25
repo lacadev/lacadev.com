@@ -351,10 +351,9 @@ body.ed-cart-drawer-open {
     background-color: transparent;
     font-family: $edFontDisplay;
     font-size: $edFsXs;
-    font-weight: $regular;
+    font-weight: $medium;
     line-height: $edLhUi;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: $edMuted;
     cursor: pointer;
     transition: color $edDurFast $edEase;
@@ -396,7 +395,7 @@ body.ed-cart-drawer-open {
   &__subtotal-val {
     font-family: $edFontDisplay;
     font-size: $edFsH3;
-    font-weight: $regular;
+    font-weight: $semiBold;
     font-variant-numeric: tabular-nums;
     color: $edInk;
   }

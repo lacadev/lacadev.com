@@ -377,7 +377,7 @@ add_action('woocommerce_single_product_summary', static function (): void {
 add_action('woocommerce_single_product_summary', static function (): void {
     global $product;
     if ($product instanceof \WC_Product && ($product->is_virtual() || $product->is_downloadable())) {
-        echo '<p class="ed-single-product__digital ed-meta">'
+        echo '<p class="ed-single-product__digital ed-caption">'
             . esc_html__('Sản phẩm số — nhận file sau khi thanh toán', 'laca')
             . '</p>';
     }
