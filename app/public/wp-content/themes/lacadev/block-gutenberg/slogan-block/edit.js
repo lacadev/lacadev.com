@@ -4,15 +4,15 @@ import {
 	InspectorControls,
 	useBlockEditContext,
 } from '@wordpress/block-editor';
-import previewImage from './preview.png';
 import { PanelBody, TextareaControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
+import previewImage from './preview.png';
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { __unstableIsPreviewMode } = useBlockEditContext();
 	const { slogan } = attributes;
 	const blockProps = useBlockProps( {
-		className: 'block-slogan editor-view',
+		className: 'block-slogan',
 	} );
 
 	if (
@@ -23,7 +23,7 @@ export default function Edit( { attributes, setAttributes } ) {
 			<div style={ { width: '100%', lineHeight: 0 } }>
 				<img
 					src={ previewImage }
-					alt="Block Preview"
+					alt={ __( 'Xem trước Slogan', 'laca' ) }
 					style={ {
 						width: '100%',
 						height: 'auto',
@@ -54,7 +54,7 @@ export default function Edit( { attributes, setAttributes } ) {
 			<section { ...blockProps }>
 				<RichText
 					tagName="div"
-					className="slogan"
+					className="container"
 					value={ slogan }
 					onChange={ ( value ) => setAttributes( { slogan: value } ) }
 					placeholder={ __( 'Nhập slogan của bạn…', 'laca' ) }

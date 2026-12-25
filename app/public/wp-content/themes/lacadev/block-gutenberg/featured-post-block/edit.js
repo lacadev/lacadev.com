@@ -8,10 +8,14 @@ import {
 	PanelBody,
 	SelectControl,
 	TextControl,
-	Notice,
+	Disabled,
+	Spinner,
 } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
+import { decodeEntities } from '@wordpress/html-entities';
+import ServerSideRender from '@wordpress/server-side-render';
+import metadata from './block.json';
 import previewImage from './preview.png';
 
 export default function Edit( { attributes, setAttributes } ) {
@@ -23,18 +27,22 @@ export default function Edit( { attributes, setAttributes } ) {
 		label = '',
 	} = attributes;
 
-	const blockProps = useBlockProps( {
-		className: 'ed-section block-featured-post',
-	} );
+	const blockProps = useBlockProps();
 
-	const posts = useSelect( ( select ) => {
-		return (
-			select( coreStore ).getEntityRecords( 'postType', 'post', {
-				per_page: 25,
-				status: 'publish',
-			} ) || []
-		);
-	}, [] );
+	const posts = useSelect(
+		( select ) => {
+			if ( mode !== 'manual' ) {
+				return [];
+			}
+			return (
+				select( coreStore ).getEntityRecords( 'postType', 'post', {
+					per_page: 25,
+					status: 'publish',
+				} ) || []
+			);
+		},
+		[ mode ]
+	);
 
 	if (
 		( __unstableIsPreviewMode ?? false ) ||
@@ -55,15 +63,10 @@ export default function Edit( { attributes, setAttributes } ) {
 		);
 	}
 
-	const selectedPost =
-		mode === 'manual' && postId > 0
-			? posts.find( ( p ) => p.id === postId ) || null
-			: posts[ 0 ] || null;
-
 	const postOptions = [
 		{ label: __( '— Chọn bài viết —', 'laca' ), value: '0' },
 		...posts.map( ( p ) => ( {
-			label: p.title?.rendered || '#' + p.id,
+			label: decodeEntities( p.title?.rendered || '#' + p.id ),
 			value: String( p.id ),
 		} ) ),
 	];
@@ -130,49 +133,20 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 			</InspectorControls>
 
-			<section { ...blockProps }>
-				<div className="ed-wrap">
-					{ ! selectedPost ? (
-						<Notice status="info" isDismissible={ false }>
-							{ __(
-								'Chưa có bài viết phù hợp để hiển thị nổi bật.',
-								'laca'
-							) }
-						</Notice>
-					) : (
-						<article className="featured-post__card">
-							<div className="featured-post__link">
-								<div className="ed-media ed-media--empty ed-media--16x10 featured-post__media">
-									<span>{ __( 'Ảnh 16:10', 'laca' ) }</span>
-								</div>
-								<div className="featured-post__body">
-									{ label && (
-										<span className="featured-post__label">
-											{ label }
-										</span>
-									) }
-									<div className="ed-meta">
-										{ termSlug || __( 'Ghi chép', 'laca' ) }
-									</div>
-									<h2 className="featured-post__title">
-										{ selectedPost.title?.rendered ||
-											__(
-												'Tiêu đề bài nổi bật',
-												'laca'
-											) }
-									</h2>
-									<p className="featured-post__excerpt">
-										{ __(
-											'Sapo ngắn của bài viết sẽ tự động lấy từ phần tóm tắt ngoài frontend.',
-											'laca'
-										) }
-									</p>
-								</div>
+			<div { ...blockProps }>
+				<Disabled>
+					<ServerSideRender
+						block={ metadata.name }
+						attributes={ attributes }
+						LoadingResponsePlaceholder={ () => (
+							<div className="ed-ssr-loading">
+								<Spinner />
+								<span>{ __( 'Đang tải…', 'laca' ) }</span>
 							</div>
-						</article>
-					) }
-				</div>
-			</section>
+						) }
+					/>
+				</Disabled>
+			</div>
 		</>
 	);
 }

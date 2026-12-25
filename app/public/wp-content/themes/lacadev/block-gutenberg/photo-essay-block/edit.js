@@ -1,7 +1,9 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
+import { useState } from '@wordpress/element';
 import {
 	useBlockProps,
 	InspectorControls,
+	RichText,
 	MediaUpload,
 	MediaUploadCheck,
 	useBlockEditContext,
@@ -13,15 +15,45 @@ import {
 	Button,
 	Notice,
 } from '@wordpress/components';
+import { useSelect } from '@wordpress/data';
+import { store as coreStore } from '@wordpress/core-data';
 import previewImage from './preview.png';
+
+function stripHtml( value ) {
+	return String( value || '' )
+		.replace( /<[^>]*>/g, '' )
+		.trim();
+}
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { __unstableIsPreviewMode } = useBlockEditContext();
 	const { layout = 'wide-2tall', images = [] } = attributes;
+	const [ openIndex, setOpenIndex ] = useState( 0 );
 
 	const blockProps = useBlockProps( {
 		className: `block-photo-essay block-photo-essay--${ layout }`,
 	} );
+
+	const resolvedMediaMap = useSelect(
+		( select ) => {
+			const core = select( coreStore );
+			const map = {};
+			images.forEach( ( img ) => {
+				if ( img?.id ) {
+					const media = core.getMedia( img.id );
+					const url =
+						media?.media_details?.sizes?.large?.source_url ||
+						media?.source_url ||
+						'';
+					if ( url ) {
+						map[ img.id ] = url;
+					}
+				}
+			} );
+			return map;
+		},
+		[ images ]
+	);
 
 	if (
 		( __unstableIsPreviewMode ?? false ) ||
@@ -74,13 +106,18 @@ export default function Edit( { attributes, setAttributes } ) {
 		const next = [ ...images ];
 		[ next[ index ], next[ target ] ] = [ next[ target ], next[ index ] ];
 		setAttributes( { images: next } );
+		setOpenIndex( target );
 	};
 
 	const removeImage = ( index ) => {
 		setAttributes( {
 			images: images.filter( ( _, i ) => i !== index ),
 		} );
+		setOpenIndex( Math.max( 0, index - 1 ) );
 	};
+
+	const visibleImages =
+		layout === 'single-wide' ? images.slice( 0, 1 ) : images;
 
 	return (
 		<>
@@ -140,62 +177,94 @@ export default function Edit( { attributes, setAttributes } ) {
 						/>
 					</MediaUploadCheck>
 
-					{ images.map( ( img, index ) => (
-						<div
-							key={ img.id + '-' + index }
-							className="photo-essay-inspector-item"
-						>
-							<div className="photo-essay-inspector-head">
-								<strong>
-									{ __( 'Ảnh', 'laca' ) } #{ index + 1 }
-								</strong>
-								<div>
+					{ images.map( ( img, index ) => {
+						const isOpen = openIndex === index;
+						const captionLabel = stripHtml( img.caption );
+						const prefix = sprintf(
+							/* translators: %d: item number in repeater */
+							__( 'Mục %d', 'laca' ),
+							index + 1
+						);
+						return (
+							<div
+								key={ ( img.id || 0 ) + '-' + index }
+								className="ed-repeater-card"
+							>
+								<div className="ed-repeater-card__head">
 									<Button
-										size="small"
-										icon="arrow-up-alt2"
-										label={ __( 'Lên', 'laca' ) }
-										disabled={ index === 0 }
+										variant="tertiary"
+										className="ed-repeater-card__toggle"
 										onClick={ () =>
-											moveImage( index, 'up' )
+											setOpenIndex( isOpen ? -1 : index )
 										}
-									/>
-									<Button
-										size="small"
-										icon="arrow-down-alt2"
-										label={ __( 'Xuống', 'laca' ) }
-										disabled={ index === images.length - 1 }
-										onClick={ () =>
-											moveImage( index, 'down' )
-										}
-									/>
-									<Button
-										size="small"
-										isDestructive
-										icon="no-alt"
-										label={ __( 'Gỡ ảnh', 'laca' ) }
-										onClick={ () => removeImage( index ) }
-									/>
+										aria-expanded={ isOpen }
+									>
+										<span>
+											{ captionLabel
+												? `${ prefix } — ${ captionLabel }`
+												: prefix }
+										</span>
+										<span>{ isOpen ? '▾' : '▸' }</span>
+									</Button>
 								</div>
-							</div>
-							<TextControl
-								label={ __( 'Chú thích (tùy chọn)', 'laca' ) }
-								value={ img.caption || '' }
-								placeholder={ __(
-									'Nhập chú thích dưới ảnh…',
-									'laca'
+								{ isOpen && (
+									<div className="ed-repeater-card__body">
+										<div className="ed-repeater-card__actions">
+											<Button
+												size="small"
+												icon="arrow-up-alt2"
+												label={ __( 'Lên', 'laca' ) }
+												disabled={ index === 0 }
+												onClick={ () =>
+													moveImage( index, 'up' )
+												}
+											/>
+											<Button
+												size="small"
+												icon="arrow-down-alt2"
+												label={ __( 'Xuống', 'laca' ) }
+												disabled={
+													index === images.length - 1
+												}
+												onClick={ () =>
+													moveImage( index, 'down' )
+												}
+											/>
+											<Button
+												size="small"
+												isDestructive
+												icon="no-alt"
+												label={ __( 'Gỡ ảnh', 'laca' ) }
+												onClick={ () =>
+													removeImage( index )
+												}
+											/>
+										</div>
+										<TextControl
+											label={ __(
+												'Chú thích (tùy chọn)',
+												'laca'
+											) }
+											value={ img.caption || '' }
+											placeholder={ __(
+												'Nhập chú thích dưới ảnh…',
+												'laca'
+											) }
+											onChange={ ( val ) =>
+												updateCaption( index, val )
+											}
+										/>
+									</div>
 								) }
-								onChange={ ( val ) =>
-									updateCaption( index, val )
-								}
-							/>
-						</div>
-					) ) }
+							</div>
+						);
+					} ) }
 				</PanelBody>
 			</InspectorControls>
 
 			<div { ...blockProps }>
 				<div className="ed-wrap">
-					{ images.length === 0 ? (
+					{ visibleImages.length === 0 ? (
 						<Notice status="info" isDismissible={ false }>
 							{ __(
 								'Chưa chọn ảnh nào. Mở cột cài đặt bên phải để chọn ảnh cho phóng sự.',
@@ -204,13 +273,15 @@ export default function Edit( { attributes, setAttributes } ) {
 						</Notice>
 					) : (
 						<div className="photo-essay__grid">
-							{ images.map( ( img, idx ) => {
+							{ visibleImages.map( ( img, idx ) => {
 								const isWide =
 									layout === 'single-wide' ||
 									( layout === 'wide-2tall' && idx === 0 );
+								const imgSrc =
+									resolvedMediaMap[ img.id ] || img.url || '';
 								return (
 									<figure
-										key={ img.id + '-' + idx }
+										key={ ( img.id || 0 ) + '-' + idx }
 										className={ `photo-essay__figure${
 											isWide
 												? ' photo-essay__figure--wide'
@@ -224,21 +295,35 @@ export default function Edit( { attributes, setAttributes } ) {
 													: 'ed-media--4x5'
 											}` }
 										>
-											{ img.url ? (
+											{ imgSrc ? (
 												<img
-													src={ img.url }
+													src={ imgSrc }
 													alt={ img.caption || '' }
 												/>
 											) : (
-												<span>
-													{ __( 'Ảnh', 'laca' ) } #
-													{ idx + 1 }
-												</span>
+												<div className="ed-media--empty">
+													<span>
+														{ __(
+															'Chưa có ảnh',
+															'laca'
+														) }
+													</span>
+												</div>
 											) }
 										</div>
 										{ img.caption && (
 											<figcaption className="photo-essay__caption ed-meta">
-												{ img.caption }
+												<RichText
+													tagName="span"
+													value={ img.caption }
+													onChange={ ( val ) =>
+														updateCaption(
+															idx,
+															val
+														)
+													}
+													allowedFormats={ [] }
+												/>
 											</figcaption>
 										) }
 									</figure>

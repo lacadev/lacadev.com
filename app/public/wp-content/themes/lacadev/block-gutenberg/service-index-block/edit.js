@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import {
 	useBlockProps,
@@ -54,6 +54,12 @@ function parseTags( raw ) {
 		.filter( Boolean );
 }
 
+function stripHtml( value ) {
+	return String( value || '' )
+		.replace( /<[^>]*>/g, '' )
+		.trim();
+}
+
 export default function Edit( { attributes, setAttributes } ) {
 	const { __unstableIsPreviewMode } = useBlockEditContext();
 	const { title, linkText, linkUrl, items = [] } = attributes;
@@ -85,9 +91,10 @@ export default function Edit( { attributes, setAttributes } ) {
 	const displayItems = items.length > 0 ? items : DEFAULT_PREVIEW_ITEMS;
 
 	const updateItem = ( index, key, value ) => {
-		const next = [ ...items ];
-		next[ index ] = { ...next[ index ], [ key ]: value };
-		setAttributes( { items: next } );
+		const base =
+			items.length > 0 ? [ ...items ] : [ ...DEFAULT_PREVIEW_ITEMS ];
+		base[ index ] = { ...base[ index ], [ key ]: value };
+		setAttributes( { items: base } );
 	};
 
 	const addItem = () => {
@@ -167,6 +174,12 @@ export default function Edit( { attributes, setAttributes } ) {
 
 					{ items.map( ( item, index ) => {
 						const isOpen = openIndex === index;
+						const itemLabel = stripHtml( item.title );
+						const prefix = sprintf(
+							/* translators: %d: item number in repeater */
+							__( 'Mục %d', 'laca' ),
+							index + 1
+						);
 						return (
 							<div key={ index } className="ed-repeater-card">
 								<div className="ed-repeater-card__head">
@@ -179,48 +192,50 @@ export default function Edit( { attributes, setAttributes } ) {
 										aria-expanded={ isOpen }
 									>
 										<span>
-											{ item.title ||
-												__( 'Dịch vụ', 'laca' ) +
-													' #' +
-													( index + 1 ) }
+											{ itemLabel
+												? `${ prefix } — ${ itemLabel }`
+												: prefix }
 										</span>
-										<span>{ isOpen ? '−' : '+' }</span>
+										<span>{ isOpen ? '▾' : '▸' }</span>
 									</Button>
-									<div className="ed-repeater-card__actions">
-										<Button
-											size="small"
-											icon="arrow-up-alt2"
-											label={ __( 'Lên', 'laca' ) }
-											disabled={ index === 0 }
-											onClick={ () =>
-												moveItem( index, 'up' )
-											}
-										/>
-										<Button
-											size="small"
-											icon="arrow-down-alt2"
-											label={ __( 'Xuống', 'laca' ) }
-											disabled={
-												index === items.length - 1
-											}
-											onClick={ () =>
-												moveItem( index, 'down' )
-											}
-										/>
-										<Button
-											size="small"
-											isDestructive
-											icon="no-alt"
-											label={ __( 'Xóa mục', 'laca' ) }
-											onClick={ () =>
-												removeItem( index )
-											}
-										/>
-									</div>
 								</div>
 
 								{ isOpen && (
 									<div className="ed-repeater-card__body">
+										<div className="ed-repeater-card__actions">
+											<Button
+												size="small"
+												icon="arrow-up-alt2"
+												label={ __( 'Lên', 'laca' ) }
+												disabled={ index === 0 }
+												onClick={ () =>
+													moveItem( index, 'up' )
+												}
+											/>
+											<Button
+												size="small"
+												icon="arrow-down-alt2"
+												label={ __( 'Xuống', 'laca' ) }
+												disabled={
+													index === items.length - 1
+												}
+												onClick={ () =>
+													moveItem( index, 'down' )
+												}
+											/>
+											<Button
+												size="small"
+												isDestructive
+												icon="no-alt"
+												label={ __(
+													'Xóa mục',
+													'laca'
+												) }
+												onClick={ () =>
+													removeItem( index )
+												}
+											/>
+										</div>
 										<TextControl
 											label={ __(
 												'Tên dịch vụ',
@@ -295,7 +310,7 @@ export default function Edit( { attributes, setAttributes } ) {
 
 			<section { ...blockProps }>
 				<div className="ed-wrap">
-					<div className="service-index__head">
+					<div className="ed-section-head">
 						<RichText
 							tagName="h2"
 							className="ed-h2"
@@ -307,7 +322,9 @@ export default function Edit( { attributes, setAttributes } ) {
 							allowedFormats={ [] }
 						/>
 						{ linkText && (
-							<span className="ed-link">{ linkText }</span>
+							<span className="ed-section-head__link">
+								{ linkText }
+							</span>
 						) }
 					</div>
 
@@ -315,40 +332,57 @@ export default function Edit( { attributes, setAttributes } ) {
 						{ displayItems.map( ( item, index ) => {
 							const tags = parseTags( item.tags );
 							return (
-								<div
+								<article
 									key={ index }
 									className="service-index__row"
 								>
 									<h3 className="service-index__name">
-										{ item.title ||
-											__( 'Tên dịch vụ', 'laca' ) }
+										<RichText
+											tagName="span"
+											className="service-index__title-link"
+											value={ item.title || '' }
+											onChange={ ( val ) =>
+												updateItem(
+													index,
+													'title',
+													val
+												)
+											}
+											placeholder={ __(
+												'Tên dịch vụ',
+												'laca'
+											) }
+											allowedFormats={ [] }
+										/>
 									</h3>
 									<div className="service-index__detail">
-										{ item.description && (
-											<p className="service-index__desc">
-												{ item.description }
+										<RichText
+											tagName="p"
+											className="service-index__desc"
+											value={ item.description || '' }
+											onChange={ ( val ) =>
+												updateItem(
+													index,
+													'description',
+													val
+												)
+											}
+											placeholder={ __(
+												'Mô tả ngắn',
+												'laca'
+											) }
+											allowedFormats={ [] }
+										/>
+										{ tags.length > 0 && (
+											<p className="service-index__tags ed-meta">
+												{ tags.join( ' | ' ) }
 											</p>
 										) }
-										{ tags.length > 0 && (
-											<div className="service-index__tags">
-												{ tags.map( ( tag, tIdx ) => (
-													<span
-														key={ tIdx }
-														className="service-index__tag"
-													>
-														{ tag }
-													</span>
-												) ) }
-											</div>
-										) }
 									</div>
-									<span
-										className="service-index__arrow"
-										aria-hidden="true"
-									>
-										↗
+									<span className="ed-link service-index__more">
+										{ __( 'Chi tiết', 'laca' ) }
 									</span>
-								</div>
+								</article>
 							);
 						} ) }
 					</div>

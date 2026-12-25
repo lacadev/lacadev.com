@@ -1,4 +1,5 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
+import { useState } from '@wordpress/element';
 import {
 	useBlockProps,
 	RichText,
@@ -7,13 +8,41 @@ import {
 	MediaUploadCheck,
 	useBlockEditContext,
 } from '@wordpress/block-editor';
+import { PanelBody, TextControl, Button } from '@wordpress/components';
+import { useSelect } from '@wordpress/data';
+import { store as coreStore } from '@wordpress/core-data';
 import previewImage from './preview.png';
-import { PanelBody, Button, Dashicon } from '@wordpress/components';
+
+const stripHtml = ( value ) =>
+	( value || '' )
+		.replace( /<[^>]*>/g, '' )
+		.replace( /\s+/g, ' ' )
+		.trim();
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { __unstableIsPreviewMode } = useBlockEditContext();
-	const { technologies } = attributes;
+	const { technologies = [] } = attributes;
+	const [ openIndex, setOpenIndex ] = useState( 0 );
 	const blockProps = useBlockProps( { className: 'block-tech-list' } );
+
+	const mediaMap = useSelect(
+		( select ) => {
+			const core = select( coreStore );
+			const map = {};
+			technologies.forEach( ( tech ) => {
+				if ( tech?.iconId && ! tech?.iconUrl ) {
+					const media = core.getMedia( tech.iconId );
+					if ( media ) {
+						map[ tech.iconId ] =
+							media.media_details?.sizes?.thumbnail?.source_url ||
+							media.source_url;
+					}
+				}
+			} );
+			return map;
+		},
+		[ technologies ]
+	);
 
 	if (
 		( __unstableIsPreviewMode ?? false ) ||
@@ -23,7 +52,7 @@ export default function Edit( { attributes, setAttributes } ) {
 			<div style={ { width: '100%', lineHeight: 0 } }>
 				<img
 					src={ previewImage }
-					alt="Block Preview"
+					alt={ __( 'Xem trước Danh sách công nghệ', 'laca' ) }
 					style={ {
 						width: '100%',
 						height: 'auto',
@@ -34,24 +63,29 @@ export default function Edit( { attributes, setAttributes } ) {
 		);
 	}
 
-	const updateTech = ( index, key, value ) => {
+	const updateTechFields = ( index, patch ) => {
 		const newTech = [ ...technologies ];
-		newTech[ index ] = { ...newTech[ index ], [ key ]: value };
+		newTech[ index ] = { ...newTech[ index ], ...patch };
 		setAttributes( { technologies: newTech } );
 	};
 
 	const addTech = () => {
-		setAttributes( {
-			technologies: [
-				...technologies,
-				{ name: 'Khác', iconUrl: '', iconId: 0 },
-			],
-		} );
+		const next = [
+			...technologies,
+			{ name: 'Khác', iconUrl: '', iconId: 0 },
+		];
+		setAttributes( { technologies: next } );
+		setOpenIndex( next.length - 1 );
 	};
 
 	const removeTech = ( index ) => {
-		const newTech = technologies.filter( ( _, i ) => i !== index );
-		setAttributes( { technologies: newTech } );
+		const next = technologies.filter( ( _, i ) => i !== index );
+		setAttributes( { technologies: next } );
+		if ( openIndex === index ) {
+			setOpenIndex( -1 );
+		} else if ( openIndex > index ) {
+			setOpenIndex( openIndex - 1 );
+		}
 	};
 
 	const moveTech = ( index, direction ) => {
@@ -63,12 +97,12 @@ export default function Edit( { attributes, setAttributes } ) {
 				newTech[ index ],
 			];
 			setAttributes( { technologies: newTech } );
+			setOpenIndex( newIndex );
 		}
 	};
 
 	const removeMedia = ( index ) => {
-		updateTech( index, 'iconId', 0 );
-		updateTech( index, 'iconUrl', '' );
+		updateTechFields( index, { iconId: 0, iconUrl: '' } );
 	};
 
 	return (
@@ -77,154 +111,197 @@ export default function Edit( { attributes, setAttributes } ) {
 				<PanelBody
 					title={ __( 'Cài đặt danh sách công nghệ', 'laca' ) }
 				>
-					<p
-						style={ {
-							fontSize: '12px',
-							color: '#666',
-							marginBottom: '15px',
-						} }
-					>
-						{ __(
-							'Thêm, sửa, hoặc xóa các công nghệ sử dụng.',
-							'laca'
-						) }
-					</p>
-					{ technologies.map( ( tech, index ) => (
-						<div
-							key={ index }
-							style={ {
-								padding: '15px',
-								border: '1px solid #ddd',
-								marginBottom: '15px',
-								borderRadius: '8px',
-								background: '#f9f9f9',
-							} }
-						>
-							<div
-								style={ {
-									display: 'flex',
-									justifyContent: 'flex-end',
-									gap: '5px',
-									marginBottom: '10px',
-								} }
-							>
-								<Button
-									isSmall
-									onClick={ () => moveTech( index, 'up' ) }
-									disabled={ index === 0 }
-									icon="arrow-up-alt2"
-								/>
-								<Button
-									isSmall
-									onClick={ () => moveTech( index, 'down' ) }
-									disabled={
-										index === technologies.length - 1
-									}
-									icon="arrow-down-alt2"
-								/>
-								<Button
-									isDestructive
-									isSmall
-									onClick={ () => removeTech( index ) }
-									icon="no-alt"
-								/>
-							</div>
+					{ technologies.map( ( tech, index ) => {
+						const isOpen = openIndex === index;
+						const resolvedIcon =
+							tech.iconUrl || mediaMap[ tech.iconId ] || '';
+						const labelText = stripHtml( tech.name );
+						const prefix = sprintf(
+							/* translators: %d: item number (1-based) */
+							__( 'Mục %d', 'laca' ),
+							index + 1
+						);
+						const heading = labelText
+							? `${ prefix } — ${ labelText }`
+							: prefix;
 
-							<div style={ { marginBottom: '10px' } }>
-								<label
-									style={ {
-										display: 'block',
-										fontSize: '12px',
-										marginBottom: '5px',
-									} }
-								>
-									{ __( 'Biểu tượng/Logo', 'laca' ) }
-								</label>
-								<MediaUploadCheck>
-									<MediaUpload
-										onSelect={ ( media ) => {
-											updateTech(
-												index,
-												'iconId',
-												media.id
-											);
-											updateTech(
-												index,
-												'iconUrl',
-												media.url
-											);
-										} }
-										allowedTypes={ [ 'image' ] }
-										value={ tech.iconId }
-										render={ ( { open } ) => (
+						return (
+							<div key={ index } className="ed-repeater-card">
+								<div className="ed-repeater-card__head">
+									<Button
+										className="ed-repeater-card__toggle"
+										onClick={ () =>
+											setOpenIndex( isOpen ? -1 : index )
+										}
+										aria-expanded={ isOpen }
+									>
+										<span>{ heading }</span>
+										<span aria-hidden="true">
+											{ isOpen ? '▾' : '▸' }
+										</span>
+									</Button>
+								</div>
+
+								{ isOpen && (
+									<div className="ed-repeater-card__body">
+										<div className="ed-repeater-card__actions">
+											<Button
+												size="small"
+												onClick={ () =>
+													moveTech( index, 'up' )
+												}
+												disabled={ index === 0 }
+												icon="arrow-up-alt2"
+												label={ __(
+													'Di chuyển lên',
+													'laca'
+												) }
+											/>
+											<Button
+												size="small"
+												onClick={ () =>
+													moveTech( index, 'down' )
+												}
+												disabled={
+													index ===
+													technologies.length - 1
+												}
+												icon="arrow-down-alt2"
+												label={ __(
+													'Di chuyển xuống',
+													'laca'
+												) }
+											/>
+											<Button
+												isDestructive
+												size="small"
+												onClick={ () =>
+													removeTech( index )
+												}
+												icon="no-alt"
+												label={ __( 'Xóa', 'laca' ) }
+											/>
+										</div>
+
+										<TextControl
+											label={ __(
+												'Tên công nghệ',
+												'laca'
+											) }
+											value={ tech.name }
+											onChange={ ( val ) =>
+												updateTechFields( index, {
+													name: val,
+												} )
+											}
+										/>
+
+										<div style={ { marginBottom: '10px' } }>
 											<div
 												style={ {
-													display: 'flex',
-													gap: '10px',
-													alignItems: 'center',
+													fontSize: '12px',
+													marginBottom: '5px',
 												} }
 											>
-												{ tech.iconUrl ? (
-													<>
-														<img
-															src={ tech.iconUrl }
-															alt="Preview"
-															style={ {
-																width: '40px',
-																height: '40px',
-																objectFit:
-																	'contain',
-																background:
-																	'#e0e0e0',
-																padding: '5px',
-																borderRadius:
-																	'4px',
-															} }
-														/>
-														<Button
-															isSecondary
-															onClick={ open }
-														>
-															{ __(
-																'Đổi',
-																'laca'
-															) }
-														</Button>
-														<Button
-															isDestructive
-															isLink
-															onClick={ () =>
-																removeMedia(
-																	index
-																)
-															}
-														>
-															{ __(
-																'Xóa',
-																'laca'
-															) }
-														</Button>
-													</>
-												) : (
-													<Button
-														isPrimary
-														onClick={ open }
-													>
-														{ __(
-															'Chọn Ảnh/SVG',
-															'laca'
-														) }
-													</Button>
+												{ __(
+													'Biểu tượng/Logo',
+													'laca'
 												) }
 											</div>
-										) }
-									/>
-								</MediaUploadCheck>
+											<MediaUploadCheck>
+												<MediaUpload
+													onSelect={ ( media ) => {
+														updateTechFields(
+															index,
+															{
+																iconId: media.id,
+																iconUrl:
+																	media.url,
+															}
+														);
+													} }
+													allowedTypes={ [ 'image' ] }
+													value={ tech.iconId }
+													render={ ( { open } ) => (
+														<div
+															style={ {
+																display: 'flex',
+																gap: '10px',
+																alignItems:
+																	'center',
+															} }
+														>
+															{ resolvedIcon ? (
+																<>
+																	<img
+																		src={
+																			resolvedIcon
+																		}
+																		alt=""
+																		style={ {
+																			width: '40px',
+																			height: '40px',
+																			objectFit:
+																				'contain',
+																			background:
+																				'#e0e0e0',
+																			padding:
+																				'5px',
+																			borderRadius:
+																				'4px',
+																		} }
+																	/>
+																	<Button
+																		variant="secondary"
+																		onClick={
+																			open
+																		}
+																	>
+																		{ __(
+																			'Đổi',
+																			'laca'
+																		) }
+																	</Button>
+																	<Button
+																		isDestructive
+																		variant="link"
+																		onClick={ () =>
+																			removeMedia(
+																				index
+																			)
+																		}
+																	>
+																		{ __(
+																			'Xóa',
+																			'laca'
+																		) }
+																	</Button>
+																</>
+															) : (
+																<Button
+																	variant="primary"
+																	onClick={
+																		open
+																	}
+																>
+																	{ __(
+																		'Chọn Ảnh/SVG',
+																		'laca'
+																	) }
+																</Button>
+															) }
+														</div>
+													) }
+												/>
+											</MediaUploadCheck>
+										</div>
+									</div>
+								) }
 							</div>
-						</div>
-					) ) }
+						);
+					} ) }
 					<Button
-						isSecondary
+						variant="secondary"
 						onClick={ addTech }
 						style={ { width: '100%', justifyContent: 'center' } }
 					>
@@ -235,38 +312,44 @@ export default function Edit( { attributes, setAttributes } ) {
 
 			<section { ...blockProps }>
 				<div className="container">
-					<div className="tech-list-grid">
-						{ technologies.map( ( tech, index ) => (
-							<div key={ index } className="tech-item">
-								<div className="tech-icon-wrapper">
-									{ tech.iconUrl ? (
-										<img
-											src={ tech.iconUrl }
-											alt={ tech.name }
-											className="tech-icon"
+					{ technologies.length > 0 && (
+						<div className="tech-list-grid">
+							{ technologies.map( ( tech, index ) => {
+								const resolvedIcon =
+									tech.iconUrl ||
+									mediaMap[ tech.iconId ] ||
+									'';
+								return (
+									<div key={ index } className="tech-item">
+										<div className="tech-icon-wrapper">
+											{ resolvedIcon && (
+												<img
+													src={ resolvedIcon }
+													alt={ tech.name }
+													className="tech-icon"
+												/>
+											) }
+										</div>
+										<RichText
+											tagName="div"
+											className="tech-name"
+											value={ tech.name }
+											onChange={ ( val ) =>
+												updateTechFields( index, {
+													name: val,
+												} )
+											}
+											placeholder={ __(
+												'Tên công nghệ…',
+												'laca'
+											) }
+											allowedFormats={ [] }
 										/>
-									) : (
-										<Dashicon
-											icon="desktop"
-											className="tech-placeholder"
-										/>
-									) }
-								</div>
-								<RichText
-									tagName="div"
-									className="tech-name"
-									value={ tech.name }
-									onChange={ ( val ) =>
-										updateTech( index, 'name', val )
-									}
-									placeholder={ __(
-										'Tên công nghệ…',
-										'laca'
-									) }
-								/>
-							</div>
-						) ) }
-					</div>
+									</div>
+								);
+							} ) }
+						</div>
+					) }
 				</div>
 			</section>
 		</>

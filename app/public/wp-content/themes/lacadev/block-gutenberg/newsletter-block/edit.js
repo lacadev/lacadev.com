@@ -126,9 +126,17 @@ export default function Edit( { attributes, setAttributes } ) {
 						<div className="newsletter-ed__form">
 							<div className="ed-nl-form">
 								<div className="ed-nl-form__row">
-									<div className="ed-nl-form__input newsletter-ed__fake-input">
-										{ __( 'Email của bạn…', 'laca' ) }
-									</div>
+									<input
+										type="email"
+										className="ed-nl-form__input"
+										placeholder={ __(
+											'Email của bạn…',
+											'laca'
+										) }
+										disabled
+										tabIndex={ -1 }
+										aria-hidden="true"
+									/>
 									<span className="ed-btn ed-btn--primary ed-nl-form__submit">
 										{ buttonText ||
 											__( 'Đăng ký', 'laca' ) }
@@ -139,6 +147,10 @@ export default function Edit( { attributes, setAttributes } ) {
 										{ note }
 									</p>
 								) }
+								<p
+									className="ed-nl-form__status ed-meta"
+									aria-hidden="true"
+								/>
 							</div>
 						</div>
 					</div>

@@ -1,22 +1,25 @@
 import { __ } from '@wordpress/i18n';
+import { decodeEntities } from '@wordpress/html-entities';
 import {
 	useBlockProps,
-	RichText,
 	InspectorControls,
 	URLInput,
 	useBlockEditContext,
 } from '@wordpress/block-editor';
-import previewImage from './preview.png';
 import {
 	PanelBody,
 	TextControl,
 	TextareaControl,
 	CheckboxControl,
 	SelectControl,
-	Placeholder,
+	Disabled,
 	Spinner,
 } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
+import { store as coreStore } from '@wordpress/core-data';
+import ServerSideRender from '@wordpress/server-side-render';
+import metadata from './block.json';
+import previewImage from './preview.png';
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { __unstableIsPreviewMode } = useBlockEditContext();
@@ -33,26 +36,26 @@ export default function Edit( { attributes, setAttributes } ) {
 		buttonUrl,
 	} = attributes;
 
-	const blockProps = useBlockProps( {
-		className: 'block-service editor-view',
-	} );
+	const blockProps = useBlockProps();
 
 	const postTypes = useSelect( ( select ) => {
-		const types = select( 'core' ).getPostTypes
-			? select( 'core' ).getPostTypes( { per_page: -1 } )
+		const core = select( coreStore );
+		const types = core.getPostTypes
+			? core.getPostTypes( { per_page: -1 } )
 			: [];
 		return ( types || [] )
 			.filter( ( t ) => t.viewable )
 			.map( ( t ) => ( {
-				label: t.labels?.singular_name || t.name,
+				label: decodeEntities( t.labels?.singular_name || t.name ),
 				value: t.slug,
 			} ) );
 	}, [] );
 
 	const taxonomies = useSelect(
 		( select ) => {
-			const list = select( 'core' ).getTaxonomies
-				? select( 'core' ).getTaxonomies( { per_page: -1 } )
+			const core = select( coreStore );
+			const list = core.getTaxonomies
+				? core.getTaxonomies( { per_page: -1 } )
 				: [];
 			return ( list || [] )
 				.filter(
@@ -60,7 +63,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						Array.isArray( t.types ) && t.types.includes( postType )
 				)
 				.map( ( t ) => ( {
-					label: t.labels?.singular_name || t.name,
+					label: decodeEntities( t.labels?.singular_name || t.name ),
 					value: t.slug,
 					restBase: t.rest_base || t.slug,
 				} ) );
@@ -76,7 +79,7 @@ export default function Edit( { attributes, setAttributes } ) {
 			if ( ! taxonomy ) {
 				return [];
 			}
-			return select( 'core' ).getEntityRecords( 'taxonomy', taxonomy, {
+			return select( coreStore ).getEntityRecords( 'taxonomy', taxonomy, {
 				per_page: -1,
 				hide_empty: true,
 			} );
@@ -84,35 +87,20 @@ export default function Edit( { attributes, setAttributes } ) {
 		[ taxonomy ]
 	);
 
-	// Back-compat: old `serviceIds` maps to new `postIds`
-	const effectivePostIds =
-		postIds && postIds.length > 0 ? postIds : serviceIds || [];
-
 	const posts = useSelect(
 		( select ) => {
-			if ( mode === 'manual' ) {
-				return select( 'core' ).getEntityRecords(
-					'postType',
-					postType,
-					{
-						per_page: 50,
-						status: 'publish',
-					}
-				);
-			}
-
 			const query = {
 				per_page: 50,
 				status: 'publish',
 			};
 
-			if ( taxonomy && termIds && termIds.length > 0 ) {
+			if ( mode !== 'manual' && taxonomy && termIds?.length > 0 ) {
 				query[ taxonomyRestBase ] = termIds
 					.map( ( id ) => String( id ) )
 					.join( ',' );
 			}
 
-			return select( 'core' ).getEntityRecords(
+			return select( coreStore ).getEntityRecords(
 				'postType',
 				postType,
 				query
@@ -129,7 +117,7 @@ export default function Edit( { attributes, setAttributes } ) {
 			<div style={ { width: '100%', lineHeight: 0 } }>
 				<img
 					src={ previewImage }
-					alt="Block Preview"
+					alt={ __( 'Xem trước danh sách dịch vụ', 'laca' ) }
 					style={ {
 						width: '100%',
 						height: 'auto',
@@ -139,6 +127,9 @@ export default function Edit( { attributes, setAttributes } ) {
 			</div>
 		);
 	}
+
+	const effectivePostIds =
+		postIds && postIds.length > 0 ? postIds : serviceIds || [];
 
 	const toggleItem = ( list, id ) => {
 		const newList = [ ...list ];
@@ -230,7 +221,9 @@ export default function Edit( { attributes, setAttributes } ) {
 									{ terms.map( ( term ) => (
 										<CheckboxControl
 											key={ term.id }
-											label={ term.name }
+											label={ decodeEntities(
+												term.name
+											) }
 											checked={ termIds.includes(
 												term.id
 											) }
@@ -305,7 +298,9 @@ export default function Edit( { attributes, setAttributes } ) {
 							{ posts.map( ( item ) => (
 								<CheckboxControl
 									key={ item.id }
-									label={ item.title.rendered }
+									label={ decodeEntities(
+										item.title?.rendered || '#' + item.id
+									) }
 									checked={ effectivePostIds.includes(
 										item.id
 									) }
@@ -325,112 +320,20 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 			</InspectorControls>
 
-			<section { ...blockProps }>
-				<div className="container">
-					<div className="block-header">
-						<RichText
-							tagName="h2"
-							className="block-title block-title-scroll"
-							value={ title }
-							onChange={ ( value ) =>
-								setAttributes( { title: value } )
-							}
-							placeholder={ __( 'Nhập tiêu đề…', 'laca' ) }
-						/>
-						<RichText
-							tagName="div"
-							className="block-desc"
-							value={ description }
-							onChange={ ( value ) =>
-								setAttributes( { description: value } )
-							}
-							placeholder={ __( 'Nhập mô tả…', 'laca' ) }
-						/>
-					</div>
-
-					{ effectivePostIds.length === 0 ? (
-						<Placeholder
-							icon="megaphone"
-							label={ __( 'Laca Service', 'laca' ) }
-						>
-							{ __(
-								'Vui lòng chọn các dịch vụ trong thanh cấu hình bên phải.',
-								'laca'
-							) }
-						</Placeholder>
-					) : (
-						<div className="block-service__list">
-							{ ! posts ? (
+			<div { ...blockProps }>
+				<Disabled>
+					<ServerSideRender
+						block={ metadata.name }
+						attributes={ attributes }
+						LoadingResponsePlaceholder={ () => (
+							<div className="ed-ssr-loading">
 								<Spinner />
-							) : (
-								posts
-									.filter( ( s ) =>
-										effectivePostIds.includes( s.id )
-									)
-									.map( ( service ) => (
-										<div
-											key={ service.id }
-											className="block-service__item"
-										>
-											<div className="item__link">
-												<span className="item__icon">
-													{ service.title.rendered.charAt(
-														0
-													) }
-												</span>
-												<h3 className="item__title">
-													{ service.title.rendered }
-												</h3>
-												<div className="item__desc">
-													{ service.excerpt.rendered.replace(
-														/<[^>]*>?/gm,
-														''
-													) ||
-														__(
-															'Chưa có mô tả…',
-															'laca'
-														) }
-												</div>
-											</div>
-										</div>
-									) )
-							) }
-						</div>
-					) }
-
-					{ buttonText && (
-						<div
-							className="block-footer"
-							style={ { marginTop: '5rem', textAlign: 'center' } }
-						>
-							<div
-								className="btn btn-minimal"
-								style={ { display: 'inline-flex' } }
-							>
-								<span className="btn-icon">
-									<svg
-										viewBox="0 0 24 24"
-										fill="none"
-										stroke="currentColor"
-										strokeWidth="2.5"
-										strokeLinecap="round"
-										strokeLinejoin="round"
-									>
-										<line
-											x1="4"
-											y1="20"
-											x2="20"
-											y2="4"
-										></line>
-										<polyline points="10 4 20 4 20 14"></polyline>
-									</svg>
-								</span>
-								<span className="btn-text">{ buttonText }</span>
+								<span>{ __( 'Đang tải…', 'laca' ) }</span>
 							</div>
-						</div>
-					) }
-				</div>
-			</section>
+						) }
+					/>
+				</Disabled>
+			</div>
 		</>
 	);
 }

@@ -1,4 +1,5 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
+import { useState } from '@wordpress/element';
 import {
 	useBlockProps,
 	RichText,
@@ -11,12 +12,18 @@ import {
 	TextControl,
 	TextareaControl,
 	Button,
-	Dashicon,
 } from '@wordpress/components';
+
+function stripHtml( value ) {
+	return String( value || '' )
+		.replace( /<[^>]*>/g, '' )
+		.trim();
+}
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { __unstableIsPreviewMode } = useBlockEditContext();
-	const { title, description, steps } = attributes;
+	const { title, description, steps = [] } = attributes;
+	const [ openIndex, setOpenIndex ] = useState( 0 );
 	const blockProps = useBlockProps( { className: 'block-process' } );
 
 	if (
@@ -46,22 +53,23 @@ export default function Edit( { attributes, setAttributes } ) {
 
 	const addStep = () => {
 		const nextNum = ( steps.length + 1 ).toString().padStart( 2, '0' );
-		setAttributes( {
-			steps: [
-				...steps,
-				{
-					num: nextNum,
-					time: '',
-					title: __( 'Bước mới', 'laca' ),
-					desc: '',
-				},
-			],
-		} );
+		const next = [
+			...steps,
+			{
+				num: nextNum,
+				time: '',
+				title: __( 'Bước mới', 'laca' ),
+				desc: '',
+			},
+		];
+		setAttributes( { steps: next } );
+		setOpenIndex( next.length - 1 );
 	};
 
 	const removeStep = ( index ) => {
 		const newSteps = steps.filter( ( _, i ) => i !== index );
 		setAttributes( { steps: newSteps } );
+		setOpenIndex( Math.max( 0, index - 1 ) );
 	};
 
 	const moveStep = ( index, direction ) => {
@@ -73,28 +81,8 @@ export default function Edit( { attributes, setAttributes } ) {
 				newSteps[ index ],
 			];
 			setAttributes( { steps: newSteps } );
+			setOpenIndex( newIndex );
 		}
-	};
-
-	const onDragStart = ( e, index ) => {
-		e.dataTransfer.setData( 'index', index );
-	};
-
-	const onDragOver = ( e ) => {
-		e.preventDefault();
-	};
-
-	const onDrop = ( e, dropIndex ) => {
-		const dragIndex = e.dataTransfer.getData( 'index' );
-		if ( dragIndex === '' || dragIndex === String( dropIndex ) ) {
-			return;
-		}
-
-		const newSteps = [ ...steps ];
-		const draggedItem = newSteps[ dragIndex ];
-		newSteps.splice( dragIndex, 1 );
-		newSteps.splice( dropIndex, 0, draggedItem );
-		setAttributes( { steps: newSteps } );
 	};
 
 	return (
@@ -114,107 +102,120 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 						rows={ 3 }
 					/>
-					<hr style={ { margin: '20px 0' } } />
-					<p
-						style={ {
-							fontSize: '12px',
-							color: '#666',
-							marginBottom: '15px',
-							fontStyle: 'italic',
-						} }
-					>
-						{ __(
-							'* Kéo thả các ô bên dưới để đổi thứ tự các bước.',
-							'laca'
-						) }
-					</p>
-					{ steps.map( ( step, index ) => (
-						<div
-							key={ index }
-							draggable
-							onDragStart={ ( e ) => onDragStart( e, index ) }
-							onDragOver={ onDragOver }
-							onDrop={ ( e ) => onDrop( e, index ) }
-							style={ {
-								padding: '15px',
-								border: '1px solid #ddd',
-								marginBottom: '15px',
-								borderRadius: '8px',
-								background: '#f9f9f9',
-								cursor: 'grab',
-							} }
-						>
-							<div
-								style={ {
-									display: 'flex',
-									justifyContent: 'flex-end',
-									gap: '5px',
-									marginBottom: '10px',
-								} }
-							>
-								<Dashicon
-									icon="move"
-									style={ {
-										marginRight: 'auto',
-										opacity: 0.3,
-									} }
-								/>
-								<Button
-									isSmall
-									onClick={ () => moveStep( index, 'up' ) }
-									disabled={ index === 0 }
-									icon="arrow-up-alt2"
-								/>
-								<Button
-									isSmall
-									onClick={ () => moveStep( index, 'down' ) }
-									disabled={ index === steps.length - 1 }
-									icon="arrow-down-alt2"
-								/>
-								<Button
-									isDestructive
-									isSmall
-									onClick={ () => removeStep( index ) }
-									icon="no-alt"
-								/>
-							</div>
-							<TextControl
-								label={ __( 'Số thứ tự', 'laca' ) }
-								value={ step.num }
-								onChange={ ( val ) =>
-									updateStep( index, 'num', val )
-								}
-							/>
-							<TextControl
-								label={ __(
-									'Mốc thời gian (tùy chọn)',
-									'laca'
+					<hr style={ { margin: '16px 0' } } />
+					{ steps.map( ( step, index ) => {
+						const isOpen = openIndex === index;
+						const label = stripHtml( step.title );
+						const prefix = sprintf(
+							/* translators: %d: item number in repeater */
+							__( 'Mục %d', 'laca' ),
+							index + 1
+						);
+						return (
+							<div key={ index } className="ed-repeater-card">
+								<div className="ed-repeater-card__head">
+									<Button
+										variant="tertiary"
+										className="ed-repeater-card__toggle"
+										onClick={ () =>
+											setOpenIndex( isOpen ? -1 : index )
+										}
+										aria-expanded={ isOpen }
+									>
+										<span>
+											{ label
+												? `${ prefix } — ${ label }`
+												: prefix }
+										</span>
+										<span>{ isOpen ? '▾' : '▸' }</span>
+									</Button>
+								</div>
+								{ isOpen && (
+									<div className="ed-repeater-card__body">
+										<div className="ed-repeater-card__actions">
+											<Button
+												size="small"
+												onClick={ () =>
+													moveStep( index, 'up' )
+												}
+												disabled={ index === 0 }
+												icon="arrow-up-alt2"
+												label={ __( 'Lên', 'laca' ) }
+											/>
+											<Button
+												size="small"
+												onClick={ () =>
+													moveStep( index, 'down' )
+												}
+												disabled={
+													index === steps.length - 1
+												}
+												icon="arrow-down-alt2"
+												label={ __( 'Xuống', 'laca' ) }
+											/>
+											<Button
+												isDestructive
+												size="small"
+												onClick={ () =>
+													removeStep( index )
+												}
+												icon="no-alt"
+												label={ __(
+													'Xóa mục',
+													'laca'
+												) }
+											/>
+										</div>
+										<TextControl
+											label={ __( 'Số thứ tự', 'laca' ) }
+											value={ step.num || '' }
+											onChange={ ( val ) =>
+												updateStep( index, 'num', val )
+											}
+										/>
+										<TextControl
+											label={ __(
+												'Mốc thời gian (tùy chọn)',
+												'laca'
+											) }
+											value={ step.time || '' }
+											placeholder={ __(
+												'Ví dụ: Tuần 1',
+												'laca'
+											) }
+											onChange={ ( val ) =>
+												updateStep( index, 'time', val )
+											}
+										/>
+										<TextControl
+											label={ __(
+												'Tiêu đề bước',
+												'laca'
+											) }
+											value={ step.title || '' }
+											onChange={ ( val ) =>
+												updateStep(
+													index,
+													'title',
+													val
+												)
+											}
+										/>
+										<TextareaControl
+											label={ __( 'Mô tả bước', 'laca' ) }
+											value={ step.desc || '' }
+											onChange={ ( val ) =>
+												updateStep( index, 'desc', val )
+											}
+											rows={ 2 }
+										/>
+									</div>
 								) }
-								value={ step.time || '' }
-								placeholder={ __( 'Ví dụ: Tuần 1', 'laca' ) }
-								onChange={ ( val ) =>
-									updateStep( index, 'time', val )
-								}
-							/>
-							<TextControl
-								label={ __( 'Tiêu đề bước', 'laca' ) }
-								value={ step.title }
-								onChange={ ( val ) =>
-									updateStep( index, 'title', val )
-								}
-							/>
-							<TextareaControl
-								label={ __( 'Mô tả bước', 'laca' ) }
-								value={ step.desc }
-								onChange={ ( val ) =>
-									updateStep( index, 'desc', val )
-								}
-								rows={ 2 }
-							/>
-						</div>
-					) ) }
+							</div>
+						);
+					} ) }
 					<Button
-						isPrimary
+						variant="primary"
 						onClick={ addStep }
 						style={ { width: '100%', justifyContent: 'center' } }
 					>
@@ -262,9 +263,15 @@ export default function Edit( { attributes, setAttributes } ) {
 								/>
 								<div className="process-info">
 									{ step.time && (
-										<div className="process-step-time ed-meta">
-											{ step.time }
-										</div>
+										<RichText
+											tagName="div"
+											className="process-step-time ed-meta"
+											value={ step.time }
+											onChange={ ( val ) =>
+												updateStep( index, 'time', val )
+											}
+											allowedFormats={ [] }
+										/>
 									) }
 									<RichText
 										tagName="h3"

@@ -22,7 +22,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	} = attributes;
 
 	const blockProps = useBlockProps( {
-		className: `ed-section ed-section--ink block-cta-band block-cta-band--${ layout }`,
+		className: `ed-section block-cta-band block-cta-band--${ layout }`,
 	} );
 
 	if (
@@ -112,7 +112,6 @@ export default function Edit( { attributes, setAttributes } ) {
 							<h2 className="cta-band__title">
 								<RichText
 									tagName="span"
-									className="cta-band__title-main"
 									value={ title }
 									onChange={ ( val ) =>
 										setAttributes( { title: val } )
@@ -123,19 +122,21 @@ export default function Edit( { attributes, setAttributes } ) {
 									) }
 									allowedFormats={ [] }
 								/>
-								<RichText
-									tagName="span"
-									className="cta-band__title-accent"
-									value={ titleAccent }
-									onChange={ ( val ) =>
-										setAttributes( { titleAccent: val } )
-									}
-									placeholder={ __(
-										'Kể mình nghe. (tùy chọn)',
-										'laca'
-									) }
-									allowedFormats={ [] }
-								/>
+								{ titleAccent && (
+									<>
+										{ ' ' }
+										<RichText
+											tagName="span"
+											value={ titleAccent }
+											onChange={ ( val ) =>
+												setAttributes( {
+													titleAccent: val,
+												} )
+											}
+											allowedFormats={ [] }
+										/>
+									</>
+								) }
 							</h2>
 							<RichText
 								tagName="p"
@@ -157,7 +158,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								{ primaryText || __( 'Gửi yêu cầu', 'laca' ) }
 							</span>
 							{ secondaryText && (
-								<span className="ed-btn ed-btn--outline">
+								<span className="ed-btn ed-btn--secondary">
 									{ secondaryText }
 								</span>
 							) }

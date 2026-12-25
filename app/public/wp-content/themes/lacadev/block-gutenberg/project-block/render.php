@@ -146,9 +146,16 @@ if ( ! empty( $taxonomy ) && ! empty( $effective_term_ids ) ) {
                     endwhile;
                     wp_reset_postdata();
                 else :
-                    ?>
-                    <p><?php esc_html_e( 'No projects found.', 'laca' ); ?></p>
-                <?php endif; ?>
+                    if ( defined( 'REST_REQUEST' ) && REST_REQUEST && current_user_can( 'edit_posts' ) ) :
+                        ?>
+                        <div class="ed-editor-notice"><?php echo esc_html__( 'Chưa có dự án nào phù hợp để hiển thị.', 'laca' ); ?></div>
+                        <?php
+                    else :
+                        ?>
+                        <p><?php esc_html_e( 'No projects found.', 'laca' ); ?></p>
+                        <?php
+                    endif;
+                endif; ?>
             </div>
         </div>
         

@@ -8,6 +8,7 @@
 @use "../theme/base/fonts";
 @use "../theme/base/editorial-tokens";
 @use "../../../block-gutenberg/_shared/editorial";
+@use "../theme/pages/journey";
 
 // Import theme utilities
 @use "../theme/abstracts/variables.scss" as *;
@@ -20,14 +21,114 @@
 // Editor wrapper - ensures styles apply in Gutenberg context
 .editor-styles-wrapper,
 .block-editor-writing-flow {
-  font-family: $secondaryFont !important;
+  font-family: $secondaryFont;
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: $primaryFont !important;
-  }
-  
   // Include all block styles from _blocks.scss mixin
   @include blocks.block-styles;
+}
+
+// Zero-specificity default heading font so editorial classes (.ed-h1..h3, .work-sc__title, etc.) win cleanly
+:where(.editor-styles-wrapper, .block-editor-writing-flow) :where(h1, h2, h3, h4, h5, h6) {
+  font-family: $primaryFont;
+}
+
+// Editorial & full-bleed sections manage their own .ed-wrap/.container (max-width: 1240px) and span full width on frontend.
+// Expand their editor block wrappers beyond theme.json contentSize (75rem) without altering saved align attributes.
+.editor-styles-wrapper .is-root-container > .wp-block.ed-section,
+.editor-styles-wrapper .is-root-container > .wp-block:has(.ed-section),
+.editor-styles-wrapper .is-root-container > .wp-block.block-process,
+.editor-styles-wrapper .is-root-container > .wp-block.lacadev-seo-faq.is-style-editorial,
+.editor-styles-wrapper .is-root-container > .wp-block.wp-block-lacadev-workflow-block,
+.editor-styles-wrapper .is-root-container > .wp-block.block-about-laca,
+.editor-styles-wrapper .is-root-container > .wp-block.block-marquee,
+.editor-styles-wrapper .is-root-container > .wp-block.block-slogan,
+.editor-styles-wrapper .is-root-container > .wp-block.block-statement,
+.editor-styles-wrapper .is-root-container > .wp-block.block-tech-list,
+.editor-styles-wrapper .is-root-container > .wp-block:has(.block-blog),
+.editor-styles-wrapper .is-root-container > .wp-block:has(.block-staggered-blog),
+.editor-styles-wrapper .is-root-container > .wp-block:has(.laca-project-block),
+.editor-styles-wrapper .is-root-container > .wp-block:has(.block-service),
+.editor-styles-wrapper .is-layout-constrained > .wp-block.ed-section,
+.editor-styles-wrapper .is-layout-constrained > .wp-block:has(.ed-section),
+.editor-styles-wrapper .is-layout-constrained > .wp-block.block-process,
+.editor-styles-wrapper .is-layout-constrained > .wp-block.lacadev-seo-faq.is-style-editorial,
+.editor-styles-wrapper .is-layout-constrained > .wp-block.wp-block-lacadev-workflow-block,
+.editor-styles-wrapper .is-layout-constrained > .wp-block.block-about-laca,
+.editor-styles-wrapper .is-layout-constrained > .wp-block.block-marquee,
+.editor-styles-wrapper .is-layout-constrained > .wp-block.block-slogan,
+.editor-styles-wrapper .is-layout-constrained > .wp-block.block-statement,
+.editor-styles-wrapper .is-layout-constrained > .wp-block.block-tech-list,
+.editor-styles-wrapper .is-layout-constrained > .wp-block:has(.block-blog),
+.editor-styles-wrapper .is-layout-constrained > .wp-block:has(.block-staggered-blog),
+.editor-styles-wrapper .is-layout-constrained > .wp-block:has(.laca-project-block),
+.editor-styles-wrapper .is-layout-constrained > .wp-block:has(.block-service) {
+  max-width: none;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+// Shared collapsible repeater card in InspectorControls
+.ed-repeater-card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  background: #fafafa;
+  overflow: hidden;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+  }
+
+  &__toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 600;
+    height: auto;
+
+    > span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eee;
+  }
+
+  &__body {
+    padding: 12px;
+    background: #fff;
+  }
+}
+
+// ServerSideRender loading placeholder (keeps minimum height while fetching)
+.ed-ssr-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $edSpace2;
+  min-height: 11.25rem;
+  padding: $edSpace6;
+  background-color: $edPaperAlt;
+  border: 1px solid $edLine;
+  color: $edMuted;
+  font-family: $edFontText;
+  font-size: $edFsSm;
 }
 
 // Fix for hidden image control buttons in InspectorControls

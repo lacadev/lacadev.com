@@ -109,6 +109,7 @@ if (!empty($attributes['className'])) {
                 endwhile; 
                 wp_reset_postdata(); 
                 ?>
+            </div>
             <?php 
             $button_text = !empty($attributes['buttonText']) ? $attributes['buttonText'] : ''; 
             $button_url = !empty($attributes['buttonUrl']) ? $attributes['buttonUrl'] : ''; 
@@ -122,6 +123,10 @@ if (!empty($attributes['className'])) {
                         <span class="btn-text"><?php echo esc_html($button_text); ?></span>
                     </a>
                 </div>
+            <?php endif; ?>
+        <?php else : ?>
+            <?php if (defined('REST_REQUEST') && REST_REQUEST && current_user_can('edit_posts')) : ?>
+                <div class="ed-editor-notice"><?php echo esc_html__('Chưa có bài viết phù hợp để hiển thị.', 'laca'); ?></div>
             <?php endif; ?>
         <?php endif; ?>
     </div>

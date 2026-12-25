@@ -1,4 +1,5 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
+import { useState } from '@wordpress/element';
 import {
 	useBlockProps,
 	RichText,
@@ -6,107 +7,28 @@ import {
 	PanelColorSettings,
 	useBlockEditContext,
 } from '@wordpress/block-editor';
-import previewImage from './preview.png';
 import {
 	PanelBody,
 	TextControl,
 	TextareaControl,
 	Button,
-	Dashicon,
 } from '@wordpress/components';
+import previewImage from './preview.png';
 
-const S = {
-	wrap: {
-		padding: '8rem 2rem',
-		overflow: 'hidden',
-	},
-	inner: {
-		maxWidth: '1536px',
-		margin: '0 auto',
-	},
-	header: {
-		textAlign: 'center',
-		marginBottom: '6rem',
-	},
-	subTitle: {
-		display: 'block',
-		fontSize: '0.75rem',
-		fontWeight: '600',
-		letterSpacing: '0.2em',
-		textTransform: 'uppercase',
-		color: 'var(--color-secondary, #6b7280)',
-		marginBottom: '1rem',
-	},
-	title: {
-		fontFamily: 'var(--font-headline, inherit)',
-		fontSize: 'clamp(2.5rem, 4vw, 3rem)',
-		fontWeight: '700',
-		margin: '0',
-	},
-	stepsWrap: {
-		position: 'relative',
-		display: 'flex',
-		flexDirection: 'row',
-		gap: '0',
-	},
-	line: {
-		position: 'absolute',
-		top: '2.5rem', // tâm badge 5rem / 2
-		left: '0',
-		width: '100%',
-		height: '1px',
-		background: 'rgba(0,0,0,0.08)',
-		zIndex: 0,
-	},
-	step: {
-		position: 'relative',
-		zIndex: 1,
-		flex: 1,
-		padding: '0 1rem',
-	},
-	badge: {
-		width: '5rem',
-		height: '5rem',
-		borderRadius: '50%',
-		background: '#ffffff',
-		border: '1px solid rgba(0,0,0,0.08)',
-		boxShadow: '0 1px 3px rgba(0,0,0,0.06)',
-		display: 'flex',
-		alignItems: 'center',
-		justifyContent: 'center',
-		marginBottom: '2rem',
-	},
-	num: {
-		fontFamily: 'var(--font-headline, inherit)',
-		fontSize: '2.25rem',
-		fontWeight: '800',
-		opacity: 0.2,
-		lineHeight: 1,
-	},
-	stepTitle: {
-		fontFamily: 'var(--font-headline, inherit)',
-		fontSize: '1.25rem',
-		fontWeight: '700',
-		marginBottom: '0.75rem',
-		marginTop: 0,
-	},
-	stepDesc: {
-		fontSize: '0.875rem',
-		lineHeight: 1.6,
-		opacity: 0.65,
-		margin: 0,
-	},
-};
+const stripHtml = ( value ) =>
+	( value || '' )
+		.replace( /<[^>]*>/g, '' )
+		.replace( /\s+/g, ' ' )
+		.trim();
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { __unstableIsPreviewMode } = useBlockEditContext();
-	const { subTitle, title, steps, backgroundColor } = attributes;
+	const { subTitle, title, steps = [], backgroundColor } = attributes;
+	const [ openIndex, setOpenIndex ] = useState( 0 );
+
 	const blockProps = useBlockProps( {
 		className: 'py-32 px-8 overflow-hidden',
-		style: {
-			...S.wrap,
-			...( backgroundColor ? { backgroundColor } : {} ),
-		},
+		style: backgroundColor ? { backgroundColor } : undefined,
 	} );
 
 	if (
@@ -117,7 +39,7 @@ export default function Edit( { attributes, setAttributes } ) {
 			<div style={ { width: '100%', lineHeight: 0 } }>
 				<img
 					src={ previewImage }
-					alt="Block Preview"
+					alt={ __( 'Xem trước Quy trình làm việc', 'laca' ) }
 					style={ {
 						width: '100%',
 						height: 'auto',
@@ -136,16 +58,24 @@ export default function Edit( { attributes, setAttributes } ) {
 		setAttributes( { steps: newSteps } );
 	};
 
-	const addStep = () =>
-		setAttributes( {
-			steps: [
-				...steps,
-				{ title: 'New Step', desc: 'Step description here.' },
-			],
-		} );
+	const addStep = () => {
+		const next = [
+			...steps,
+			{ title: 'New Step', desc: 'Step description here.' },
+		];
+		setAttributes( { steps: next } );
+		setOpenIndex( next.length - 1 );
+	};
 
-	const removeStep = ( index ) =>
-		setAttributes( { steps: steps.filter( ( _, i ) => i !== index ) } );
+	const removeStep = ( index ) => {
+		const next = steps.filter( ( _, i ) => i !== index );
+		setAttributes( { steps: next } );
+		if ( openIndex === index ) {
+			setOpenIndex( -1 );
+		} else if ( openIndex > index ) {
+			setOpenIndex( openIndex - 1 );
+		}
+	};
 
 	const moveStep = ( index, direction ) => {
 		const newSteps = [ ...steps ];
@@ -156,26 +86,12 @@ export default function Edit( { attributes, setAttributes } ) {
 				newSteps[ index ],
 			];
 			setAttributes( { steps: newSteps } );
+			setOpenIndex( newIndex );
 		}
-	};
-
-	const onDragStart = ( e, index ) =>
-		e.dataTransfer.setData( 'dragIndex', String( index ) );
-	const onDragOver = ( e ) => e.preventDefault();
-	const onDrop = ( e, dropIndex ) => {
-		const dragIndex = parseInt( e.dataTransfer.getData( 'dragIndex' ), 10 );
-		if ( isNaN( dragIndex ) || dragIndex === dropIndex ) {
-			return;
-		}
-		const newSteps = [ ...steps ];
-		const [ dragged ] = newSteps.splice( dragIndex, 1 );
-		newSteps.splice( dropIndex, 0, dragged );
-		setAttributes( { steps: newSteps } );
 	};
 
 	return (
 		<>
-			{ /* ── Inspector Controls ── */ }
 			<InspectorControls>
 				<PanelColorSettings
 					title={ __( 'Màu nền', 'laca' ) }
@@ -205,99 +121,97 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 
 				<PanelBody title={ __( 'Các bước — Steps', 'laca' ) }>
-					<p
-						style={ {
-							fontSize: '12px',
-							color: '#666',
-							marginBottom: '12px',
-							fontStyle: 'italic',
-						} }
-					>
-						{ __(
-							'Số thứ tự tự động sinh. Kéo thả để đổi thứ tự.',
-							'laca'
-						) }
-					</p>
-					{ steps.map( ( step, index ) => (
-						<div
-							key={ index }
-							draggable
-							onDragStart={ ( e ) => onDragStart( e, index ) }
-							onDragOver={ onDragOver }
-							onDrop={ ( e ) => onDrop( e, index ) }
-							style={ {
-								padding: '14px',
-								border: '1px solid #ddd',
-								marginBottom: '12px',
-								borderRadius: '8px',
-								background: '#fafafa',
-								cursor: 'grab',
-							} }
-						>
-							<div
-								style={ {
-									display: 'flex',
-									alignItems: 'center',
-									justifyContent: 'space-between',
-									marginBottom: '10px',
-								} }
-							>
-								<span
-									style={ {
-										fontSize: '16px',
-										fontWeight: '700',
-										color: '#bbb',
-										fontFamily: 'monospace',
-									} }
-								>
-									{ formatNum( index ) }
-								</span>
-								<div style={ { display: 'flex', gap: '4px' } }>
-									<Dashicon
-										icon="move"
-										style={ { opacity: 0.3 } }
-									/>
+					{ steps.map( ( step, index ) => {
+						const isOpen = openIndex === index;
+						const labelText = stripHtml( step.title );
+						const prefix = sprintf(
+							/* translators: %d: item number (1-based) */
+							__( 'Mục %d', 'laca' ),
+							index + 1
+						);
+						const heading = labelText
+							? `${ prefix } — ${ labelText }`
+							: prefix;
+
+						return (
+							<div key={ index } className="ed-repeater-card">
+								<div className="ed-repeater-card__head">
 									<Button
-										isSmall
-										icon="arrow-up-alt2"
+										className="ed-repeater-card__toggle"
 										onClick={ () =>
-											moveStep( index, 'up' )
+											setOpenIndex( isOpen ? -1 : index )
 										}
-										disabled={ index === 0 }
-									/>
-									<Button
-										isSmall
-										icon="arrow-down-alt2"
-										onClick={ () =>
-											moveStep( index, 'down' )
-										}
-										disabled={ index === steps.length - 1 }
-									/>
-									<Button
-										isSmall
-										isDestructive
-										icon="no-alt"
-										onClick={ () => removeStep( index ) }
-									/>
+										aria-expanded={ isOpen }
+									>
+										<span>{ heading }</span>
+										<span aria-hidden="true">
+											{ isOpen ? '▾' : '▸' }
+										</span>
+									</Button>
 								</div>
+
+								{ isOpen && (
+									<div className="ed-repeater-card__body">
+										<div className="ed-repeater-card__actions">
+											<Button
+												size="small"
+												icon="arrow-up-alt2"
+												label={ __(
+													'Di chuyển lên',
+													'laca'
+												) }
+												onClick={ () =>
+													moveStep( index, 'up' )
+												}
+												disabled={ index === 0 }
+											/>
+											<Button
+												size="small"
+												icon="arrow-down-alt2"
+												label={ __(
+													'Di chuyển xuống',
+													'laca'
+												) }
+												onClick={ () =>
+													moveStep( index, 'down' )
+												}
+												disabled={
+													index === steps.length - 1
+												}
+											/>
+											<Button
+												size="small"
+												isDestructive
+												icon="no-alt"
+												label={ __( 'Xóa', 'laca' ) }
+												onClick={ () =>
+													removeStep( index )
+												}
+											/>
+										</div>
+										<TextControl
+											label={ __(
+												'Tiêu đề bước',
+												'laca'
+											) }
+											value={ step.title }
+											onChange={ ( v ) =>
+												updateStep( index, 'title', v )
+											}
+										/>
+										<TextareaControl
+											label={ __( 'Mô tả bước', 'laca' ) }
+											value={ step.desc }
+											onChange={ ( v ) =>
+												updateStep( index, 'desc', v )
+											}
+											rows={ 2 }
+										/>
+									</div>
+								) }
 							</div>
-							<TextControl
-								label={ __( 'Tiêu đề bước', 'laca' ) }
-								value={ step.title }
-								onChange={ ( v ) =>
-									updateStep( index, 'title', v )
-								}
-							/>
-							<TextareaControl
-								label={ __( 'Mô tả bước', 'laca' ) }
-								value={ step.desc }
-								onChange={ ( v ) =>
-									updateStep( index, 'desc', v )
-								}
-								rows={ 2 }
-							/>
-						</div>
-					) ) }
+						);
+					} ) }
 					<Button
 						variant="primary"
 						onClick={ addStep }
@@ -308,62 +222,70 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 			</InspectorControls>
 
-			{ /* ── Editor Preview ── */ }
 			<section { ...blockProps }>
-				<div style={ S.inner }>
-					<div style={ S.header }>
+				<div className="max-w-screen-2xl mx-auto">
+					<div className="text-center mb-24">
 						<RichText
 							tagName="span"
-							style={ S.subTitle }
+							className="text-secondary font-label tracking-widest uppercase text-xs"
 							value={ subTitle }
 							onChange={ ( v ) =>
 								setAttributes( { subTitle: v } )
 							}
 							placeholder={ __( 'Sub tiêu đề…', 'laca' ) }
+							allowedFormats={ [] }
 						/>
 						<RichText
 							tagName="h2"
-							style={ S.title }
+							className="font-headline text-5xl font-bold mt-4"
 							value={ title }
 							onChange={ ( v ) => setAttributes( { title: v } ) }
 							placeholder={ __( 'Tiêu đề…', 'laca' ) }
+							allowedFormats={ [] }
 						/>
 					</div>
 
-					<div style={ S.stepsWrap }>
-						<div style={ S.line } />
+					{ steps.length > 0 && (
+						<div className="relative flex flex-col md:flex-row gap-12 md:gap-0">
+							<div className="hidden md:block absolute top-10 left-0 w-full h-px bg-surface-container-highest z-0" />
 
-						{ steps.map( ( step, index ) => (
-							<div key={ index } style={ S.step }>
-								<div style={ S.badge }>
-									<span style={ S.num }>
-										{ formatNum( index ) }
-									</span>
+							{ steps.map( ( step, index ) => (
+								<div
+									key={ index }
+									className="relative z-10 flex-1 px-4"
+								>
+									<div className="w-20 h-20 bg-surface-container-lowest flex items-center justify-center rounded-full mb-8 shadow-sm border border-surface-container mx-auto md:mx-0">
+										<span className="text-4xl font-headline font-extrabold text-primary-dim opacity-20">
+											{ formatNum( index ) }
+										</span>
+									</div>
+									<RichText
+										tagName="h4"
+										className="font-headline text-xl font-bold mb-3 text-center md:text-left"
+										value={ step.title }
+										onChange={ ( v ) =>
+											updateStep( index, 'title', v )
+										}
+										placeholder={ __(
+											'Tiêu đề bước…',
+											'laca'
+										) }
+										allowedFormats={ [] }
+									/>
+									<RichText
+										tagName="p"
+										className="text-on-surface-variant text-sm text-center md:text-left"
+										value={ step.desc }
+										onChange={ ( v ) =>
+											updateStep( index, 'desc', v )
+										}
+										placeholder={ __( 'Mô tả…', 'laca' ) }
+										allowedFormats={ [] }
+									/>
 								</div>
-								<RichText
-									tagName="h4"
-									style={ S.stepTitle }
-									value={ step.title }
-									onChange={ ( v ) =>
-										updateStep( index, 'title', v )
-									}
-									placeholder={ __(
-										'Tiêu đề bước…',
-										'laca'
-									) }
-								/>
-								<RichText
-									tagName="p"
-									style={ S.stepDesc }
-									value={ step.desc }
-									onChange={ ( v ) =>
-										updateStep( index, 'desc', v )
-									}
-									placeholder={ __( 'Mô tả…', 'laca' ) }
-								/>
-							</div>
-						) ) }
-					</div>
+							) ) }
+						</div>
+					) }
 				</div>
 			</section>
 		</>

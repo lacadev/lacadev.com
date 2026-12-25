@@ -1,1 +1,9 @@
 @use "./style.scss";
+
+.editor-styles-wrapper .block-marquee .marquee-inner,
+.block-editor-writing-flow .block-marquee .marquee-inner {
+  animation: none;
+  flex-wrap: wrap;
+  width: auto;
+  row-gap: 0.5rem;
+}

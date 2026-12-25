@@ -1,11 +1,11 @@
 import { __ } from '@wordpress/i18n';
 import {
 	useBlockProps,
+	RichText,
 	InspectorControls,
 	URLInput,
 	useBlockEditContext,
 } from '@wordpress/block-editor';
-import previewImage from './preview.png';
 import {
 	PanelBody,
 	TextControl,
@@ -13,6 +13,7 @@ import {
 	RangeControl,
 	ToggleControl,
 } from '@wordpress/components';
+import previewImage from './preview.png';
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { __unstableIsPreviewMode } = useBlockEditContext();
@@ -28,9 +29,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	} = attributes;
 
 	const blockProps = useBlockProps( {
-		className: `block-button align-${ alignment } ${
-			fullWidth ? 'is-full-width' : ''
-		} editor-view`,
+		className: `block-button align-${ alignment }`,
 		style: {
 			marginTop: `${ marginTop }px`,
 			marginBottom: `${ marginBottom }px`,
@@ -45,7 +44,7 @@ export default function Edit( { attributes, setAttributes } ) {
 			<div style={ { width: '100%', lineHeight: 0 } }>
 				<img
 					src={ previewImage }
-					alt="Block Preview"
+					alt={ __( 'Xem trước nút bấm', 'laca' ) }
 					style={ {
 						width: '100%',
 						height: 'auto',
@@ -55,6 +54,14 @@ export default function Edit( { attributes, setAttributes } ) {
 			</div>
 		);
 	}
+
+	const btnClassName = [
+		'btn',
+		`btn-${ style }`,
+		fullWidth ? 'is-full-width' : '',
+	]
+		.filter( Boolean )
+		.join( ' ' );
 
 	return (
 		<>
@@ -174,18 +181,33 @@ export default function Edit( { attributes, setAttributes } ) {
 			</InspectorControls>
 
 			<div { ...blockProps }>
-				<div
-					className={ `btn btn-${ style } ${
-						fullWidth ? 'is-full-width' : ''
-					}` }
-				>
+				<span className={ btnClassName }>
 					{ style === 'minimal' && (
-						<span className="btn-icon"></span>
+						<span className="btn-icon" aria-hidden="true">
+							<svg
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								strokeWidth="2.5"
+								strokeLinecap="round"
+								strokeLinejoin="round"
+							>
+								<line x1="4" y1="20" x2="20" y2="4" />
+								<polyline points="10 4 20 4 20 14" />
+							</svg>
+						</span>
 					) }
-					<span className="btn-text">
-						{ text || __( 'Thêm tên nút…', 'laca' ) }
-					</span>
-				</div>
+					<RichText
+						tagName="span"
+						className="btn-text"
+						value={ text }
+						onChange={ ( value ) =>
+							setAttributes( { text: value } )
+						}
+						placeholder={ __( 'Thêm tên nút…', 'laca' ) }
+						allowedFormats={ [] }
+					/>
+				</span>
 			</div>
 		</>
 	);

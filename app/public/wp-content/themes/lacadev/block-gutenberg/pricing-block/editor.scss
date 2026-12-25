@@ -5,38 +5,3 @@
   color: #6b6b6b;
   margin-bottom: 12px;
 }
-
-.pricing-repeater-card {
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  margin-bottom: 10px;
-  background: #fafafa;
-  overflow: hidden;
-
-  &__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px;
-    padding: 6px 8px;
-    border-bottom: 1px solid #eee;
-  }
-
-  &__toggle {
-    flex: 1;
-    justify-content: space-between;
-    text-align: left;
-    font-weight: 600;
-  }
-
-  &__actions {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-  }
-
-  &__body {
-    padding: 12px;
-    background: #fff;
-  }
-}

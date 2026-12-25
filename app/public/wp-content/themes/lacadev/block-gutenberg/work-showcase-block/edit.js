@@ -2,19 +2,23 @@ import { __ } from '@wordpress/i18n';
 import {
 	useBlockProps,
 	InspectorControls,
-	RichText,
 	useBlockEditContext,
 } from '@wordpress/block-editor';
 import {
 	PanelBody,
+	TextControl,
 	SelectControl,
 	RangeControl,
 	ToggleControl,
 	CheckboxControl,
-	Notice,
+	Disabled,
+	Spinner,
 } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
+import { decodeEntities } from '@wordpress/html-entities';
+import ServerSideRender from '@wordpress/server-side-render';
+import metadata from './block.json';
 import previewImage from './preview.png';
 
 export default function Edit( { attributes, setAttributes } ) {
@@ -28,9 +32,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		termIds = [],
 	} = attributes;
 
-	const blockProps = useBlockProps( {
-		className: 'ed-section block-work-showcase',
-	} );
+	const blockProps = useBlockProps();
 
 	const { templates, terms } = useSelect( ( select ) => {
 		const core = select( coreStore );
@@ -75,13 +77,6 @@ export default function Edit( { attributes, setAttributes } ) {
 		setAttributes( { [ attrKey ]: next } );
 	};
 
-	const visibleTemplates =
-		mode === 'manual' && postIds.length > 0
-			? postIds
-					.map( ( id ) => templates.find( ( t ) => t.id === id ) )
-					.filter( Boolean )
-			: templates.slice( 0, count );
-
 	return (
 		<>
 			<InspectorControls>
@@ -89,6 +84,13 @@ export default function Edit( { attributes, setAttributes } ) {
 					title={ __( 'Nguồn dữ liệu (CPT Template)', 'laca' ) }
 					initialOpen={ true }
 				>
+					<TextControl
+						label={ __( 'Tiêu đề', 'laca' ) }
+						value={ title }
+						placeholder={ __( 'Dự án tiêu biểu', 'laca' ) }
+						onChange={ ( val ) => setAttributes( { title: val } ) }
+					/>
+
 					<SelectControl
 						label={ __( 'Chế độ chọn dự án', 'laca' ) }
 						value={ mode }
@@ -137,9 +139,9 @@ export default function Edit( { attributes, setAttributes } ) {
 								templates.map( ( tpl ) => (
 									<CheckboxControl
 										key={ tpl.id }
-										label={
+										label={ decodeEntities(
 											tpl.title?.rendered || '#' + tpl.id
-										}
+										) }
 										checked={ postIds.includes( tpl.id ) }
 										onChange={ () =>
 											toggleId(
@@ -177,7 +179,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							{ terms.map( ( term ) => (
 								<CheckboxControl
 									key={ term.id }
-									label={ term.name }
+									label={ decodeEntities( term.name ) }
 									checked={ termIds.includes( term.id ) }
 									onChange={ () =>
 										toggleId( termIds, term.id, 'termIds' )
@@ -189,75 +191,20 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 			</InspectorControls>
 
-			<section { ...blockProps }>
-				<div className="ed-wrap">
-					<div className="work-sc__head">
-						<RichText
-							tagName="h2"
-							className="ed-h2"
-							value={ title }
-							onChange={ ( val ) =>
-								setAttributes( { title: val } )
-							}
-							placeholder={ __( 'Dự án tiêu biểu', 'laca' ) }
-							allowedFormats={ [] }
-						/>
-
-						{ showFilter && terms.length >= 2 && (
-							<div className="work-sc__filters">
-								{ terms.slice( 0, 5 ).map( ( term ) => (
-									<span key={ term.id } className="ed-chip">
-										{ term.name }
-									</span>
-								) ) }
+			<div { ...blockProps }>
+				<Disabled>
+					<ServerSideRender
+						block={ metadata.name }
+						attributes={ attributes }
+						LoadingResponsePlaceholder={ () => (
+							<div className="ed-ssr-loading">
+								<Spinner />
+								<span>{ __( 'Đang tải…', 'laca' ) }</span>
 							</div>
 						) }
-					</div>
-
-					{ visibleTemplates.length === 0 ? (
-						<Notice status="warning" isDismissible={ false }>
-							{ __(
-								'Chưa có mẫu nào đánh dấu "đã làm thực tế". Khối này sẽ tự ẩn ngoài trang.',
-								'laca'
-							) }
-						</Notice>
-					) : (
-						<div className="work-sc__grid">
-							{ visibleTemplates.map( ( tpl, idx ) => (
-								<article
-									key={ tpl.id }
-									className={
-										idx === 0
-											? 'work-sc__card work-sc__card--feature'
-											: 'work-sc__card'
-									}
-								>
-									<div
-										className={
-											idx === 0
-												? 'ed-media ed-media--empty ed-media--4x5'
-												: 'ed-media ed-media--empty ed-media--16x10'
-										}
-									>
-										<span>
-											{ __( 'Ảnh dự án mẫu', 'laca' ) }
-										</span>
-									</div>
-									<div className="work-sc__body">
-										<div className="ed-meta">
-											{ __( 'Giao diện mẫu', 'laca' ) }
-										</div>
-										<h3 className="work-sc__title">
-											{ tpl.title?.rendered ||
-												'#' + tpl.id }
-										</h3>
-									</div>
-								</article>
-							) ) }
-						</div>
-					) }
-				</div>
-			</section>
+					/>
+				</Disabled>
+			</div>
 		</>
 	);
 }

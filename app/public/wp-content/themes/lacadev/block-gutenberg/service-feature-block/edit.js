@@ -1,4 +1,5 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
+import { useState } from '@wordpress/element';
 import {
 	useBlockProps,
 	InspectorControls,
@@ -13,6 +14,12 @@ import {
 } from '@wordpress/components';
 import previewImage from './preview.png';
 
+function stripHtml( value ) {
+	return String( value || '' )
+		.replace( /<[^>]*>/g, '' )
+		.trim();
+}
+
 export default function Edit( { attributes, setAttributes } ) {
 	const { __unstableIsPreviewMode } = useBlockEditContext();
 	const {
@@ -26,6 +33,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		linkUrl,
 		deliverables = [],
 	} = attributes;
+	const [ openIndex, setOpenIndex ] = useState( 0 );
 
 	const blockProps = useBlockProps( {
 		className: `ed-section${
@@ -59,14 +67,30 @@ export default function Edit( { attributes, setAttributes } ) {
 	};
 
 	const addDeliverable = () => {
-		setAttributes( { deliverables: [ ...deliverables, '' ] } );
+		const next = [ ...deliverables, '' ];
+		setAttributes( { deliverables: next } );
+		setOpenIndex( next.length - 1 );
 	};
 
 	const removeDeliverable = ( index ) => {
 		setAttributes( {
 			deliverables: deliverables.filter( ( _, i ) => i !== index ),
 		} );
+		setOpenIndex( Math.max( 0, index - 1 ) );
 	};
+
+	const moveDeliverable = ( index, direction ) => {
+		const target = direction === 'up' ? index - 1 : index + 1;
+		if ( target < 0 || target >= deliverables.length ) {
+			return;
+		}
+		const next = [ ...deliverables ];
+		[ next[ index ], next[ target ] ] = [ next[ target ], next[ index ] ];
+		setAttributes( { deliverables: next } );
+		setOpenIndex( target );
+	};
+
+	const hasDeliverables = deliverables.length > 0;
 
 	return (
 		<>
@@ -127,33 +151,93 @@ export default function Edit( { attributes, setAttributes } ) {
 					title={ __( 'Danh sách "Bạn nhận được"', 'laca' ) }
 					initialOpen={ true }
 				>
-					{ deliverables.map( ( item, index ) => (
-						<div key={ index } className="svc-feat-inspector-row">
-							<TextControl
-								label={
-									__( 'Hạng mục', 'laca' ) +
-									' #' +
-									( index + 1 )
-								}
-								value={ item }
-								placeholder={ __(
-									'Kiểm toán kỹ thuật & cấu trúc URL…',
-									'laca'
+					{ deliverables.map( ( item, index ) => {
+						const isOpen = openIndex === index;
+						const label = stripHtml( item );
+						const prefix = sprintf(
+							/* translators: %d: item number in repeater */
+							__( 'Mục %d', 'laca' ),
+							index + 1
+						);
+						return (
+							<div key={ index } className="ed-repeater-card">
+								<div className="ed-repeater-card__head">
+									<Button
+										variant="tertiary"
+										className="ed-repeater-card__toggle"
+										onClick={ () =>
+											setOpenIndex( isOpen ? -1 : index )
+										}
+										aria-expanded={ isOpen }
+									>
+										<span>
+											{ label
+												? `${ prefix } — ${ label }`
+												: prefix }
+										</span>
+										<span>{ isOpen ? '▾' : '▸' }</span>
+									</Button>
+								</div>
+								{ isOpen && (
+									<div className="ed-repeater-card__body">
+										<div className="ed-repeater-card__actions">
+											<Button
+												size="small"
+												icon="arrow-up-alt2"
+												label={ __( 'Lên', 'laca' ) }
+												disabled={ index === 0 }
+												onClick={ () =>
+													moveDeliverable(
+														index,
+														'up'
+													)
+												}
+											/>
+											<Button
+												size="small"
+												icon="arrow-down-alt2"
+												label={ __( 'Xuống', 'laca' ) }
+												disabled={
+													index ===
+													deliverables.length - 1
+												}
+												onClick={ () =>
+													moveDeliverable(
+														index,
+														'down'
+													)
+												}
+											/>
+											<Button
+												size="small"
+												isDestructive
+												icon="no-alt"
+												label={ __( 'Xóa', 'laca' ) }
+												onClick={ () =>
+													removeDeliverable( index )
+												}
+											/>
+										</div>
+										<TextControl
+											label={
+												__( 'Hạng mục', 'laca' ) +
+												' #' +
+												( index + 1 )
+											}
+											value={ item }
+											placeholder={ __(
+												'Kiểm toán kỹ thuật & cấu trúc URL…',
+												'laca'
+											) }
+											onChange={ ( val ) =>
+												updateDeliverable( index, val )
+											}
+										/>
+									</div>
 								) }
-								onChange={ ( val ) =>
-									updateDeliverable( index, val )
-								}
-							/>
-							<Button
-								size="small"
-								variant="link"
-								isDestructive
-								onClick={ () => removeDeliverable( index ) }
-							>
-								{ __( 'Xóa', 'laca' ) }
-							</Button>
-						</div>
-					) ) }
+							</div>
+						);
+					} ) }
 					<Button
 						variant="secondary"
 						onClick={ addDeliverable }
@@ -166,7 +250,11 @@ export default function Edit( { attributes, setAttributes } ) {
 
 			<section { ...blockProps }>
 				<div className="ed-wrap">
-					<div className="svc-feat__grid">
+					<div
+						className={ `svc-feat__grid${
+							! hasDeliverables ? ' svc-feat__grid--single' : ''
+						}` }
+					>
 						<div className="svc-feat__left">
 							<RichText
 								tagName="p"
@@ -207,7 +295,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									'core/italic',
 								] }
 							/>
-							<div className="svc-feat__fit">
+							<p className="svc-feat__fit">
 								<strong>{ __( 'Phù hợp:', 'laca' ) } </strong>
 								<RichText
 									tagName="span"
@@ -221,7 +309,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									) }
 									allowedFormats={ [] }
 								/>
-							</div>
+							</p>
 							{ linkText && (
 								<div className="svc-feat__action">
 									<span className="ed-link">
@@ -231,11 +319,11 @@ export default function Edit( { attributes, setAttributes } ) {
 							) }
 						</div>
 
-						<div className="svc-feat__right">
-							<h3 className="svc-feat__box-title ed-meta">
-								{ __( 'Bạn nhận được', 'laca' ) }
-							</h3>
-							{ deliverables.length > 0 ? (
+						{ hasDeliverables && (
+							<div className="svc-feat__right">
+								<h3 className="svc-feat__box-title ed-meta">
+									{ __( 'Bạn nhận được', 'laca' ) }
+								</h3>
 								<ul className="svc-feat__list">
 									{ deliverables.map( ( item, idx ) => (
 										<li
@@ -246,24 +334,27 @@ export default function Edit( { attributes, setAttributes } ) {
 												className="svc-feat__dot"
 												aria-hidden="true"
 											/>
-											<span>
-												{ item ||
+											<RichText
+												tagName="span"
+												value={ item }
+												onChange={ ( val ) =>
+													updateDeliverable(
+														idx,
+														val
+													)
+												}
+												placeholder={
 													__( 'Hạng mục', 'laca' ) +
-														' #' +
-														( idx + 1 ) }
-											</span>
+													' #' +
+													( idx + 1 )
+												}
+												allowedFormats={ [] }
+											/>
 										</li>
 									) ) }
 								</ul>
-							) : (
-								<p className="ed-meta">
-									{ __(
-										'Thêm hạng mục ở cột cài đặt bên phải (để trống sẽ ẩn khung này).',
-										'laca'
-									) }
-								</p>
-							) }
-						</div>
+							</div>
+						) }
 					</div>
 				</div>
 			</section>

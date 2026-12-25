@@ -2,7 +2,6 @@ import { __ } from '@wordpress/i18n';
 import {
 	useBlockProps,
 	InspectorControls,
-	RichText,
 	useBlockEditContext,
 } from '@wordpress/block-editor';
 import {
@@ -11,7 +10,11 @@ import {
 	TextControl,
 	RangeControl,
 	ToggleControl,
+	Disabled,
+	Spinner,
 } from '@wordpress/components';
+import ServerSideRender from '@wordpress/server-side-render';
+import metadata from './block.json';
 import previewImage from './preview.png';
 
 export default function Edit( { attributes, setAttributes } ) {
@@ -26,9 +29,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		moreUrl = '',
 	} = attributes;
 
-	const blockProps = useBlockProps( {
-		className: `ed-section block-post-feed block-post-feed--${ variant }`,
-	} );
+	const blockProps = useBlockProps();
 
 	if (
 		( __unstableIsPreviewMode ?? false ) ||
@@ -49,8 +50,6 @@ export default function Edit( { attributes, setAttributes } ) {
 		);
 	}
 
-	const sampleCount = Math.min( count, variant === 'photo-grid' ? 3 : 4 );
-
 	return (
 		<>
 			<InspectorControls>
@@ -58,6 +57,12 @@ export default function Edit( { attributes, setAttributes } ) {
 					title={ __( 'Cài đặt danh sách bài viết', 'laca' ) }
 					initialOpen={ true }
 				>
+					<TextControl
+						label={ __( 'Tiêu đề mục (tùy chọn)', 'laca' ) }
+						value={ title }
+						placeholder={ __( 'Tiêu đề mục (tùy chọn)…', 'laca' ) }
+						onChange={ ( val ) => setAttributes( { title: val } ) }
+					/>
 					<SelectControl
 						label={ __( 'Kiểu hiển thị', 'laca' ) }
 						value={ variant }
@@ -134,87 +139,20 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 			</InspectorControls>
 
-			<section { ...blockProps }>
-				<div className="ed-wrap">
-					<div className="post-feed__head">
-						<RichText
-							tagName="h2"
-							className="ed-h2"
-							value={ title }
-							onChange={ ( val ) =>
-								setAttributes( { title: val } )
-							}
-							placeholder={ __(
-								'Tiêu đề mục (tùy chọn)…',
-								'laca'
-							) }
-							allowedFormats={ [] }
-						/>
-						{ moreText && (
-							<span className="ed-link">{ moreText }</span>
+			<div { ...blockProps }>
+				<Disabled>
+					<ServerSideRender
+						block={ metadata.name }
+						attributes={ attributes }
+						LoadingResponsePlaceholder={ () => (
+							<div className="ed-ssr-loading">
+								<Spinner />
+								<span>{ __( 'Đang tải…', 'laca' ) }</span>
+							</div>
 						) }
-					</div>
-
-					{ variant === 'photo-grid' ? (
-						<div className="post-feed__grid">
-							{ Array.from( { length: sampleCount }, ( _, i ) => (
-								<div
-									key={ i }
-									className="ed-card ed-card--photo"
-								>
-									<div className="ed-media ed-media--empty ed-media--3x4">
-										<span>
-											{ __( 'Ảnh 3:4', 'laca' ) } #
-											{ i + 1 }
-										</span>
-									</div>
-									<div className="ed-card__body">
-										<div className="ed-card__meta ed-meta">
-											{ termSlug ||
-												__( 'Hành trình', 'laca' ) }
-										</div>
-										<h3 className="ed-card__title">
-											{ __( 'Bài viết tự động', 'laca' ) }{ ' ' }
-											#{ i + 1 }
-										</h3>
-									</div>
-								</div>
-							) ) }
-						</div>
-					) : (
-						<div className="post-feed__list">
-							{ Array.from( { length: sampleCount }, ( _, i ) => (
-								<div key={ i } className="ed-card ed-card--row">
-									<div className="ed-card__link">
-										<span className="ed-card__date ed-meta">
-											2026
-										</span>
-										<div className="ed-card__body">
-											<h3 className="ed-card__title">
-												{ __(
-													'Bài viết tự động',
-													'laca'
-												) }{ ' ' }
-												#{ i + 1 }
-											</h3>
-											<p className="ed-card__excerpt">
-												{ __(
-													'Nội dung tóm tắt sẽ hiển thị tự động ngoài frontend.',
-													'laca'
-												) }
-											</p>
-										</div>
-										<span className="ed-card__aside ed-meta">
-											{ termSlug ||
-												__( 'Ghi chép', 'laca' ) }
-										</span>
-									</div>
-								</div>
-							) ) }
-						</div>
-					) }
-				</div>
-			</section>
+					/>
+				</Disabled>
+			</div>
 		</>
 	);
 }

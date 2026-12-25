@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import {
 	useBlockProps,
@@ -14,6 +14,12 @@ import {
 	Notice,
 } from '@wordpress/components';
 import previewImage from './preview.png';
+
+function stripHtml( value ) {
+	return String( value || '' )
+		.replace( /<[^>]*>/g, '' )
+		.trim();
+}
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { __unstableIsPreviewMode } = useBlockEditContext();
@@ -89,61 +95,68 @@ export default function Edit( { attributes, setAttributes } ) {
 				>
 					{ days.map( ( day, index ) => {
 						const isOpen = openIndex === index;
+						const label = stripHtml( day.label || day.title );
+						const prefix = sprintf(
+							/* translators: %d: item number in repeater */
+							__( 'Mục %d', 'laca' ),
+							index + 1
+						);
 						return (
-							<div
-								key={ index }
-								className="route-tl-repeater-card"
-							>
-								<div className="route-tl-repeater-card__head">
+							<div key={ index } className="ed-repeater-card">
+								<div className="ed-repeater-card__head">
 									<Button
 										variant="tertiary"
-										className="route-tl-repeater-card__toggle"
+										className="ed-repeater-card__toggle"
 										onClick={ () =>
 											setOpenIndex( isOpen ? -1 : index )
 										}
 										aria-expanded={ isOpen }
 									>
 										<span>
-											{ day.label ||
-												__( 'Ngày', 'laca' ) +
-													' ' +
-													( index + 1 ) }
+											{ label
+												? `${ prefix } — ${ label }`
+												: prefix }
 										</span>
-										<span>{ isOpen ? '−' : '+' }</span>
+										<span>{ isOpen ? '▾' : '▸' }</span>
 									</Button>
-									<div className="route-tl-repeater-card__actions">
-										<Button
-											size="small"
-											icon="arrow-up-alt2"
-											label={ __( 'Lên', 'laca' ) }
-											disabled={ index === 0 }
-											onClick={ () =>
-												moveDay( index, 'up' )
-											}
-										/>
-										<Button
-											size="small"
-											icon="arrow-down-alt2"
-											label={ __( 'Xuống', 'laca' ) }
-											disabled={
-												index === days.length - 1
-											}
-											onClick={ () =>
-												moveDay( index, 'down' )
-											}
-										/>
-										<Button
-											size="small"
-											isDestructive
-											icon="no-alt"
-											label={ __( 'Xóa ngày', 'laca' ) }
-											onClick={ () => removeDay( index ) }
-										/>
-									</div>
 								</div>
 
 								{ isOpen && (
-									<div className="route-tl-repeater-card__body">
+									<div className="ed-repeater-card__body">
+										<div className="ed-repeater-card__actions">
+											<Button
+												size="small"
+												icon="arrow-up-alt2"
+												label={ __( 'Lên', 'laca' ) }
+												disabled={ index === 0 }
+												onClick={ () =>
+													moveDay( index, 'up' )
+												}
+											/>
+											<Button
+												size="small"
+												icon="arrow-down-alt2"
+												label={ __( 'Xuống', 'laca' ) }
+												disabled={
+													index === days.length - 1
+												}
+												onClick={ () =>
+													moveDay( index, 'down' )
+												}
+											/>
+											<Button
+												size="small"
+												isDestructive
+												icon="no-alt"
+												label={ __(
+													'Xóa ngày',
+													'laca'
+												) }
+												onClick={ () =>
+													removeDay( index )
+												}
+											/>
+										</div>
 										<TextControl
 											label={ __( 'Nhãn ngày', 'laca' ) }
 											value={ day.label || '' }
@@ -229,31 +242,59 @@ export default function Edit( { attributes, setAttributes } ) {
 					<ol className="route-tl__list">
 						{ days.map( ( day, idx ) => (
 							<li key={ idx } className="route-tl__row">
-								<span className="route-tl__label">
-									{ day.label ||
-										__( 'Ngày', 'laca' ) +
-											' ' +
-											( idx + 1 ) }
-								</span>
+								<RichText
+									tagName="span"
+									className="route-tl__label"
+									value={ day.label || '' }
+									onChange={ ( val ) =>
+										updateDay( idx, 'label', val )
+									}
+									placeholder={
+										__( 'Ngày', 'laca' ) + ' ' + ( idx + 1 )
+									}
+									allowedFormats={ [] }
+								/>
 								<div className="route-tl__body">
 									<div className="route-tl__top">
-										<h3 className="route-tl__title">
-											{ day.title ||
-												__(
-													'Tên chặng đường',
-													'laca'
-												) }
-										</h3>
+										<RichText
+											tagName="h3"
+											className="route-tl__title"
+											value={ day.title || '' }
+											onChange={ ( val ) =>
+												updateDay( idx, 'title', val )
+											}
+											placeholder={ __(
+												'Tên chặng đường',
+												'laca'
+											) }
+											allowedFormats={ [] }
+										/>
 										{ day.distance && (
-											<span className="route-tl__distance ed-meta">
-												{ day.distance }
-											</span>
+											<RichText
+												tagName="span"
+												className="route-tl__distance ed-meta"
+												value={ day.distance }
+												onChange={ ( val ) =>
+													updateDay(
+														idx,
+														'distance',
+														val
+													)
+												}
+												allowedFormats={ [] }
+											/>
 										) }
 									</div>
 									{ day.note && (
-										<p className="route-tl__note">
-											{ day.note }
-										</p>
+										<RichText
+											tagName="p"
+											className="route-tl__note"
+											value={ day.note }
+											onChange={ ( val ) =>
+												updateDay( idx, 'note', val )
+											}
+											allowedFormats={ [] }
+										/>
 									) }
 								</div>
 							</li>

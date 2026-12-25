@@ -13,6 +13,8 @@ import {
 	SelectControl,
 	Button,
 } from '@wordpress/components';
+import { useSelect } from '@wordpress/data';
+import { store as coreStore } from '@wordpress/core-data';
 import previewImage from './preview.png';
 
 export default function Edit( { attributes, setAttributes } ) {
@@ -32,6 +34,23 @@ export default function Edit( { attributes, setAttributes } ) {
 			imagePosition === 'right' ? ' block-about-split--right' : ''
 		}`,
 	} );
+
+	const mediaUrl = useSelect(
+		( select ) => {
+			if ( ! imageId ) {
+				return '';
+			}
+			const media = select( coreStore ).getMedia( imageId );
+			return (
+				media?.media_details?.sizes?.large?.source_url ||
+				media?.source_url ||
+				''
+			);
+		},
+		[ imageId ]
+	);
+
+	const resolvedImageUrl = mediaUrl || imageUrl;
 
 	if (
 		( __unstableIsPreviewMode ?? false ) ||
@@ -145,10 +164,10 @@ export default function Edit( { attributes, setAttributes } ) {
 				<div className="ed-wrap">
 					<div className="about-sp__grid">
 						<div className="about-sp__media-col">
-							{ imageUrl ? (
+							{ resolvedImageUrl ? (
 								<div className="ed-media about-sp__portrait">
 									<img
-										src={ imageUrl }
+										src={ resolvedImageUrl }
 										alt={
 											title ||
 											__( 'Ảnh chân dung', 'laca' )

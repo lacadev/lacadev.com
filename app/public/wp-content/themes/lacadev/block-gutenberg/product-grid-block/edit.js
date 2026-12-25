@@ -2,18 +2,23 @@ import { __ } from '@wordpress/i18n';
 import {
 	useBlockProps,
 	InspectorControls,
-	RichText,
 	useBlockEditContext,
 } from '@wordpress/block-editor';
 import {
 	PanelBody,
+	TextControl,
+	TextareaControl,
 	SelectControl,
 	RangeControl,
 	CheckboxControl,
-	Notice,
+	Disabled,
+	Spinner,
 } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
+import { decodeEntities } from '@wordpress/html-entities';
+import ServerSideRender from '@wordpress/server-side-render';
+import metadata from './block.json';
 import previewImage from './preview.png';
 
 export default function Edit( { attributes, setAttributes } ) {
@@ -26,9 +31,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		orderBy = 'date',
 	} = attributes;
 
-	const blockProps = useBlockProps( {
-		className: 'ed-section block-product-grid',
-	} );
+	const blockProps = useBlockProps();
 
 	const { hasWooProduct, categories } = useSelect( ( select ) => {
 		const core = select( coreStore );
@@ -72,8 +75,6 @@ export default function Edit( { attributes, setAttributes } ) {
 		setAttributes( { categoryIds: next } );
 	};
 
-	const sampleCount = Math.min( Math.max( count, 1 ), 4 );
-
 	return (
 		<>
 			<InspectorControls>
@@ -81,6 +82,26 @@ export default function Edit( { attributes, setAttributes } ) {
 					title={ __( 'Cài đặt lưới sản phẩm', 'laca' ) }
 					initialOpen={ true }
 				>
+					<TextControl
+						label={ __( 'Tiêu đề', 'laca' ) }
+						value={ title }
+						placeholder={ __( 'Cửa hàng', 'laca' ) }
+						onChange={ ( val ) => setAttributes( { title: val } ) }
+					/>
+
+					<TextareaControl
+						label={ __( 'Mô tả ngắn', 'laca' ) }
+						value={ description }
+						placeholder={ __(
+							'Mô tả ngắn cho bộ sưu tập sản phẩm (để trống sẽ ẩn)…',
+							'laca'
+						) }
+						rows={ 3 }
+						onChange={ ( val ) =>
+							setAttributes( { description: val } )
+						}
+					/>
+
 					<RangeControl
 						label={ __( 'Số sản phẩm hiển thị', 'laca' ) }
 						value={ count }
@@ -130,7 +151,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							{ categories.map( ( cat ) => (
 								<CheckboxControl
 									key={ cat.id }
-									label={ cat.name }
+									label={ decodeEntities( cat.name ) }
 									checked={ categoryIds.includes( cat.id ) }
 									onChange={ () => toggleCategory( cat.id ) }
 								/>
@@ -149,72 +170,20 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 			</InspectorControls>
 
-			<section { ...blockProps }>
-				<div className="ed-wrap">
-					<div className="product-grid__head">
-						<RichText
-							tagName="h2"
-							className="ed-h2"
-							value={ title }
-							onChange={ ( val ) =>
-								setAttributes( { title: val } )
-							}
-							placeholder={ __( 'Cửa hàng', 'laca' ) }
-							allowedFormats={ [] }
-						/>
-						<RichText
-							tagName="p"
-							className="product-grid__desc"
-							value={ description }
-							onChange={ ( val ) =>
-								setAttributes( { description: val } )
-							}
-							placeholder={ __(
-								'Mô tả ngắn cho bộ sưu tập sản phẩm (để trống sẽ ẩn)…',
-								'laca'
-							) }
-							allowedFormats={ [] }
-						/>
-					</div>
-
-					{ ! hasWooProduct ? (
-						<Notice status="warning" isDismissible={ false }>
-							{ __(
-								'WooCommerce chưa được kích hoạt. Khối lưới sản phẩm sẽ tự ẩn ngoài trang cho đến khi bật WooCommerce.',
-								'laca'
-							) }
-						</Notice>
-					) : (
-						<div className="product-grid__list">
-							{ Array.from( { length: sampleCount }, ( _, i ) => (
-								<article
-									key={ i }
-									className="product-grid__card"
-								>
-									<div className="ed-media ed-media--empty product-grid__media">
-										<span>{ __( 'Ảnh 1:1', 'laca' ) }</span>
-									</div>
-									<div className="product-grid__body">
-										<div className="ed-meta">
-											{ __( 'Danh mục', 'laca' ) }
-										</div>
-										<h3 className="product-grid__title">
-											{ __( 'Sản phẩm mẫu', 'laca' ) } #
-											{ i + 1 }
-										</h3>
-										<div className="product-grid__price">
-											{ __(
-												'Hiển thị giá WooCommerce',
-												'laca'
-											) }
-										</div>
-									</div>
-								</article>
-							) ) }
-						</div>
-					) }
-				</div>
-			</section>
+			<div { ...blockProps }>
+				<Disabled>
+					<ServerSideRender
+						block={ metadata.name }
+						attributes={ attributes }
+						LoadingResponsePlaceholder={ () => (
+							<div className="ed-ssr-loading">
+								<Spinner />
+								<span>{ __( 'Đang tải…', 'laca' ) }</span>
+							</div>
+						) }
+					/>
+				</Disabled>
+			</div>
 		</>
 	);
 }

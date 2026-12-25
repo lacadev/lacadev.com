@@ -2,17 +2,19 @@ import { __ } from '@wordpress/i18n';
 import {
 	useBlockProps,
 	InspectorControls,
-	RichText,
 	useBlockEditContext,
 } from '@wordpress/block-editor';
 import {
 	PanelBody,
 	TextControl,
+	TextareaControl,
+	SelectControl,
 	RangeControl,
-	Notice,
+	Disabled,
+	Spinner,
 } from '@wordpress/components';
-import { useSelect } from '@wordpress/data';
-import { store as coreStore } from '@wordpress/core-data';
+import ServerSideRender from '@wordpress/server-side-render';
+import metadata from './block.json';
 import previewImage from './preview.png';
 
 export default function Edit( { attributes, setAttributes } ) {
@@ -25,30 +27,12 @@ export default function Edit( { attributes, setAttributes } ) {
 		leftCount = 4,
 		rightTitle,
 		rightTermSlug = 'hanh-trinh',
+		rightLayout = 'default',
+		rightCount = 3,
 		moreText,
 	} = attributes;
 
-	const blockProps = useBlockProps( {
-		className: 'ed-section block-journal-split',
-	} );
-
-	const { leftTerm, rightTerm } = useSelect(
-		( select ) => {
-			const core = select( coreStore );
-			const allCats =
-				core.getEntityRecords( 'taxonomy', 'category', {
-					per_page: 100,
-					hide_empty: false,
-				} ) || [];
-			return {
-				leftTerm:
-					allCats.find( ( c ) => c.slug === leftTermSlug ) || null,
-				rightTerm:
-					allCats.find( ( c ) => c.slug === rightTermSlug ) || null,
-			};
-		},
-		[ leftTermSlug, rightTermSlug ]
-	);
+	const blockProps = useBlockProps();
 
 	if (
 		( __unstableIsPreviewMode ?? false ) ||
@@ -72,6 +56,27 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
+				<PanelBody
+					title={ __( 'Tiêu đề', 'laca' ) }
+					initialOpen={ true }
+				>
+					<TextControl
+						label={ __( 'Tiêu đề', 'laca' ) }
+						value={ title }
+						placeholder={ __( 'Ghi chép', 'laca' ) }
+						onChange={ ( val ) => setAttributes( { title: val } ) }
+					/>
+					<TextareaControl
+						label={ __( 'Mô tả ngắn', 'laca' ) }
+						value={ lead }
+						placeholder={ __(
+							'Một bên là bài học từ công việc làm web, một bên là nhật ký từ những cung đường.',
+							'laca'
+						) }
+						onChange={ ( val ) => setAttributes( { lead: val } ) }
+					/>
+				</PanelBody>
+
 				<PanelBody
 					title={ __( 'Cột trái — Ghi chép nghề', 'laca' ) }
 					initialOpen={ true }
@@ -124,13 +129,56 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ rightTermSlug }
 						placeholder="hanh-trinh"
 						help={ __(
-							'Slug chuyên mục (gồm cả mục con), ví dụ: hanh-trinh. Luôn lấy 3 bài mới nhất (1 ảnh 16:9 + 2 ảnh 4:3).',
+							'Slug chuyên mục (gồm cả mục con), ví dụ: hanh-trinh.',
 							'laca'
 						) }
 						onChange={ ( val ) =>
 							setAttributes( { rightTermSlug: val } )
 						}
 					/>
+					<SelectControl
+						label={ __( 'Kiểu hiển thị', 'laca' ) }
+						value={ rightLayout }
+						options={ [
+							{
+								label: __(
+									'Mặc định — 1 ảnh lớn + 2 ảnh nhỏ',
+									'laca'
+								),
+								value: 'default',
+							},
+							{
+								label: __( 'A — Sổ tay cung đường', 'laca' ),
+								value: 'notebook',
+							},
+							{
+								label: __( 'B — Dọc đất nước', 'laca' ),
+								value: 'regions',
+							},
+							{
+								label: __( 'C — Poster ảnh', 'laca' ),
+								value: 'poster',
+							},
+						] }
+						help={ __(
+							'Dùng lại bố cục của trang danh mục Hành trình, thu gọn vừa 1 cột.',
+							'laca'
+						) }
+						onChange={ ( val ) =>
+							setAttributes( { rightLayout: val } )
+						}
+					/>
+					{ rightLayout !== 'default' && (
+						<RangeControl
+							label={ __( 'Số bài', 'laca' ) }
+							value={ rightCount }
+							min={ 1 }
+							max={ 6 }
+							onChange={ ( val ) =>
+								setAttributes( { rightCount: val } )
+							}
+						/>
+					) }
 					<TextControl
 						label={ __( 'Chữ liên kết "Xem thêm"', 'laca' ) }
 						value={ moreText }
@@ -142,155 +190,20 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 			</InspectorControls>
 
-			<section { ...blockProps }>
-				<div className="ed-wrap">
-					<div className="journal-split__head">
-						<RichText
-							tagName="h2"
-							className="ed-h2"
-							value={ title }
-							onChange={ ( val ) =>
-								setAttributes( { title: val } )
-							}
-							placeholder={ __( 'Hai cuốn sổ ghi chép', 'laca' ) }
-							allowedFormats={ [] }
-						/>
-						<RichText
-							tagName="p"
-							className="journal-split__lead"
-							value={ lead }
-							onChange={ ( val ) =>
-								setAttributes( { lead: val } )
-							}
-							placeholder={ __(
-								'Một bên là bài học từ công việc làm web, một bên là nhật ký từ những cung đường.',
-								'laca'
-							) }
-							allowedFormats={ [] }
-						/>
-					</div>
-
-					<div className="journal-split__grid">
-						<div className="journal-split__col">
-							<div className="journal-split__col-head">
-								<h3 className="journal-split__col-title">
-									{ leftTitle ||
-										__( 'Ghi chép nghề', 'laca' ) }
-								</h3>
-								<span className="ed-link">
-									{ moreText || __( 'Xem tất cả', 'laca' ) }
-								</span>
+			<div { ...blockProps }>
+				<Disabled>
+					<ServerSideRender
+						block={ metadata.name }
+						attributes={ attributes }
+						LoadingResponsePlaceholder={ () => (
+							<div className="ed-ssr-loading">
+								<Spinner />
+								<span>{ __( 'Đang tải…', 'laca' ) }</span>
 							</div>
-
-							{ ! leftTerm || leftTerm.count === 0 ? (
-								<Notice
-									status="warning"
-									isDismissible={ false }
-								>
-									{ __(
-										'Chưa có bài viết trong chuyên mục slug:',
-										'laca'
-									) }{ ' ' }
-									<code>{ leftTermSlug }</code>
-									{ '. ' }
-									{ __(
-										'Cột trống sẽ tự ẩn ngoài frontend.',
-										'laca'
-									) }
-								</Notice>
-							) : (
-								<div className="journal-split__compact-list">
-									{ Array.from(
-										{ length: Math.min( leftCount, 4 ) },
-										( _, i ) => (
-											<div
-												key={ i }
-												className="ed-card ed-card--compact"
-											>
-												<div className="ed-card__link">
-													<div className="ed-card__meta ed-meta">
-														{ leftTerm.name } · 4{ ' ' }
-														{ __(
-															'phút đọc',
-															'laca'
-														) }
-													</div>
-													<div className="ed-card__title">
-														{ __(
-															'Bài viết tự động từ',
-															'laca'
-														) }{ ' ' }
-														{ leftTerm.name } #
-														{ i + 1 }
-													</div>
-												</div>
-											</div>
-										)
-									) }
-								</div>
-							) }
-						</div>
-
-						<div className="journal-split__col">
-							<div className="journal-split__col-head">
-								<h3 className="journal-split__col-title">
-									{ rightTitle || __( 'Hành trình', 'laca' ) }
-								</h3>
-								<span className="ed-link">
-									{ moreText || __( 'Xem tất cả', 'laca' ) }
-								</span>
-							</div>
-
-							{ ! rightTerm || rightTerm.count === 0 ? (
-								<Notice
-									status="warning"
-									isDismissible={ false }
-								>
-									{ __(
-										'Chưa có bài viết trong chuyên mục slug:',
-										'laca'
-									) }{ ' ' }
-									<code>{ rightTermSlug }</code>
-									{ '. ' }
-									{ __(
-										'Cột trống sẽ tự ẩn ngoài frontend.',
-										'laca'
-									) }
-								</Notice>
-							) : (
-								<div className="journal-split__photos">
-									<div className="ed-media ed-media--empty ed-media--16x9">
-										<span>
-											{ __(
-												'Bài hành trình nổi bật (16:9)',
-												'laca'
-											) }
-										</span>
-									</div>
-									<div className="journal-split__subgrid">
-										<div className="ed-media ed-media--empty ed-media--4x3">
-											<span>
-												{ __(
-													'Bài hành trình #2 (4:3)',
-													'laca'
-												) }
-											</span>
-										</div>
-										<div className="ed-media ed-media--empty ed-media--4x3">
-											<span>
-												{ __(
-													'Bài hành trình #3 (4:3)',
-													'laca'
-												) }
-											</span>
-										</div>
-									</div>
-								</div>
-							) }
-						</div>
-					</div>
-				</div>
-			</section>
+						) }
+					/>
+				</Disabled>
+			</div>
 		</>
 	);
 }

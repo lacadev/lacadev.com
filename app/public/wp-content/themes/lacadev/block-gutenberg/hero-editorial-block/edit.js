@@ -8,12 +8,13 @@ import {
 	useBlockEditContext,
 } from '@wordpress/block-editor';
 import { PanelBody, TextControl, Button } from '@wordpress/components';
+import { useSelect } from '@wordpress/data';
+import { store as coreStore } from '@wordpress/core-data';
 import previewImage from './preview.png';
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { __unstableIsPreviewMode } = useBlockEditContext();
 	const {
-		eyebrow,
 		title,
 		titleItalic,
 		lead,
@@ -31,6 +32,23 @@ export default function Edit( { attributes, setAttributes } ) {
 	const blockProps = useBlockProps( {
 		className: 'ed-section block-hero-editorial',
 	} );
+
+	const mediaUrl = useSelect(
+		( select ) => {
+			if ( ! imageId ) {
+				return '';
+			}
+			const media = select( coreStore ).getMedia( imageId );
+			return (
+				media?.media_details?.sizes?.large?.source_url ||
+				media?.source_url ||
+				''
+			);
+		},
+		[ imageId ]
+	);
+
+	const resolvedImageUrl = mediaUrl || imageUrl;
 
 	if (
 		( __unstableIsPreviewMode ?? false ) ||
@@ -178,54 +196,36 @@ export default function Edit( { attributes, setAttributes } ) {
 
 			<section { ...blockProps }>
 				<div className="ed-wrap">
-					<div className="hero-ed__grid">
+					<div className="hero-ed__stack">
 						<div className="hero-ed__content">
-							<div className="hero-ed__eyebrow">
-								<span
-									className="hero-ed__dot"
-									aria-hidden="true"
-								/>
+							<h1 className="hero-ed__title ed-h1">
 								<RichText
 									tagName="span"
-									value={ eyebrow }
-									onChange={ ( val ) =>
-										setAttributes( { eyebrow: val } )
-									}
-									placeholder={ __(
-										'La Cà Dev · Studio độc lập tại Việt Nam',
-										'laca'
-									) }
-									allowedFormats={ [] }
-								/>
-							</div>
-
-							<h1 className="hero-ed__title">
-								<RichText
-									tagName="span"
-									className="hero-ed__title-main"
 									value={ title }
 									onChange={ ( val ) =>
 										setAttributes( { title: val } )
 									}
 									placeholder={ __(
-										'Làm web, dựng thương hiệu —',
+										'Làm web, dựng thương hiệu, rồi lên đường',
 										'laca'
 									) }
 									allowedFormats={ [] }
 								/>
-								<RichText
-									tagName="em"
-									className="hero-ed__title-italic"
-									value={ titleItalic }
-									onChange={ ( val ) =>
-										setAttributes( { titleItalic: val } )
-									}
-									placeholder={ __(
-										'rồi xách ba lô lên và đi.',
-										'laca'
-									) }
-									allowedFormats={ [] }
-								/>
+								{ titleItalic && (
+									<>
+										{ ' ' }
+										<RichText
+											tagName="span"
+											value={ titleItalic }
+											onChange={ ( val ) =>
+												setAttributes( {
+													titleItalic: val,
+												} )
+											}
+											allowedFormats={ [] }
+										/>
+									</>
+								) }
 							</h1>
 
 							<RichText
@@ -251,7 +251,7 @@ export default function Edit( { attributes, setAttributes } ) {
 										__( 'Bắt đầu dự án', 'laca' ) }
 								</span>
 								{ secondaryText && (
-									<span className="ed-btn ed-btn--outline">
+									<span className="ed-btn ed-btn--secondary">
 										{ secondaryText }
 									</span>
 								) }
@@ -259,37 +259,17 @@ export default function Edit( { attributes, setAttributes } ) {
 						</div>
 
 						<figure className="hero-ed__figure">
-							<div className="ed-media hero-ed__media">
-								{ imageUrl ? (
+							<div className="ed-media ed-media--16x7 hero-ed__media">
+								{ resolvedImageUrl ? (
 									<img
-										src={ imageUrl }
+										src={ resolvedImageUrl }
 										alt={ imageCaption || '' }
 									/>
 								) : (
-									<div
-										className="hero-ed__placeholder"
-										aria-hidden="true"
-									>
-										<svg
-											viewBox="0 0 400 500"
-											fill="none"
-											xmlns="http://www.w3.org/2000/svg"
-										>
-											<circle
-												cx="296"
-												cy="120"
-												r="34"
-												className="hero-ed__svg-sun"
-											/>
-											<path
-												d="M0 370L115 245L205 330L292 220L400 340V500H0V370Z"
-												className="hero-ed__svg-ridge-far"
-											/>
-											<path
-												d="M0 415L148 300L256 392L345 318L400 375V500H0V415Z"
-												className="hero-ed__svg-ridge-near"
-											/>
-										</svg>
+									<div className="ed-media--empty hero-ed__placeholder">
+										<span>
+											{ __( 'Chưa có ảnh', 'laca' ) }
+										</span>
 									</div>
 								) }
 							</div>

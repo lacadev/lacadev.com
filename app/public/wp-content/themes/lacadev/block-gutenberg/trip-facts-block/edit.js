@@ -79,7 +79,10 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 			</InspectorControls>
 
-			<div { ...blockProps }>
+			<section
+				{ ...blockProps }
+				aria-label={ __( 'Thông tin chuyến đi', 'laca' ) }
+			>
 				<Notice status="info" isDismissible={ false }>
 					{ __(
 						'Nhập "Thông tin chuyến đi" ở khung meta bên dưới/bên phải trình soạn thảo. Các ô có dữ liệu sẽ tự động hiển thị tại đây.',
@@ -101,7 +104,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						) ) }
 					</dl>
 				) }
-			</div>
+			</section>
 		</>
 	);
 }

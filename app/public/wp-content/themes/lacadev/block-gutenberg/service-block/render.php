@@ -79,6 +79,8 @@ if (!empty($effective_post_ids)) {
                     </a>
                 </div>
             <?php endif; ?>
+        <?php elseif (defined('REST_REQUEST') && REST_REQUEST && current_user_can('edit_posts')) : ?>
+            <div class="ed-editor-notice"><?php echo esc_html__('Vui lòng chọn các dịch vụ trong thanh cấu hình bên phải.', 'laca'); ?></div>
         <?php endif; ?>
     </div>
 </section>

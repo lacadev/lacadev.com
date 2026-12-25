@@ -5,8 +5,8 @@ import {
 	InspectorControls,
 	useBlockEditContext,
 } from '@wordpress/block-editor';
-import previewImage from './preview.png';
 import { PanelBody, TextControl } from '@wordpress/components';
+import previewImage from './preview.png';
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { __unstableIsPreviewMode } = useBlockEditContext();
@@ -21,7 +21,7 @@ export default function Edit( { attributes, setAttributes } ) {
 			<div style={ { width: '100%', lineHeight: 0 } }>
 				<img
 					src={ previewImage }
-					alt="Block Preview"
+					alt={ __( 'Xem trước tuyên ngôn', 'laca' ) }
 					style={ {
 						width: '100%',
 						height: 'auto',
@@ -50,7 +50,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 				</PanelBody>
 			</InspectorControls>
-			<div { ...blockProps }>
+			<section { ...blockProps }>
 				<div className="container">
 					<RichText
 						tagName="p"
@@ -60,6 +60,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							setAttributes( { subtitle: val } )
 						}
 						placeholder={ __( 'Nhập phụ đề…', 'laca' ) }
+						allowedFormats={ [] }
 					/>
 					<RichText
 						tagName="h2"
@@ -69,7 +70,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						placeholder={ __( 'Nhập tuyên ngôn…', 'laca' ) }
 					/>
 				</div>
-			</div>
+			</section>
 		</>
 	);
 }

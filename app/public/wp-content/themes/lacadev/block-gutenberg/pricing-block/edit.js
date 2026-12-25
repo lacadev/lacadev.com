@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import {
 	useBlockProps,
@@ -24,6 +24,12 @@ function parseFeatures( raw ) {
 		.split( /\r?\n/ )
 		.map( ( line ) => line.trim() )
 		.filter( Boolean );
+}
+
+function stripHtml( value ) {
+	return String( value || '' )
+		.replace( /<[^>]*>/g, '' )
+		.trim();
 }
 
 export default function Edit( { attributes, setAttributes } ) {
@@ -110,63 +116,68 @@ export default function Edit( { attributes, setAttributes } ) {
 
 					{ plans.map( ( plan, index ) => {
 						const isOpen = openIndex === index;
+						const label = stripHtml( plan.name );
+						const prefix = sprintf(
+							/* translators: %d: item number in repeater */
+							__( 'Mục %d', 'laca' ),
+							index + 1
+						);
 						return (
-							<div
-								key={ index }
-								className="pricing-repeater-card"
-							>
-								<div className="pricing-repeater-card__head">
+							<div key={ index } className="ed-repeater-card">
+								<div className="ed-repeater-card__head">
 									<Button
 										variant="tertiary"
-										className="pricing-repeater-card__toggle"
+										className="ed-repeater-card__toggle"
 										onClick={ () =>
 											setOpenIndex( isOpen ? -1 : index )
 										}
 										aria-expanded={ isOpen }
 									>
 										<span>
-											{ plan.name ||
-												__( 'Gói', 'laca' ) +
-													' #' +
-													( index + 1 ) }
+											{ label
+												? `${ prefix } — ${ label }`
+												: prefix }
 										</span>
-										<span>{ isOpen ? '−' : '+' }</span>
+										<span>{ isOpen ? '▾' : '▸' }</span>
 									</Button>
-									<div className="pricing-repeater-card__actions">
-										<Button
-											size="small"
-											icon="arrow-up-alt2"
-											label={ __( 'Lên', 'laca' ) }
-											disabled={ index === 0 }
-											onClick={ () =>
-												movePlan( index, 'up' )
-											}
-										/>
-										<Button
-											size="small"
-											icon="arrow-down-alt2"
-											label={ __( 'Xuống', 'laca' ) }
-											disabled={
-												index === plans.length - 1
-											}
-											onClick={ () =>
-												movePlan( index, 'down' )
-											}
-										/>
-										<Button
-											size="small"
-											isDestructive
-											icon="no-alt"
-											label={ __( 'Xóa gói', 'laca' ) }
-											onClick={ () =>
-												removePlan( index )
-											}
-										/>
-									</div>
 								</div>
 
 								{ isOpen && (
-									<div className="pricing-repeater-card__body">
+									<div className="ed-repeater-card__body">
+										<div className="ed-repeater-card__actions">
+											<Button
+												size="small"
+												icon="arrow-up-alt2"
+												label={ __( 'Lên', 'laca' ) }
+												disabled={ index === 0 }
+												onClick={ () =>
+													movePlan( index, 'up' )
+												}
+											/>
+											<Button
+												size="small"
+												icon="arrow-down-alt2"
+												label={ __( 'Xuống', 'laca' ) }
+												disabled={
+													index === plans.length - 1
+												}
+												onClick={ () =>
+													movePlan( index, 'down' )
+												}
+											/>
+											<Button
+												size="small"
+												isDestructive
+												icon="no-alt"
+												label={ __(
+													'Xóa gói',
+													'laca'
+												) }
+												onClick={ () =>
+													removePlan( index )
+												}
+											/>
+										</div>
 										<TextControl
 											label={ __( 'Tên gói', 'laca' ) }
 											value={ plan.name || '' }
@@ -337,26 +348,56 @@ export default function Edit( { attributes, setAttributes } ) {
 										}` }
 									>
 										{ plan.featured && (
-											<span className="pricing__badge">
+											<span className="pricing__badge ed-meta">
 												{ __(
 													'Nhiều người chọn',
 													'laca'
 												) }
 											</span>
 										) }
-										<h3 className="pricing__name">
-											{ plan.name ||
-												__( 'Tên gói', 'laca' ) }
-										</h3>
-										{ plan.summary && (
-											<p className="pricing__summary">
-												{ plan.summary }
-											</p>
-										) }
-										<div className="pricing__price">
-											{ plan.price ||
-												__( 'Liên hệ', 'laca' ) }
-										</div>
+										<RichText
+											tagName="h3"
+											className="pricing__name"
+											value={ plan.name || '' }
+											onChange={ ( val ) =>
+												updatePlan( idx, 'name', val )
+											}
+											placeholder={ __(
+												'Tên gói',
+												'laca'
+											) }
+											allowedFormats={ [] }
+										/>
+										<RichText
+											tagName="p"
+											className="pricing__summary"
+											value={ plan.summary || '' }
+											onChange={ ( val ) =>
+												updatePlan(
+													idx,
+													'summary',
+													val
+												)
+											}
+											placeholder={ __(
+												'Mô tả ngắn',
+												'laca'
+											) }
+											allowedFormats={ [] }
+										/>
+										<RichText
+											tagName="div"
+											className="pricing__price"
+											value={ plan.price || '' }
+											onChange={ ( val ) =>
+												updatePlan( idx, 'price', val )
+											}
+											placeholder={ __(
+												'Liên hệ',
+												'laca'
+											) }
+											allowedFormats={ [] }
+										/>
 										{ feats.length > 0 && (
 											<ul className="pricing__features">
 												{ feats.map( ( feat, fIdx ) => (
@@ -378,7 +419,7 @@ export default function Edit( { attributes, setAttributes } ) {
 												className={ `ed-btn pricing__btn ${
 													plan.featured
 														? 'ed-btn--primary'
-														: 'ed-btn--outline'
+														: 'ed-btn--secondary'
 												}` }
 											>
 												{ plan.buttonText ||

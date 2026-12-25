@@ -8,6 +8,7 @@
   "category": "lacadev-blocks",
   "icon": "list-view",
   "editorScript": "lacadev-block-workflow-block-editor",
+  "editorStyle": "lacadev-block-workflow-block-editor",
   "style": "lacadev-block-workflow-block",
   "keywords": [
     "workflow",

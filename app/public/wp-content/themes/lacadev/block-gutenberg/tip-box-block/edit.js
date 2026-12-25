@@ -33,6 +33,8 @@ export default function Edit( { attributes, setAttributes } ) {
 		);
 	}
 
+	const isList = ! content || /<li[\s>]/i.test( content );
+
 	return (
 		<aside { ...blockProps }>
 			<RichText
@@ -43,15 +45,34 @@ export default function Edit( { attributes, setAttributes } ) {
 				placeholder={ __( 'Lưu ý nhỏ', 'laca' ) }
 				allowedFormats={ [] }
 			/>
-			<RichText
-				tagName="ul"
-				multiline="li"
-				className="tip-box__content"
-				value={ content }
-				onChange={ ( val ) => setAttributes( { content: val } ) }
-				placeholder={ __( 'Nhập từng dòng lưu ý…', 'laca' ) }
-				allowedFormats={ [ 'core/bold', 'core/italic', 'core/link' ] }
-			/>
+			{ isList ? (
+				<RichText
+					tagName="ul"
+					multiline="li"
+					className="tip-box__content"
+					value={ content }
+					onChange={ ( val ) => setAttributes( { content: val } ) }
+					placeholder={ __( 'Nhập từng dòng lưu ý…', 'laca' ) }
+					allowedFormats={ [
+						'core/bold',
+						'core/italic',
+						'core/link',
+					] }
+				/>
+			) : (
+				<RichText
+					tagName="div"
+					className="tip-box__content tip-box__content--prose"
+					value={ content }
+					onChange={ ( val ) => setAttributes( { content: val } ) }
+					placeholder={ __( 'Nhập từng dòng lưu ý…', 'laca' ) }
+					allowedFormats={ [
+						'core/bold',
+						'core/italic',
+						'core/link',
+					] }
+				/>
+			) }
 		</aside>
 	);
 }

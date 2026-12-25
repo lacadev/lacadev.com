@@ -128,8 +128,8 @@ if (!empty($attributes['className'])) {
                 </div>
             <?php endif; ?>
         <?php else : ?>
-            <?php if ($is_preview) : ?>
-                <div class="block-alert"><?php _e('Vui lòng chọn hoặc thêm bài viết để hiển thị.', 'laca'); ?></div>
+            <?php if (defined('REST_REQUEST') && REST_REQUEST && current_user_can('edit_posts')) : ?>
+                <div class="ed-editor-notice"><?php echo esc_html__('Chưa có bài viết phù hợp để hiển thị.', 'laca'); ?></div>
             <?php endif; ?>
         <?php endif; ?>
     </div>

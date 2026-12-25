@@ -1,4 +1,5 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
+import { useState } from '@wordpress/element';
 import {
 	useBlockProps,
 	InspectorControls,
@@ -12,7 +13,14 @@ import {
 	TextControl,
 	Button,
 } from '@wordpress/components';
+import { useSelect } from '@wordpress/data';
 import previewImage from './preview.png';
+
+function stripHtml( value ) {
+	return String( value || '' )
+		.replace( /<[^>]*>/g, '' )
+		.trim();
+}
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { __unstableIsPreviewMode } = useBlockEditContext();
@@ -26,9 +34,18 @@ export default function Edit( { attributes, setAttributes } ) {
 		tabs = [],
 	} = attributes;
 
+	const [ openAnchor, setOpenAnchor ] = useState( 0 );
+	const [ openTab, setOpenTab ] = useState( 0 );
+
 	const blockProps = useBlockProps( {
 		className: `ed-section block-page-intro block-page-intro--${ variant }`,
 	} );
+
+	const postTitle = useSelect(
+		( select ) =>
+			select( 'core/editor' )?.getEditedPostAttribute?.( 'title' ) || '',
+		[]
+	);
 
 	if (
 		( __unstableIsPreviewMode ?? false ) ||
@@ -49,38 +66,88 @@ export default function Edit( { attributes, setAttributes } ) {
 		);
 	}
 
+	const resolvedTitle = ( title || '' ).trim() || ( postTitle || '' ).trim();
+
 	const updateList = ( attrKey, list, index, field, value ) => {
 		const next = [ ...list ];
 		next[ index ] = { ...next[ index ], [ field ]: value };
 		setAttributes( { [ attrKey ]: next } );
 	};
 
+	const moveListItem = ( attrKey, list, index, direction, setOpen ) => {
+		const target = direction === 'up' ? index - 1 : index + 1;
+		if ( target < 0 || target >= list.length ) {
+			return;
+		}
+		const next = [ ...list ];
+		[ next[ index ], next[ target ] ] = [ next[ target ], next[ index ] ];
+		setAttributes( { [ attrKey ]: next } );
+		setOpen( target );
+	};
+
 	const addAnchor = () => {
-		setAttributes( {
-			anchors: [ ...anchors, { label: '', href: '#' } ],
-		} );
+		const next = [ ...anchors, { label: '', href: '#' } ];
+		setAttributes( { anchors: next } );
+		setOpenAnchor( next.length - 1 );
 	};
 
 	const removeAnchor = ( index ) => {
 		setAttributes( {
 			anchors: anchors.filter( ( _, i ) => i !== index ),
 		} );
+		setOpenAnchor( Math.max( 0, index - 1 ) );
 	};
 
 	const addTab = () => {
-		setAttributes( {
-			tabs: [
-				...tabs,
-				{ label: '', href: '/', active: tabs.length === 0 },
-			],
-		} );
+		const next = [
+			...tabs,
+			{ label: '', href: '/', active: tabs.length === 0 },
+		];
+		setAttributes( { tabs: next } );
+		setOpenTab( next.length - 1 );
 	};
 
 	const removeTab = ( index ) => {
 		setAttributes( {
 			tabs: tabs.filter( ( _, i ) => i !== index ),
 		} );
+		setOpenTab( Math.max( 0, index - 1 ) );
 	};
+
+	let hasActiveTab = false;
+	let activeTabLabel = '';
+	const validTabs = [];
+	const sourceTabs =
+		tabs.length > 0
+			? tabs
+			: [
+					{ label: __( 'Ghi chép nghề', 'laca' ), active: true },
+					{ label: __( 'Hành trình', 'laca' ), active: false },
+			  ];
+
+	sourceTabs.forEach( ( tab ) => {
+		const label = ( tab?.label || '' ).trim();
+		if ( ! label ) {
+			return;
+		}
+		const active = Boolean( tab.active ) && ! hasActiveTab;
+		if ( active ) {
+			hasActiveTab = true;
+			activeTabLabel = label;
+		}
+		validTabs.push( { label, active } );
+	} );
+
+	const isSubTermView =
+		hasActiveTab &&
+		resolvedTitle !== '' &&
+		resolvedTitle.toLowerCase() !== activeTabLabel.toLowerCase();
+
+	const validAnchors = anchors.filter(
+		( item ) =>
+			( item?.label || '' ).trim() !== '' &&
+			( item?.href || '' ).trim() !== ''
+	);
 
 	return (
 		<>
@@ -129,53 +196,136 @@ export default function Edit( { attributes, setAttributes } ) {
 								'laca'
 							) }
 						</p>
-						{ anchors.map( ( anchor, index ) => (
-							<div
-								key={ index }
-								className="page-intro-inspector-card"
-							>
-								<TextControl
-									label={ __( 'Nhãn chip', 'laca' ) }
-									value={ anchor.label || '' }
-									placeholder={ __( 'Tối ưu SEO', 'laca' ) }
-									onChange={ ( val ) =>
-										updateList(
-											'anchors',
-											anchors,
-											index,
-											'label',
-											val
-										)
-									}
-								/>
-								<TextControl
-									label={ __( 'Đường dẫn neo', 'laca' ) }
-									value={ anchor.href || '' }
-									placeholder="#seo"
-									help={ __(
-										'Khớp với anchorId của khối Dịch vụ chi tiết, ví dụ: #seo, #wp, #design.',
-										'laca'
+						{ anchors.map( ( anchor, index ) => {
+							const isOpen = openAnchor === index;
+							const label = stripHtml( anchor.label );
+							const prefix = sprintf(
+								/* translators: %d: item number in repeater */
+								__( 'Mục %d', 'laca' ),
+								index + 1
+							);
+							return (
+								<div key={ index } className="ed-repeater-card">
+									<div className="ed-repeater-card__head">
+										<Button
+											variant="tertiary"
+											className="ed-repeater-card__toggle"
+											onClick={ () =>
+												setOpenAnchor(
+													isOpen ? -1 : index
+												)
+											}
+											aria-expanded={ isOpen }
+										>
+											<span>
+												{ label
+													? `${ prefix } — ${ label }`
+													: prefix }
+											</span>
+											<span>{ isOpen ? '▾' : '▸' }</span>
+										</Button>
+									</div>
+									{ isOpen && (
+										<div className="ed-repeater-card__body">
+											<div className="ed-repeater-card__actions">
+												<Button
+													size="small"
+													icon="arrow-up-alt2"
+													label={ __(
+														'Lên',
+														'laca'
+													) }
+													disabled={ index === 0 }
+													onClick={ () =>
+														moveListItem(
+															'anchors',
+															anchors,
+															index,
+															'up',
+															setOpenAnchor
+														)
+													}
+												/>
+												<Button
+													size="small"
+													icon="arrow-down-alt2"
+													label={ __(
+														'Xuống',
+														'laca'
+													) }
+													disabled={
+														index ===
+														anchors.length - 1
+													}
+													onClick={ () =>
+														moveListItem(
+															'anchors',
+															anchors,
+															index,
+															'down',
+															setOpenAnchor
+														)
+													}
+												/>
+												<Button
+													size="small"
+													isDestructive
+													icon="no-alt"
+													label={ __(
+														'Xóa chip',
+														'laca'
+													) }
+													onClick={ () =>
+														removeAnchor( index )
+													}
+												/>
+											</div>
+											<TextControl
+												label={ __(
+													'Nhãn chip',
+													'laca'
+												) }
+												value={ anchor.label || '' }
+												placeholder={ __(
+													'Tối ưu SEO',
+													'laca'
+												) }
+												onChange={ ( val ) =>
+													updateList(
+														'anchors',
+														anchors,
+														index,
+														'label',
+														val
+													)
+												}
+											/>
+											<TextControl
+												label={ __(
+													'Đường dẫn neo',
+													'laca'
+												) }
+												value={ anchor.href || '' }
+												placeholder="#seo"
+												help={ __(
+													'Khớp với anchorId của khối Dịch vụ chi tiết, ví dụ: #seo, #wp, #design.',
+													'laca'
+												) }
+												onChange={ ( val ) =>
+													updateList(
+														'anchors',
+														anchors,
+														index,
+														'href',
+														val
+													)
+												}
+											/>
+										</div>
 									) }
-									onChange={ ( val ) =>
-										updateList(
-											'anchors',
-											anchors,
-											index,
-											'href',
-											val
-										)
-									}
-								/>
-								<Button
-									size="small"
-									variant="link"
-									isDestructive
-									onClick={ () => removeAnchor( index ) }
-								>
-									{ __( 'Xóa chip', 'laca' ) }
-								</Button>
-							</div>
-						) ) }
+								</div>
+							);
+						} ) }
 						<Button
 							variant="secondary"
 							onClick={ addAnchor }
@@ -194,65 +344,150 @@ export default function Edit( { attributes, setAttributes } ) {
 						title={ __( 'Tab sổ ghi chép', 'laca' ) }
 						initialOpen={ true }
 					>
-						{ tabs.map( ( tab, index ) => (
-							<div
-								key={ index }
-								className="page-intro-inspector-card"
-							>
-								<TextControl
-									label={ __( 'Tên tab', 'laca' ) }
-									value={ tab.label || '' }
-									placeholder={ __(
-										'Ghi chép nghề',
-										'laca'
+						{ tabs.map( ( tab, index ) => {
+							const isOpen = openTab === index;
+							const label = stripHtml( tab.label );
+							const prefix = sprintf(
+								/* translators: %d: item number in repeater */
+								__( 'Mục %d', 'laca' ),
+								index + 1
+							);
+							return (
+								<div key={ index } className="ed-repeater-card">
+									<div className="ed-repeater-card__head">
+										<Button
+											variant="tertiary"
+											className="ed-repeater-card__toggle"
+											onClick={ () =>
+												setOpenTab(
+													isOpen ? -1 : index
+												)
+											}
+											aria-expanded={ isOpen }
+										>
+											<span>
+												{ label
+													? `${ prefix } — ${ label }`
+													: prefix }
+											</span>
+											<span>{ isOpen ? '▾' : '▸' }</span>
+										</Button>
+									</div>
+									{ isOpen && (
+										<div className="ed-repeater-card__body">
+											<div className="ed-repeater-card__actions">
+												<Button
+													size="small"
+													icon="arrow-up-alt2"
+													label={ __(
+														'Lên',
+														'laca'
+													) }
+													disabled={ index === 0 }
+													onClick={ () =>
+														moveListItem(
+															'tabs',
+															tabs,
+															index,
+															'up',
+															setOpenTab
+														)
+													}
+												/>
+												<Button
+													size="small"
+													icon="arrow-down-alt2"
+													label={ __(
+														'Xuống',
+														'laca'
+													) }
+													disabled={
+														index ===
+														tabs.length - 1
+													}
+													onClick={ () =>
+														moveListItem(
+															'tabs',
+															tabs,
+															index,
+															'down',
+															setOpenTab
+														)
+													}
+												/>
+												<Button
+													size="small"
+													isDestructive
+													icon="no-alt"
+													label={ __(
+														'Xóa tab',
+														'laca'
+													) }
+													onClick={ () =>
+														removeTab( index )
+													}
+												/>
+											</div>
+											<TextControl
+												label={ __(
+													'Tên tab',
+													'laca'
+												) }
+												value={ tab.label || '' }
+												placeholder={ __(
+													'Ghi chép nghề',
+													'laca'
+												) }
+												onChange={ ( val ) =>
+													updateList(
+														'tabs',
+														tabs,
+														index,
+														'label',
+														val
+													)
+												}
+											/>
+											<TextControl
+												label={ __(
+													'Đường dẫn tab',
+													'laca'
+												) }
+												value={ tab.href || '' }
+												placeholder="/category/ghi-chep-nghe/"
+												onChange={ ( val ) =>
+													updateList(
+														'tabs',
+														tabs,
+														index,
+														'href',
+														val
+													)
+												}
+											/>
+											<ToggleControl
+												label={ __(
+													'Đang chọn (Active)',
+													'laca'
+												) }
+												checked={ Boolean(
+													tab.active
+												) }
+												onChange={ ( val ) =>
+													updateList(
+														'tabs',
+														tabs,
+														index,
+														'active',
+														val
+													)
+												}
+											/>
+										</div>
 									) }
-									onChange={ ( val ) =>
-										updateList(
-											'tabs',
-											tabs,
-											index,
-											'label',
-											val
-										)
-									}
-								/>
-								<TextControl
-									label={ __( 'Đường dẫn tab', 'laca' ) }
-									value={ tab.href || '' }
-									placeholder="/category/ghi-chep-nghe/"
-									onChange={ ( val ) =>
-										updateList(
-											'tabs',
-											tabs,
-											index,
-											'href',
-											val
-										)
-									}
-								/>
-								<ToggleControl
-									label={ __( 'Đang chọn (Active)', 'laca' ) }
-									checked={ Boolean( tab.active ) }
-									onChange={ ( val ) =>
-										updateList(
-											'tabs',
-											tabs,
-											index,
-											'active',
-											val
-										)
-									}
-								/>
-								<Button
-									size="small"
-									variant="link"
-									isDestructive
-									onClick={ () => removeTab( index ) }
-								>
-									{ __( 'Xóa tab', 'laca' ) }
-								</Button>
-							</div>
-						) ) }
+								</div>
+							);
+						} ) }
 						<Button
 							variant="secondary"
 							onClick={ addTab }
@@ -269,47 +504,73 @@ export default function Edit( { attributes, setAttributes } ) {
 
 			<section { ...blockProps }>
 				<div className="ed-wrap">
-					{ showBreadcrumb && (
-						<div className="page-intro__breadcrumb ed-meta">
+					{ showBreadcrumb && resolvedTitle && (
+						<nav
+							className="page-intro__breadcrumb ed-meta"
+							aria-label={ __( 'Đường dẫn trang', 'laca' ) }
+						>
 							<span>{ __( 'Trang chủ', 'laca' ) }</span>
-							<span aria-hidden="true"> / </span>
-							<span>{ title || __( 'Dịch vụ', 'laca' ) }</span>
-						</div>
+							<span
+								className="page-intro__bc-sep"
+								aria-hidden="true"
+							>
+								/
+							</span>
+							<span aria-current="page">{ resolvedTitle }</span>
+						</nav>
 					) }
 
-					{ variant === 'journal-tabs' ? (
-						<div className="page-intro__tabs">
-							{ ( tabs.length > 0
-								? tabs
-								: [
-										{
-											label: __(
-												'Ghi chép nghề',
-												'laca'
-											),
-											active: true,
-										},
-										{
-											label: __( 'Hành trình', 'laca' ),
-											active: false,
-										},
-								  ]
-							).map( ( tab, idx ) => (
-								<span
-									key={ idx }
-									className={
-										tab.active
-											? 'page-intro__tab page-intro__tab--active'
-											: 'page-intro__tab'
-									}
-								>
-									{ tab.label ||
-										__( 'Tab', 'laca' ) +
-											' #' +
-											( idx + 1 ) }
-								</span>
-							) ) }
-						</div>
+					{ variant === 'journal-tabs' && validTabs.length > 0 ? (
+						<>
+							{ isSubTermView && (
+								<h1 className="screen-reader-text">
+									{ sprintf(
+										/* translators: 1: sub-category name, 2: notebook name */
+										__( '%1$s — %2$s', 'laca' ),
+										resolvedTitle,
+										activeTabLabel
+									) }
+								</h1>
+							) }
+							{ ! isSubTermView &&
+								! hasActiveTab &&
+								resolvedTitle && (
+									<h1 className="page-intro__title">
+										<span className="page-intro__title-main">
+											{ resolvedTitle }
+										</span>
+									</h1>
+								) }
+							<nav
+								className="page-intro__tabs"
+								aria-label={ __(
+									'Chuyển cuốn sổ ghi chép',
+									'laca'
+								) }
+							>
+								{ validTabs.map( ( tab, idx ) =>
+									tab.active && ! isSubTermView ? (
+										<h1
+											key={ idx }
+											className="page-intro__tab page-intro__tab--active"
+										>
+											{ tab.label }
+										</h1>
+									) : (
+										<span
+											key={ idx }
+											className={
+												tab.active
+													? 'page-intro__tab page-intro__tab--active'
+													: 'page-intro__tab'
+											}
+										>
+											{ tab.label }
+										</span>
+									)
+								) }
+							</nav>
+						</>
 					) : (
 						<h1 className="page-intro__title">
 							<RichText
@@ -319,22 +580,27 @@ export default function Edit( { attributes, setAttributes } ) {
 								onChange={ ( val ) =>
 									setAttributes( { title: val } )
 								}
-								placeholder={ __( 'Dịch vụ', 'laca' ) }
-								allowedFormats={ [] }
-							/>
-							<RichText
-								tagName="em"
-								className="page-intro__title-italic"
-								value={ titleItalic }
-								onChange={ ( val ) =>
-									setAttributes( { titleItalic: val } )
+								placeholder={
+									postTitle || __( 'Dịch vụ', 'laca' )
 								}
-								placeholder={ __(
-									'Phần nhấn nghiêng (tùy chọn)…',
-									'laca'
-								) }
 								allowedFormats={ [] }
 							/>
+							{ titleItalic && (
+								<>
+									{ ' ' }
+									<RichText
+										tagName="em"
+										className="page-intro__title-italic"
+										value={ titleItalic }
+										onChange={ ( val ) =>
+											setAttributes( {
+												titleItalic: val,
+											} )
+										}
+										allowedFormats={ [] }
+									/>
+								</>
+							) }
 						</h1>
 					) }
 
@@ -351,18 +617,19 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 				</div>
 
-				{ variant === 'default' && anchors.length > 0 && (
+				{ variant === 'default' && validAnchors.length > 0 && (
 					<div className="page-intro__anchors-bar">
 						<div className="ed-wrap">
-							<div className="page-intro__anchors">
-								{ anchors.map( ( anchor, idx ) => (
+							<nav
+								className="page-intro__anchors"
+								aria-label={ __( 'Mục lục nhanh', 'laca' ) }
+							>
+								{ validAnchors.map( ( anchor, idx ) => (
 									<span key={ idx } className="ed-chip">
-										{ anchor.label ||
-											anchor.href ||
-											'#' + ( idx + 1 ) }
+										{ anchor.label }
 									</span>
 								) ) }
-							</div>
+							</nav>
 						</div>
 					</div>
 				) }

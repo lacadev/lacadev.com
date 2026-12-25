@@ -433,13 +433,28 @@ function app_action_editor_enqueue_assets()
         true
     );
 
-    /**
-    * Enqueue styles.
-    */
+    app_enqueue_editor_css_bundle();
+}
+
+/**
+ * Enqueue editor CSS bundle and CSS variables once per request (supports both iframe and non-iframe editor).
+ *
+ * @return void
+ */
+function app_enqueue_editor_css_bundle()
+{
+    $template_dir = dirname(get_stylesheet_directory_uri());
+
+    $already_enqueued = wp_style_is('theme-editor-css-bundle', 'enqueued');
+
     Assets::enqueueStyle(
         'theme-editor-css-bundle',
         $template_dir . '/dist/styles/editor.css'
     );
+
+    if ($already_enqueued) {
+        return;
+    }
 
     // Support for block editor styles (classic and modern)
     add_editor_style($template_dir . '/dist/styles/editor.css');
@@ -455,10 +470,24 @@ function app_action_editor_enqueue_assets()
             --primary-color-dark: {$laca_colors['primary_dark']};
             --secondary-color-dark: {$laca_colors['secondary_dark']};
             --bg-color-dark: {$laca_colors['bg_dark']};
-            font-family: 'Quicksand', sans-serif !important;
+            font-family: 'Quicksand', sans-serif;
         }
     ";
     wp_add_inline_style('theme-editor-css-bundle', $custom_css);
+}
+
+/**
+ * Enqueue editor CSS inside block editor iframe (Mobile/Tablet previews & WP 6.x iframe canvas).
+ *
+ * @return void
+ */
+function app_action_editor_block_assets()
+{
+    if (!is_admin()) {
+        return;
+    }
+
+    app_enqueue_editor_css_bundle();
 }
 
 /**

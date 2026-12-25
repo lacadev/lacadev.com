@@ -88,9 +88,9 @@ export default function Edit( { attributes, setAttributes } ) {
 					<div className="shop-teaser__grid">
 						<div className="shop-teaser__content">
 							{ badge && (
-								<span className="ed-chip shop-teaser__badge">
+								<p className="shop-teaser__badge ed-meta">
 									{ badge }
-								</span>
+								</p>
 							) }
 							<RichText
 								tagName="h2"
@@ -121,22 +121,35 @@ export default function Edit( { attributes, setAttributes } ) {
 						</div>
 
 						<div className="shop-teaser__action">
-							<div className="ed-nl-form">
-								<div className="ed-nl-form__row">
-									<div className="ed-nl-form__input shop-teaser__fake-input">
-										{ __( 'Email của bạn…', 'laca' ) }
+							{ shopUrl && shopUrl.trim() ? (
+								<span className="ed-link">
+									{ __( 'Vào cửa hàng', 'laca' ) }
+								</span>
+							) : (
+								<div className="ed-nl-form">
+									<div className="ed-nl-form__row">
+										<input
+											type="email"
+											className="ed-nl-form__input"
+											placeholder={ __(
+												'Email của bạn…',
+												'laca'
+											) }
+											disabled
+											readOnly
+										/>
+										<span className="ed-btn ed-btn--primary ed-nl-form__submit">
+											{ buttonText ||
+												__( 'Nhận thông báo', 'laca' ) }
+										</span>
 									</div>
-									<span className="ed-btn ed-btn--primary ed-nl-form__submit">
-										{ buttonText ||
-											__( 'Nhận thông báo', 'laca' ) }
-									</span>
+									{ note && (
+										<p className="ed-nl-form__note ed-meta">
+											{ note }
+										</p>
+									) }
 								</div>
-								{ note && (
-									<p className="ed-nl-form__note ed-meta">
-										{ note }
-									</p>
-								) }
-							</div>
+							) }
 						</div>
 					</div>
 				</div>
