@@ -100,17 +100,11 @@ $anchor_attr = !empty($attributes['anchor'])
     <div class="ed-wrap">
         <?php if ($show_breadcrumb) :
             $bc_html = function_exists('laca_seo_get_breadcrumbs') ? trim((string) laca_seo_get_breadcrumbs()) : '';
+            if ($bc_html !== '') :
         ?>
-            <?php if ($bc_html !== '') : ?>
                 <div class="page-intro__breadcrumb ed-meta">
                     <?php echo wp_kses_post($bc_html); ?>
                 </div>
-            <?php elseif ($title !== '') : ?>
-                <nav class="page-intro__breadcrumb ed-meta" aria-label="<?php esc_attr_e('Đường dẫn trang', 'laca'); ?>">
-                    <a href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Trang chủ', 'laca'); ?></a>
-                    <span class="page-intro__bc-sep" aria-hidden="true">/</span>
-                    <span aria-current="page"><?php echo esc_html($title); ?></span>
-                </nav>
             <?php endif; ?>
         <?php endif; ?>
 

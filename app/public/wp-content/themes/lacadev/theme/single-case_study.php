@@ -24,26 +24,37 @@ if (!defined('ABSPATH')) {
 
 $post_id = (int) get_the_ID();
 
+$render_cs_breadcrumb = static function (array $cs_meta): string {
+    if (!function_exists('laca_seo_get_breadcrumbs')) {
+        return '';
+    }
+    $html = trim((string) laca_seo_get_breadcrumbs());
+    if ($html === '') {
+        return '';
+    }
+    $html = wp_kses_post($html);
+    if (!empty($cs_meta['anonymous']) && function_exists('laca_cs_scrub_client_html')) {
+        $html = laca_cs_scrub_client_html($html, $cs_meta);
+    }
+    return $html;
+};
+
 if (post_password_required($post_id)) {
-    $archive_url     = (string) get_post_type_archive_link('case_study');
-    $protected_meta  = function_exists('laca_cs_meta') ? laca_cs_meta($post_id) : [];
-    $protected_title = (string) get_the_title($post_id);
+    $protected_meta    = function_exists('laca_cs_meta') ? laca_cs_meta($post_id) : [];
+    $protected_title   = (string) get_the_title($post_id);
     if (!empty($protected_meta['anonymous']) && function_exists('laca_cs_scrub_client')) {
         $protected_title = laca_cs_scrub_client($protected_title, $protected_meta);
     }
+    $protected_bc_html = $render_cs_breadcrumb($protected_meta);
     ?>
     <article class="ed-cs-single ed-cs-single--protected">
         <header class="ed-cs-hero">
             <div class="ed-wrap">
-                <nav class="ed-cs-hero__breadcrumb ed-meta" aria-label="<?php esc_attr_e('Đường dẫn trang', 'laca'); ?>">
-                    <a href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Trang chủ', 'laca'); ?></a>
-                    <span class="ed-cs-hero__bc-sep" aria-hidden="true">/</span>
-                    <?php if ($archive_url !== '') : ?>
-                        <a href="<?php echo esc_url($archive_url); ?>"><?php esc_html_e('Dự án tiêu biểu', 'laca'); ?></a>
-                        <span class="ed-cs-hero__bc-sep" aria-hidden="true">/</span>
-                    <?php endif; ?>
-                    <span aria-current="page"><?php echo esc_html($protected_title); ?></span>
-                </nav>
+                <?php if ($protected_bc_html !== '') : ?>
+                    <div class="ed-cs-hero__breadcrumb ed-meta">
+                        <?php echo $protected_bc_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized with wp_kses_post + laca_cs_scrub_client_html ?>
+                    </div>
+                <?php endif; ?>
 
                 <h1 class="ed-cs-hero__title"><?php echo esc_html($protected_title); ?></h1>
             </div>
@@ -133,13 +144,7 @@ $primary_svc    = ($primary_svc_id > 0 && isset($svc_map[$primary_svc_id])) ? $s
 $related_posts  = function_exists('laca_cs_related') ? laca_cs_related($post_id, $primary_svc_id, 2) : [];
 
 $archive_url = (string) get_post_type_archive_link('case_study');
-$bc_html     = function_exists('laca_seo_get_breadcrumbs') ? trim((string) laca_seo_get_breadcrumbs()) : '';
-if ($bc_html !== '') {
-    $bc_html = wp_kses_post($bc_html);
-    if (function_exists('laca_cs_scrub_client_html') && !empty($meta['anonymous'])) {
-        $bc_html = laca_cs_scrub_client_html($bc_html, $meta);
-    }
-}
+$bc_html     = $render_cs_breadcrumb($meta);
 
 $contact_url = '';
 $contact_pages = get_pages([
@@ -169,16 +174,6 @@ if (function_exists('laca_cs_scrub_client_html') && !empty($meta['anonymous'])) 
                 <div class="ed-cs-hero__breadcrumb ed-meta">
                     <?php echo $bc_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized with wp_kses_post + laca_cs_scrub_client_html ?>
                 </div>
-            <?php else : ?>
-                <nav class="ed-cs-hero__breadcrumb ed-meta" aria-label="<?php esc_attr_e('Đường dẫn trang', 'laca'); ?>">
-                    <a href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Trang chủ', 'laca'); ?></a>
-                    <span class="ed-cs-hero__bc-sep" aria-hidden="true">/</span>
-                    <?php if ($archive_url !== '') : ?>
-                        <a href="<?php echo esc_url($archive_url); ?>"><?php esc_html_e('Dự án tiêu biểu', 'laca'); ?></a>
-                        <span class="ed-cs-hero__bc-sep" aria-hidden="true">/</span>
-                    <?php endif; ?>
-                    <span aria-current="page"><?php echo esc_html($title); ?></span>
-                </nav>
             <?php endif; ?>
 
             <?php if ($eyebrow_line !== '') : ?>

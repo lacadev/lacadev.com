@@ -505,19 +505,25 @@ export default function Edit( { attributes, setAttributes } ) {
 			<section { ...blockProps }>
 				<div className="ed-wrap">
 					{ showBreadcrumb && resolvedTitle && (
-						<nav
-							className="page-intro__breadcrumb ed-meta"
-							aria-label={ __( 'Đường dẫn trang', 'laca' ) }
-						>
-							<span>{ __( 'Trang chủ', 'laca' ) }</span>
-							<span
-								className="page-intro__bc-sep"
-								aria-hidden="true"
+						<div className="page-intro__breadcrumb ed-meta">
+							<nav
+								className="laca-seo-breadcrumb rank-math-breadcrumb"
+								aria-label={ __( 'Đường dẫn trang', 'laca' ) }
 							>
-								/
-							</span>
-							<span aria-current="page">{ resolvedTitle }</span>
-						</nav>
+								<p>
+									<span>{ __( 'Trang chủ', 'laca' ) }</span>
+									<span
+										className="separator"
+										aria-hidden="true"
+									>
+										/
+									</span>
+									<span className="last" aria-current="page">
+										{ resolvedTitle }
+									</span>
+								</p>
+							</nav>
+						</div>
 					) }
 
 					{ variant === 'journal-tabs' && validTabs.length > 0 ? (

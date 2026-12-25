@@ -2,6 +2,7 @@
 
 namespace App\Features\LacaSeo\Frontend;
 
+use App\Features\LacaSeo\Compat\Polylang;
 use App\Features\LacaSeo\Core\Helper;
 use App\Features\LacaSeo\Core\Settings;
 use WP_Post;
@@ -37,14 +38,36 @@ class Breadcrumbs
         ];
 
         $home_label = trim((string) Settings::get('general.breadcrumbs_home_label', ''));
+        if ($home_label !== '') {
+            $home_label = trim(Polylang::translate($home_label));
+        }
         if ($home_label === '') {
             $home_label = __('Trang chủ', 'laca');
         }
 
+        $prefix = (string) Settings::get('general.breadcrumbs_prefix', '');
+        if ($prefix !== '') {
+            $prefix = Polylang::translate($prefix);
+        }
+
+        $saved_home_link = trim((string) Settings::get('general.breadcrumbs_home_link', ''));
+        $saved_trimmed   = untrailingslashit($saved_home_link);
+        $site_home_raw   = untrailingslashit((string) get_option('home'));
+        $wp_home_raw     = untrailingslashit((string) home_url());
+
+        if (
+            function_exists('pll_home_url')
+            && ($saved_trimmed === '' || $saved_trimmed === $site_home_raw || $saved_trimmed === $wp_home_raw)
+        ) {
+            $home_link = (string) pll_home_url();
+        } else {
+            $home_link = $saved_home_link !== '' ? $saved_home_link : home_url();
+        }
+
         $this->strings = [
-            'prefix'         => (string) Settings::get('general.breadcrumbs_prefix', ''),
+            'prefix'         => $prefix,
             'home'           => $home_label,
-            'home_link'      => (string) Settings::get('general.breadcrumbs_home_link', home_url()),
+            'home_link'      => $home_link,
             'error404'       => (string) Settings::get('general.breadcrumbs_404_label', '404 Error: page not found'),
             'search_format'  => (string) Settings::get('general.breadcrumbs_search_format', 'Results for %s'),
             'archive_format' => (string) Settings::get('general.breadcrumbs_archive_format', 'Archives for %s'),
@@ -71,9 +94,13 @@ class Breadcrumbs
      */
     public function getBreadcrumb(array $args = []): string
     {
+        if (Settings::get('general.breadcrumbs', 'off') !== 'on') {
+            return '';
+        }
+
         $args = wp_parse_args($args, [
             'separator'   => $this->settings['separator'],
-            'wrap_before' => '<nav aria-label="breadcrumbs" class="laca-seo-breadcrumb rank-math-breadcrumb"><p>',
+            'wrap_before' => '<nav aria-label="' . esc_attr__('Đường dẫn trang', 'laca') . '" class="laca-seo-breadcrumb rank-math-breadcrumb"><p>',
             'wrap_after'  => '</p></nav>',
             'before'      => '',
             'after'       => '',
@@ -88,6 +115,10 @@ class Breadcrumbs
         }
         $size = count($crumbs);
 
+        if ($size === 0) {
+            return '';
+        }
+
         if (!empty($this->strings['prefix'])) {
             $html .= sprintf('<span class="label">%s</span> ', esc_html($this->strings['prefix']));
         }
@@ -95,12 +126,12 @@ class Breadcrumbs
         foreach ($crumbs as $key => $crumb) {
             $link = !empty($crumb[1]) && ($remove_title || $size !== $key + 1);
             $link = $link ? '<a href="' . esc_url($crumb[1]) . '">' . esc_html($crumb[0]) . '</a>' :
-                '<span class="last">' . esc_html($crumb[0]) . '</span>';
+                '<span class="last" aria-current="page">' . esc_html($crumb[0]) . '</span>';
 
             $html .= wp_kses_post($args['before']) . $link . wp_kses_post($args['after']);
 
             if ($size !== $key + 1) {
-                $html .= '<span class="separator"> ' . wp_kses_post($args['separator']) . ' </span>';
+                $html .= '<span class="separator" aria-hidden="true">' . wp_kses_post($args['separator']) . '</span>';
             }
         }
 

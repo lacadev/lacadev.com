@@ -23,7 +23,6 @@ if (!$current_term instanceof \WP_Term && $title === '' && empty($tabs)) {
 }
 
 $bc_html = function_exists('laca_seo_get_breadcrumbs') ? trim((string) laca_seo_get_breadcrumbs()) : '';
-$home    = function_exists('pll_home_url') ? (string) pll_home_url() : home_url('/');
 ?>
 
 <div class="ed-notebook-topbar">
@@ -33,12 +32,6 @@ $home    = function_exists('pll_home_url') ? (string) pll_home_url() : home_url(
                 <div class="ed-notebook-topbar__breadcrumb ed-meta">
                     <?php echo wp_kses_post($bc_html); ?>
                 </div>
-            <?php elseif ($title !== '') : ?>
-                <nav class="ed-notebook-topbar__breadcrumb ed-meta" aria-label="<?php esc_attr_e('Đường dẫn trang', 'laca'); ?>">
-                    <a href="<?php echo esc_url($home); ?>"><?php esc_html_e('Trang chủ', 'laca'); ?></a>
-                    <span class="ed-notebook-topbar__bc-sep" aria-hidden="true">/</span>
-                    <span aria-current="page"><?php echo esc_html($title); ?></span>
-                </nav>
             <?php endif; ?>
 
             <?php if (!empty($tabs)) : ?>

@@ -355,7 +355,7 @@ add_action('woocommerce_single_product_summary', static function (): void {
     global $product;
 
     if (function_exists('laca_seo_get_breadcrumbs')) {
-        $bc = trim((string) laca_seo_get_breadcrumbs(['separator' => '/']));
+        $bc = trim((string) laca_seo_get_breadcrumbs());
         if ($bc !== '') {
             echo '<div class="ed-single-product__bc ed-meta">' . wp_kses_post($bc) . '</div>';
         }

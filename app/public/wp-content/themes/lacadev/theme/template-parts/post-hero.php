@@ -75,7 +75,7 @@ if ($is_journey) {
 }
 
 $bc_html = function_exists('laca_seo_get_breadcrumbs')
-    ? trim((string) laca_seo_get_breadcrumbs(['separator' => '/']))
+    ? trim((string) laca_seo_get_breadcrumbs())
     : '';
 
 $has_thumb = has_post_thumbnail($post_id);

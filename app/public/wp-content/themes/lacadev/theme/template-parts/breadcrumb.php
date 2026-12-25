@@ -2,7 +2,7 @@
 /**
  * Shared Editorial Breadcrumb Partial.
  *
- * Renders Be Vietnam Pro 12px muted breadcrumb separated by `/`, aligned inside `.ed-wrap`.
+ * Renders Laca SEO breadcrumbs aligned inside `.ed-wrap`.
  *
  * @package WPEmergeTheme
  */
@@ -11,23 +11,9 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$bc_html = '';
-if (function_exists('laca_seo_get_breadcrumbs')) {
-    $bc_html = trim((string) laca_seo_get_breadcrumbs(['separator' => '/']));
-} elseif (function_exists('rank_math_get_breadcrumbs')) {
-    $bc_html = trim((string) rank_math_get_breadcrumbs(['separator' => '/']));
-}
-
-if ($bc_html === '') {
-    $current_title = function_exists('getPageTitle') ? trim((string) getPageTitle()) : trim((string) get_the_title());
-    if ($current_title !== '') {
-        $bc_html = '<nav aria-label="' . esc_attr__('Đường dẫn trang', 'laca') . '" class="laca-seo-breadcrumb"><p>'
-            . '<a href="' . esc_url(home_url('/')) . '">' . esc_html__('Trang chủ', 'laca') . '</a>'
-            . '<span class="separator" aria-hidden="true"> / </span>'
-            . '<span class="last" aria-current="page">' . esc_html($current_title) . '</span>'
-            . '</p></nav>';
-    }
-}
+$bc_html = function_exists('laca_seo_get_breadcrumbs')
+    ? trim((string) laca_seo_get_breadcrumbs())
+    : '';
 
 if ($bc_html === '') {
     return;
