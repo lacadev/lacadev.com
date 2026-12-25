@@ -4,10 +4,35 @@ includes:
 parameters:
     level: 1
     phpVersion: 80100
+    bootstrapFiles:
+        - vendor/autoload.php
+    scanFiles:
+        - vendor/htmlburger/carbon-fields/core/functions.php
+        - theme/setup/recaptcha.php
     paths:
         - app/src
     excludePaths:
         analyseAndScan:
             - app/src/Databases/DB.php (?)
             - app/src/Models/Post.php (?)
+        analyse:
+            # Extends WooCommerce classes (non-ignorable in PHPStan 2.x; WooCommerce stubs not installed in CI).
+            - app/src/Features/SePay/Gateway.php
+            - app/src/Features/SePay/GatewayBlocks.php
+    ignoreErrors:
+        -
+            message: '#on an unknown class WP_CLI\.$#'
+            identifier: class.notFound
+        -
+            message: '#^Function WP_CLI\\Utils\\[a-z_]+ not found\.$#'
+            identifier: function.notFound
+        -
+            message: '#^(Instantiated class|Class) WC_(Order|Shipping_Zone) not found\.$#'
+            identifier: class.notFound
+        -
+            message: '#^Function wc_get_order(_status_name)? not found\.$#'
+            identifier: function.notFound
+        -
+            message: '#^Constant (AUTH_KEY|SECURE_AUTH_SALT|DB_NAME) not found\.$#'
+            identifier: constant.notFound
     reportUnmatchedIgnoredErrors: false
