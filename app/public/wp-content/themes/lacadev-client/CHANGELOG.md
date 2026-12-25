@@ -1,5 +1,14 @@
 # Nhật ký thay đổi (Changelog)
 
+## [3.10.6] - 2026-12-26
+
+### Sửa lỗi
+- **Trang đăng ký / quên mật khẩu / đặt lại mật khẩu (`wp-login.php`)**: Gom CSS của `#loginform` cho `#registerform`, `#lostpasswordform`, `#resetpassform` (ô nhập `#user_email`, `#pass1`, `#pass2`, nút hiện mật khẩu, thanh độ mạnh mật khẩu, `.pw-weak`, `#reg_passmail`, nút gửi) chỉ bằng biến `--lf-*`, đạt tương phản ở cả nền ngày và đêm.
+- **Nhãn và link chân form đúng ngữ cảnh (`resources/scripts/login/index.js`)**: Gắn nhãn/placeholder riêng cho từng form; đổi chữ link `#nav` theo `action` trong `href` (không theo vị trí) — trang đăng ký hiện "Đăng nhập" thay vì "Rớt chìa khoá?".
+
+### Quốc tế hoá (i18n)
+- Thêm 6 chuỗi gettext (`registerUserLabel`, `registerUserPlaceholder`, `registerEmailLabel`, `registerEmailPlaceholder`, `lostUserLabel`, `loginLink`) trong `theme/setup/assets.php` và bản dịch `en_US`.
+
 ## [3.10.5] - 2026-12-23
 
 ### Bảo mật
