@@ -1,5 +1,6 @@
 @use "../../resources/styles/theme/abstracts/variables" as *;
 @use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
 
 .block-journal-split {
   .journal-split {
@@ -64,6 +65,353 @@
 
       @include mix.maxWidth($xs) {
         grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    &__journey {
+      min-width: 0;
+
+      // Layout A (mini): "Sổ tay cung đường"
+      &--notebook {
+        display: flex;
+        flex-direction: column;
+        gap: $edSpace5;
+        margin-top: $edSpace4;
+        padding: $edSpace4;
+        background-color: $edJPaper;
+
+        .ed-eyebrow,
+        .ed-card__route,
+        .ed-trip-stats--cells .ed-trip-stats__label {
+          color: $edJMuted;
+        }
+
+        .ed-jn-mini__feat {
+          display: flex;
+          flex-direction: column;
+          gap: 0;
+          min-width: 0;
+        }
+
+        .ed-jn-mini__box {
+          display: flex;
+          flex-direction: column;
+          gap: $edSpace3;
+          padding-top: $edSpace4;
+          background-color: $edJPaper;
+        }
+
+        .ed-jn-mini__eyebrow {
+          margin: 0;
+        }
+
+        .ed-jn-mini__title {
+          @include ed-type(h3);
+
+          margin: 0;
+        }
+
+        .ed-jn-mini__route {
+          @include ed-type(sm);
+
+          margin: 0;
+          color: $edJMuted;
+        }
+
+        .ed-jn-mini__box .ed-trip-stats--cells {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: $edSpace2 $edSpace3;
+          padding: $edSpace3 0;
+          border-color: color-mix(in srgb, var(--ed-ink) 14%, transparent);
+        }
+
+        .ed-jn-list {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .ed-card--journey-row {
+          grid-template-columns: 40% minmax(0, 1fr);
+          gap: $edSpace4;
+          align-items: start;
+          padding: $edSpace4 0;
+          border-top: 1px solid color-mix(in srgb, var(--ed-ink) 14%, transparent);
+
+          &:first-child {
+            padding-top: $edSpace4;
+            border-top: 1px solid color-mix(in srgb, var(--ed-ink) 14%, transparent);
+          }
+
+          &:last-child {
+            padding-bottom: 0;
+          }
+
+          @include mix.maxWidth($xs) {
+            grid-template-columns: minmax(0, 1fr);
+            gap: $edSpace3;
+          }
+
+          .ed-card__body {
+            gap: $edSpace2;
+          }
+
+          .ed-card__row-meta {
+            gap: $edSpace2;
+          }
+
+          .ed-card__index {
+            font-size: $edFsH3;
+          }
+
+          .ed-card__title {
+            @include ed-type(h3);
+
+            font-size: $edFsLead;
+          }
+
+          .ed-card__excerpt {
+            font-size: $edFsSm;
+            line-height: $edLhUi;
+
+            @include mix.limitLine(2);
+          }
+
+          .ed-trip-stats--cells {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: $edSpace2;
+            padding: $edSpace2 0;
+
+            .ed-trip-stats__value {
+              font-size: $edFsXs;
+            }
+          }
+
+          .ed-card__route {
+            font-size: $edFsXs;
+
+            @include mix.limitLine(1);
+          }
+        }
+      }
+
+      // Layout B (mini): "Dọc đất nước"
+      &--regions {
+        display: flex;
+        flex-direction: column;
+        gap: $edSpace5;
+        padding-top: $edSpace4;
+
+        .ed-jr-regions {
+          padding-left: $edSpace5;
+
+          &::before {
+            top: rem(34);
+            bottom: rem(34);
+          }
+
+          &__item {
+            padding: $edSpace2 0;
+
+            &:first-child {
+              padding-top: 0;
+            }
+
+            &:last-child {
+              padding-bottom: 0;
+            }
+          }
+
+          &__dot {
+            left: calc($edSpace5 * -1);
+          }
+
+          &__item:first-child .ed-jr-regions__dot {
+            top: rem(34);
+          }
+
+          &__item:last-child .ed-jr-regions__dot {
+            bottom: rem(34);
+          }
+
+          &__link {
+            grid-template-columns: rem(120) minmax(0, 1fr);
+            gap: $edSpace3;
+            text-decoration: none;
+
+            @include mix.maxWidth($xs) {
+              grid-template-columns: rem(88) minmax(0, 1fr);
+            }
+          }
+
+          &__thumb {
+            width: rem(120);
+            height: rem(76);
+
+            @include mix.maxWidth($xs) {
+              width: rem(88);
+              height: rem(58);
+            }
+          }
+
+          &__name {
+            @include ed-type(h3);
+
+            font-size: $edFsLead;
+            margin: 0;
+          }
+        }
+
+        .ed-jr-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: $edSpace5 $edSpace4;
+
+          @include mix.maxWidth($sm) {
+            grid-template-columns: minmax(0, 1fr);
+            gap: $edSpace5;
+          }
+        }
+
+        .ed-card--journey-tile {
+          gap: $edSpace3;
+
+          .ed-card__body {
+            gap: $edSpace2;
+          }
+
+          .ed-card__title {
+            @include ed-type(h3);
+
+            font-size: $edFsLead;
+          }
+        }
+      }
+
+      // Layout C (mini): "Poster ảnh"
+      &--poster {
+        display: flex;
+        flex-direction: column;
+        gap: $edSpace5;
+        padding-top: $edSpace4;
+
+        .ed-jp-mini__band {
+          display: flex;
+          flex-direction: column;
+          gap: $edSpace4;
+          padding: $edSpace4;
+          background-color: $edJForestBand;
+          color: $edOnBand;
+        }
+
+        .ed-jp-mini__title {
+          margin: 0;
+          font-family: $edFontDisplay;
+          font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+          font-weight: $semiBold;
+          line-height: 1;
+          letter-spacing: -0.01em;
+          text-transform: uppercase;
+          overflow-wrap: anywhere;
+          color: $edOnBand;
+        }
+
+        .ed-jp-strips {
+          display: grid;
+          grid-template-columns: repeat(var(--ed-jp-strip-cols, 3), minmax(0, 1fr));
+          gap: $edSpace2;
+          height: rem(210);
+          overflow: hidden;
+
+          @include mix.maxWidth($sm) {
+            height: rem(160);
+          }
+
+          &__item {
+            flex: initial;
+
+            &.is-offset {
+              margin-top: $edSpace3;
+            }
+          }
+
+          &__label {
+            left: $edSpace2;
+            bottom: $edSpace2;
+            padding: $edSpace1;
+            font-size: rem(10);
+            letter-spacing: 0.08em;
+          }
+        }
+
+        .ed-jp-hero__banner-media {
+          aspect-ratio: 16 / 9;
+        }
+
+        .ed-jp-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: $edSpace5 $edSpace4;
+
+          @include mix.maxWidth($sm) {
+            grid-template-columns: minmax(0, 1fr);
+            gap: $edSpace5;
+          }
+        }
+
+        .ed-card--poster-hero {
+          grid-column: 1 / -1;
+          grid-row: auto;
+
+          .ed-card__media {
+            aspect-ratio: 16 / 10;
+          }
+
+          .ed-card__title {
+            @include ed-type(h3);
+          }
+
+          .ed-card__km-stamp {
+            top: $edSpace3;
+            right: $edSpace3;
+            width: rem(64);
+            height: rem(64);
+          }
+
+          .ed-card__km-num {
+            font-size: $edFsLead;
+          }
+        }
+
+        .ed-card--poster-half {
+          grid-column: span 1;
+
+          @include mix.maxWidth($sm) {
+            grid-column: 1 / -1;
+          }
+
+          .ed-card__media {
+            aspect-ratio: 4 / 3;
+          }
+
+          .ed-card__title {
+            @include ed-type(h3);
+
+            font-size: $edFsLead;
+          }
+
+          .ed-card__km-stamp {
+            top: $edSpace2;
+            right: $edSpace2;
+            width: rem(54);
+            height: rem(54);
+          }
+
+          .ed-card__km-num {
+            font-size: $edFsBase;
+          }
+
+          .ed-card__km-unit {
+            font-size: rem(10);
+          }
+        }
       }
     }
   }

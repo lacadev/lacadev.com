@@ -33,6 +33,15 @@ $right_title = !empty($attributes['rightTitle'])
 
 $right_slug = !empty($attributes['rightTermSlug']) ? sanitize_title((string) $attributes['rightTermSlug']) : 'hanh-trinh';
 
+$allowed_right_layouts = ['default', 'notebook', 'regions', 'poster'];
+$right_layout          = isset($attributes['rightLayout']) && in_array((string) $attributes['rightLayout'], $allowed_right_layouts, true)
+    ? (string) $attributes['rightLayout']
+    : 'default';
+
+$right_count = $right_layout === 'default'
+    ? 3
+    : (isset($attributes['rightCount']) ? max(1, min(6, absint($attributes['rightCount']))) : 3);
+
 $more_text = !empty($attributes['moreText'])
     ? (string) $attributes['moreText']
     : __('Xem tất cả', 'laca');
@@ -71,16 +80,18 @@ if ($left_slug !== '') {
 
 $right_posts = [];
 $right_url   = '';
+$right_term  = null;
 if ($right_slug !== '') {
-    $right_term = get_term_by('slug', $right_slug, $taxonomy);
-    if ($right_term instanceof \WP_Term) {
-        $t_link    = get_term_link($right_term);
-        $right_url = is_wp_error($t_link) ? '' : (string) $t_link;
+    $found_right = get_term_by('slug', $right_slug, $taxonomy);
+    if ($found_right instanceof \WP_Term) {
+        $right_term = $found_right;
+        $t_link     = get_term_link($right_term);
+        $right_url  = is_wp_error($t_link) ? '' : (string) $t_link;
 
         $right_q = new \WP_Query([
             'post_type'              => $post_type,
             'post_status'            => 'publish',
-            'posts_per_page'         => 3,
+            'posts_per_page'         => $right_count,
             'ignore_sticky_posts'    => true,
             'no_found_rows'          => true,
             'update_post_meta_cache' => true,
@@ -173,28 +184,39 @@ $grid_modifier = ($has_left && $has_right) ? '' : ' journal-split__grid--single'
                         <?php endif; ?>
                     </div>
 
-                    <div class="journal-split__photos">
-                        <?php
-                        $lead_trip = $right_posts[0];
-                        echo laca_ed_post_card((int) $lead_trip->ID, 'photo', [
-                            'ratio'       => '3x2',
-                            'heading_tag' => 'h4',
-                            'image_size'  => 'desktop',
-                            'taxonomy'    => $taxonomy,
-                        ]);
+                    <div class="journal-split__journey journal-split__journey--<?php echo esc_attr($right_layout); ?>">
+                        <?php if ($right_layout !== 'default' && $right_term instanceof \WP_Term) :
+                            get_template_part('template-parts/journey/mini/' . $right_layout, null, [
+                                'term'     => $right_term,
+                                'posts'    => $right_posts,
+                                'taxonomy' => $taxonomy,
+                                'more_url' => $right_url,
+                            ]);
+                        else : ?>
+                            <div class="journal-split__photos">
+                                <?php
+                                $lead_trip = $right_posts[0];
+                                echo laca_ed_post_card((int) $lead_trip->ID, 'photo', [
+                                    'ratio'       => '3x2',
+                                    'heading_tag' => 'h4',
+                                    'image_size'  => 'desktop',
+                                    'taxonomy'    => $taxonomy,
+                                ]);
 
-                        $sub_trips = array_slice($right_posts, 1, 2);
-                        if (!empty($sub_trips)) :
-                        ?>
-                            <div class="journal-split__subgrid">
-                                <?php foreach ($sub_trips as $sub_post) :
-                                    echo laca_ed_post_card((int) $sub_post->ID, 'photo', [
-                                        'ratio'       => '3x2',
-                                        'heading_tag' => 'h4',
-                                        'image_size'  => 'mobile',
-                                        'taxonomy'    => $taxonomy,
-                                    ]);
-                                endforeach; ?>
+                                $sub_trips = array_slice($right_posts, 1, 2);
+                                if (!empty($sub_trips)) :
+                                ?>
+                                    <div class="journal-split__subgrid">
+                                        <?php foreach ($sub_trips as $sub_post) :
+                                            echo laca_ed_post_card((int) $sub_post->ID, 'photo', [
+                                                'ratio'       => '3x2',
+                                                'heading_tag' => 'h4',
+                                                'image_size'  => 'mobile',
+                                                'taxonomy'    => $taxonomy,
+                                            ]);
+                                        endforeach; ?>
+                                    </div>
+                                <?php endif; ?>
                             </div>
                         <?php endif; ?>
                     </div>

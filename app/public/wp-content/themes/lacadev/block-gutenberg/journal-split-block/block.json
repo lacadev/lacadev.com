@@ -51,6 +51,14 @@
 			"type": "string",
 			"default": "hanh-trinh"
 		},
+		"rightLayout": {
+			"type": "string",
+			"default": "default"
+		},
+		"rightCount": {
+			"type": "number",
+			"default": 3
+		},
 		"moreText": {
 			"type": "string",
 			"default": "",
