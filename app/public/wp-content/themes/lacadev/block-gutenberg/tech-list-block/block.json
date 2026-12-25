@@ -1,84 +1,64 @@
 {
-  "$schema": "https://schemas.wp.org/trunk/block.json",
-  "apiVersion": 3,
-  "version": "1.0.0",
-  "name": "lacadev/tech-list-block",
-  "title": "Laca Tech List",
-  "description": "Hiển thị danh sách công nghệ sử dụng",
-  "category": "lacadev-blocks",
-  "icon": "desktop",
-  "editorScript": "lacadev-block-tech-list-block-editor",
-  "editorStyle": "lacadev-block-tech-list-block-editor",
-  "style": "lacadev-block-tech-list-block",
-  "keywords": [
-    "tech",
-    "list",
-    "công nghệ"
-  ],
-  "textdomain": "laca",
-  "attributes": {
-    "technologies": {
-      "type": "array",
-      "default": [
-        {
-          "name": "Next.js",
-          "iconUrl": "",
-          "iconId": 0
-        },
-        {
-          "name": "Vercel",
-          "iconUrl": "",
-          "iconId": 0
-        },
-        {
-          "name": "TypeScript",
-          "iconUrl": "",
-          "iconId": 0
-        },
-        {
-          "name": "Tailwind",
-          "iconUrl": "",
-          "iconId": 0
-        }
-      ]
-    },
-    "__isPreview": {
-      "type": "boolean",
-      "default": false
-    }
-  },
-  "example": {
-    "attributes": {
-      "technologies": [
-        {
-          "name": "Next.js",
-          "iconUrl": "",
-          "iconId": 0
-        },
-        {
-          "name": "Vercel",
-          "iconUrl": "",
-          "iconId": 0
-        },
-        {
-          "name": "TypeScript",
-          "iconUrl": "",
-          "iconId": 0
-        },
-        {
-          "name": "Tailwind",
-          "iconUrl": "",
-          "iconId": 0
-        }
-      ],
-      "__isPreview": true
-    }
-  },
-  "supports": {
-    "html": false,
-    "align": [
-      "wide",
-      "full"
-    ]
-  }
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/tech-list-block",
+	"title": "Editorial: Công cụ (Tech List)",
+	"description": "Khối 12 cột trình bày bộ công cụ theo lưới đều tối giản, đồng nhịp với hệ editorial.",
+	"category": "lacadev-blocks",
+	"icon": "desktop",
+	"editorScript": "lacadev-block-tech-list-block-editor",
+	"editorStyle": "lacadev-block-tech-list-block-editor",
+	"style": "lacadev-block-tech-list-block",
+	"keywords": [
+		"tech",
+		"tools",
+		"list",
+		"editorial",
+		"công cụ"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"lead": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"surface": {
+			"type": "string",
+			"default": "default"
+		},
+		"technologies": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
 }

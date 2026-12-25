@@ -1,0 +1,53 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/stats-block",
+	"title": "Editorial: Con số (Stats)",
+	"description": "Hàng 3–4 chỉ số nổi bật ngăn cách bằng đường kẻ mảnh, không chạy số động.",
+	"category": "lacadev-blocks",
+	"icon": "chart-bar",
+	"editorScript": "lacadev-block-stats-block-editor",
+	"editorStyle": "lacadev-block-stats-block-editor",
+	"style": "lacadev-block-stats-block",
+	"keywords": [
+		"stats",
+		"numbers",
+		"metrics",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		},
+		"surface": {
+			"type": "string",
+			"default": "default"
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

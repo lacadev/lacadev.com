@@ -1,0 +1,126 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
+
+.block-milestones {
+  .milestones-ed {
+    &__layout {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: $edSpace7 $edGridGap;
+      align-items: start;
+
+      @include mix.maxWidth($md) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: $edSpace6;
+      }
+    }
+
+    &__head {
+      grid-column: span 4;
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace4;
+
+      @include mix.maxWidth($md) {
+        grid-column: auto;
+      }
+    }
+
+    &__eyebrow {
+      margin: 0;
+    }
+
+    &__lead {
+      @include ed-type(lead);
+
+      max-width: $edMeasure;
+      margin: 0;
+    }
+
+    &__list {
+      grid-column: span 8;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      @include mix.maxWidth($md) {
+        grid-column: auto;
+      }
+    }
+
+    &__row {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: $edSpace2 $edGridGap;
+      align-items: baseline;
+      padding-block: $edSpace5;
+      border-top: 1px solid $edLine;
+
+      &:last-child {
+        border-bottom: 1px solid $edLine;
+      }
+
+      @include mix.maxWidth($sm) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: $edSpace2;
+      }
+    }
+
+    &__year {
+      @include ed-type(h3);
+
+      grid-column: span 3;
+      font-weight: $semiBold;
+      margin: 0;
+
+      @include mix.maxWidth($sm) {
+        grid-column: auto;
+      }
+    }
+
+    &__body {
+      grid-column: span 9;
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace2;
+
+      @include mix.maxWidth($sm) {
+        grid-column: auto;
+      }
+    }
+
+    &__item-title {
+      font-family: $edFontDisplay;
+      font-size: $edFsLead;
+      font-weight: $semiBold;
+      line-height: $edLhTight;
+      letter-spacing: -0.01em;
+      color: $edInk;
+      margin: 0;
+    }
+
+    &__item-text {
+      @include ed-type(base);
+
+      margin: 0;
+      max-width: $edMeasure;
+    }
+  }
+
+  &.ed-section--ink {
+    .milestones-ed__row {
+      border-color: $edOnBandMuted;
+    }
+
+    .milestones-ed__year,
+    .milestones-ed__item-title {
+      color: $edOnBand;
+    }
+
+    .milestones-ed__lead,
+    .milestones-ed__item-text {
+      color: $edOnBandMuted;
+    }
+  }
+}

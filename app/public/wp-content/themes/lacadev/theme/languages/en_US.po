@@ -1186,7 +1186,7 @@ msgstr ""
 #: app/src/Features/ContactForm/FooterContactHandler.php:197
 #: theme/page_templates/template-contact.php:130
 msgid "Họ và tên"
-msgstr ""
+msgstr "Full name"
 
 #: app/src/Databases/ContactFormTable.php:146
 #: app/src/Databases/ContactFormTable.php:155
@@ -2611,7 +2611,7 @@ msgstr ""
 #: app/src/Settings/LacaAdmin/UiKitPage.php:210
 #: theme/page_templates/template-contact.php:65
 msgid "Điện thoại"
-msgstr ""
+msgstr "Phone"
 
 #: app/src/Features/FrontendChatbot/ChatbotLead.php:121
 #: app/src/Features/GoogleServices/GoogleDashboardService.php:729
@@ -9954,7 +9954,7 @@ msgstr ""
 #: app/src/PostTypes/service.php:26 app/src/PostTypes/service.php:28
 msgctxt "tên số ít dịch vụ"
 msgid "Dịch vụ"
-msgstr "Service"
+msgstr "Services"
 
 #: app/src/PostTypes/service.php:27
 #: block-gutenberg/service-feature-block/render.php:25 theme/footer.php:168
@@ -11635,7 +11635,7 @@ msgstr "Leads are also sent to the Discord \"Leads\" channel if connected."
 #: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:284
 #: theme/footer.php:204
 msgid "Kết nối"
-msgstr "Integrations"
+msgstr "Connect"
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:197
 msgid "Google, AI, thông báo và LacaDev."
@@ -16013,7 +16013,7 @@ msgstr ""
 
 #: app/src/Settings/Security/SecurityManager.php:165
 msgid "Giá trị"
-msgstr ""
+msgstr "Value"
 
 #: app/src/Settings/Security/SecurityManager.php:167
 msgid "Đang gửi"
@@ -18363,7 +18363,7 @@ msgstr ""
 
 #: theme/page_templates/template-contact.php:21
 msgid "Ping tôi tại đây"
-msgstr ""
+msgstr "Ping me here"
 
 #: theme/page_templates/template-contact.php:22
 msgid ""
@@ -18373,43 +18373,43 @@ msgstr ""
 
 #: theme/page_templates/template-contact.php:135
 msgid "Họ và tên của bạn"
-msgstr ""
+msgstr "Your full name"
 
 #: theme/page_templates/template-contact.php:148
 msgid "09xx xxx xxx"
-msgstr ""
+msgstr "+84 9xx xxx xxx"
 
 #: theme/page_templates/template-contact.php:157
 msgid "Email liên hệ"
-msgstr ""
+msgstr "Contact email"
 
 #: theme/page_templates/template-contact.php:162
 msgid "Để tôi có thể gửi phản hồi (Không bắt buộc)"
-msgstr ""
+msgstr "So I can reply to you (Optional)"
 
 #: theme/page_templates/template-contact.php:173
 msgid "Nơi bạn viết nên những ý tưởng hoặc lời nhắn gửi..."
-msgstr ""
+msgstr "Tell me about your project or message..."
 
 #: theme/page_templates/template-contact.php:188
 msgid "Trang này được bảo vệ bởi reCAPTCHA và tuân thủ"
-msgstr ""
+msgstr "This site is protected by reCAPTCHA and the Google"
 
 #: theme/page_templates/template-contact.php:190
 msgid "và"
-msgstr ""
+msgstr "and"
 
 #: theme/page_templates/template-contact.php:191
 msgid "Điều khoản dịch vụ"
-msgstr ""
+msgstr "Terms of Service"
 
 #: theme/page_templates/template-contact.php:192
 msgid "của Google."
-msgstr ""
+msgstr "apply."
 
 #: theme/page_templates/template-contact.php:205
 msgid "Gửi lời nhắn"
-msgstr ""
+msgstr "Send message"
 
 #. Template Name of the theme
 msgid "Portfolio Page"
@@ -22420,3 +22420,156 @@ msgstr ""
 
 #~ msgid "Hiển thị thông báo \"Đơn được giữ trong X giờ\" cho khách."
 #~ msgstr "Displays \"Order held for X hours\" notice to the customer."
+
+msgid "Chưa có dấu mốc nào. Hãy thêm mục trong thanh cài đặt bên phải — khối sẽ tự ẩn ngoài trang khi rỗng."
+msgstr "No milestones yet. Add items in the sidebar settings — this block hides automatically on the frontend when empty."
+
+msgid "Chưa có con số nào. Hãy thêm mục trong thanh cài đặt bên phải — khối sẽ tự ẩn ngoài trang khi rỗng."
+msgstr "No stats yet. Add items in the sidebar settings — this block hides automatically on the frontend when empty."
+
+msgid "Chưa có nguyên tắc nào. Hãy thêm mục trong thanh cài đặt bên phải — khối sẽ tự ẩn ngoài trang khi rỗng."
+msgstr "No principles yet. Add items in the sidebar settings — this block hides automatically on the frontend when empty."
+
+msgid "Mục %d"
+msgstr "Item %d"
+
+msgid "Xem trước Dấu mốc"
+msgstr "Milestones preview"
+
+msgid "Danh sách dấu mốc"
+msgstr "Milestones list"
+
+msgid "Ra mắt La Cà Dev"
+msgstr "Launched La Cà Dev"
+
+msgid "Mô tả ngắn gọn dấu mốc…"
+msgstr "Short milestone description…"
+
+msgid "+ Thêm dấu mốc"
+msgstr "+ Add milestone"
+
+msgid "Giao diện"
+msgstr "Appearance"
+
+msgid "Nền mực tối (--ink)"
+msgstr "Dark ink surface (--ink)"
+
+msgid "Nhãn nhỏ (tùy chọn)"
+msgstr "Eyebrow label (optional)"
+
+msgid "Vài dấu mốc"
+msgstr "A few milestones"
+
+msgid "Tiêu đề dấu mốc"
+msgstr "Milestone title"
+
+msgid "Mô tả dấu mốc…"
+msgstr "Milestone description…"
+
+msgid "Xem trước Con số"
+msgstr "Stats preview"
+
+msgid "Danh sách con số"
+msgstr "Stats list"
+
+msgid "Tiêu đề khối (tùy chọn)"
+msgstr "Block heading (optional)"
+
+msgid "Để trống nếu không cần tiêu đề"
+msgstr "Leave empty to hide heading"
+
+msgid "Đơn vị / Hậu tố (tùy chọn)"
+msgstr "Unit / Suffix (optional)"
+
+msgid "năm"
+msgstr "yrs"
+
+msgid "website đã bàn giao"
+msgstr "websites delivered"
+
+msgid "+ Thêm con số"
+msgstr "+ Add stat"
+
+msgid "Mô tả con số…"
+msgstr "Stat description…"
+
+msgid "Xem trước Nguyên tắc"
+msgstr "Values preview"
+
+msgid "Danh sách nguyên tắc"
+msgstr "Principles list"
+
+msgid "Gọn trước, đẹp sau"
+msgstr "Lean first, pretty later"
+
+msgid "Mô tả ngắn gọn nguyên tắc…"
+msgstr "Short principle description…"
+
+msgid "+ Thêm nguyên tắc"
+msgstr "+ Add principle"
+
+msgid "Bốn nguyên tắc"
+msgstr "Four principles"
+
+msgid "Tiêu đề nguyên tắc"
+msgstr "Principle title"
+
+msgid "Mô tả nguyên tắc…"
+msgstr "Principle description…"
+
+msgid "Editorial: Dấu mốc (Milestones)"
+msgstr "Editorial: Milestones"
+
+msgid "Khối 12 cột gồm phần tiêu đề bên trái (4/12) và danh sách hàng dấu mốc bên phải (cột năm 3/12, nội dung 9/12, ngăn cách bằng đường kẻ mảnh)."
+msgstr "12-column editorial block with left heading (4/12) and right milestone rows (3/12 year, 9/12 content, hairline dividers)."
+
+msgid "Editorial: Con số (Stats)"
+msgstr "Editorial: Stats"
+
+msgid "Hàng 3–4 chỉ số nổi bật ngăn cách bằng đường kẻ mảnh, không chạy số động."
+msgstr "A row of 3–4 static key figures separated by hairline dividers."
+
+msgid "Editorial: Nguyên tắc (Values)"
+msgstr "Editorial: Values"
+
+msgid "Khối 12 cột gồm phần tiêu đề bên trái (4/12) và lưới 2×2 các nguyên tắc đánh số tự động bên phải (8/12)."
+msgstr "12-column editorial block with left heading (4/12) and an auto-numbered 2×2 principles grid on the right (8/12)."
+
+msgid "Thiết kế & lập trình WordPress tinh gọn, tối ưu SEO — cùng ghi chép nghề và nhật ký hành trình."
+msgstr "Lean, SEO-ready WordPress design and development — plus notes on the craft and travel dispatches."
+
+msgid "Bạn có ý tưởng mới, một dự án hay ho hay đơn giản là muốn chia sẻ một hành trình? Đừng ngần ngại, trạm luôn mở cửa đón chờ!"
+msgstr "Have a new idea, a project in mind, or simply want to share a journey? Feel free to write — the door is always open."
+
+msgid "Editorial: Công cụ (Tech List)"
+msgstr "Editorial: Tools (Tech List)"
+
+msgid "Khối 12 cột trình bày bộ công cụ theo lưới đều tối giản, đồng nhịp với hệ editorial."
+msgstr "12-column editorial block displaying a minimal equal-width grid of tools."
+
+msgid "Chưa có công cụ nào. Hãy thêm mục trong thanh cài đặt bên phải — khối sẽ tự ẩn ngoài trang khi rỗng."
+msgstr "No tools yet. Add items in the sidebar settings — this block hides automatically on the frontend when empty."
+
+msgid "Xem trước Danh sách công cụ"
+msgstr "Tools list preview"
+
+msgid "Danh sách công cụ"
+msgstr "Tools list"
+
+msgid "Tên công cụ"
+msgstr "Tool name"
+
+msgid "Tên công cụ…"
+msgstr "Tool name…"
+
+msgid "Biểu tượng/Logo (tùy chọn)"
+msgstr "Icon/Logo (optional)"
+
+msgid "Chọn biểu tượng"
+msgstr "Select icon"
+
+msgid "+ Thêm công cụ"
+msgstr "+ Add tool"
+
+msgid "Mình làm việc với"
+msgstr "What I work with"

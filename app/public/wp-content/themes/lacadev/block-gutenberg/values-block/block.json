@@ -1,0 +1,63 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/values-block",
+	"title": "Editorial: Nguyên tắc (Values)",
+	"description": "Khối 12 cột gồm phần tiêu đề bên trái (4/12) và lưới 2×2 các nguyên tắc đánh số tự động bên phải (8/12).",
+	"category": "lacadev-blocks",
+	"icon": "grid-view",
+	"editorScript": "lacadev-block-values-block-editor",
+	"editorStyle": "lacadev-block-values-block-editor",
+	"style": "lacadev-block-values-block",
+	"keywords": [
+		"values",
+		"principles",
+		"editorial",
+		"about"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"lead": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		},
+		"surface": {
+			"type": "string",
+			"default": "default"
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

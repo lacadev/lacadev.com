@@ -1,0 +1,64 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/milestones-block",
+	"title": "Editorial: Dấu mốc (Milestones)",
+	"description": "Khối 12 cột gồm phần tiêu đề bên trái (4/12) và danh sách hàng dấu mốc bên phải (cột năm 3/12, nội dung 9/12, ngăn cách bằng đường kẻ mảnh).",
+	"category": "lacadev-blocks",
+	"icon": "list-view",
+	"editorScript": "lacadev-block-milestones-block-editor",
+	"editorStyle": "lacadev-block-milestones-block-editor",
+	"style": "lacadev-block-milestones-block",
+	"keywords": [
+		"milestones",
+		"history",
+		"journey",
+		"editorial",
+		"about"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"lead": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		},
+		"surface": {
+			"type": "string",
+			"default": "default"
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}
