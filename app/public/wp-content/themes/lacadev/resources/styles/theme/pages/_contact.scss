@@ -140,13 +140,11 @@
       letter-spacing: 0;
       color: $edInk;
       text-decoration: none;
-      border-bottom: 1px solid currentColor;
-      padding-bottom: rem(2);
-      transition: color 0.15s ease, border-color 0.15s ease;
+      transition: color 0.15s ease;
 
-      &:hover {
-        color: $edInk;
-        border-bottom-color: $edAccent;
+      &:hover,
+      &:focus-visible {
+        color: $edAccentText;
       }
 
       &:focus-visible {

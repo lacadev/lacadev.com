@@ -576,11 +576,8 @@ body.menu-open {
   }
 
   & > li.actived-menu > a {
-    color: $edInk;
-    text-decoration: underline;
-    text-decoration-color: $edAccent;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 8px;
+    color: $edAccentText;
+    text-decoration: none;
   }
 
   & > li.open > ul.sub-menu,
@@ -666,6 +663,11 @@ body.menu-open {
 
   li {
     position: relative;
+
+    &.actived-menu > a {
+      color: $edAccentText;
+      text-decoration: none;
+    }
   }
 
   a {

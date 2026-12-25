@@ -61,17 +61,17 @@
     }
   }
 
-  p a:not(.ed-btn):not(.ed-link):not(.ed-chip):not(.btn):not(.button):not(.page-numbers):not(.woocommerce-LoopProduct-link),
+  :where(p) a:where(:not(.ed-btn, .ed-link, .ed-chip, .btn, .button, .page-numbers, .woocommerce-LoopProduct-link)),
   .wp-block-list.has-marker a {
     color: $edInkSoft;
-    text-decoration: underline !important;
+    text-decoration: underline;
     text-underline-offset: 3px;
-    text-decoration-color: currentColor !important;
+    text-decoration-color: currentColor;
 
     &:hover,
     &:focus-visible {
       color: $edInk;
-      text-decoration-color: $edAccent !important;
+      text-decoration-color: $edAccent;
     }
   }
 

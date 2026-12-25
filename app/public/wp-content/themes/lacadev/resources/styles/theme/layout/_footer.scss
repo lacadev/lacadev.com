@@ -1,5 +1,6 @@
 @use "../abstracts/variables.scss" as *;
 @use "../abstracts/mixin.scss" as mix;
+@use "../../../../block-gutenberg/_shared/editorial-mixins" as *;
 
 html:not([data-theme="dark"]) .footer-brand__logo--dark,
 html[data-theme="dark"] .footer-brand__logo--light {
@@ -12,88 +13,43 @@ html[data-theme="dark"] .footer-brand__logo--light {
   position: relative;
   font-family: $edFontText;
 
-  .footer-title {
-    font-family: $edFontDisplay;
-    font-size: rem(14);
-    font-weight: $semiBold;
-    letter-spacing: 0;
-    color: $edInk;
-    margin: 0 0 rem(16);
-  }
-
-  .footer-content,
-  .footer-links,
-  .footer-socials {
-    display: flex;
-    flex-direction: column;
-    gap: rem(6);
-    padding: 0;
-    margin: 0;
-    list-style: none;
-
-    p {
-      margin: 0;
-    }
-
-    a {
-      display: inline-flex;
-      align-items: center;
-      width: fit-content;
-      min-height: rem(44);
-      font-family: $edFontDisplay;
-      font-size: rem(14);
-      font-weight: $medium;
-      line-height: 1.4;
-      letter-spacing: 0;
-      color: $edInkSoft;
-      text-decoration: none;
-      transition: color 0.15s ease;
-
-      &:hover {
-        color: $edAccentText;
-      }
-
-      &:focus-visible {
-        outline: 2px solid $edAccent;
-        outline-offset: 3px;
-      }
-    }
-  }
-
   .footer-bottom {
-    padding-top: rem(24);
+    padding: $edSpace5 0 0;
     border-top: 1px solid $edLine;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: rem(12) rem(24);
+    gap: $edSpace3 $edSpace5;
 
     .footer-copyright {
       font-family: $edFontText;
-      font-size: rem(12);
+      font-size: $edFsXs;
       color: $edMuted;
     }
 
     .footer-legal {
       display: flex;
       flex-wrap: wrap;
-      gap: rem(20);
+      align-items: center;
+      gap: $edSpace2 $edSpace4;
 
       a {
         font-family: $edFontText;
-        font-size: rem(12);
+        font-size: $edFsXs;
         color: $edMuted;
-        text-decoration: none;
-        transition: color 0.15s ease;
+        text-decoration: underline;
+        text-decoration-color: transparent;
+        text-underline-offset: 3px;
+        transition: color $edDurFast $edEase, text-decoration-color $edDurFast $edEase;
 
         &:hover {
           color: $edInk;
+          text-decoration-color: currentColor;
         }
 
         &:focus-visible {
-          outline: 2px solid $edAccent;
-          outline-offset: 3px;
+          @include ed-focus-ring;
         }
       }
     }
@@ -106,30 +62,26 @@ html[data-theme="dark"] .footer-brand__logo--light {
 }
 
 // =============================================================================
-// VARIANT 1: EDITORIAL (Lix style — 2px --ed-rule top, 4 cols on --ed-paper)
+// VARIANT 1: EDITORIAL (compact — 2px --ed-rule top, logo + contact, no menu)
 // =============================================================================
 .site-footer--editorial {
   border-top: 2px solid $edRule;
-  padding: rem(64) 0 rem(40);
+  padding: $edSpace7 0 $edSpace7;
 
   @include mix.maxWidth($md) {
-    padding: rem(48) 0 rem(32);
+    padding: $edSpace6 0 $edSpace7;
   }
 
   .footer-cta {
     text-align: left;
-    margin-bottom: rem(48);
-    padding-bottom: rem(32);
+    margin-bottom: $edSpace6;
+    padding-bottom: $edSpace6;
     border-bottom: 1px solid $edLine;
 
     .cta-label {
-      font-family: $edFontDisplay;
-      font-size: rem(12);
-      font-weight: $medium;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: $edMuted;
-      margin: 0 0 rem(10);
+      @include ed-eyebrow;
+
+      margin: 0 0 $edSpace2;
     }
 
     .cta-main-link {
@@ -141,8 +93,8 @@ html[data-theme="dark"] .footer-brand__logo--light {
       color: $edInk;
       text-decoration: none;
       border-bottom: 1px solid currentColor;
-      padding-bottom: rem(4);
-      transition: color 0.15s ease, border-color 0.15s ease;
+      padding-bottom: $edSpace1;
+      transition: color $edDurFast $edEase, border-color $edDurFast $edEase;
 
       @include mix.resFont(1.625, 2.5);
 
@@ -152,44 +104,95 @@ html[data-theme="dark"] .footer-brand__logo--light {
       }
 
       &:focus-visible {
-        outline: 2px solid $edAccent;
-        outline-offset: 4px;
+        @include ed-focus-ring;
       }
     }
   }
 
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
-    gap: rem(32) rem(48);
-    margin-bottom: rem(48);
+  .footer-newsletter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $edSpace5 $edSpace7;
+    margin-bottom: $edSpace6;
+    padding-bottom: $edSpace6;
+    border-bottom: 1px solid $edLine;
 
     @include mix.maxWidth($md) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: rem(32);
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $edSpace4;
     }
 
-    @include mix.maxWidth($xs) {
-      grid-template-columns: minmax(0, 1fr);
+    &__copy {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    &__title {
+      margin: 0 0 $edSpace1;
+    }
+
+    &__caption {
+      margin: 0;
+    }
+
+    &__form {
+      width: 100%;
+      max-width: rem(440);
+      flex: 0 1 rem(440);
+
+      @include mix.maxWidth($md) {
+        max-width: 100%;
+        flex-basis: auto;
+      }
+    }
+  }
+
+  .footer-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: $edSpace7;
+    margin-bottom: $edSpace5;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    @include mix.maxWidth($md) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $edSpace5;
+    }
+  }
+
+  .footer-bottom {
+    justify-content: flex-start;
+
+    .footer-legal a {
+      font-size: inherit;
+      line-height: inherit;
     }
   }
 
   .footer-brand {
+    min-width: 0;
+
     &__link {
       display: inline-flex;
       align-items: center;
-      margin-bottom: rem(14);
+      margin-bottom: $edSpace3;
       text-decoration: none;
 
       &:focus-visible {
-        outline: 2px solid $edAccent;
-        outline-offset: 4px;
+        @include ed-focus-ring;
       }
     }
 
     &__logo {
       display: block;
-      height: rem(36);
+      height: rem(34);
       width: auto;
       max-width: rem(160);
       object-fit: contain;
@@ -204,28 +207,114 @@ html[data-theme="dark"] .footer-brand__logo--light {
     }
 
     &__desc {
-      margin: 0 0 rem(16);
-      max-width: 38ch;
-      font-family: $edFontText;
-      font-size: rem(15);
-      line-height: 1.65;
-      color: $edInkSoft;
+      margin: 0;
+      max-width: rem(360);
+      color: $edMuted;
+    }
+  }
+
+  .footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: $edSpace2;
+    min-width: 0;
+
+    @include mix.maxWidth($md) {
+      align-items: flex-start;
+      width: 100%;
     }
 
-    &__contact {
-      gap: 0;
+    &__links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: $edSpace1 0;
 
-      p a,
+      @include mix.maxWidth($md) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: $edSpace1;
+      }
+
+      li {
+        display: inline-flex;
+        align-items: center;
+        margin: 0;
+
+        & + li::before {
+          content: "·";
+          margin-inline: $edSpace3;
+          color: $edMuted;
+
+          @include mix.maxWidth($md) {
+            display: none;
+          }
+        }
+      }
+
       a {
-        font-family: $edFontText;
-        font-size: rem(14);
-        min-height: rem(44);
-        color: $edInkSoft;
-        text-decoration: none !important;
+        @include ed-link-underline;
 
-        &:hover {
+        display: inline-flex;
+        align-items: center;
+        min-height: rem(32);
+        font-family: $edFontText;
+        font-size: $edFsSm;
+        line-height: $edLhUi;
+        color: $edInkSoft;
+        text-decoration-color: currentColor;
+
+        &:hover,
+        &:focus-visible {
           color: $edAccentText;
         }
+      }
+    }
+  }
+
+  .footer-social {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: $edSpace1;
+    margin-right: rem(-11); // optical flush alignment with right edge of contact row
+
+    @include mix.maxWidth($md) {
+      justify-content: flex-start;
+      margin-right: 0;
+      margin-left: rem(-11);
+    }
+
+    &__link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: rem(40);
+      height: rem(40);
+      color: $edMuted;
+      text-decoration: none;
+      transition: color $edDurFast $edEase;
+
+      svg {
+        display: block;
+        width: rem(18);
+        height: rem(18);
+      }
+
+      &:hover {
+        color: $edInk;
+      }
+
+      &:focus-visible {
+        color: $edInk;
+
+        @include ed-focus-ring;
       }
     }
   }
@@ -236,7 +325,7 @@ html[data-theme="dark"] .footer-brand__logo--light {
 // =============================================================================
 .site-footer--classic {
   border-top: 1px solid $edLine;
-  padding: rem(48) 0 rem(36);
+  padding: $edSpace7 0 rem(36);
 
   .footer-classic {
     display: flex;
@@ -247,10 +336,37 @@ html[data-theme="dark"] .footer-brand__logo--light {
 
     &__nav {
       .footer-links {
+        display: flex;
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: center;
-        gap: rem(4) rem(24);
+        gap: $edSpace1 $edSpace5;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+
+        a {
+          display: inline-flex;
+          align-items: center;
+          width: fit-content;
+          min-height: rem(44);
+          font-family: $edFontDisplay;
+          font-size: $edFsSm;
+          font-weight: $medium;
+          line-height: $edLhUi;
+          letter-spacing: 0;
+          color: $edInkSoft;
+          text-decoration: none;
+          transition: color $edDurFast $edEase;
+
+          &:hover {
+            color: $edAccentText;
+          }
+
+          &:focus-visible {
+            @include ed-focus-ring;
+          }
+        }
       }
     }
 
@@ -258,7 +374,7 @@ html[data-theme="dark"] .footer-brand__logo--light {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: rem(4) rem(20);
+      gap: $edSpace1 rem(20);
 
       a {
         display: inline-flex;
@@ -270,15 +386,14 @@ html[data-theme="dark"] .footer-brand__logo--light {
         letter-spacing: 0;
         color: $edMuted;
         text-decoration: none;
-        transition: color 0.15s ease;
+        transition: color $edDurFast $edEase;
 
         &:hover {
           color: $edInk;
         }
 
         &:focus-visible {
-          outline: 2px solid $edAccent;
-          outline-offset: 3px;
+          @include ed-focus-ring;
         }
       }
     }
@@ -287,7 +402,7 @@ html[data-theme="dark"] .footer-brand__logo--light {
       width: 100%;
       justify-content: center;
       border-top: 0;
-      padding-top: rem(8);
+      padding-top: $edSpace2;
 
       @include mix.maxWidth($sm) {
         align-items: center;
@@ -299,9 +414,9 @@ html[data-theme="dark"] .footer-brand__logo--light {
 @media (prefers-reduced-motion: reduce) {
   .site-footer {
     .cta-main-link,
-    .footer-content a,
-    .footer-links a,
-    .footer-socials a,
+    .footer-contact__links a,
+    .footer-social__link,
+    .footer-classic__nav .footer-links a,
     .footer-classic__socials a,
     .footer-legal a {
       transition: none;
