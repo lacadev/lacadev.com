@@ -403,7 +403,7 @@ final class IpBlocklist
     /**
      * Kiểm tra an toàn phía server trước khi chặn CIDR.
      */
-    public static function validateSafeToBlock(string $normalizedCidr, bool $confirmWide = false): true|\WP_Error
+    public static function validateSafeToBlock(string $normalizedCidr, bool $confirmWide = false): bool|\WP_Error
     {
         if (!str_contains($normalizedCidr, '/')) {
             return new \WP_Error('invalid_cidr', __('Định dạng IP/CIDR không hợp lệ.', 'laca'));
@@ -488,7 +488,7 @@ final class IpBlocklist
         return true;
     }
 
-    public static function block(string $cidr, string $note = '', bool $confirmWide = false): true|\WP_Error
+    public static function block(string $cidr, string $note = '', bool $confirmWide = false): bool|\WP_Error
     {
         $res = self::blockMany([$cidr], $note, $confirmWide);
         if (is_wp_error($res)) {
@@ -740,7 +740,7 @@ final class IpBlocklist
     /**
      * Đồng bộ blocklist vào `.htaccess` qua `insert_with_markers()` kèm sao lưu (giữ tối đa 5 bản) và khôi phục khi lỗi.
      */
-    public static function syncHtaccess(): true|\WP_Error
+    public static function syncHtaccess(): bool|\WP_Error
     {
         $file      = ABSPATH . '.htaccess';
         $syncOn    = (int) (TrafficSettings::settings()['htaccess_sync'] ?? 0) === 1;

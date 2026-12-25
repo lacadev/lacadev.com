@@ -391,7 +391,7 @@ class AITranslationHandler
             }
         }
 
-        if (!empty($errors)) {
+        if (count($errors) > 0) {
             return new \WP_Error('gemini_api_error', implode(' | ', $errors));
         }
 

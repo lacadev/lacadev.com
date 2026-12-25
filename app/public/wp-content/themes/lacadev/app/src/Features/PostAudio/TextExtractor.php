@@ -162,7 +162,7 @@ class TextExtractor
 
         // Tách câu dựa trên dấu chấm, chấm than, hỏi chấm hoặc xuống dòng
         $rawSentences = preg_split('/(?<=[.!?…\n])\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY);
-        if ($rawSentences === false || empty($rawSentences)) {
+        if (!is_array($rawSentences) || count($rawSentences) === 0) {
             $rawSentences = [$text];
         }
 

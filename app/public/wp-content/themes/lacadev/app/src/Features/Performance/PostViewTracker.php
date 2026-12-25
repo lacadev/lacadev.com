@@ -33,13 +33,21 @@ class PostViewTracker
         add_action('init', [self::class, 'maybeScheduleCron']);
 
         // 3. Callback xử lý cron
-        add_action(self::CRON_HOOK, [self::class, 'flushBuffer']);
+        add_action(self::CRON_HOOK, [self::class, 'handleFlushCron']);
 
         // 4. REST API Endpoint
         add_action('rest_api_init', [self::class, 'registerRestRoutes']);
 
         // 5. In script beacon ở footer trang single post
         add_action('wp_footer', [self::class, 'renderTrackingScript'], 99);
+    }
+
+    /**
+     * Callback cron void để tương thích WordPress action và có thể remove_action().
+     */
+    public static function handleFlushCron(): void
+    {
+        self::flushBuffer();
     }
 
     /**

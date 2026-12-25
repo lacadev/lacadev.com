@@ -196,7 +196,7 @@ class SecurityAudit
             5);
 
         // Chế độ quản lý file mã nguồn (DISALLOW_FILE_MODS)
-        $fileModsOff = defined('DISALLOW_FILE_MODS') && DISALLOW_FILE_MODS;
+        $fileModsOff = !wp_is_file_mod_allowed('laca_security_audit');
         $modsDesc = $fileModsOff
             ? __('DISALLOW_FILE_MODS = true. Khóa hoàn toàn tính năng cài đặt/cập nhật và sửa file trong wp-admin (mô hình chủ dự án quản lý tập trung).', 'laca')
             : __('DISALLOW_FILE_MODS = false. Cho phép cập nhật plugin/theme trong wp-admin (mô hình khách tự quản lý). Đã có FileWatch và Laca Sync giám sát sai lệch.', 'laca');

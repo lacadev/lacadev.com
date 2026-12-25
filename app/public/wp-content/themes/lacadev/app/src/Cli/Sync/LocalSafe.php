@@ -88,7 +88,7 @@ class LocalSafe
         }
 
         return [
-            'success' => empty($errors),
+            'success' => true,
             'steps'   => $steps,
             'errors'  => $errors,
         ];

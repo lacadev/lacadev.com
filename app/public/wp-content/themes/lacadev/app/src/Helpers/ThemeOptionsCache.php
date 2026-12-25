@@ -45,7 +45,7 @@ class ThemeOptionsCache
         add_action('carbon_fields_theme_options_container_saved', [self::class, 'onContainerSaved'], 20);
 
         // Sau khi chuyển đổi theme
-        add_action('after_switch_theme', [self::class, 'buildSnapshot']);
+        add_action('after_switch_theme', [self::class, 'rebuildOnShutdown']);
 
         // Kiểm tra và tái tạo snapshot nếu có cờ yêu cầu từ frontend
         add_action('admin_init', [self::class, 'maybeRebuildFromFlag']);
@@ -168,7 +168,7 @@ class ThemeOptionsCache
         }
 
         // Nếu chưa có bản chụp mà đang ở ngữ cảnh Admin / Cron / CLI -> tạo ngay
-        if (is_admin() || wp_doing_cron() || (defined('DOING_AJAX') && DOING_AJAX) || (defined('WP_CLI') && WP_CLI)) {
+        if (is_admin() || wp_doing_cron() || wp_doing_ajax() || (defined('WP_CLI') && WP_CLI)) {
             return self::buildSnapshot();
         }
 
@@ -255,6 +255,14 @@ class ThemeOptionsCache
     }
 
     /**
+     * Hook tái tạo bản chụp ở cuối request (dùng callable mảng để WordPress khử trùng lặp).
+     */
+    public static function rebuildOnShutdown(): void
+    {
+        self::buildSnapshot();
+    }
+
+    /**
      * Lắng nghe option bắt đầu bằng "_" được cập nhật.
      */
     public static function onOptionUpdated(string $option, mixed $oldValue, mixed $newValue): void
@@ -267,7 +275,7 @@ class ThemeOptionsCache
             $clean = ltrim($option, '_');
             if (class_exists(ConfigRegistry::class) && ConfigRegistry::isExportableOption($option)) {
                 // Đánh dấu tái tạo ở cuối request
-                add_action('shutdown', [self::class, 'buildSnapshot'], 999);
+                add_action('shutdown', [self::class, 'rebuildOnShutdown'], 999);
             }
         }
     }
@@ -283,7 +291,7 @@ class ThemeOptionsCache
 
         if (str_starts_with($option, '_') && (is_admin() || wp_doing_cron())) {
             if (class_exists(ConfigRegistry::class) && ConfigRegistry::isExportableOption($option)) {
-                add_action('shutdown', [self::class, 'buildSnapshot'], 999);
+                add_action('shutdown', [self::class, 'rebuildOnShutdown'], 999);
             }
         }
     }

@@ -1245,7 +1245,9 @@ class AdminSettings
 
 					Field::make('html', 'block_catalog_key_display', __('Catalog Key', 'laca'))
 						->set_html(static function () {
-							$key = \App\Settings\BlockCatalogProvider::ensureApiKey();
+							$key = class_exists('\App\Settings\BlockCatalogProvider')
+								? \App\Settings\BlockCatalogProvider::ensureApiKey()
+								: '';
 							return '<div style="background:#f4f4f5;border:1px solid #e4e4e7;border-radius:6px;padding:12px 16px;margin:8px 0">'
 								. '<p style="margin:0 0 6px;font-weight:600;color:#18181b">🔑 ' . esc_html__('Catalog Key của site này:', 'laca') . '</p>'
 								. '<code style="font-size:13px;word-break:break-all;background:#e4e4e7;color:#18181b;padding:6px 10px;border-radius:4px;display:block">' . esc_html($key) . '</code>'

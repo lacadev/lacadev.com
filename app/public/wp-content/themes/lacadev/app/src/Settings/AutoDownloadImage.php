@@ -2,7 +2,9 @@
 
 namespace App\Settings;
 
-include_once ABSPATH . 'wp-admin/includes/image.php';
+if (defined('ABSPATH') && is_file(ABSPATH . 'wp-admin/includes/image.php')) {
+	include_once ABSPATH . 'wp-admin/includes/image.php';
+}
 
 class AutoDownloadImage
 {

@@ -80,11 +80,19 @@ class ProjectLogTable
      */
     public static function registerCron(): void
     {
-        add_action(self::CRON_HOOK, [self::class, 'purgeOldLogs']);
+        add_action(self::CRON_HOOK, [self::class, 'handlePurgeCron']);
 
         if (!wp_next_scheduled(self::CRON_HOOK)) {
             wp_schedule_event(time() + HOUR_IN_SECONDS, 'daily', self::CRON_HOOK);
         }
+    }
+
+    /**
+     * Callback cron void để tương thích WordPress action và có thể remove_action().
+     */
+    public static function handlePurgeCron(): void
+    {
+        self::purgeOldLogs();
     }
 
     /**

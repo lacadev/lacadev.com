@@ -38,7 +38,7 @@ final class Scanner
             $schedules[self::LEGACY_CRON_SCHEDULE] = ['interval' => 15 * MINUTE_IN_SECONDS, 'display' => 'Laca Discord Hub — 15 phút'];
             return $schedules;
         });
-        add_action(self::CRON_HOOK, [self::class, 'run']);
+        add_action(self::CRON_HOOK, [self::class, 'handleCron']);
 
         $targetSchedule  = (string) apply_filters('laca_fim_scan_schedule', self::CRON_SCHEDULE);
         $currentSchedule = wp_get_schedule(self::CRON_HOOK);
@@ -48,6 +48,14 @@ final class Scanner
         if (!wp_next_scheduled(self::CRON_HOOK)) {
             wp_schedule_event(time() + MINUTE_IN_SECONDS, $targetSchedule, self::CRON_HOOK);
         }
+    }
+
+    /**
+     * Callback cron void để tương thích WordPress action và có thể remove_action().
+     */
+    public static function handleCron(): void
+    {
+        self::run();
     }
 
     public static function unschedule(): void
