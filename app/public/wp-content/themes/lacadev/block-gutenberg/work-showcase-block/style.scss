@@ -51,11 +51,14 @@
     }
 
     &__meta {
+      @include ed-meta;
+
       margin-bottom: $edSpace2;
     }
 
     &__title {
       @include ed-type(h3);
+      @include ed-item-title;
 
       margin: 0;
     }

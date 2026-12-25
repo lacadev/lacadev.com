@@ -355,7 +355,8 @@
   }
 
   &__time {
-    color: $edMuted;
+    @include ed-meta;
+
     text-decoration: none;
 
     &:hover {

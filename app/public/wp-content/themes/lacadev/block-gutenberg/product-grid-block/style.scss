@@ -56,11 +56,12 @@
   }
 
   .product-grid__meta {
-    @include ed-eyebrow;
+    @include ed-meta;
   }
 
   .product-grid__title {
     @include ed-type(h3);
+    @include ed-item-title;
 
     margin: 0;
 

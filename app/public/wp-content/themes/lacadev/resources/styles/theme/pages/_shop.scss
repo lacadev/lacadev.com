@@ -243,11 +243,12 @@
     }
 
     .ed-shop-card__meta {
-      @include ed-eyebrow;
+      @include ed-meta;
     }
 
     .woocommerce-loop-product__title {
       @include ed-type(h3);
+      @include ed-item-title;
 
       margin: 0;
       padding: 0;
@@ -451,39 +452,7 @@
 }
 
 .ed-single-product__bc {
-  .laca-seo-breadcrumb,
-  .rank-math-breadcrumb {
-    p {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: rem(6);
-      margin: 0;
-      font-family: $edFontDisplay;
-      font-size: rem(12);
-      font-weight: $medium;
-      letter-spacing: 0;
-      color: $edMuted;
-    }
-
-    a {
-      color: $edMuted !important;
-      text-decoration: none !important;
-      transition: color 0.15s ease;
-
-      &:hover {
-        color: $edInk !important;
-      }
-    }
-
-    .separator {
-      color: $edMuted;
-    }
-
-    .last {
-      color: $edInkSoft;
-    }
-  }
+  margin: 0;
 }
 
 .ed-single-product__status {
@@ -496,7 +465,9 @@
   .product_title.entry-title {
     margin: 0;
     font-family: $edFontDisplay;
-    font-weight: $semiBold;
+
+    @include ed-item-title;
+
     line-height: $edLhTight;
     letter-spacing: -0.02em;
     text-wrap: balance;

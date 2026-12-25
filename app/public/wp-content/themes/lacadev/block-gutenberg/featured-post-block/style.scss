@@ -60,8 +60,13 @@
       font-weight: $medium;
     }
 
+    &__meta {
+      @include ed-meta;
+    }
+
     &__title {
       @include ed-type(h2);
+      @include ed-item-title;
 
       margin: 0;
     }

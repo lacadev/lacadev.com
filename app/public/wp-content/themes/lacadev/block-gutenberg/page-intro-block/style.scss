@@ -14,31 +14,13 @@
 
   .page-intro {
     &__breadcrumb {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: rem(8);
       margin-bottom: rem(20);
       letter-spacing: 0;
       text-transform: none;
 
       a {
-        color: $edMuted;
-        text-decoration: none;
-        transition: color 0.15s ease;
-
-        &:hover {
-          color: $edInk;
-        }
-
-        &:focus-visible {
-          @include ed-focus-ring;
-        }
+        @include ed-breadcrumb-link;
       }
-    }
-
-    &__bc-sep {
-      color: $edMuted;
     }
 
     &__title {

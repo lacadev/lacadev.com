@@ -44,14 +44,14 @@
     letter-spacing: 0;
     text-transform: none;
 
-    .laca-breadcrumb,
     ol,
     ul,
     p {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: $edSpace1 $edSpace2;
+      row-gap: $edSpace1;
+      column-gap: 0;
       margin: 0;
       padding: 0;
       list-style: none;
@@ -63,7 +63,6 @@
       text-overflow: ellipsis;
       white-space: nowrap;
 
-      .laca-breadcrumb,
       ol,
       ul,
       p {
@@ -79,22 +78,8 @@
     }
 
     a {
-      color: $edMuted;
-      text-decoration: none;
-      transition: color $edDurFast $edEase;
-
-      &:hover {
-        color: $edAccentText;
-      }
-
-      &:focus-visible {
-        @include ed-focus-ring;
-      }
+      @include ed-breadcrumb-link;
     }
-  }
-
-  &__bc-sep {
-    color: $edMuted;
   }
 
   &__tabs {
@@ -349,6 +334,7 @@
 
   .ed-card__title {
     @include ed-type(h3);
+    @include ed-item-title;
 
     margin: 0;
   }
@@ -366,6 +352,10 @@
 // -----------------------------------------------------------------------------
 // 6. Layout B — "Dọc đất nước" (`.ed-journey--regions`)
 // -----------------------------------------------------------------------------
+
+.ed-journey--regions {
+  background-color: $edPaper;
+}
 
 .ed-jr-hero {
   padding-top: $edSpace7;
@@ -578,14 +568,13 @@
 
   &__name {
     @include ed-type(h3);
+    @include ed-item-title;
 
     margin: 0;
   }
 
   &__meta {
-    @include ed-type(xs);
-
-    color: $edMuted;
+    @include ed-meta;
 
     @include mix.limitLine(2);
   }
@@ -646,6 +635,7 @@
 
   &__title {
     @include ed-type(h2);
+    @include ed-item-title;
 
     margin: 0;
   }
@@ -713,7 +703,7 @@
 
     &__breadcrumb,
     &__breadcrumb a,
-    &__bc-sep,
+    &__breadcrumb .separator,
     &__tab:not(.is-active) {
       color: $edJMuted;
     }
@@ -863,6 +853,7 @@
 
   &__title {
     @include ed-type(h2);
+    @include ed-item-title;
 
     margin: 0;
   }
@@ -967,6 +958,7 @@
 
   .ed-card__title {
     @include ed-type(h2);
+    @include ed-item-title;
 
     margin: 0;
   }
@@ -989,20 +981,6 @@
 
     margin: 0;
   }
-}
-
-// Layout A Newsletter Band (Forest green surface, high-contrast light ink)
-.ed-journey--notebook ~ .block-newsletter {
-  --ed-ink: var(--ed-on-band);
-  --ed-ink-soft: var(--ed-on-band);
-  --ed-muted: var(--ed-on-band-muted);
-  --ed-line: color-mix(in srgb, var(--ed-on-band) 40%, transparent);
-  --ed-rule: var(--ed-on-band);
-  --ed-paper: var(--ed-j-forest-band);
-
-  background-color: $edJForestBand;
-  color: $edOnBand;
-  border-top-color: transparent;
 }
 
 // -----------------------------------------------------------------------------
@@ -1294,11 +1272,14 @@
   }
 
   .ed-card__meta {
+    @include ed-meta;
+
     margin: 0;
   }
 
   .ed-card__title {
     @include ed-type(h3);
+    @include ed-item-title;
 
     margin: 0;
   }
@@ -1359,6 +1340,7 @@
 
   .ed-card__title {
     @include ed-type(h2);
+    @include ed-item-title;
   }
 
   .ed-card__km-stamp {
@@ -1432,6 +1414,7 @@
 
   .ed-card__title {
     @include ed-type(h2);
+    @include ed-item-title;
   }
 
   .ed-card__km-stamp {
@@ -1443,20 +1426,6 @@
       height: rem(76);
     }
   }
-}
-
-// Layout C Newsletter Band (Clay-orange surface, dark ink >= 4.81:1 AA / 7.24:1 dark)
-.ed-journey--poster ~ .block-newsletter {
-  --ed-ink: var(--ed-on-accent);
-  --ed-ink-soft: var(--ed-on-accent);
-  --ed-muted: var(--ed-on-accent);
-  --ed-line: color-mix(in srgb, var(--ed-on-accent) 45%, transparent);
-  --ed-rule: var(--ed-on-accent);
-  --ed-paper: var(--ed-j-clay);
-
-  background-color: $edJClay;
-  color: $edOnAccent;
-  border-top-color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,40 @@
 @use "../abstracts/variables.scss" as *;
 @use "../abstracts/mixin.scss" as mix;
+@use "../../../../block-gutenberg/_shared/editorial-mixins" as *;
+
+.laca-seo-breadcrumb,
+.rank-math-breadcrumb {
+  margin: 0;
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: $edSpace1;
+    column-gap: 0;
+    margin: 0;
+    font-family: $edFontDisplay;
+    font-size: rem(12);
+    font-weight: $medium;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: none;
+    color: $edMuted;
+  }
+
+  a {
+    @include ed-breadcrumb-link;
+  }
+
+  .separator {
+    margin-inline: rem(6);
+    color: $edMuted;
+  }
+
+  .last {
+    color: $edInkSoft;
+  }
+}
 
 .breadcumb,
 .ed-breadcrumb-bar {
@@ -15,55 +50,5 @@
   .ed-breadcrumb {
     letter-spacing: 0;
     text-transform: none;
-  }
-
-  .laca-seo-breadcrumb,
-  .rank-math-breadcrumb {
-    margin: 0;
-
-    p {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: rem(6);
-      margin: 0;
-      font-family: $edFontDisplay;
-      font-size: rem(12);
-      font-weight: $medium;
-      line-height: 1.4;
-      letter-spacing: 0;
-      text-transform: none;
-      color: $edMuted;
-    }
-
-    a {
-      color: $edMuted !important;
-      text-decoration: none !important;
-      transition: color 0.15s ease;
-
-      &:hover {
-        color: $edInk !important;
-      }
-
-      &:focus-visible {
-        outline: 2px solid $edAccent;
-        outline-offset: 3px;
-      }
-    }
-
-    .separator {
-      color: $edMuted;
-    }
-
-    .last {
-      color: $edInkSoft;
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .breadcumb .laca-seo-breadcrumb a,
-  .breadcumb .rank-math-breadcrumb a {
-    transition: none;
   }
 }

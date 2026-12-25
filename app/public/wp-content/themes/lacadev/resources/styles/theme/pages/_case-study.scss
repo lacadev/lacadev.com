@@ -44,11 +44,14 @@
   }
 
   .ed-card__meta {
+    @include ed-meta;
+
     margin: 0;
   }
 
   .ed-card__title {
     @include ed-type(h3);
+    @include ed-item-title;
 
     margin: 0;
   }
@@ -143,36 +146,22 @@
     letter-spacing: 0;
     text-transform: none;
 
-    .laca-breadcrumb,
     ol,
     ul,
     p {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: $edSpace1 $edSpace2;
+      row-gap: $edSpace1;
+      column-gap: 0;
       margin: 0;
       padding: 0;
       list-style: none;
     }
 
     a {
-      color: $edMuted;
-      text-decoration: none;
-      transition: color $edDurFast $edEase;
-
-      &:hover {
-        color: $edAccentText;
-      }
-
-      &:focus-visible {
-        @include ed-focus-ring;
-      }
+      @include ed-breadcrumb-link;
     }
-  }
-
-  &__bc-sep {
-    color: $edMuted;
   }
 
   &__eyebrow {
@@ -181,6 +170,7 @@
 
   &__title {
     @include ed-type(h1);
+    @include ed-item-title;
 
     margin: 0;
     max-width: 24ch;
@@ -539,6 +529,8 @@
 }
 
 .loop-service .item__case-count {
+  @include ed-meta;
+
   margin: $edSpace2 0 0;
   color: $edAccentText;
 }

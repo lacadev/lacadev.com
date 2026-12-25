@@ -37,6 +37,7 @@
 
       .staggered-item__title {
         @include ed-type(h2);
+        @include ed-item-title;
 
         margin: 0 0 $edSpace4;
 

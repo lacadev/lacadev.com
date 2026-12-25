@@ -25,6 +25,7 @@
 
     &__name {
       @include ed-type(h3);
+      @include ed-item-title;
 
       margin: 0;
     }
@@ -46,6 +47,8 @@
     }
 
     &__tags {
+      @include ed-meta;
+
       margin: 0;
     }
 

@@ -61,6 +61,7 @@
 
     .item__title {
       @include ed-type(h3);
+      @include ed-item-title;
       @include ed-title-link(false);
 
       margin: 0;

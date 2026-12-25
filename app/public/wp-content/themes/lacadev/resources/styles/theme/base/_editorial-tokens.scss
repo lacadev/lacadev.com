@@ -29,8 +29,9 @@
   --ed-j-clay: #c8662c; /* surface accent (4.81:1 with --ed-on-accent #121212) */
   --ed-j-clay-text: #a94f1c; /* 4.75:1 WCAG AA text on --ed-j-paper, 5.49:1 on white */
 
-  // Type scale (7 steps, fluid clamp in rem, base 16px)
-  --ed-fs-xs: 0.75rem; /* 12px: eyebrow, meta, labels */
+  // Type scale (fluid clamp in rem, base 16px)
+  --ed-fs-2xs: 0.6875rem; /* 11px: meta bài/mục */
+  --ed-fs-xs: 0.75rem; /* 12px: eyebrow, labels, breadcrumb */
   --ed-fs-sm: 0.875rem; /* 14px: captions, secondary, buttons */
   --ed-fs-base: clamp(1.0625rem, 1.03rem + 0.16vw, 1.125rem); /* 17px -> 18px: body */
   --ed-fs-lead: clamp(1.1875rem, 1.13rem + 0.28vw, 1.3125rem); /* 19px -> 21px: lead / hero intro */

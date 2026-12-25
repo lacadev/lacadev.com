@@ -114,7 +114,9 @@
   &__title {
     font-family: $edFontDisplay;
     font-size: $edFsSm;
-    font-weight: $medium;
+
+    @include ed-item-title;
+
     line-height: $edLhUi;
     color: $edInk;
     display: -webkit-box;
@@ -147,10 +149,10 @@
   }
 
   &__meta {
+    @include ed-meta;
+
     display: block;
     margin: 0;
-    font-size: $edFsXs;
-    color: $edMuted;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

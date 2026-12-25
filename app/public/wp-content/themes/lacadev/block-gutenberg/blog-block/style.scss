@@ -57,6 +57,7 @@
 
       .card-title {
         @include ed-type(h3);
+        @include ed-item-title;
 
         margin: 0;
 
@@ -64,7 +65,7 @@
       }
 
       .card-meta {
-        @include ed-eyebrow;
+        @include ed-meta;
 
         display: flex;
         justify-content: space-between;

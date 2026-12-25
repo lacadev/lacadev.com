@@ -106,6 +106,7 @@
 
         .ed-jn-mini__title {
           @include ed-type(h3);
+          @include ed-item-title;
 
           margin: 0;
         }
@@ -164,6 +165,7 @@
 
           .ed-card__title {
             @include ed-type(h3);
+            @include ed-item-title;
 
             font-size: $edFsLead;
           }
@@ -254,6 +256,7 @@
 
           &__name {
             @include ed-type(h3);
+            @include ed-item-title;
 
             font-size: $edFsLead;
             margin: 0;
@@ -279,6 +282,7 @@
 
           .ed-card__title {
             @include ed-type(h3);
+            @include ed-item-title;
 
             font-size: $edFsLead;
           }
@@ -364,6 +368,7 @@
 
           .ed-card__title {
             @include ed-type(h3);
+            @include ed-item-title;
           }
 
           .ed-card__km-stamp {
@@ -391,6 +396,7 @@
 
           .ed-card__title {
             @include ed-type(h3);
+            @include ed-item-title;
 
             font-size: $edFsLead;
           }
