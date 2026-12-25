@@ -8,7 +8,6 @@
  * 3. `ed-archive-toolbar` — child topic chips left + `archive/notebook-search.php` right
  * 4. `featured-post-block` (page 1 only, uses first post of main query — 0 extra queries)
  * 5. Feed (`list`) via `laca_ed_post_card()` + chip pagination
- * 6. `newsletter-block`
  *
  * @package WPEmergeTheme
  */
@@ -173,13 +172,3 @@ if ($paged === 1 && !empty($main_posts) && $main_posts[0] instanceof \WP_Post) {
     data-loaded-text="<?php /* translators: %s: tên chuyên mục */ esc_attr_e('Đã hiển thị: %s', 'laca'); ?>"
     data-error-text="<?php esc_attr_e('Không tải được, đang mở lại trang…', 'laca'); ?>"
 ></div>
-
-<?php
-echo render_block([
-    'blockName'    => 'lacadev/newsletter-block',
-    'attrs'        => [],
-    'innerBlocks'  => [],
-    'innerHTML'    => '',
-    'innerContent' => [],
-]);
-?>

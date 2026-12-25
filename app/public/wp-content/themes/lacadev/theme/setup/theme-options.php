@@ -26,7 +26,7 @@ $optionsPage = Container::make('theme_options', __('Laca Theme', 'laca'))
 			->set_width(33.33),
 		Field::make('radio', 'footer_style', __('Kiểu footer', 'laca'))
 			->add_options([
-				'editorial' => __('Editorial: nền mực, 4 cột (mặc định)', 'laca'),
+				'editorial' => __('Editorial: gọn, logo + liên hệ (mặc định)', 'laca'),
 				'classic'   => __('Cổ điển: nền sáng, 3 cột như bản cũ', 'laca'),
 			])
 			->set_default_value('editorial'),

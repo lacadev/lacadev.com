@@ -117,13 +117,3 @@ $main_posts = !empty($wp_query->posts) && is_array($wp_query->posts) ? $wp_query
     data-loaded-text="<?php /* translators: %s: tên chuyên mục */ esc_attr_e('Đã hiển thị: %s', 'laca'); ?>"
     data-error-text="<?php esc_attr_e('Không tải được, đang mở lại trang…', 'laca'); ?>"
 ></div>
-
-<?php
-echo render_block([
-    'blockName'    => 'lacadev/newsletter-block',
-    'attrs'        => [],
-    'innerBlocks'  => [],
-    'innerHTML'    => '',
-    'innerContent' => [],
-]);
-?>

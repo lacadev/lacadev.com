@@ -98,26 +98,34 @@ class ThemeSettings {
      * @param $classes
      */
     public function AddActiveClassToCurrentMenu() {
-        add_filter('nav_menu_css_class', static function ($classes) {
-            if (in_array('current-menu-item', $classes, true)
-                || in_array('current-menu-parent', $classes, true)
-                || in_array('current-menu-ancestor', $classes, true)
-                || in_array('current_page_item', $classes, true)
-                || in_array('current_page_parent', $classes, true)
-                || in_array('current_page_ancestor', $classes, true)
-            ) {
-                $classes[] = 'actived-menu';
+        add_filter('nav_menu_css_class', static function ($classes, $item = null) {
+            if (!is_array($classes)) {
+                return $classes;
             }
 
-            // Remove default WP current classes, keep only project active class.
-            return array_values(array_diff($classes, [
+            $wpCurrentClasses = [
                 'current-menu-item',
                 'current-menu-parent',
                 'current-menu-ancestor',
                 'current_page_item',
                 'current_page_parent',
                 'current_page_ancestor',
-            ]));
+            ];
+
+            if (function_exists('laca_menu_item_is_posts_page') && laca_menu_item_is_posts_page($item)) {
+                $classes = array_values(array_diff($classes, array_merge(['actived-menu'], $wpCurrentClasses)));
+                if (function_exists('laca_is_blog_context') && laca_is_blog_context()) {
+                    $classes[] = 'actived-menu';
+                }
+                return $classes;
+            }
+
+            if (!empty(array_intersect($classes, $wpCurrentClasses))) {
+                $classes[] = 'actived-menu';
+            }
+
+            // Remove default WP current classes, keep only project active class.
+            return array_values(array_diff($classes, $wpCurrentClasses));
         }, 10, 2);
     }
 

@@ -95,13 +95,6 @@ if ($is_core_post_arch && (is_tag() || is_author() || is_date())) {
     ></div>
 
     <?php
-    echo render_block([
-        'blockName'    => 'lacadev/newsletter-block',
-        'attrs'        => [],
-        'innerBlocks'  => [],
-        'innerHTML'    => '',
-        'innerContent' => [],
-    ]);
     return;
 }
 

@@ -9,7 +9,6 @@
  * 2. Large-type filter chip bar (`parts/nav.php` variant `poster`).
  * 3. 12-column editorial grid (`journey-poster` cards with circular km stamp when `distance` exists):
  *    slot pattern 7-col tall + 2×5-col + 2×6-col repeating (graceful full/half span for 1–2 posts) + pagination.
- * 4. Clay-orange newsletter band (styled via `.ed-journey--poster ~ .block-newsletter`).
  *
  * @package WPEmergeTheme
  */
