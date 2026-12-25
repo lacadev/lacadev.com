@@ -22815,3 +22815,33 @@ msgstr "Editorial: compact, logo + contact (default)"
 
 msgid "Mỗi tháng 1–2 bài, huỷ bất cứ lúc nào."
 msgstr "1–2 posts a month, unsubscribe anytime."
+
+msgid "Kiểu khối bài nổi bật"
+msgstr "Featured post block style"
+
+msgid "Sổ tay (ảnh + thẻ dữ kiện)"
+msgstr "Notebook (photo + trip facts card)"
+
+msgid "Dọc đất nước (chia đôi ảnh – chữ)"
+msgstr "Across the Country (split photo – text)"
+
+msgid "Poster (dải ảnh từ thư viện)"
+msgstr "Poster (photo strips from gallery)"
+
+msgid "Chỉ áp dụng cho danh mục thuộc Hành trình. Chỉ đổi cách trình bày khối bài nổi bật; tiêu đề, chip lọc, nền và lưới bài giống nhau."
+msgstr "Applies only to categories under Journeys. Only changes how the featured post block is presented; header, filter chips, surface, and post grid stay unified."
+
+msgid "Không áp dụng cho danh mục thuộc Hành trình."
+msgstr "Does not apply to categories under Journeys."
+
+msgid "Ảnh đại diện của vùng: dùng ở khối Hai cuốn sổ trang chủ và làm ảnh cắt dải cho kiểu Poster khi bộ ảnh dưới 3 ảnh. Để trống sẽ lấy ảnh đầu bộ ảnh hoặc bài mới nhất."
+msgstr "Region cover image: used in the homepage Two Notebooks block and sliced into strips for the Poster style when fewer than 3 gallery images are set. Leave empty to use the first gallery image or latest post."
+
+msgid "Bộ ảnh Poster"
+msgstr "Poster photo gallery"
+
+msgid "Dùng cho kiểu Poster: chọn 3–5 ảnh, kéo để sắp thứ tự; các ảnh xếp so le. Để trống sẽ cắt ảnh bìa vùng thành dải."
+msgstr "Used for the Poster style: choose 3–5 images and drag to reorder; strips alternate vertically. Leave empty to slice the region cover image into strips."
+
+msgid "Số nhỏ hiện trước trong hàng chip lọc (ví dụ xếp Bắc → Nam). Để trống sẽ xếp theo tên."
+msgstr "Smaller numbers appear first in the filter chip bar (e.g. North to South). Leave empty to sort alphabetically."
