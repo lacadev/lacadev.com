@@ -3014,7 +3014,7 @@ msgstr "Ask about services, articles..."
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:620
 #: app/src/Features/GoogleServices/views/partials/google-report.php:954
 msgid "Đóng"
-msgstr ""
+msgstr "Close"
 
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:621
 msgid "Gửi"
@@ -7663,7 +7663,7 @@ msgstr ""
 #: app/src/Features/ProjectManagement/FleetPage.php:722
 #: app/src/Features/ProjectManagement/FleetPage.php:821
 msgid "Lỗi"
-msgstr ""
+msgstr "Error"
 
 #: app/src/Features/ProjectManagement/FleetPage.php:737
 msgid "Không phát hiện"
@@ -9924,7 +9924,7 @@ msgstr ""
 #: app/src/PostTypes/project.php:229
 #, php-format
 msgid "%s trước"
-msgstr ""
+msgstr "%s ago"
 
 #: app/src/PostTypes/project.php:235
 msgid "Tracker im lặng"
@@ -14509,7 +14509,7 @@ msgstr ""
 
 #: app/src/Settings/LacaTools/Management/LargeFileScanner.php:272
 msgid "Lưu trữ"
-msgstr ""
+msgstr "Archive"
 
 #: app/src/Settings/LacaTools/Management/LargeFileScanner.php:276
 msgid "Database SQL"
@@ -17796,13 +17796,6 @@ msgstr "Behind La Cà Dev"
 msgid "Mục lục"
 msgstr ""
 
-#: block-gutenberg/blog-block/render.php:95 theme/archive.php:65
-#: theme/functions.php:587 theme/index.php:36
-#: theme/template-parts/comment-single.php:35
-#, php-format
-msgid "%s ago"
-msgstr "%s ago"
-
 #: block-gutenberg/blog-block/render.php:106 theme/archive.php:76
 #: theme/index.php:47
 #, php-format
@@ -18154,37 +18147,13 @@ msgstr ""
 msgid "Chưa có bài viết nào trong mục này."
 msgstr ""
 
-#: theme/comments.php:20
-msgid "No Responses"
-msgstr ""
-
-#: theme/comments.php:20
-msgid "One Response"
-msgstr ""
-
-#: theme/comments.php:20
-msgid "% Responses"
-msgstr ""
-
-#: theme/comments.php:36
-msgid "« Previous Comments"
-msgstr ""
-
-#: theme/comments.php:37
-msgid "Next Comments »"
-msgstr ""
-
-#: theme/comments.php:43
-msgid "Comments are closed."
-msgstr ""
-
 #: theme/comments.php:62
 msgid "Bảo vệ bởi reCAPTCHA"
 msgstr ""
 
 #: theme/comments.php:62
 msgid "Điều khoản"
-msgstr ""
+msgstr "Terms"
 
 #: theme/comments.php:68
 msgid "Tên *"
@@ -18200,20 +18169,11 @@ msgstr ""
 
 #: theme/comments.php:75
 msgid "Bình luận"
-msgstr ""
-
-#: theme/comments.php:76
-#, php-format
-msgid "Trả lời tới %s"
-msgstr ""
-
-#: theme/comments.php:80
-msgid "Viết bình luận của bạn..."
-msgstr ""
+msgstr "Comments"
 
 #: theme/comments.php:82
 msgid "Gửi bình luận"
-msgstr ""
+msgstr "Post comment"
 
 #. translators: generic error page content; placeholders represents homepage opening and closing anchor tags
 #: theme/error.php:16
@@ -18267,11 +18227,6 @@ msgstr "Terms of Use"
 #: theme/footer.php:281
 msgid "Menu chân trang"
 msgstr "Footer menu"
-
-#: theme/functions.php:594 theme/loop_templates/comment_single.php:18
-#: theme/template-parts/comment-single.php:42
-msgid "Your comment is awaiting moderation."
-msgstr "Your comment is awaiting moderation."
 
 #: theme/header.php:112
 msgid "Bỏ qua đến nội dung chính"
@@ -18417,17 +18372,17 @@ msgstr ""
 
 #: theme/search.php:25
 msgid "Tìm kiếm"
-msgstr ""
+msgstr "Search"
 
 #: theme/search.php:26
 msgid "Kết quả tìm kiếm"
-msgstr ""
+msgstr "Search results"
 
 #. translators: %s: search query string
 #: theme/search.php:30
 #, php-format
 msgid "Từ khóa: \"%s\""
-msgstr ""
+msgstr "Keyword: \"%s\""
 
 #. translators: 1: displayed result count, 2: total result count
 #: theme/search.php:93
@@ -18457,7 +18412,7 @@ msgstr ""
 #: theme/search.php:161
 #, php-format
 msgid "Không tìm thấy kết quả nào cho \"%s\""
-msgstr ""
+msgstr "No results found for \"%s\""
 
 #: theme/search.php:164
 msgid "Vui lòng thử lại với từ khóa khác hoặc quay về trang chủ."
@@ -19306,14 +19261,6 @@ msgstr ""
 msgid "Dự án đã làm"
 msgstr "Selected case studies"
 
-#: theme/single.php:51 theme/template-parts/post-editorial-footer.php:116
-msgid "Tác giả bài viết"
-msgstr "Post author"
-
-#: theme/single.php:54 theme/template-parts/post-editorial-footer.php:121
-msgid "Viết bởi"
-msgstr "Written by"
-
 #: theme/template-parts/cart-drawer.php:25
 #: theme/template-parts/cart-drawer.php:55
 msgid "Đang tải giỏ hàng…"
@@ -19478,10 +19425,6 @@ msgstr "Rate %d stars"
 #: theme/template-parts/rating-box.php:21
 msgid "Đánh giá nội dung"
 msgstr "Rate this content"
-
-#: theme/template-parts/rating-box.php:23
-msgid "Tiếp thêm nhiên liệu cho Trạm Laca nhé người anh em!"
-msgstr "Rate this post to fuel Laca Station!"
 
 #: theme/template-parts/sepay-payment-box.php:50
 msgid "Đang chờ thanh toán…"
@@ -22573,3 +22516,305 @@ msgstr "+ Add tool"
 
 msgid "Mình làm việc với"
 msgstr "What I work with"
+
+msgid "Sổ tay nghề"
+msgstr "Craft notebook"
+
+msgid "Chủ đề"
+msgstr "Topics"
+
+msgid "Tìm trong %s…"
+msgstr "Search in %s…"
+
+msgid "Tìm kiếm trong %s"
+msgstr "Search in %s"
+
+msgid "Đang tìm…"
+msgstr "Searching…"
+
+msgid "Không tìm thấy bài nào khớp “%s”."
+msgstr "No articles matching “%s”."
+
+msgid "Không tải được gợi ý — nhấn Enter để tìm toàn trang."
+msgstr "Could not load suggestions — press Enter to search the site."
+
+msgid "Xem tất cả kết quả cho “%s”"
+msgstr "View all results for “%s”"
+
+msgid "Tìm thấy %d kết quả gợi ý."
+msgstr "Found %d suggested results."
+
+msgid "Gợi ý tìm kiếm"
+msgstr "Search suggestions"
+
+msgid "Từ khóa tìm kiếm phải từ 2 đến 80 ký tự."
+msgstr "Search query must be between 2 and 80 characters."
+
+msgid "Thiếu mã gốc cuốn sổ hợp lệ."
+msgstr "Missing a valid notebook root ID."
+
+msgid "Mã chuyên mục không phải gốc cuốn sổ hợp lệ."
+msgstr "Category ID is not a valid notebook root."
+
+msgid "Từ khóa: \"%1$s\" · Trong %2$s"
+msgstr "Keyword: \"%1$s\" · In %2$s"
+
+msgid "Nhật ký La Cà Dev"
+msgstr "La Cà Dev Journal"
+
+msgid "Ghi chép nghề làm web và nhật ký những chuyến đi — cập nhật đều đặn."
+msgstr "Notes on building websites and a journal of long trips — updated regularly."
+
+msgid "Thẻ"
+msgstr "Tag"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Xem case study"
+msgstr "Read case study"
+
+msgid "Chưa có dự án (case study) nào được xuất bản. Khối này sẽ tự ẩn ngoài trang."
+msgstr "No published case studies yet. This block will stay hidden on the frontend."
+
+msgid "Đã làm cùng"
+msgstr "Selected clients"
+
+msgid "Chưa có khách hàng nào. Hãy thêm mục trong thanh cài đặt bên phải — khối sẽ tự ẩn ngoài trang khi rỗng."
+msgstr "No clients added yet. Add items in the sidebar settings — this block hides automatically on the frontend when empty."
+
+msgid "Copy email"
+msgstr "Copy email"
+
+msgid "Nhắn Zalo"
+msgstr "Message on Zalo"
+
+msgid "Tải hồ sơ PDF"
+msgstr "Download PDF profile"
+
+msgid "Đã copy"
+msgstr "Copied"
+
+msgid "Xem trước Dự án tiêu biểu (case study)"
+msgstr "Preview Selected Case Studies"
+
+msgid "Nguồn dữ liệu (Case Study)"
+msgstr "Data source (Case Study)"
+
+msgid "Nhãn trên tiêu đề (tùy chọn)"
+msgstr "Eyebrow label (optional)"
+
+msgid "Case study"
+msgstr "Case study"
+
+msgid "Chọn thủ công (tối đa 3)"
+msgstr "Manual selection (max 3)"
+
+msgid "Chọn case study (tối đa 3)"
+msgstr "Choose case studies (max 3)"
+
+msgid "Chưa có case study nào được xuất bản."
+msgstr "No published case studies yet."
+
+msgid "Nhãn nút xem chi tiết"
+msgstr "Detail link label"
+
+msgid "Liên kết xem tất cả (tùy chọn)"
+msgstr "View-all link label (optional)"
+
+msgid "Xem tất cả case study"
+msgstr "All case studies"
+
+msgid "Nền hiển thị"
+msgstr "Surface style"
+
+msgid "Bề mặt"
+msgstr "Surface"
+
+msgid "Mặc định (giấy)"
+msgstr "Default (paper)"
+
+msgid "Giấy phụ (alt)"
+msgstr "Alternate paper (alt)"
+
+msgid "Nền mực tối (ink)"
+msgstr "Dark ink (ink)"
+
+msgid "Xem trước Khách hàng"
+msgstr "Preview Client Strip"
+
+msgid "Danh sách khách hàng"
+msgstr "Client list"
+
+msgid "Nhãn tiêu đề"
+msgstr "Section eyebrow"
+
+msgid "Tên thương hiệu / khách hàng"
+msgstr "Brand / client name"
+
+msgid "Liên kết (tùy chọn)"
+msgstr "Link (optional)"
+
+msgid "Đổi logo"
+msgstr "Replace logo"
+
+msgid "Chọn ảnh logo"
+msgstr "Choose logo image"
+
+msgid "+ Thêm khách hàng"
+msgstr "+ Add client"
+
+msgid "Tên khách"
+msgstr "Client name"
+
+msgid "Xem trước Mở đầu hồ sơ"
+msgstr "Preview Profile Hero"
+
+msgid "Dùng ảnh mặc định"
+msgstr "Use default image"
+
+msgid "Nút hành động nhanh"
+msgstr "Quick action buttons"
+
+msgid "Hiện nút Copy email"
+msgstr "Show Copy email button"
+
+msgid "Lấy email từ Cài đặt giao diện (Theme Options)."
+msgstr "Reads email from Theme Options."
+
+msgid "Nhãn nút Copy email"
+msgstr "Copy email button label"
+
+msgid "Hiện nút Zalo"
+msgstr "Show Zalo button"
+
+msgid "Lấy số từ tùy chọn Zalo hoặc Số điện thoại; tự ẩn nếu trống."
+msgstr "Reads Zalo or Phone number from Theme Options; hides if empty."
+
+msgid "Nhãn nút Zalo"
+msgstr "Zalo button label"
+
+msgid "Đổi file PDF hồ sơ"
+msgstr "Replace PDF profile"
+
+msgid "Chọn file PDF hồ sơ"
+msgstr "Choose PDF profile"
+
+msgid "Gỡ PDF"
+msgstr "Remove PDF"
+
+msgid "Nhãn nút tải PDF"
+msgstr "PDF button label"
+
+msgid "La Cà Dev — WordPress · SEO · Thương hiệu"
+msgstr "La Ca Dev — WordPress · SEO · Branding"
+
+msgid "Làm web gọn, dựng thương hiệu rõ ràng."
+msgstr "Lean websites, clear brand systems."
+
+msgid "Viết một câu ngắn mô tả công việc và giá trị mang lại…"
+msgstr "Write a concise one-sentence lead describing your work…"
+
+msgid "Dòng trạng thái (tùy chọn), vd: Đang nhận dự án từ tháng 1/2027"
+msgstr "Availability note (optional), e.g. Booking projects from January 2027"
+
+msgid "Editorial: Dự án tiêu biểu (case study)"
+msgstr "Editorial: Case Study Showcase"
+
+msgid "Hiển thị tối đa 3 dự án từ CPT case_study với ảnh lớn 16:9, tiêu đề, 1–2 chỉ số kết quả có nguồn và liên kết xem chi tiết."
+msgstr "Displays up to 3 case studies with 16:9 cover images, titles, 1–2 sourced outcome metrics, and detail links."
+
+msgid "Editorial: Khách hàng"
+msgstr "Editorial: Client Strip"
+
+msgid "Dải logo hoặc tên khách hàng/đối tác (4–8 mục) chia lưới đều với đường kẻ mảnh trên dưới, ảnh xám chuyển màu khi di chuột."
+msgstr "Equal hairline grid of 4–8 client logos (grayscale to colour on hover) or text names."
+
+msgid "Editorial: Mở đầu hồ sơ"
+msgstr "Editorial: Profile Hero"
+
+msgid "Khối mở đầu hồ sơ căn giữa gồm chân dung tròn, dòng giới thiệu, tiêu đề H1, mô tả ngắn, nút nhanh (Copy email, Zalo, PDF) và dòng trạng thái nhận dự án."
+msgstr "Centered portfolio hero with circular portrait, eyebrow, H1, lead, quick actions (Copy email, Zalo, PDF), and availability note."
+
+msgid "Nội dung chính"
+msgstr "Table of contents"
+
+msgid "Vui lòng nhập nội dung bình luận."
+msgstr "Please enter your comment."
+
+msgid "Vui lòng nhập tên của bạn."
+msgstr "Please enter your name."
+
+msgid "Vui lòng nhập email của bạn."
+msgstr "Please enter your email."
+
+msgid "Email không hợp lệ."
+msgstr "Please enter a valid email address."
+
+msgid "Đã gửi bình luận"
+msgstr "Comment submitted"
+
+msgid "Bình luận của bạn đã được ghi nhận."
+msgstr "Your comment has been submitted."
+
+msgid "Có lỗi xảy ra khi gửi bình luận. Vui lòng thử lại sau."
+msgstr "Something went wrong while posting your comment. Please try again."
+
+msgid "Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng."
+msgstr "Could not reach the server. Please check your connection."
+
+msgid "Bình luận cũ hơn"
+msgstr "Older comments"
+
+msgid "Bình luận mới hơn"
+msgstr "Newer comments"
+
+msgid "Bài viết này đã đóng bình luận."
+msgstr "Comments are closed for this post."
+
+msgid "Được bảo vệ bởi reCAPTCHA —"
+msgstr "Protected by reCAPTCHA —"
+
+msgid "Quyền riêng tư"
+msgstr "Privacy"
+
+msgid "<a href=\"%s\">Đăng nhập</a> để gửi bình luận."
+msgstr "<a href=\"%s\">Log in</a> to post a comment."
+
+msgid "Đăng nhập với tên <a href=\"%1$s\">%2$s</a>. <a href=\"%3$s\">Đăng xuất?</a>"
+msgstr "Logged in as <a href=\"%1$s\">%2$s</a>. <a href=\"%3$s\">Log out?</a>"
+
+msgid "Viết bình luận"
+msgstr "Write a comment"
+
+msgid "Trả lời %s"
+msgstr "Reply to %s"
+
+msgid "Huỷ trả lời"
+msgstr "Cancel reply"
+
+msgid "Email của bạn sẽ không hiển thị công khai."
+msgstr "Your email address will not be published."
+
+msgid "Bình luận của bạn đang chờ duyệt."
+msgstr "Your comment is awaiting moderation."
+
+msgid "Trả lời"
+msgstr "Reply"
+
+msgid "Đọc thêm"
+msgstr "Read more"
+
+msgid "Chia sẻ qua Messenger"
+msgstr "Share on Messenger"
+
+msgid "Đã sao chép liên kết"
+msgstr "Link copied"
+
+msgid "Sao chép liên kết"
+msgstr "Copy link"
+
+msgid "%s bình luận"
+msgid_plural "%s bình luận"
+msgstr[0] "%s comment"
+msgstr[1] "%s comments"
