@@ -524,6 +524,15 @@ add_action('init', function () {
 });
 
 /**
+ * Notebook Search REST endpoint (`GET /wp-json/laca/v1/notebook-search`)
+ */
+add_action('init', function () {
+    if (class_exists('\App\Features\NotebookSearch\NotebookSearchEndpoint')) {
+        (new \App\Features\NotebookSearch\NotebookSearchEndpoint())->init();
+    }
+});
+
+/**
  * Security — Custom Login, 2FA, Security Manager
  */
 add_action('init', function () {
@@ -774,4 +783,14 @@ if (defined('KK_STAR_RATINGS')) {
         /* translators: 1: average score token {score}, 2: max score token {best}, 3: vote count token {count} */
         return sprintf(__('%1$s/%2$s · %3$s lượt', 'laca'), '{score}', '{best}', '{count}');
     }, 20);
+
+    add_filter('option_kksr_size', static fn(): string => '18', 20);
+    add_filter('option_kksr_gap', static fn(): string => '4', 20);
 }
+
+/**
+ * Easy Table of Contents (ez-toc): tiêu đề qua gettext và thu gọn mặc định cho bài dài.
+ * Không ghi đè option DB; tự có tác dụng khi plugin ez-toc được kích hoạt.
+ */
+add_filter('ez_toc_get_option_heading_text', static fn(): string => __('Nội dung chính', 'laca'), 20);
+add_filter('ez_toc_get_option_visibility_hide_by_default', '__return_true', 20);

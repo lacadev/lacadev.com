@@ -15,6 +15,22 @@ get_header();
 
 $search_query = get_search_query();
 
+// Optional notebook category scope (non-JS fallback from notebook-search form)
+$scoped_cat_id = absint(get_query_var('cat'));
+if ($scoped_cat_id <= 0 && isset($_GET['cat'])) {
+    $scoped_cat_id = absint(wp_unslash($_GET['cat']));
+}
+$scoped_term      = null;
+$scoped_post_type = '';
+if ($scoped_cat_id > 0) {
+    $blog_tax = function_exists('laca_ed_blog_taxonomy') ? laca_ed_blog_taxonomy() : 'category';
+    $cand     = get_term($scoped_cat_id, $blog_tax);
+    if ($cand instanceof \WP_Term) {
+        $scoped_term      = $cand;
+        $scoped_post_type = function_exists('laca_ed_blog_post_type') ? laca_ed_blog_post_type() : 'post';
+    }
+}
+
 theBreadcrumb();
 ?>
 
@@ -26,8 +42,13 @@ theBreadcrumb();
                 <h1 class="page-title ed-h1"><?php esc_html_e('Kết quả tìm kiếm', 'laca'); ?></h1>
                 <p class="page-excerpt">
                     <?php
-                    /* translators: %s: search query string */
-                    printf(esc_html__('Từ khóa: "%s"', 'laca'), esc_html($search_query));
+                    if ($scoped_term instanceof \WP_Term) {
+                        /* translators: 1: search query string, 2: notebook category name */
+                        printf(esc_html__('Từ khóa: "%1$s" · Trong %2$s', 'laca'), esc_html($search_query), esc_html($scoped_term->name));
+                    } else {
+                        /* translators: %s: search query string */
+                        printf(esc_html__('Từ khóa: "%s"', 'laca'), esc_html($search_query));
+                    }
                     ?>
                 </p>
             </div>
@@ -62,15 +83,26 @@ theBreadcrumb();
                 }
             }
 
-            $render_section = static function (string $post_type, string $heading, string $section_mod, string $search_term, string $loop_part): bool {
+            $render_section = static function (string $post_type, string $heading, string $section_mod, string $search_term, string $loop_part, ?\WP_Term $cat_scope = null): bool {
                 $paged = max(1, (int) get_query_var('paged_' . $post_type, 1));
-                $q     = new \WP_Query([
+                $args  = [
                     'post_type'      => $post_type,
                     'posts_per_page' => 8,
                     's'              => $search_term,
                     'post_status'    => 'publish',
                     'paged'          => $paged,
-                ]);
+                ];
+                if ($cat_scope instanceof \WP_Term) {
+                    $args['tax_query'] = [
+                        [
+                            'taxonomy'         => $cat_scope->taxonomy,
+                            'field'            => 'term_id',
+                            'terms'            => [(int) $cat_scope->term_id],
+                            'include_children' => true,
+                        ],
+                    ];
+                }
+                $q = new \WP_Query($args);
 
                 if (!$q->have_posts()) {
                     return false;
@@ -128,27 +160,31 @@ theBreadcrumb();
                 return true;
             };
 
-            if (!empty($organized_types['product']) && class_exists('WooCommerce')) {
-                $has_results = $render_section('product', __('Sản phẩm liên quan', 'laca'), 'products', $search_query, 'post') || $has_results;
-            }
+            if ($scoped_term instanceof \WP_Term && $scoped_post_type !== '') {
+                $has_results = $render_section($scoped_post_type, $scoped_term->name, 'posts', $search_query, 'post', $scoped_term);
+            } else {
+                if (!empty($organized_types['product']) && class_exists('WooCommerce')) {
+                    $has_results = $render_section('product', __('Sản phẩm liên quan', 'laca'), 'products', $search_query, 'post') || $has_results;
+                }
 
-            if (!empty($organized_types['post'])) {
-                $has_results = $render_section('post', __('Bài viết liên quan', 'laca'), 'posts', $search_query, 'post') || $has_results;
-            }
+                if (!empty($organized_types['post'])) {
+                    $has_results = $render_section('post', __('Bài viết liên quan', 'laca'), 'posts', $search_query, 'post') || $has_results;
+                }
 
-            if (!empty($organized_types['page'])) {
-                $has_results = $render_section('page', __('Trang liên quan', 'laca'), 'pages', $search_query, 'post') || $has_results;
-            }
+                if (!empty($organized_types['page'])) {
+                    $has_results = $render_section('page', __('Trang liên quan', 'laca'), 'pages', $search_query, 'post') || $has_results;
+                }
 
-            if (!empty($organized_types['other'])) {
-                foreach ($organized_types['other'] as $custom_type) {
-                    $pto = get_post_type_object($custom_type);
-                    if (!$pto) {
-                        continue;
+                if (!empty($organized_types['other'])) {
+                    foreach ($organized_types['other'] as $custom_type) {
+                        $pto = get_post_type_object($custom_type);
+                        if (!$pto) {
+                            continue;
+                        }
+                        /* translators: %s: custom post type plural label */
+                        $label = sprintf(__('%s liên quan', 'laca'), (string) $pto->labels->name);
+                        $has_results = $render_section($custom_type, $label, $custom_type, $search_query, 'post') || $has_results;
                     }
-                    /* translators: %s: custom post type plural label */
-                    $label = sprintf(__('%s liên quan', 'laca'), (string) $pto->labels->name);
-                    $has_results = $render_section($custom_type, $label, $custom_type, $search_query, 'post') || $has_results;
                 }
             }
 

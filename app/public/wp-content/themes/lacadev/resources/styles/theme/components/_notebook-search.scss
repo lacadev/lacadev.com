@@ -1,0 +1,184 @@
+@use "../abstracts/variables.scss" as *;
+@use "../abstracts/mixin.scss" as mix;
+@use "../../../../block-gutenberg/_shared/editorial-mixins" as *;
+
+// =============================================================================
+// Shared Notebook Live Search Dropdown (ARIA Combobox)
+// =============================================================================
+
+.ed-notebook-search {
+  position: relative;
+
+  &__form {
+    position: relative;
+  }
+
+  &__panel {
+    position: absolute;
+    top: calc(100% + #{$edSpace2});
+    right: 0;
+    z-index: 90; // strictly below sticky header ($zHeader: 1000)
+    width: max(100%, rem(360));
+    max-width: min(rem(420), calc(100vw - #{$edSpace5}));
+    background-color: $edPaper;
+    border: 1px solid $edLine;
+    border-radius: $edRadius;
+    box-shadow: $shSm;
+    overflow: hidden;
+
+    &[hidden] {
+      display: none;
+    }
+
+    @include mix.maxWidth($sm) {
+      left: 0;
+      right: 0;
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+
+  &__status {
+    margin: 0;
+    padding: $edSpace4;
+
+    &[hidden] {
+      display: none;
+    }
+
+    &.is-error {
+      color: $edAccentText;
+    }
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: rem(380);
+    overflow-y: auto;
+  }
+
+  &__option {
+    margin: 0;
+    border-bottom: 1px solid $edLine;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &.is-active,
+    &:hover {
+      background-color: $edPaperAlt;
+    }
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: $edSpace3;
+    padding: $edSpace3 $edSpace4;
+    text-decoration: none;
+    color: $edInk;
+    transition: background-color $edDurFast $edEase;
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+  }
+
+  &__thumb {
+    flex-shrink: 0;
+    width: rem(48);
+    height: rem(48);
+    border-radius: $edRadius;
+    overflow: hidden;
+    background-color: $edPaperAlt;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace1;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  &__title {
+    font-family: $edFontDisplay;
+    font-size: $edFsSm;
+    font-weight: $medium;
+    line-height: $edLhUi;
+    color: $edInk;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    mark {
+      background-color: color-mix(in srgb, #{$edAccent} 18%, transparent);
+      color: $edInk;
+      padding: 0 rem(2);
+      border-radius: $edRadius;
+    }
+  }
+
+  &__snippet {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+    color: $edInkSoft;
+
+    mark {
+      background-color: color-mix(in srgb, #{$edAccent} 18%, transparent);
+      color: $edInk;
+      padding: 0 rem(2);
+      border-radius: $edRadius;
+    }
+  }
+
+  &__meta {
+    display: block;
+    margin: 0;
+    font-size: $edFsXs;
+    color: $edMuted;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__more {
+    display: block;
+    padding: $edSpace3 $edSpace4;
+    border-top: 1px solid $edLine;
+    background-color: $edPaperAlt;
+    font-family: $edFontDisplay;
+    font-size: $edFsSm;
+    font-weight: $medium;
+    line-height: $edLhUi;
+    color: $edInk;
+    text-decoration: none;
+    transition: color $edDurFast $edEase;
+
+    &[hidden] {
+      display: none;
+    }
+
+    &:hover {
+      color: $edAccentText;
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+  }
+}
