@@ -33,6 +33,9 @@ import { initReadingProgress } from './components/reading-progress.js';
 import { initContactFormMultiSteps } from './components/contact-form-multistep.js';
 import { initPostAudio } from './components/post-audio.js';
 import { initNewsletterForms } from './components/newsletter-form.js';
+import { initNotebookSearch } from './components/notebook-search.js';
+import { initProfileCopyEmail } from './components/profile-hero.js';
+import { initCopyLink } from './components/copy-link.js';
 import { initArchiveInstantNav } from './components/archive-instant-nav.js';
 import {
 	initShopQuantityButtons,
@@ -95,6 +98,9 @@ function initPageFeatures() {
 	initAuthorAvatarFallback();
 	initPostAudio();
 	initNewsletterForms();
+	initNotebookSearch();
+	initProfileCopyEmail();
+	initCopyLink();
 	initSepayPayment();
 
 	setTimeout( () => ScrollTrigger.refresh(), 500 );
@@ -118,6 +124,8 @@ export function initSwappedRegion( root = document ) {
 	initRatingStarsA11y( root );
 	initAuthorAvatarFallback( root );
 	initNewsletterForms();
+	initNotebookSearch( root );
+	initProfileCopyEmail( root );
 
 	// Ensure swapped images trigger a debounced layout refresh once decoded.
 	let refreshTimer = null;

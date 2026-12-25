@@ -1,197 +1,419 @@
-.section-comments {
-  margin-top: 2.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border-color, #eee);
+@use "../abstracts/variables.scss" as *;
+@use "../abstracts/mixin.scss" as mix;
+@use "../../../../block-gutenberg/_shared/editorial-mixins" as *;
 
-  h3 {
-    font-size: 0.9375rem;
-    font-weight: 600;
-    margin-bottom: 1.25rem;
-    color: var(--text-color, #333);
+// =============================================================================
+// Editorial Comments (Flat Hairline Threading + Tokenized Form)
+// =============================================================================
+
+.post-comments {
+  margin-top: $edSpace8;
+  color: $edInkSoft;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.ed-comments {
+  padding-top: $edSpace7;
+  border-top: 1px solid $edLine;
+  font-family: $edFontText;
+  color: $edInkSoft;
+
+  &__title {
+    margin: 0 0 $edSpace6;
   }
 
-  .comments {
+  &__list {
     list-style: none;
+    margin: 0 0 $edSpace7;
     padding: 0;
-    margin: 0 0 1.875rem;
-
-    .avatar {
-      position: relative;
-      top: unset;
-      left: unset;
-      border-radius: 50%;
-      width: 40px;
-      height: 40px;
-    }
-
-    .custom-comment {
-      margin-bottom: 1.25rem;
-      border: 1px solid var(--border-color, #eee);
-      border-radius: 8px;
-      padding: 0.9375rem;
-      background: var(--bg-color-alt, #fafafa);
-
-      .comment-body {
-        display: flex;
-        flex-direction: column;
-        gap: 0.625rem;
-      }
-
-      .comment-meta {
-        display: flex;
-        align-items: center;
-        gap: 0.625rem;
-        font-size: 0.5625rem;
-        color: var(--text-muted, #777);
-
-        .comment-author {
-          display: flex;
-          align-items: center;
-          gap: 0.4688rem;
-
-          img {
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-          }
-
-          .author-name {
-            font-weight: 600;
-            color: var(--text-color, #333);
-          }
-        }
-      }
-
-      .comment-content {
-        line-height: 1.6;
-        color: var(--text-color, #444);
-        
-        p {
-          margin-bottom: 0;
-        }
-      }
-
-      .comment-actions {
-        font-size: 0.5625rem;
-        
-        .reply a {
-          color: var(--primary-color, #007bff);
-          text-decoration: none;
-          display: inline-flex;
-          align-items: center;
-          gap: 0.3125rem;
-
-          &:hover {
-            text-decoration: underline;
-          }
-        }
-      }
-    }
 
     .children {
       list-style: none;
-      padding-left: 1.25rem;
-      margin-top: 1.25rem;
-      border-left: 2px solid var(--border-color, #eee);
+      margin: $edSpace4 0 0;
+      padding: 0 0 0 $edSpace7;
+      border-left: 1px solid $edLine;
+
+      @include mix.maxWidth($sm) {
+        padding-left: $edSpace5;
+      }
+
+      // Cap indentation at 3 nested levels
+      .children .children .children {
+        padding-left: 0;
+        border-left: 0;
+      }
+
+      .ed-comment:first-child {
+        border-top: 0;
+        padding-top: $edSpace3;
+      }
     }
   }
 
-  // Comment Form
-  .comment-respond {
-    margin-top: 1.875rem;
+  &__closed {
+    margin: 0 0 $edSpace5;
+    color: $edMuted;
+  }
 
-    .comment-reply-title {
-      font-size: 0.7812rem;
-      font-weight: 600;
-      margin-bottom: 0.9375rem;
+  .navigation.comment-navigation {
+    margin: 0 0 $edSpace6;
+    padding-top: $edSpace4;
+    border-top: 1px solid $edLine;
+
+    .nav-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: $edSpace4;
+      flex-wrap: wrap;
     }
 
-    .comment-form {
+    a {
+      @include ed-caption;
+      @include ed-link-underline;
+
+      color: $edInkSoft;
+
+      &:hover {
+        color: $edInk;
+      }
+
+      &:focus-visible {
+        @include ed-focus-ring;
+      }
+    }
+  }
+
+  .comment-respond {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  &--has-list .comment-respond {
+    margin-top: $edSpace6;
+    padding-top: $edSpace6;
+    border-top: 1px solid $edLine;
+  }
+
+  &__form-title {
+    @include ed-type(h3);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: $edSpace3;
+    margin: 0 0 $edSpace4;
+
+    small {
+      font-family: $edFontText;
+      font-size: $edFsSm;
+      font-weight: $regular;
+
+      a {
+        color: $edMuted;
+
+        @include ed-link-underline;
+
+        &:hover {
+          color: $edInk;
+        }
+      }
+    }
+  }
+
+  .must-log-in,
+  .logged-in-as,
+  .comment-notes {
+    margin: 0 0 $edSpace4;
+    color: $edMuted;
+
+    a {
+      color: $edInk;
+
+      @include ed-link-underline;
+
+      text-decoration-color: currentColor;
+
+      &:hover {
+        color: $edAccentText;
+      }
+
+      &:focus-visible {
+        @include ed-focus-ring;
+      }
+    }
+  }
+
+  &__form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $edSpace4 $edSpace5;
+
+    @include mix.maxWidth($sm) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    > * {
+      grid-column: 1 / -1;
+      margin: 0;
+    }
+
+    .comment-form-author {
+      grid-column: 1 / 2;
+
+      @include mix.maxWidth($sm) {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .comment-form-email {
+      grid-column: 2 / 3;
+
+      @include mix.maxWidth($sm) {
+        grid-column: 1 / -1;
+      }
+    }
+
+    label {
+      display: block;
+      margin: 0 0 $edSpace2;
+      font-family: $edFontDisplay;
+      font-size: $edFsSm;
+      font-weight: $medium;
+      line-height: $edLhUi;
+      color: $edInk;
+
+      .required {
+        color: $edAccentText;
+      }
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    textarea {
+      display: block;
+      width: 100%;
+      padding: $edSpace3 $edSpace4;
+      background-color: $edPaper;
+      color: $edInk;
+      border: 1px solid $edLine;
+      border-radius: $edRadius;
+      font-family: $edFontText;
+      font-size: $edFsBase;
+      line-height: $edLhBody;
+      transition: border-color $edDurFast $edEase;
+
+      &::placeholder {
+        color: $edMuted;
+      }
+
+      &:focus {
+        border-color: $edInk;
+        outline: none;
+      }
+
+      &:focus-visible {
+        border-color: $edInk;
+
+        @include ed-focus-ring;
+      }
+    }
+
+    textarea {
+      min-height: rem(132);
+      resize: vertical;
+    }
+
+    .comment-form-cookies-consent {
       display: flex;
-      flex-direction: column;
-      gap: 0.625rem;
+      align-items: flex-start;
+      gap: $edSpace2;
 
-      .comment-form-comment {
-        textarea {
-          width: 100%;
-          border: 1px solid var(--border-color, #e0e0e0);
-          border-radius: 4px;
-          padding: 0.625rem;
-          background: #fff;
-          font-family: inherit;
-          min-height: 120px;
-          outline: none;
-
-          &:focus {
-            border-color: var(--primary-color, #007bff);
-          }
-        }
+      input[type="checkbox"] {
+        margin-top: rem(4);
+        accent-color: $edInk;
+        flex-shrink: 0;
       }
 
-      .comment-form-author,
-      .comment-form-email,
-      .comment-form-url,
-      .comment-form-cookies-consent,
-      .comment-form-recaptcha,
-      .form-submit {
-        display: none; // Hidden by default
+      label {
+        @include ed-caption;
+
+        display: inline;
+        margin: 0;
+        color: $edMuted;
+      }
+    }
+
+    .form-submit {
+      padding-top: $edSpace2;
+    }
+  }
+
+  &__captcha {
+    margin: 0;
+    color: $edMuted;
+
+    a {
+      color: $edInkSoft;
+
+      @include ed-link-underline;
+
+      &:hover {
+        color: $edInk;
+      }
+    }
+  }
+}
+
+.ed-comment {
+  padding: $edSpace5 0;
+  border-top: 1px solid $edLine;
+  background-color: transparent;
+  border-radius: $edRadius;
+
+  &__body {
+    display: flex;
+    align-items: flex-start;
+    gap: $edSpace4;
+  }
+
+  &__avatar {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(40);
+    height: rem(40);
+    border-radius: 50%;
+    background-color: $edPaperAlt;
+    border: 1px solid $edLine;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  &__avatar-fallback {
+    font-family: $edFontDisplay;
+    font-size: $edFsSm;
+    font-weight: $semiBold;
+    line-height: 1;
+    color: $edInkSoft;
+  }
+
+  &__avatar-img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &__main {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: $edSpace2;
+    margin-bottom: $edSpace2;
+  }
+
+  &__author {
+    font-family: $edFontDisplay;
+    font-size: $edFsSm;
+    font-weight: $semiBold;
+    line-height: $edLhUi;
+    color: $edInk;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        color: $edAccentText;
       }
 
-      &.is-expanded {
-        .comment-form-author,
-        .comment-form-email,
-        .comment-form-url {
-          display: block;
-          input {
-            width: 100%;
-            border: 1px solid var(--border-color, #e0e0e0);
-            border-radius: 4px;
-            padding: 0.4688rem 0.625rem;
-            background: #fff;
-            font-family: inherit;
-            outline: none;
+      &:focus-visible {
+        @include ed-focus-ring;
+      }
+    }
+  }
 
-            &:focus {
-              border-color: var(--primary-color, #000);
-            }
-          }
-          label {
-            display: none;
-          }
-        }
-        
-        .comment-form-cookies-consent {
-          display: flex;
-          align-items: center;
-          gap: 0.3125rem;
-          font-size: 0.5625rem;
-          color: var(--text-muted, #777);
-        }
+  &__sep {
+    color: $edMuted;
+    font-size: $edFsSm;
+  }
 
-        .comment-form-recaptcha {
-          display: block;
-          margin-top: 0.625rem;
-        }
+  &__time {
+    color: $edMuted;
+    text-decoration: none;
 
-        .form-submit {
-          display: block;
-          margin-top: 0.3125rem;
+    &:hover {
+      color: $edInk;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
 
-          .submit {
-            background: var(--primary-color, #000);
-            color: #fff;
-            border: none;
-            padding: 0.4688rem 1.25rem;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: 500;
-            transition: opacity 0.2s;
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+  }
 
-            &:hover {
-              opacity: 0.8;
-            }
-          }
-        }
+  &__moderation {
+    margin: 0 0 $edSpace2;
+    color: $edAccentText;
+  }
+
+  &__content {
+    @include ed-type(base);
+
+    color: $edInkSoft;
+
+    p {
+      margin: 0 0 $edSpace3;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    a {
+      color: $edInk;
+
+      @include ed-link-underline;
+
+      text-decoration-color: currentColor;
+    }
+  }
+
+  &__actions {
+    margin-top: $edSpace2;
+  }
+
+  &__reply {
+    a {
+      color: $edMuted;
+      text-decoration: none;
+
+      &:hover {
+        color: $edInk;
+        text-decoration: underline;
+        text-decoration-color: $edAccent;
+        text-underline-offset: 3px;
+      }
+
+      &:focus-visible {
+        @include ed-focus-ring;
       }
     }
   }

@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) {
 }
 
 $post_id    = (int) get_the_ID();
-$is_journey = function_exists('laca_ed_post_in_branch') && laca_ed_post_in_branch($post_id, 'hanh-trinh');
+$is_journey = function_exists('laca_ed_post_in_notebook') && laca_ed_post_in_notebook($post_id, 'journey');
 $post_type  = get_post_type($post_id);
 $taxonomy   = ($post_type === 'blog' && taxonomy_exists('blog_cat')) ? 'blog_cat' : 'category';
 
@@ -36,8 +36,18 @@ if ($is_journey) {
     } else {
         $terms = get_the_terms($post_id, $taxonomy);
         if (is_array($terms)) {
+            $post_lang    = function_exists('pll_get_post_language') ? (string) pll_get_post_language($post_id) : '';
+            $journey_root = function_exists('laca_ed_notebook_root')
+                ? laca_ed_notebook_root('journey', $taxonomy, $post_lang !== '' ? $post_lang : null)
+                : null;
+            $journey_root_id = $journey_root instanceof \WP_Term ? (int) $journey_root->term_id : 0;
             foreach ($terms as $t) {
-                if ($t instanceof \WP_Term && $t->slug !== 'hanh-trinh' && function_exists('laca_ed_term_in_branch') && laca_ed_term_in_branch($t, 'hanh-trinh')) {
+                if (
+                    $t instanceof \WP_Term
+                    && (int) $t->term_id !== $journey_root_id
+                    && function_exists('laca_ed_term_in_notebook')
+                    && laca_ed_term_in_notebook($t, 'journey')
+                ) {
                     $primary_label = $t->name;
                     break;
                 }
@@ -69,6 +79,18 @@ $bc_html = function_exists('laca_seo_get_breadcrumbs')
     : '';
 
 $has_thumb = has_post_thumbnail($post_id);
+
+$comment_count      = (int) get_comments_number($post_id);
+$show_comments_meta = ($comment_count > 0 || comments_open($post_id));
+$comments_label     = '';
+if ($show_comments_meta) {
+    if ($comment_count > 0) {
+        /* translators: %s: comment count */
+        $comments_label = sprintf(_n('%s bình luận', '%s bình luận', $comment_count, 'laca'), number_format_i18n($comment_count));
+    } else {
+        $comments_label = __('Bình luận', 'laca');
+    }
+}
 ?>
 <header class="post-hero ed-post-hero">
     <div class="ed-wrap">
@@ -91,6 +113,10 @@ $has_thumb = has_post_thumbnail($post_id);
                 </time>
                 <span class="meta-separator" aria-hidden="true">|</span>
                 <span class="meta-item meta-item--readtime"><?php echo esc_html($reading_label); ?></span>
+                <?php if ($show_comments_meta && $comments_label !== '') : ?>
+                    <span class="meta-separator" aria-hidden="true">|</span>
+                    <a class="meta-item meta-item--comments" href="#comments"><?php echo esc_html($comments_label); ?></a>
+                <?php endif; ?>
             </div>
         </div>
 

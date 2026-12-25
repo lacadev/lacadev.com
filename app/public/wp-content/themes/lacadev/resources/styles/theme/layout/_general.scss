@@ -11,6 +11,7 @@
 
 html {
   color-scheme: light;
+  background-color: $edPaper;
   border: none !important;
 
   &[data-theme="dark"] {
@@ -40,7 +41,7 @@ body {
   font-weight: $regular !important;
   line-height: $edLhBody !important;
   color: $edInkSoft !important;
-  background-color: $edPaper;
+  background-color: $edPaper !important;
   transition: background-color $edDur $edEase, color $edDur $edEase;
 
   &.overflow-hidden {

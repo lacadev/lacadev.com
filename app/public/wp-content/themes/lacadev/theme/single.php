@@ -16,19 +16,15 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$post_id     = (int) get_the_ID();
-$is_journey  = function_exists('laca_ed_post_in_branch') && laca_ed_post_in_branch($post_id, 'hanh-trinh');
-$author_id   = (int) get_post_field('post_author', $post_id);
-$author_name = $author_id > 0 ? (string) get_the_author_meta('display_name', $author_id) : '';
-$author_bio  = $author_id > 0 ? trim((string) get_the_author_meta('description', $author_id)) : '';
-$show_aside  = !$is_journey && $author_name !== '';
+$post_id    = (int) get_the_ID();
+$is_journey = function_exists('laca_ed_post_in_notebook') && laca_ed_post_in_notebook($post_id, 'journey');
 ?>
 
-<article class="single-post-template single-template<?php echo $is_journey ? ' ed-single-journey' : ' ed-single-article'; ?><?php echo $show_aside ? ' ed-single--has-aside' : ''; ?>">
+<article class="single-post-template single-template<?php echo $is_journey ? ' ed-single-journey' : ' ed-single-article'; ?>">
     <?php get_template_part('template-parts/post-hero'); ?>
 
     <div class="ed-wrap">
-        <div class="<?php echo $show_aside ? 'ed-single-layout' : 'ed-single-layout ed-single-layout--centered'; ?>">
+        <div class="ed-single-layout ed-single-layout--centered">
             <div class="post-content-wrapper ed-reading-col">
                 <?php if (!$is_journey && shortcode_exists('ez-toc')) : ?>
                     <div class="toc">
@@ -40,25 +36,11 @@ $show_aside  = !$is_journey && $author_name !== '';
                     <?php theContent(); ?>
                 </div>
 
-                <div class="post-share">
+                <footer class="ed-post-end">
+                    <?php get_template_part('template-parts/rating-box'); ?>
                     <?php get_template_part('template-parts/share_box'); ?>
-                </div>
-
-                <?php get_template_part('template-parts/rating-box'); ?>
+                </footer>
             </div>
-
-            <?php if ($show_aside) : ?>
-                <aside class="ed-author-aside" aria-label="<?php esc_attr_e('Tác giả bài viết', 'laca'); ?>">
-                    <div class="ed-author-aside__inner">
-                        <?php echo function_exists('laca_ed_author_avatar') ? laca_ed_author_avatar($author_id, $author_name, 'ed-author-aside__avatar') : get_avatar($author_id, 96, '', $author_name, ['class' => 'ed-author-aside__avatar']); ?>
-                        <p class="ed-author-aside__eyebrow ed-eyebrow"><?php esc_html_e('Viết bởi', 'laca'); ?></p>
-                        <p class="ed-author-aside__name"><?php echo esc_html($author_name); ?></p>
-                        <?php if ($author_bio !== '') : ?>
-                            <p class="ed-author-aside__bio"><?php echo esc_html($author_bio); ?></p>
-                        <?php endif; ?>
-                    </div>
-                </aside>
-            <?php endif; ?>
         </div>
 
         <?php get_template_part('template-parts/post-editorial-footer'); ?>

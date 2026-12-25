@@ -1,82 +1,102 @@
 import { loadSwal } from '../utils/swal.js';
 
-export const initCommentForm = () => {
-	const form = document.getElementById( 'commentform' );
-	if ( ! form ) {
+function setSubmitLabel( btn, label ) {
+	if ( ! btn ) {
 		return;
 	}
+	if ( btn.tagName === 'INPUT' ) {
+		btn.value = label;
+	} else {
+		btn.textContent = label;
+	}
+}
 
-	const submitBtn = form.querySelector( 'input[type="submit"]' );
+export const initCommentForm = () => {
+	const form = document.getElementById( 'commentform' );
+	if ( ! form || form.dataset.lacaCommentReady === '1' ) {
+		return;
+	}
+	form.dataset.lacaCommentReady = '1';
 
-	// Helper: Get theme colors
-	const getThemeColors = () => ( {
-		background:
-			document.documentElement.getAttribute( 'data-theme' ) === 'dark'
-				? '#1a1a1a'
-				: '#fff',
-		color:
-			document.documentElement.getAttribute( 'data-theme' ) === 'dark'
-				? '#fff'
-				: '#000',
-	} );
+	const wrapper = form.closest( '.ed-comments' );
+	const labels = wrapper ? wrapper.dataset : {};
+	const submitBtn = form.querySelector(
+		'button[type="submit"], input[type="submit"]'
+	);
+
+	const defaultSubmitLabel =
+		labels.submitLabel ||
+		( submitBtn
+			? submitBtn.textContent.trim() || submitBtn.value || ''
+			: '' );
+	const submittingLabel = labels.submittingLabel || defaultSubmitLabel;
+
+	const getThemeColors = () => {
+		const isDark =
+			document.documentElement.getAttribute( 'data-theme' ) === 'dark';
+		const styles = window.getComputedStyle( document.documentElement );
+		const paper = styles.getPropertyValue( '--ed-paper' ).trim();
+		const ink = styles.getPropertyValue( '--ed-ink' ).trim();
+		return {
+			background: paper || ( isDark ? '#141413' : '#ffffff' ),
+			color: ink || ( isDark ? '#f2f0ec' : '#121212' ),
+		};
+	};
 
 	form.addEventListener( 'submit', async function ( e ) {
 		let isValid = true;
 		let errorMessage = '';
 
-		const comment = form.querySelector( '#comment' ).value.trim();
+		const commentEl = form.querySelector( '#comment' );
+		const comment = commentEl ? commentEl.value.trim() : '';
 		const authorField = form.querySelector( '#author' );
 		const emailField = form.querySelector( '#email' );
 
-		// Check required fields based on whether they exist (logged in users might not have them)
 		if ( ! comment ) {
 			isValid = false;
-			errorMessage = 'Vui lòng nhập nội dung bình luận.';
+			errorMessage = labels.errComment || '';
 		} else if (
 			authorField &&
 			authorField.hasAttribute( 'required' ) &&
 			! authorField.value.trim()
 		) {
 			isValid = false;
-			errorMessage = 'Vui lòng nhập tên của bạn.';
+			errorMessage = labels.errName || '';
 		} else if (
 			emailField &&
 			emailField.hasAttribute( 'required' ) &&
 			! emailField.value.trim()
 		) {
 			isValid = false;
-			errorMessage = 'Vui lòng nhập email của bạn.';
+			errorMessage = labels.errEmail || '';
 		} else if (
 			emailField &&
 			emailField.value.trim() &&
 			! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test( emailField.value.trim() )
 		) {
 			isValid = false;
-			errorMessage = 'Email không hợp lệ.';
+			errorMessage = labels.errEmailInvalid || '';
 		}
 
 		if ( ! isValid ) {
 			e.preventDefault();
 			const Swal = await loadSwal();
 			Swal.fire( {
-				title: 'Lỗi',
+				title: labels.errTitle || '',
 				text: errorMessage,
 				icon: 'warning',
-				confirmButtonText: 'Đóng',
+				confirmButtonText: labels.closeLabel,
 				...getThemeColors(),
 			} );
 			return;
 		}
 
-		// Add loading state
-		submitBtn.value = 'Đang gửi...';
-		submitBtn.disabled = true;
+		if ( submitBtn ) {
+			setSubmitLabel( submitBtn, submittingLabel );
+			submitBtn.disabled = true;
+		}
 
-		// Collect form data
 		const formData = new FormData( form );
-
-		// Append action for WordPress ajax handlers if needed, though default comments post to wp-comments-post.php.
-		// Let's use fetch to submit asynchronously instead of default page reload
 		e.preventDefault();
 
 		fetch( form.action, {
@@ -87,64 +107,57 @@ export const initCommentForm = () => {
 				if ( response.ok ) {
 					const Swal = await loadSwal();
 					Swal.fire( {
-						title: 'Thành công!',
-						text: 'Bình luận của bạn đã được gửi.',
+						title: labels.okTitle || '',
+						text: labels.okText || '',
 						icon: 'success',
-						confirmButtonText: 'Đóng',
+						confirmButtonText: labels.closeLabel,
 						...getThemeColors(),
 					} ).then( () => {
-						// Reset form and UI
 						form.reset();
-						submitBtn.value = 'Gửi bình luận';
-						submitBtn.disabled = false;
-						form.classList.remove( 'is-expanded' );
-
-						// Reload page to show new comment, or handle DOM update here if preferred.
+						if ( submitBtn ) {
+							setSubmitLabel( submitBtn, defaultSubmitLabel );
+							submitBtn.disabled = false;
+						}
 						window.location.reload();
 					} );
 				} else {
-					// If WP rejects comment (e.g. spam, duplicate) it usually returns 409 Conflict or 500 error page
-					response.text().then( async ( text ) => {
-						let errText =
-							'Có lỗi xảy ra khi gửi bình luận. Vui lòng thử lại sau.';
-						// Basic parsing of WP error page for actual reason if possible, otherwise generic generic
-						if ( text.includes( '<p>' ) ) {
-							const match = text.match( /<p>(.*?)<\/p>/ );
-							if ( match && match[ 1 ] ) {
-								// strip tags
-								errText = match[ 1 ].replace(
-									/(<([^>]+)>)/gi,
-									''
-								);
-							}
+					const text = await response.text();
+					let errText = labels.errGeneric || '';
+					if ( text.includes( '<p>' ) ) {
+						const match = text.match( /<p>(.*?)<\/p>/ );
+						if ( match && match[ 1 ] ) {
+							errText = match[ 1 ].replace( /(<([^>]+)>)/gi, '' );
 						}
+					}
 
-						const Swal = await loadSwal();
-						Swal.fire( {
-							title: '✕ Thất bại',
-							text: errText,
-							icon: 'error',
-							confirmButtonText: 'Đã hiểu',
-							...getThemeColors(),
-						} );
-
-						submitBtn.value = 'Gửi bình luận';
-						submitBtn.disabled = false;
+					const Swal = await loadSwal();
+					Swal.fire( {
+						title: labels.errTitle || '',
+						text: errText,
+						icon: 'error',
+						confirmButtonText: labels.closeLabel,
+						...getThemeColors(),
 					} );
+
+					if ( submitBtn ) {
+						setSubmitLabel( submitBtn, defaultSubmitLabel );
+						submitBtn.disabled = false;
+					}
 				}
 			} )
-			.catch( async ( err ) => {
-				console.error( 'Comment submission error:', err );
+			.catch( async () => {
 				const Swal = await loadSwal();
 				Swal.fire( {
-					title: '✕ Lỗi kết nối',
-					text: 'Không thể kết nối đến máy chủ. Vui lòng kiểm tra internet.',
+					title: labels.errTitle || '',
+					text: labels.errNetwork || '',
 					icon: 'error',
-					confirmButtonText: 'Đã hiểu',
+					confirmButtonText: labels.closeLabel,
 					...getThemeColors(),
 				} );
-				submitBtn.value = 'Gửi bình luận';
-				submitBtn.disabled = false;
+				if ( submitBtn ) {
+					setSubmitLabel( submitBtn, defaultSubmitLabel );
+					submitBtn.disabled = false;
+				}
 			} );
 	} );
 };

@@ -585,56 +585,71 @@ new \App\Features\DynamicCPT\DynamicCptManager();
 // =============================================================================
 function lacadev_custom_comments_callback( $comment, $args, $depth ) {
     $GLOBALS['comment'] = $comment;
-    
-    $tag = ( isset($args['style']) && 'b' === $args['style'] ) ? 'b' : 'li';
-    $add_below = 'div-comment';
-    ?>
-    <<?php echo $tag; ?> <?php comment_class( empty( $args['has_children'] ) ? 'custom-comment' : 'parent custom-comment' ); ?> id="comment-<?php comment_ID(); ?>">
-        <article id="div-comment-<?php comment_ID(); ?>" class="comment-body">
-            <div class="comment-meta">
-                <div class="comment-author vcard">
-                    <?php 
-                    $avatar_size = $args['avatar_size'] ?? 48;
-                    if ( 0 != $avatar_size ) {
-                        echo get_avatar( $comment, $avatar_size );
-                    }
-                    ?>
-                    <?php printf( '<span class="author-name">%s</span>', get_comment_author_link( $comment ) ); ?>
-                </div><!-- .comment-author -->
 
-                <div class="comment-metadata">
-                    <a href="<?php echo esc_url( get_comment_link( $comment, $args ) ); ?>">
+    $tag         = ( isset( $args['style'] ) && 'div' === $args['style'] ) ? 'div' : 'li';
+    $add_below   = 'div-comment';
+    $avatar_size = isset( $args['avatar_size'] ) ? (int) $args['avatar_size'] : 40;
+
+    $author_plain = trim( wp_strip_all_tags( (string) get_comment_author( $comment ) ) );
+    $initial      = $author_plain !== '' ? mb_strtoupper( mb_substr( $author_plain, 0, 1, 'UTF-8' ), 'UTF-8' ) : '?';
+
+    $avatar_html = '';
+    if ( $avatar_size > 0 && get_option( 'show_avatars' ) ) {
+        $avatar_html = (string) get_avatar( $comment, $avatar_size, '', $author_plain, [ 'class' => 'ed-comment__avatar-img' ] );
+    }
+    ?>
+    <<?php echo $tag; ?> <?php comment_class( empty( $args['has_children'] ) ? 'ed-comment' : 'parent ed-comment' ); ?> id="comment-<?php comment_ID(); ?>">
+        <article id="div-comment-<?php comment_ID(); ?>" class="ed-comment__body">
+            <div class="ed-comment__avatar">
+                <?php if ( $avatar_html !== '' ) : ?>
+                    <span class="ed-comment__avatar-fallback" aria-hidden="true"><?php echo esc_html( $initial ); ?></span>
+                    <?php echo $avatar_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress core avatar HTML ?>
+                <?php else : ?>
+                    <span class="ed-comment__avatar-fallback" aria-hidden="true"><?php echo esc_html( $initial ); ?></span>
+                <?php endif; ?>
+            </div>
+
+            <div class="ed-comment__main">
+                <header class="ed-comment__meta">
+                    <span class="ed-comment__author vcard"><?php echo wp_kses_post( get_comment_author_link( $comment ) ); ?></span>
+                    <span class="ed-comment__sep" aria-hidden="true">·</span>
+                    <a class="ed-comment__time ed-caption" href="<?php echo esc_url( get_comment_link( $comment, $args ) ); ?>">
                         <time datetime="<?php comment_time( 'c' ); ?>">
-                            <?php printf( __( '%s ago', 'laca' ), human_time_diff( get_comment_time('U'), current_time('timestamp') ) ); ?>
+                            <?php
+                            /* translators: %s: human-readable time difference */
+                            echo esc_html( sprintf( __( '%s trước', 'laca' ), human_time_diff( (int) get_comment_time( 'U' ), (int) current_time( 'timestamp' ) ) ) );
+                            ?>
                         </time>
                     </a>
-                </div><!-- .comment-metadata -->
-            </div><!-- .comment-meta -->
+                </header>
 
-            <?php if ( '0' == $comment->comment_approved ) : ?>
-            <p class="comment-awaiting-moderation"><?php _e( 'Your comment is awaiting moderation.', 'laca' ); ?></p>
-            <?php endif; ?>
+                <?php if ( '0' == $comment->comment_approved ) : ?>
+                    <p class="ed-comment__moderation ed-caption"><?php esc_html_e( 'Bình luận của bạn đang chờ duyệt.', 'laca' ); ?></p>
+                <?php endif; ?>
 
-            <div class="comment-content">
-                <?php comment_text(); ?>
-            </div><!-- .comment-content -->
+                <div class="ed-comment__content">
+                    <?php comment_text(); ?>
+                </div>
 
-            <div class="comment-actions">
                 <?php
-                comment_reply_link(
+                $reply_link = get_comment_reply_link(
                     array_merge(
                         $args,
-                        array(
-                            'add_below' => $add_below,
-                            'depth'     => $depth,
-                            'max_depth' => $args['max_depth'] ?? 5,
-                            'before'    => '<div class="reply">',
-                            'after'     => '</div>',
-                        )
+                        [
+                            'add_below'  => $add_below,
+                            'depth'      => $depth,
+                            'max_depth'  => $args['max_depth'] ?? 5,
+                            'reply_text' => __( 'Trả lời', 'laca' ),
+                        ]
                     )
                 );
-                ?>
+                if ( ! empty( $reply_link ) ) :
+                    ?>
+                    <div class="ed-comment__actions">
+                        <span class="ed-comment__reply ed-caption"><?php echo wp_kses_post( $reply_link ); ?></span>
+                    </div>
+                <?php endif; ?>
             </div>
-        </article><!-- .comment-body -->
+        </article>
     <?php
 }
