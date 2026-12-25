@@ -42,9 +42,7 @@
 
         a {
           color: inherit;
-          text-decoration: underline;
-          text-decoration-color: transparent;
-          text-underline-offset: 4px;
+          text-decoration: none;
 
           &:focus-visible {
             outline: none;

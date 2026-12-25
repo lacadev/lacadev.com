@@ -134,17 +134,14 @@
 
   @if $title {
     #{$title} {
-      text-decoration: underline;
-      text-decoration-color: transparent;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 4px;
-      transition: color $edDurFast $edEase, text-decoration-color $edDur $edEase;
+      text-decoration: none;
+      transition: color $edDurFast $edEase;
     }
 
     &:hover #{$title},
     &:focus-within #{$title} {
       color: $edAccentText;
-      text-decoration-color: $edAccent;
+      text-decoration: none;
     }
   }
 
@@ -163,6 +160,29 @@
         transition: none;
       }
     }
+  }
+}
+
+/// Link tiêu đề: hover/focus chỉ đổi màu, không gạch chân
+@mixin ed-title-link($focus-ring: true) {
+  color: inherit;
+  text-decoration: none;
+  transition: color $edDurFast $edEase;
+
+  &:hover,
+  &:focus-visible {
+    color: $edAccentText;
+    text-decoration: none;
+  }
+
+  @if $focus-ring {
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 

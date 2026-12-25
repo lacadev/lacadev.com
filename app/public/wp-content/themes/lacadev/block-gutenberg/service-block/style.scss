@@ -39,7 +39,6 @@
       &:hover .item__title,
       &:focus-visible .item__title {
         color: $edAccentText;
-        text-decoration-color: $edAccent;
       }
 
       &:focus-visible {
@@ -62,7 +61,7 @@
 
     .item__title {
       @include ed-type(h3);
-      @include ed-link-underline;
+      @include ed-title-link(false);
 
       margin: 0;
     }

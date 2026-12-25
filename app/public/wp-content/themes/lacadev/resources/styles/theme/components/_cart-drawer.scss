@@ -227,7 +227,7 @@ body.ed-cart-drawer-open {
 
   &__name {
     @include ed-type(sm);
-    @include ed-link-underline;
+    @include ed-title-link;
 
     font-weight: $semiBold;
     color: $edInk;

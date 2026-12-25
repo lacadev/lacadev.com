@@ -30,7 +30,7 @@
     }
 
     &__title-link {
-      @include ed-link-underline;
+      @include ed-title-link;
     }
 
     &__detail {
