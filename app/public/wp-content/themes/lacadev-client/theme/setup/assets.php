@@ -358,16 +358,22 @@ function app_action_login_enqueue_assets()
     };
 
     $loginStrings = [
-        'userLabel'       => $pickLoginText('login_user_label', __('Ai đang ghé trạm?', 'laca')),
-        'userPlaceholder' => $pickLoginText('login_user_placeholder', __('Điền tên hoặc email vào đây nhé', 'laca')),
-        'passLabel'       => $pickLoginText('login_password_label', __('Chìa khóa', 'laca')),
-        'passPlaceholder' => $pickLoginText('login_password_placeholder', __('Nhập chìa khóa mở cửa', 'laca')),
+        'userLabel'                => $pickLoginText('login_user_label', __('Ai đang ghé trạm?', 'laca')),
+        'userPlaceholder'          => $pickLoginText('login_user_placeholder', __('Điền tên hoặc email vào đây nhé', 'laca')),
+        'passLabel'                => $pickLoginText('login_password_label', __('Chìa khóa', 'laca')),
+        'passPlaceholder'          => $pickLoginText('login_password_placeholder', __('Nhập chìa khóa mở cửa', 'laca')),
+        'registerUserLabel'        => __('Tên đăng nhập', 'laca'),
+        'registerUserPlaceholder'  => __('Ví dụ: nguyenvana', 'laca'),
+        'registerEmailLabel'       => __('Email', 'laca'),
+        'registerEmailPlaceholder' => __('email@vidu.com', 'laca'),
+        'lostUserLabel'            => __('Tên đăng nhập hoặc email', 'laca'),
+        'loginLink'                => __('Đăng nhập', 'laca'),
         // Chữ thuần, xuống dòng bằng \n — JS tự chèn <br> (không dùng innerHTML)
-        'welcomeText'     => wp_strip_all_tags($pickLoginText('login_welcome_text', __("Chào mừng về Trạm Laca!\nCắm sạc, pha trà và bắt đầu nào!", 'laca'))),
-        'forgetPwd'       => $pickLoginText('login_forgot_label', __('Rớt chìa khoá?', 'laca')),
-        'backToBlog'      => $pickLoginText('login_back_label', __('← Rời khỏi Trạm', 'laca')),
-        'langVi'          => _x('Vie', 'nút chọn tiếng Việt ở trang đăng nhập', 'laca'),
-        'langEn'          => _x('Eng', 'nút chọn tiếng Anh ở trang đăng nhập', 'laca'),
+        'welcomeText'              => wp_strip_all_tags($pickLoginText('login_welcome_text', __("Chào mừng về Trạm Laca!\nCắm sạc, pha trà và bắt đầu nào!", 'laca'))),
+        'forgetPwd'                => $pickLoginText('login_forgot_label', __('Rớt chìa khoá?', 'laca')),
+        'backToBlog'               => $pickLoginText('login_back_label', __('← Rời khỏi Trạm', 'laca')),
+        'langVi'                   => _x('Vie', 'nút chọn tiếng Việt ở trang đăng nhập', 'laca'),
+        'langEn'                   => _x('Eng', 'nút chọn tiếng Anh ở trang đăng nhập', 'laca'),
     ];
 
     /**

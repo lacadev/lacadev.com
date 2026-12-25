@@ -18519,3 +18519,15 @@ msgstr "Reached the %d leads/day limit. New leads are still saved in admin, but 
 #: app/src/Features/FrontendChatbot/ChatbotLead.php:126
 msgid "Hệ thống đã đạt giới hạn tiếp nhận hôm nay. Vui lòng gọi trực tiếp cho chúng tôi."
 msgstr ""
+
+msgid "Tên đăng nhập"
+msgstr "Username"
+
+msgid "Ví dụ: nguyenvana"
+msgstr "e.g. johndoe"
+
+msgid "email@vidu.com"
+msgstr "email@example.com"
+
+msgid "Tên đăng nhập hoặc email"
+msgstr "Username or Email Address"

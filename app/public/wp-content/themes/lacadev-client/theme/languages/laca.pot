@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T02:51:26+00:00\n"
+"POT-Creation-Date: 2026-12-25T17:32:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -970,6 +970,7 @@ msgstr ""
 #: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:28
 #: app/src/Settings/AdminSettings.php:1781
 #: theme/page_templates/template-contact.php:52
+#: theme/setup/assets.php:367
 msgid "Email"
 msgstr ""
 
@@ -16009,6 +16010,7 @@ msgid "User ẩn"
 msgstr ""
 
 #: app/src/Settings/Security/SecurityManager.php:187
+#: theme/setup/assets.php:370
 msgid "Đăng nhập"
 msgstr ""
 
@@ -17929,26 +17931,42 @@ msgstr ""
 msgid "Nhập chìa khóa mở cửa"
 msgstr ""
 
+#: theme/setup/assets.php:365
+msgid "Tên đăng nhập"
+msgstr ""
+
 #: theme/setup/assets.php:366
+msgid "Ví dụ: nguyenvana"
+msgstr ""
+
+#: theme/setup/assets.php:368
+msgid "email@vidu.com"
+msgstr ""
+
+#: theme/setup/assets.php:369
+msgid "Tên đăng nhập hoặc email"
+msgstr ""
+
+#: theme/setup/assets.php:372
 msgid ""
 "Chào mừng về Trạm Laca!\n"
 "Cắm sạc, pha trà và bắt đầu nào!"
 msgstr ""
 
-#: theme/setup/assets.php:367
+#: theme/setup/assets.php:373
 msgid "Rớt chìa khoá?"
 msgstr ""
 
-#: theme/setup/assets.php:368
+#: theme/setup/assets.php:374
 msgid "← Rời khỏi Trạm"
 msgstr ""
 
-#: theme/setup/assets.php:369
+#: theme/setup/assets.php:375
 msgctxt "nút chọn tiếng Việt ở trang đăng nhập"
 msgid "Vie"
 msgstr ""
 
-#: theme/setup/assets.php:370
+#: theme/setup/assets.php:376
 msgctxt "nút chọn tiếng Anh ở trang đăng nhập"
 msgid "Eng"
 msgstr ""
@@ -18310,123 +18328,97 @@ msgstr ""
 msgid "✨ Dịch ngay"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:36
 msgid "Cài đặt FAQ"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:38
 msgid "Thẻ tiêu đề câu hỏi"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:51
-#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:28
 msgid "Kiểu danh sách"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:54
 msgid "Không có (Mặc định)"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:55
-#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:32
 msgid "Số thứ tự (OL)"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:56
-#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:31
 msgid "Dấu chấm (UL)"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:69
 msgid "Tiêu đề FAQ…"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:79
 msgid "Nhập câu hỏi…"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:86
 msgid "Nhập câu trả lời…"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:94
 msgid "Xóa câu hỏi"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:99
 msgid "+ Thêm câu hỏi"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:36
 msgid "Cài đặt HowTo"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:38
 msgid "Tổng thời gian (ISO 8601, vd PT30M)"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:51
 msgid "Tiêu đề hướng dẫn (How To)…"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:58
 msgid "Mô tả tổng quan…"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:69
 msgid "Tiêu đề bước…"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:76
 msgid "Nội dung chi tiết bước…"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:84
 msgid "Xóa bước"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:89
 msgid "+ Thêm bước"
 msgstr ""
 
-#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:12
 msgid "Cài đặt Mục lục (TOC)"
 msgstr ""
 
-#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:14
 msgid "Thẻ tiêu đề"
 msgstr ""
 
-#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:45
 msgid "Tiêu đề mục lục…"
 msgstr ""
 
-#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:49
 msgid "Mục lục sẽ tự động quét danh sách heading trong bài viết ngoài frontend."
 msgstr ""

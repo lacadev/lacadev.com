@@ -29,29 +29,87 @@ document.addEventListener( 'DOMContentLoaded', () => {
 		i18n.welcomeText = i18n.welcomeText.replace( /<br\s*\/?>/gi, '' );
 	}
 
-	const userLabel = document.querySelector( 'label[for="user_login"]' );
-	if ( userLabel && i18n.userLabel ) {
-		userLabel.childNodes[ 0 ].textContent = i18n.userLabel;
-	}
-	const userLogin = document.getElementById( 'user_login' );
-	if ( userLogin && i18n.userPlaceholder ) {
-		userLogin.setAttribute( 'placeholder', i18n.userPlaceholder );
+	const setLabelText = ( label, text ) => {
+		if ( label && text && label.childNodes && label.childNodes[ 0 ] ) {
+			label.childNodes[ 0 ].textContent = text;
+		}
+	};
+
+	const loginForm = document.getElementById( 'loginform' );
+	const registerForm = document.getElementById( 'registerform' );
+	const lostForm = document.getElementById( 'lostpasswordform' );
+
+	if ( loginForm ) {
+		setLabelText(
+			loginForm.querySelector( 'label[for="user_login"]' ),
+			i18n.userLabel
+		);
+		const userLogin = loginForm.querySelector( '#user_login' );
+		if ( userLogin && i18n.userPlaceholder ) {
+			userLogin.setAttribute( 'placeholder', i18n.userPlaceholder );
+		}
+
+		setLabelText(
+			loginForm.querySelector( 'label[for="user_pass"]' ),
+			i18n.passLabel
+		);
+		const userPass = loginForm.querySelector( '#user_pass' );
+		if ( userPass && i18n.passPlaceholder ) {
+			userPass.setAttribute( 'placeholder', i18n.passPlaceholder );
+		}
 	}
 
-	const passLabel = document.querySelector( 'label[for="user_pass"]' );
-	if ( passLabel && i18n.passLabel ) {
-		passLabel.childNodes[ 0 ].textContent = i18n.passLabel;
-	}
-	const userPass = document.getElementById( 'user_pass' );
-	if ( userPass && i18n.passPlaceholder ) {
-		userPass.setAttribute( 'placeholder', i18n.passPlaceholder );
+	if ( registerForm ) {
+		setLabelText(
+			registerForm.querySelector( 'label[for="user_login"]' ),
+			i18n.registerUserLabel
+		);
+		const regUser = registerForm.querySelector( '#user_login' );
+		if ( regUser && i18n.registerUserPlaceholder ) {
+			regUser.setAttribute( 'placeholder', i18n.registerUserPlaceholder );
+		}
+
+		setLabelText(
+			registerForm.querySelector( 'label[for="user_email"]' ),
+			i18n.registerEmailLabel
+		);
+		const regEmail = registerForm.querySelector( '#user_email' );
+		if ( regEmail && i18n.registerEmailPlaceholder ) {
+			regEmail.setAttribute(
+				'placeholder',
+				i18n.registerEmailPlaceholder
+			);
+		}
 	}
 
-	// Rename footer links
-	const navLink = document.querySelector( '#nav a' );
-	if ( navLink && i18n.forgetPwd ) {
-		navLink.textContent = i18n.forgetPwd;
+	if ( lostForm ) {
+		setLabelText(
+			lostForm.querySelector( 'label[for="user_login"]' ),
+			i18n.lostUserLabel
+		);
 	}
+
+	// Rename footer links according to target action
+	document.querySelectorAll( '#nav a' ).forEach( ( link ) => {
+		try {
+			const url = new URL( link.href, window.location.href );
+			const action = url.searchParams.get( 'action' );
+			if ( action === 'lostpassword' ) {
+				if ( i18n.forgetPwd ) {
+					link.textContent = i18n.forgetPwd;
+				}
+			} else if (
+				action === 'login' ||
+				( ! action && url.pathname.endsWith( 'wp-login.php' ) )
+			) {
+				if ( i18n.loginLink ) {
+					link.textContent = i18n.loginLink;
+				}
+			}
+		} catch ( err ) {
+			// Ignore malformed href
+		}
+	} );
 
 	const backLink = document.querySelector( '#backtoblog a' );
 	if ( backLink && i18n.backToBlog ) {
