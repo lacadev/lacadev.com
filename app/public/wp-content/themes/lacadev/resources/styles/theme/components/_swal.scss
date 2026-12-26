@@ -1,0 +1,193 @@
+@use "../abstracts/variables.scss" as *;
+@use "../abstracts/mixin.scss" as mix;
+@use "../../../../block-gutenberg/_shared/editorial-mixins" as *;
+
+// =============================================================================
+// Editorial SweetAlert2 Skin (HUB-28C)
+// Frontend-only — scoped to `.ed-swal*` injected via `utils/swal.js`.
+// =============================================================================
+
+.ed-swal-container.swal2-container {
+  background: color-mix(in srgb, #{$edInk} 40%, transparent);
+  backdrop-filter: blur(2px);
+  padding: $edSpace4;
+}
+
+.ed-swal.swal2-popup {
+  width: min(rem(440), 92vw);
+  padding: $edSpace7;
+  background-color: $edPaper;
+  color: $edInk;
+  border: 1px solid $edLine;
+  border-radius: $edRadius;
+  box-shadow: $shMd;
+  font-family: $edFontText;
+
+  @include mix.maxWidth($xs) {
+    padding: $edSpace5;
+  }
+}
+
+.ed-swal__icon.swal2-icon {
+  font-size: rem(10.2); // 5.5em = ~56px (5em inner + 0.25em native border per side)
+  margin: 0 auto $edSpace5;
+
+  &.swal2-success {
+    border-color: $edInk;
+    color: $edInk;
+
+    .swal2-success-ring {
+      border-color: $edInk;
+    }
+
+    [class^="swal2-success-line"] {
+      background-color: $edInk;
+    }
+
+    .swal2-success-circular-line-left,
+    .swal2-success-circular-line-right,
+    .swal2-success-fix {
+      background-color: $edPaper !important;
+    }
+  }
+
+  &.swal2-warning {
+    border-color: $edAccent;
+    color: $edAccent;
+  }
+
+  &.swal2-error {
+    border-color: $edAccent;
+    color: $edAccent;
+
+    [class^="swal2-x-mark-line"] {
+      background-color: $edAccent;
+    }
+  }
+
+  &.swal2-info,
+  &.swal2-question {
+    border-color: $edMuted;
+    color: $edMuted;
+  }
+
+  .swal2-icon-content {
+    font-family: $edFontDisplay;
+    font-weight: $medium;
+    line-height: 1;
+  }
+}
+
+.ed-swal__title.swal2-title {
+  margin: 0 0 $edSpace3;
+  padding: 0;
+  font-family: $edFontDisplay;
+  font-size: $edFsH3;
+  font-weight: $semiBold;
+  line-height: $edLhTight;
+  letter-spacing: -0.01em;
+  color: $edInk;
+}
+
+.ed-swal__text.swal2-html-container {
+  margin: 0;
+  padding: 0;
+  font-family: $edFontText;
+  font-size: $edFsBase;
+  font-weight: $regular;
+  line-height: $edLhBody;
+  color: $edInkSoft;
+
+  p {
+    margin: 0;
+  }
+
+  p + p {
+    margin-top: $edSpace2;
+  }
+}
+
+.ed-swal__actions.swal2-actions {
+  margin: $edSpace6 0 0;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $edSpace3;
+
+  .ed-btn {
+    margin: 0;
+    min-width: rem(112);
+
+    @include mix.maxWidth($xs) {
+      flex: 1 1 auto;
+    }
+  }
+
+  .swal2-loader {
+    border-color: $edInk transparent $edInk transparent;
+  }
+}
+
+.ed-swal__close.swal2-close {
+  color: $edMuted;
+  transition: color $edDurFast $edEase;
+
+  &:hover {
+    color: $edInk;
+  }
+
+  &:focus-visible {
+    @include ed-focus-ring;
+  }
+}
+
+.ed-swal__progress.swal2-timer-progress-bar {
+  background-color: $edAccent;
+}
+
+@keyframes edSwalIn {
+  from {
+    opacity: 0;
+    transform: translateY(rem(8));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes edSwalOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(rem(8));
+  }
+}
+
+.ed-swal-show {
+  animation: edSwalIn $edDurFast $edEase both;
+}
+
+.ed-swal-hide {
+  animation: edSwalOut $edDurFast $edEase both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-swal-show,
+  .ed-swal-hide,
+  .ed-swal__icon.swal2-icon,
+  .ed-swal__icon.swal2-icon .swal2-success-line-tip,
+  .ed-swal__icon.swal2-icon .swal2-success-line-long,
+  .ed-swal__icon.swal2-icon .swal2-success-circular-line-right,
+  .ed-swal__icon.swal2-icon .swal2-x-mark,
+  .ed-swal__icon.swal2-icon .swal2-icon-content {
+    animation: none !important;
+  }
+}

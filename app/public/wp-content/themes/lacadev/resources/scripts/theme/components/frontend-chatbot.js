@@ -112,6 +112,11 @@
 	}
 
 	function injectStyles() {
+		// Theme editorial stylesheet (_floating-contact.scss) styles the chatbot cleanly
+		// whenever #laca-chatbot-slot is present in the page footer.
+		if ( document.getElementById( 'laca-chatbot-slot' ) ) {
+			return;
+		}
 		const c = cfg.color;
 		const css =
 			'.laca-cbot-toggle{position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;' +
@@ -291,7 +296,17 @@
 			'">➤</button>' +
 			'</form>';
 
-		document.body.appendChild( toggle );
+		const mountSlot = document.getElementById( 'laca-chatbot-slot' );
+		if ( mountSlot ) {
+			toggle.classList.add(
+				'laca-float-btn',
+				'laca-cbot-toggle--stacked'
+			);
+			panel.classList.add( 'laca-cbot-panel--editorial' );
+			mountSlot.appendChild( toggle );
+		} else {
+			document.body.appendChild( toggle );
+		}
 		document.body.appendChild( panel );
 
 		const body = panel.querySelector( '.laca-cbot-body' );

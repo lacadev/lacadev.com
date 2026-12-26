@@ -30,26 +30,26 @@ class ContactFormPopupSettings
      */
     public const DEFAULTS = [
         // Trạng thái Thành công
-        'popup_success_title' => '✓ Thành công!',
+        'popup_success_title' => 'Đã nhận được lời nhắn',
         'popup_success_title_i18n' => [],
-        'popup_success_desc' => 'Cảm ơn bạn đã liên hệ. Chúng tôi sẽ phản hồi sớm nhất!',
+        'popup_success_desc' => 'Cảm ơn bạn đã liên hệ. Mình đã nhận được và sẽ phản hồi trong vòng 24 giờ.',
         'popup_success_desc_i18n' => [],
         'popup_success_icon_mode' => 'default', // default|custom|hidden
         'popup_success_custom_icon' => '',
 
         // Trạng thái Thất bại
-        'popup_error_title' => '✕ Thất bại',
+        'popup_error_title' => 'Chưa gửi được',
         'popup_error_title_i18n' => [],
         'popup_error_desc' => 'Đã có lỗi xảy ra. Vui lòng thử lại.',
         'popup_error_desc_i18n' => [],
         'popup_error_icon_mode' => 'default',
         'popup_error_custom_icon' => '',
 
-        // Màu sắc/bo góc/CSS popup (giữ nguyên key cũ, nay dùng chung global+override)
-        'popup_success_color' => '#28a745',
-        'popup_error_color' => '#dc3545',
-        'popup_button_color' => '', // rỗng = fallback primary_color của form (xem buildPopupCss())
-        'popup_border_radius' => 12,
+        // Màu sắc/bo góc/CSS popup — để trống = theo giao diện editorial của theme; chỉ ghi đè khi admin chủ động chọn
+        'popup_success_color' => '',
+        'popup_error_color' => '',
+        'popup_button_color' => '',
+        'popup_border_radius' => '',
         'popup_custom_css' => '',
 
         // Nút đóng — popup_close_mode CHỈ quyết định ô nhập nào hiện trong
@@ -190,7 +190,7 @@ class ContactFormPopupSettings
             }
         }
 
-        if (isset($raw['popup_border_radius'])) {
+        if (isset($raw['popup_border_radius']) && $raw['popup_border_radius'] !== '') {
             $clean['popup_border_radius'] = max(0, min(40, (int) $raw['popup_border_radius']));
         }
         if (isset($raw['popup_dismiss_seconds'])) {

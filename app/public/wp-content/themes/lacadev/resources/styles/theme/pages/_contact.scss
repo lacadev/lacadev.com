@@ -1,7 +1,12 @@
 @use "../abstracts/variables.scss" as *;
 @use "../abstracts/mixin.scss" as mix;
+@use "../../../../block-gutenberg/_shared/editorial-mixins" as *;
 
-/* Contact Page Styles (Minimal Monochrome Editorial) */
+// =============================================================================
+// Contact Page ("Thư tay, thân thiện" — Minimal Monochrome Editorial)
+// Scoped purely to `.contact-page-template` (does not alter global `.ed-chip`).
+// =============================================================================
+
 .contact-page-template {
   color: $edInk;
   background-color: $edPaper;
@@ -9,367 +14,743 @@
   .contact-section {
     margin: 0;
     padding-top: rem(48);
-    padding-bottom: rem(96);
+    padding-bottom: $edSectionY;
 
     @include mix.maxWidth($md) {
       padding-top: rem(32);
-      padding-bottom: rem(64);
+    }
+  }
+
+  .contact-head {
+    margin-bottom: $edSpace7;
+
+    @include mix.maxWidth($md) {
+      margin-bottom: $edSpace6;
+    }
+
+    &__breadcrumb {
+      margin-bottom: $edSpace5;
+      letter-spacing: 0;
+      text-transform: none;
+
+      a {
+        @include ed-breadcrumb-link;
+      }
+    }
+
+    &__title {
+      max-width: rem(920);
+      margin: 0;
     }
   }
 
   .contact-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-    gap: rem(64);
-    margin-bottom: 0;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: $edSpace8;
+    align-items: start;
 
     @include mix.maxWidth($md) {
       grid-template-columns: minmax(0, 1fr);
-      gap: rem(40);
+      gap: $edSpace7;
     }
   }
 
-  .glass {
-    background-color: $edPaper;
-    border: 0;
-    border-radius: 0;
-    padding: 0;
-  }
-
-  .info-card {
-    height: 100%;
-
-    .section-title {
-      font-family: $edFontDisplay;
-      font-weight: $semiBold;
-      line-height: $edLhTight;
-      letter-spacing: -0.015em;
-      color: $edInk;
-      margin: 0 0 rem(16);
-
-      @include mix.resFont(1.375, 1.75);
-    }
-
-    .section-desc {
-      font-family: $edFontText;
-      font-size: rem(17);
-      color: $edInkSoft;
-      margin: 0 0 rem(32);
-      line-height: 1.75;
-    }
-  }
-
-  .info-items {
+  // Left Column: Friendly Intro + Direct Text Details + Socials (G5)
+  .contact-intro {
     display: flex;
     flex-direction: column;
-    gap: 0;
-    border-top: 1px solid $edLine;
-    margin-bottom: rem(32);
-  }
+    gap: $edSpace6;
+    min-width: 0;
 
-  .info-item {
-    display: flex;
-    align-items: center;
-    gap: rem(16);
-    padding: rem(18) 0;
-    border-bottom: 1px solid $edLine;
-
-    .icon {
-      width: rem(40);
-      height: rem(40);
-      background-color: transparent;
-      color: $edInk;
-      border: 1px solid $edLine;
+    &__note {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 0;
-      flex-shrink: 0;
+      align-items: flex-start;
+      gap: $edSpace4;
+    }
 
-      svg {
-        width: rem(18);
-        height: rem(18);
-        stroke: currentColor;
-        stroke-width: 1.5;
+    &__avatar {
+      flex-shrink: 0;
+      width: rem(56);
+      height: rem(56);
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: $edPaperAlt;
+
+      picture,
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
     }
 
-    .text {
-      min-width: 0;
+    &__desc {
+      @include ed-type(lead);
 
-      label {
-        display: block;
-        color: $edMuted;
-        font-family: $edFontDisplay;
-        font-size: rem(12);
-        font-weight: $medium;
-        margin-bottom: rem(4);
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-      }
-
-      a,
-      span {
-        font-family: $edFontText;
-        font-size: rem(16);
-        font-weight: $semiBold;
-        color: $edInk;
-        text-decoration: none;
-        overflow-wrap: anywhere;
-        transition: color 0.15s ease;
-
-        &:hover {
-          color: $edAccentText;
-        }
-      }
+      max-width: 44ch;
+      margin: 0;
     }
   }
 
-  .social-circles {
-    display: flex;
-    flex-wrap: wrap;
-    gap: rem(16) rem(24);
+  .contact-status {
+    display: inline-flex;
+    align-items: center;
+    gap: $edSpace2;
+    margin: 0;
+    font-family: $edFontText;
+    font-size: $edFsSm;
+    font-weight: $regular;
+    line-height: $edLhUi;
+    color: $edInkSoft;
 
-    .social-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: rem(44);
-      font-family: $edFontDisplay;
-      font-size: rem(14);
-      font-weight: $medium;
+    &__dot {
+      flex-shrink: 0;
+      width: rem(8);
+      height: rem(8);
+      border-radius: 50%;
+      background-color: $edAccent;
+    }
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace3;
+    margin: 0;
+    padding: 0;
+
+    &__item {
+      display: grid;
+      grid-template-columns: rem(88) minmax(0, 1fr);
+      column-gap: $edSpace4;
+      align-items: baseline;
+      margin: 0;
+
+      @include mix.maxWidth($xs) {
+        grid-template-columns: rem(80) minmax(0, 1fr);
+        column-gap: $edSpace3;
+      }
+    }
+
+    &__label {
+      margin: 0;
+      font-family: $edFontText;
+      font-size: $edFsXs;
+      font-weight: $regular;
+      line-height: $edLhUi;
       letter-spacing: 0;
+      text-transform: none;
+      color: $edMuted;
+    }
+
+    &__value {
+      margin: 0;
+      min-width: 0;
+    }
+
+    &__link {
+      display: inline-block;
+      font-family: $edFontText;
+      font-size: $edFsBase;
+      font-weight: $regular;
+      line-height: $edLhUi;
       color: $edInk;
       text-decoration: none;
-      transition: color 0.15s ease;
+      overflow-wrap: anywhere;
+      transition: color $edDurFast $edEase;
 
       &:hover,
       &:focus-visible {
         color: $edAccentText;
+        text-decoration: none;
       }
 
       &:focus-visible {
-        outline: 2px solid $edAccent;
-        outline-offset: 3px;
+        @include ed-focus-ring;
+      }
+    }
+
+    &__text {
+      @include ed-type(base);
+
+      color: $edInk;
+      line-height: $edLhUi;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .contact-social {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $edSpace1;
+    margin-left: rem(-11); // optical flush alignment with text column left edge
+
+    &__link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: rem(40);
+      height: rem(40);
+      color: $edMuted;
+      text-decoration: none;
+      transition: color $edDurFast $edEase;
+
+      svg {
+        display: block;
+        width: rem(18);
+        height: rem(18);
+      }
+
+      &:hover {
+        color: $edInk;
+      }
+
+      &:focus-visible {
+        color: $edInk;
+
+        @include ed-focus-ring;
       }
     }
   }
 
-  /* Form Styles */
+  // Right Column: Two-Group Form on Tinted Paper Surface (G1–G4, G6)
   .contact-form-wrapper {
-    padding-left: rem(48);
-    border-left: 1px solid $edLine;
+    min-width: 0;
+    background-color: $edPaperAlt;
+    padding: $edSpace7;
 
-    @include mix.maxWidth($md) {
-      padding-left: 0;
-      padding-top: rem(32);
-      border-left: 0;
-      border-top: 1px solid $edLine;
+    @include mix.maxWidth($sm) {
+      padding: $edSpace5;
+    }
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace8;
+
+    &__group {
+      min-width: 0;
     }
 
-    form {
+    &__group-title {
+      display: flex;
+      align-items: baseline;
+      gap: $edSpace3;
+      margin: 0 0 $edSpace5;
+      font-family: $edFontDisplay;
+      font-size: $edFsH3;
+      font-weight: $semiBold;
+      line-height: $edLhTight;
+      letter-spacing: -0.01em;
+      color: $edInk;
+    }
+
+    &__group-num {
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      color: $edMuted;
+    }
+
+    &__group-fields {
       display: flex;
       flex-direction: column;
-      gap: rem(24);
+      gap: $edSpace6;
     }
 
-    .form-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: rem(24);
+    &__label {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: $edSpace1;
+      margin: 0;
+      padding: 0;
+      font-family: $edFontDisplay;
+      font-size: $edFsSm;
+      font-weight: $medium;
+      line-height: $edLhUi;
+      letter-spacing: 0;
+      text-transform: none;
+      color: $edInk;
+
+      .required {
+        color: $edAccentText;
+      }
+    }
+
+    &__optional {
+      font-family: $edFontText;
+      font-size: $edFsXs;
+      font-weight: $regular;
+      color: $edMuted;
+    }
+
+    &__privacy {
+      margin: $edSpace3 0 0;
+      font-family: $edFontText;
+      font-size: $edFsXs;
+      font-weight: $regular;
+      line-height: $edLhUi;
+      color: $edMuted;
+    }
+  }
+
+  // Editorial Skin for Form Builder (`[laca_contact_form]`) — scoped strictly to Contact page
+  .laca-contact-form-wrap {
+    max-width: none;
+    width: 100%;
+
+    .laca-contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace6;
+      align-items: stretch;
+    }
+
+    .laca-cf-layout-row {
+      gap: $edSpace6 !important;
 
       @include mix.maxWidth($sm) {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: $edSpace6 !important;
       }
     }
 
-    .form-group {
+    .laca-cf-col-group {
+      gap: $edSpace6 !important;
+      min-width: 0;
+    }
+
+    .laca-cf-form-row {
       display: flex;
       flex-direction: column;
-      gap: rem(8);
+      gap: $edSpace2;
+      min-width: 0;
+    }
 
-      label {
-        display: flex;
-        align-items: center;
-        gap: rem(4);
-        font-family: $edFontDisplay;
-        font-size: rem(12);
-        font-weight: $medium;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: $edInk;
+    // Group section heading (`content` field: 01 Về dự án / 02 Thông tin liên hệ)
+    .laca-cf-type-content.laca-cf-content-block {
+      margin: 0;
+      color: $edInk;
 
-        .required {
-          color: $edAccentText;
-        }
-      }
-
-      input,
-      textarea {
-        background-color: $edPaper;
-        border: 1px solid $edLine;
-        border-radius: 0;
-        padding: rem(12) rem(16);
-        min-height: rem(44);
-        color: $edInk;
-        font-family: $edFontText;
-        font-size: rem(16);
-        line-height: 1.5;
-        transition: border-color 0.15s ease;
-
-        &::placeholder {
-          color: $edMuted;
-          font-size: rem(15);
-        }
-
-        &:focus {
-          outline: 2px solid $edAccent;
-          outline-offset: 2px;
-          border-color: $edInk;
-          background-color: $edPaper;
-        }
-
-        &.invalid {
-          border-color: $edAccentText;
-        }
-      }
-
-      .error-message {
-        color: $edAccentText;
-        font-family: $edFontText;
-        font-size: rem(13);
-        display: none;
-        margin-top: rem(4);
-      }
-
-      .form-hint {
-        color: $edMuted;
-        font-family: $edFontText;
-        font-size: rem(12);
+      .contact-form__group-title {
+        margin: 0;
       }
     }
 
-    .recaptcha-notice {
-      background-color: $edPaperAlt;
-      border-left: 2px solid $edLine;
-      border-radius: 0;
-      padding: rem(12) rem(16);
-
-      small {
-        display: flex;
-        align-items: flex-start;
-        gap: rem(8);
-        font-family: $edFontText;
-        font-size: rem(12);
-        line-height: 1.5;
-        color: $edMuted;
-
-        svg {
-          flex-shrink: 0;
-          margin-top: rem(2);
-          color: $edMuted;
-        }
-
-        a {
-          color: $edInkSoft;
-          text-decoration: underline;
-          text-decoration-color: currentColor;
-          text-underline-offset: 3px;
-
-          &:hover {
-            color: $edInk;
-            text-decoration-color: $edAccent;
-          }
-        }
-      }
+    // Extra breathing room before Group 02 heading
+    .laca-cf-layout-row + .laca-cf-layout-row:has(.laca-cf-type-content) {
+      margin-top: $edSpace3;
     }
 
-    .form-submit {
-      display: flex;
-      flex-direction: column;
-      gap: rem(10);
-
-      .form-status {
-        font-family: $edFontText;
-        font-size: rem(14);
-        color: $edInkSoft;
-        min-height: rem(20);
-      }
-    }
-
-    .btn-primary {
-      background-color: $edInk;
-      color: $edPaper;
-      border: 1px solid $edInk;
-      padding: rem(12) rem(32);
-      border-radius: 0;
+    .laca-cf-label {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: $edSpace1;
+      margin: 0;
       font-family: $edFontDisplay;
-      font-size: rem(14);
+      font-size: $edFsSm;
       font-weight: $medium;
+      line-height: $edLhUi;
       letter-spacing: 0;
-      cursor: pointer;
+      text-transform: none;
+      color: $edInk;
+    }
+
+    .laca-cf-required {
+      color: $edAccentText;
+      margin-left: rem(2);
+    }
+
+    // Radio options styled as editorial bordered chips (G3)
+    .laca-cf-radio-group {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: $edSpace2;
+      margin-top: $edSpace1;
+    }
+
+    .laca-cf-radio-label {
       position: relative;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: $edSpace2;
+      min-height: rem(40);
+      padding: 0 $edSpace4;
+      border: 1px solid color-mix(in srgb, #{$edInk} 22%, transparent);
+      border-radius: $edRadius;
+      background-color: transparent;
+      font-family: $edFontText;
+      font-size: $edFsSm;
+      font-weight: $regular;
+      line-height: $edLhUi;
+      color: $edInkSoft;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color $edDurFast $edEase, background-color $edDurFast $edEase, color $edDurFast $edEase;
+
+      input[type="radio"] {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: 0;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      &:hover {
+        border-color: $edInk;
+        color: $edInk;
+      }
+
+      &:has(input[type="radio"]:checked),
+      &.is-checked {
+        background-color: $edInk;
+        border-color: $edInk;
+        color: $edPaper;
+
+        &::before {
+          content: "✓";
+          font-size: $edFsXs;
+          line-height: 1;
+        }
+      }
+
+      &:has(input[type="radio"]:focus-visible) {
+        @include ed-focus-ring;
+      }
+    }
+
+    // Underline inputs & textarea matching HUB-PAGES-27 F + G4
+    .laca-cf-input,
+    .laca-cf-textarea,
+    .laca-cf-select {
+      width: 100%;
+      min-height: rem(44);
+      background-color: transparent;
+      border: 0 !important;
+      border-bottom: 1px solid color-mix(in srgb, #{$edInk} 22%, transparent) !important;
+      border-radius: $edRadius !important;
+      padding: $edSpace2 0 !important;
+      color: $edInk;
+      font-family: $edFontText;
+      font-size: $edFsBase;
+      line-height: $edLhBody;
+      box-shadow: none;
+      transition: border-color $edDurFast $edEase, box-shadow $edDurFast $edEase;
+
+      &::placeholder {
+        font-size: $edFsSm;
+        color: $edMuted;
+        opacity: 0.85;
+      }
+
+      &:focus,
+      &:focus-visible {
+        outline: none;
+        border-bottom-color: $edInk !important;
+        box-shadow: 0 1px 0 0 $edInk;
+      }
+
+      &.laca-cf-field-invalid {
+        border-bottom-color: $edAccentText !important;
+        box-shadow: 0 1px 0 0 $edAccentText !important;
+      }
+    }
+
+    .laca-cf-textarea {
+      resize: vertical;
+      min-height: rem(120);
+    }
+
+    .laca-cf-field-error {
+      color: $edAccentText;
+      font-family: $edFontText;
+      font-size: $edFsXs;
+      line-height: $edLhUi;
+      margin-top: 0;
+    }
+
+    .laca-cf-submit-row {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      margin-top: $edSpace2;
+    }
+
+    .laca-cf-submit-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: rem(10);
-      width: fit-content;
+      gap: $edSpace2;
       min-height: rem(48);
+      padding: $edSpace2 $edSpace6;
+      background-color: $edInk;
+      border: 1px solid $edInk;
+      border-radius: $edRadius;
+      color: $edPaper;
+      font-family: $edFontDisplay;
+      font-size: $edFsSm;
+      font-weight: $medium;
+      line-height: $edLhUi;
+      letter-spacing: 0;
+      cursor: pointer;
+      transition: background-color $edDurFast $edEase, border-color $edDurFast $edEase, color $edDurFast $edEase;
 
-      @include mix.maxWidth($xs) {
+      @include mix.maxWidth($sm) {
         width: 100%;
       }
 
-      &:hover:not(:disabled) {
+      &:hover {
         background-color: transparent;
         border-color: $edInk;
         color: $edInk;
-        box-shadow: none;
+      }
+
+      &:active {
+        transform: none;
       }
 
       &:focus-visible {
-        outline: 2px solid $edAccent;
-        outline-offset: 3px;
+        @include ed-focus-ring;
       }
 
       &:disabled {
         opacity: 0.6;
         cursor: not-allowed;
       }
+    }
 
-      &.loading {
-        .btn-icon,
-        .btn-text {
-          opacity: 0;
-        }
+    .laca-cf-fallback-msg--success {
+      background-color: $edPaper;
+      color: $edInk;
+      border: 1px solid $edLine;
+      border-radius: $edRadius;
+    }
+  }
 
-        .btn-loader {
-          display: block;
+  .contact-chips {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace2;
+
+    legend.contact-form__label {
+      margin-bottom: $edSpace2;
+    }
+
+    &__list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: $edSpace2;
+    }
+  }
+
+  .contact-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+
+    &__input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+
+      &:checked + .contact-chip__label {
+        background-color: $edInk;
+        border-color: $edInk;
+        color: $edPaper;
+
+        &::before {
+          content: "✓";
+          font-size: $edFsXs;
+          line-height: 1;
         }
       }
 
-      .btn-icon {
-        display: flex;
-        align-items: center;
+      &:focus-visible + .contact-chip__label {
+        @include ed-focus-ring;
+      }
+    }
 
-        svg {
-          width: rem(16);
-          height: rem(16);
+    &__label {
+      display: inline-flex;
+      align-items: center;
+      gap: $edSpace2;
+      min-height: rem(40);
+      padding: 0 $edSpace4;
+      border: 1px solid color-mix(in srgb, #{$edInk} 22%, transparent);
+      border-radius: $edRadius;
+      background-color: transparent;
+      font-family: $edFontText;
+      font-size: $edFsSm;
+      font-weight: $regular;
+      line-height: $edLhUi;
+      color: $edInkSoft;
+      white-space: nowrap;
+      transition: border-color $edDurFast $edEase, background-color $edDurFast $edEase, color $edDurFast $edEase;
+
+      &:hover {
+        border-color: $edInk;
+        color: $edInk;
+      }
+    }
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $edSpace6;
+
+    @include mix.maxWidth($sm) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: $edSpace6;
+    }
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace2;
+    min-width: 0;
+
+    input,
+    textarea {
+      width: 100%;
+      background-color: transparent;
+      border: 0;
+      border-bottom: 1px solid color-mix(in srgb, #{$edInk} 22%, transparent);
+      border-radius: $edRadius;
+      padding: $edSpace2 0;
+      min-height: rem(44);
+      color: $edInk;
+      font-family: $edFontText;
+      font-size: $edFsBase;
+      line-height: $edLhBody;
+      transition: border-color $edDurFast $edEase, box-shadow $edDurFast $edEase;
+
+      &::placeholder {
+        font-size: $edFsSm;
+        color: $edMuted;
+        opacity: 0.85;
+      }
+
+      &:focus,
+      &:focus-visible {
+        outline: none;
+        border-bottom-color: $edInk;
+        box-shadow: 0 1px 0 0 $edInk;
+      }
+
+      &.invalid {
+        border-bottom-color: $edAccentText;
+      }
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: rem(120);
+    }
+
+    .error-message {
+      color: $edAccentText;
+      font-family: $edFontText;
+      font-size: $edFsXs;
+      line-height: $edLhUi;
+      display: none;
+    }
+  }
+
+  .recaptcha-notice {
+    small {
+      display: block;
+      font-family: $edFontText;
+      font-size: $edFsXs;
+      line-height: $edLhUi;
+      color: $edMuted;
+
+      a {
+        color: $edInkSoft;
+        text-decoration: underline;
+        text-decoration-color: currentColor;
+        text-underline-offset: 3px;
+
+        &:hover {
+          color: $edInk;
+          text-decoration-color: $edAccent;
         }
+      }
+    }
+  }
+
+  .form-submit {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $edSpace3;
+
+    .form-status {
+      font-family: $edFontText;
+      font-size: $edFsSm;
+      color: $edInkSoft;
+      min-height: rem(20);
+      margin: 0;
+
+      &:empty {
+        display: none;
+      }
+    }
+  }
+
+  .contact-submit-btn {
+    position: relative;
+    min-height: rem(48);
+    padding-inline: $edSpace6;
+
+    @include mix.maxWidth($sm) {
+      width: 100%;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    &.loading {
+      .btn-text {
+        opacity: 0;
       }
 
       .btn-loader {
-        display: none;
-        position: absolute;
+        display: inline-flex;
+      }
+    }
 
-        .spinner {
-          animation: spin 1s linear infinite;
+    .btn-loader {
+      display: none;
+      position: absolute;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
 
-          .path {
-            stroke: currentColor;
-            stroke-linecap: round;
-            animation: dash 1.5s ease-in-out infinite;
-          }
+      .spinner {
+        animation: spin 1s linear infinite;
+
+        .path {
+          stroke: currentColor;
+          stroke-linecap: round;
+          animation: dash 1.5s ease-in-out infinite;
         }
       }
     }
@@ -401,11 +782,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .contact-page-template {
-    .info-item .text a,
-    .social-circles .social-link,
-    .contact-form-wrapper input,
-    .contact-form-wrapper textarea,
-    .contact-form-wrapper .btn-primary {
+    .contact-details__link,
+    .contact-social__link,
+    .contact-chip__label,
+    .form-group input,
+    .form-group textarea {
       transition: none;
     }
   }

@@ -90,7 +90,9 @@ if (!$terms_of_use_url) {
     }
 }
 
-$hide_footer_cta        = is_singular() && has_block('lacadev/cta-band-block', (int) get_queried_object_id());
+$hide_footer_cta        = is_post_type_archive('service')
+    || is_page_template('page_templates/template-contact.php')
+    || (is_singular() && has_block('lacadev/cta-band-block', (int) get_queried_object_id()));
 $hide_footer_newsletter = is_singular() && has_block('lacadev/newsletter-block', (int) get_queried_object_id());
 ?>
 
@@ -110,8 +112,8 @@ $hide_footer_newsletter = is_singular() && has_block('lacadev/newsletter-block',
             <?php if (!$hide_footer_newsletter) : ?>
                 <div class="footer-newsletter">
                     <div class="footer-newsletter__copy">
-                        <p class="footer-newsletter__title ed-h3"><?php esc_html_e('Nhận bài viết mới qua email', 'laca'); ?></p>
-                        <p class="footer-newsletter__caption ed-caption"><?php esc_html_e('Mỗi tháng 1–2 bài, huỷ bất cứ lúc nào.', 'laca'); ?></p>
+                        <p class="footer-newsletter__title"><?php esc_html_e('Nhận bài viết mới qua email', 'laca'); ?></p>
+                        <p class="footer-newsletter__caption"><?php esc_html_e('Mỗi tháng 1–2 bài, huỷ bất cứ lúc nào.', 'laca'); ?></p>
                     </div>
                     <div class="footer-newsletter__form">
                         <?php
@@ -152,7 +154,7 @@ $hide_footer_newsletter = is_singular() && has_block('lacadev/newsletter-block',
                             <span class="footer-brand__name"><?php echo esc_html($site_name); ?></span>
                         <?php endif; ?>
                     </a>
-                    <p class="footer-brand__desc ed-caption"><?php echo esc_html($site_desc); ?></p>
+                    <p class="footer-brand__desc"><?php echo esc_html($site_desc); ?></p>
                 </div>
 
                 <?php if ($phone !== '' || $email !== '' || $contact_url !== '' || !empty($active_socials)) : ?>
@@ -259,5 +261,6 @@ $hide_footer_newsletter = is_singular() && has_block('lacadev/newsletter-block',
 <!-- container-wrapper end -->
 
 <?php get_template_part('template-parts/cart-drawer'); ?>
+<?php get_template_part('template-parts/floating-contact'); ?>
 
 <?php wp_footer(); ?>

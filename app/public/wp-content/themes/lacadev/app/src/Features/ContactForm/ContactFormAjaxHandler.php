@@ -477,17 +477,13 @@ class ContactFormAjaxHandler
 
                 // ── Helpers ──────────────────────────────────────────────────
 
-                const getThemeColors = () => ({
-                    background: document.documentElement.getAttribute('data-theme') === 'dark' ? '#1a1a1a' : '#fff',
-                    color:      document.documentElement.getAttribute('data-theme') === 'dark' ? '#fff'    : '#000',
-                });
-
                 const showSwal = (opts) => {
                     const fireSwal = (SwalInstance) => {
+                        const extraCustom = opts.customClass || {};
+                        const popupClasses = ['ed-swal', SWAL_CLASS, extraCustom.popup || ''].filter(Boolean).join(' ');
                         SwalInstance.fire({
                             ...opts,
-                            ...getThemeColors(),
-                            customClass: { popup: SWAL_CLASS, ...(opts.customClass || {}) },
+                            customClass: { ...extraCustom, popup: popupClasses },
                         });
                     };
                     const showFallback = () => {
@@ -603,6 +599,21 @@ class ContactFormAjaxHandler
                         }
                     });
                 });
+
+                // Sync fallback class `is-checked` on radio/checkbox labels for browsers or skin selectors
+                const syncChoiceCheckedState = function() {
+                    formEl.querySelectorAll('.laca-cf-radio-label, .laca-cf-checkbox-label').forEach(function(lbl) {
+                        const input = lbl.querySelector('input[type="radio"], input[type="checkbox"]');
+                        if (input) {
+                            lbl.classList.toggle('is-checked', !!input.checked);
+                        }
+                    });
+                };
+                formEl.addEventListener('change', syncChoiceCheckedState);
+                formEl.addEventListener('reset', function() {
+                    window.requestAnimationFrame(syncChoiceCheckedState);
+                });
+                syncChoiceCheckedState();
 
                 // ── "Khác" (has_other): hiện/ẩn ô nhập chi tiết theo lựa chọn ──
                 // Lắng nghe change trên cả form (không chỉ riêng ô toggle) vì
@@ -1266,7 +1277,7 @@ class ContactFormAjaxHandler
         $css = '';
         $sanitizeColor = static fn($v) => preg_replace('/[^a-zA-Z0-9#()\s,%.+-]/', '', (string) $v);
 
-        if (isset($s['popup_border_radius'])) {
+        if (isset($s['popup_border_radius']) && $s['popup_border_radius'] !== '') {
             $css .= '.' . $swalClass . '.swal2-popup{border-radius:' . (int) $s['popup_border_radius'] . 'px}';
         }
 
@@ -1283,9 +1294,7 @@ class ContactFormAjaxHandler
                 . '.' . $swalClass . ' .swal2-x-mark-line-left,.' . $swalClass . ' .swal2-x-mark-line-right{background-color:' . $c . '}';
         }
 
-        // Màu nút: ưu tiên popup_button_color riêng, không có thì dùng luôn
-        // primary_color chung của form cho đồng bộ (không bắt buộc cấu hình
-        // thêm 1 màu mới nếu admin không cần tách riêng).
+        // Màu nút: chỉ áp màu riêng khi admin chủ động cấu hình popup_button_color (hoặc primary_color).
         $buttonColor = $s['popup_button_color'] ?? $s['primary_color'] ?? '';
         if (!empty($buttonColor)) {
             $c = $sanitizeColor($buttonColor);

@@ -63,6 +63,11 @@ $optionsPage = Container::make('theme_options', __('Laca Theme', 'laca'))
 			->set_attribute('placeholder', 'youtube'),
 		Field::make('text', 'zalo' . currentLanguage(), __('', 'laca'))->set_width(50)
 			->set_attribute('placeholder', 'zalo'),
+		Field::make('text', 'messenger' . currentLanguage(), __('', 'laca'))->set_width(50)
+			->set_attribute('placeholder', 'messenger (https://m.me/...)'),
+		Field::make('checkbox', 'floating_contact_enabled', __('Hiển thị cụm nút liên hệ nổi góc dưới phải', 'laca'))
+			->set_default_value(true)
+			->set_help_text(__('Gom nút gọi điện, Zalo, Messenger, trang Liên hệ cùng nút lên đầu trang và trợ lý AI.', 'laca')),
 	])
 
 	->add_tab(__('Archive pages | List bài viết CPT', 'laca'), [
@@ -74,6 +79,20 @@ $optionsPage = Container::make('theme_options', __('Laca Theme', 'laca'))
 			->set_attribute('placeholder', 'Service page title | Tiêu đề trang dịch vụ'),
 		Field::make('text', 'service_page_description' . currentLanguage(), __('', 'laca'))
 			->set_attribute('placeholder', 'Service page description | Mô tả trang dịch vụ'),
+
+		Field::make('html', 'blog_archive_sep', __('', 'laca'))
+			->set_html('----<i> Blog </i>----'),
+		Field::make('select', 'blog_archive_layout', __('Bố cục trang Blog', 'laca'))
+			->set_options([
+				'list' => __('Danh sách gọn (ảnh nhỏ)', 'laca'),
+				'grid' => __('Lưới thẻ 3 cột', 'laca'),
+				'text' => __('Chỉ chữ (không ảnh)', 'laca'),
+			])
+			->set_default_value('list')
+			->set_help_text(__('Áp dụng cho trang Blog ở mọi ngôn ngữ.', 'laca')),
+		Field::make('checkbox', 'journey_author_cta_enabled', __('Hiển thị dòng giới thiệu dịch vụ ở cuối bài Hành trình', 'laca'))
+			->set_default_value(true)
+			->set_help_text(__('Hiển thị 1 dòng ngắn liên kết sang trang Dịch vụ và Giới thiệu ở cuối mỗi bài thuộc Hành trình.', 'laca')),
 
 		Field::make('html', 'project', __('', 'laca'))
 			->set_html('----<i> Project </i>----'),

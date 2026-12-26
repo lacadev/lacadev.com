@@ -439,6 +439,51 @@ function lacadev_check_submission_status() {
 // AJAX: Gửi form liên hệ (Contact Form) — form legacy của page template "Liên hệ" (template-contact.php).
 // KHÔNG gộp vào ContactFormAjaxHandler: khác nonce (laca_contact_nonce/field "nonce") và khác cấu trúc field.
 // -----------------------------------------------------------------------------
+if (!function_exists('laca_contact_prepend_selection')) {
+    /**
+     * Whitelist optional contact form service/budget keys and prepend localized summary lines to message.
+     *
+     * @param string $message     Sanitized message body.
+     * @param string $service_key Raw service key from POST.
+     * @param string $budget_key  Raw budget key from POST.
+     * @return string
+     */
+    function laca_contact_prepend_selection(string $message, string $service_key = '', string $budget_key = ''): string
+    {
+        $service_map = [
+            'website'  => __('Website', 'laca'),
+            'branding' => __('Thương hiệu', 'laca'),
+            'seo'      => __('SEO', 'laca'),
+            'other'    => __('Khác', 'laca'),
+        ];
+        $budget_map = [
+            'lt15'    => __('Dưới 15 triệu', 'laca'),
+            '15-30'   => __('15–30 triệu', 'laca'),
+            'gt30'    => __('Trên 30 triệu', 'laca'),
+            'unknown' => __('Chưa rõ', 'laca'),
+        ];
+
+        $s_key = sanitize_key($service_key);
+        $b_key = sanitize_key($budget_key);
+
+        $prefix_lines = [];
+        if ($s_key !== '' && isset($service_map[$s_key])) {
+            /* translators: %s: selected service label */
+            $prefix_lines[] = sprintf(__('Dịch vụ: %s', 'laca'), $service_map[$s_key]);
+        }
+        if ($b_key !== '' && isset($budget_map[$b_key])) {
+            /* translators: %s: selected budget range label */
+            $prefix_lines[] = sprintf(__('Ngân sách: %s', 'laca'), $budget_map[$b_key]);
+        }
+
+        if (empty($prefix_lines)) {
+            return $message;
+        }
+
+        return implode("\n", $prefix_lines) . "\n\n" . $message;
+    }
+}
+
 add_action('wp_ajax_nopriv_laca_contact_submit', 'lacadev_handle_contact_submit');
 add_action('wp_ajax_laca_contact_submit', 'lacadev_handle_contact_submit');
 
@@ -456,7 +501,8 @@ function lacadev_handle_contact_submit() {
          laca_send_json_error([
              'code' => 'recently_submitted',
              'time' => date_i18n('H:i - d/m/Y', $last_submission),
-             'message' => sprintf(__('Bạn vừa gửi tin nhắn vào lúc %s. Đợi một chút rồi gửi tiếp nhé!', 'laca'), date_i18n('H:i - d/m/Y', $last_submission))
+             /* translators: %s: formatted time of previous contact submission */
+             'message' => sprintf(__('Mình vừa nhận tin nhắn của bạn lúc %s rồi. Nếu cần bổ sung gì thêm, bạn có thể đợi vài phút hoặc gửi tiếp ngay nhé.', 'laca'), date_i18n('H:i - d/m/Y', $last_submission))
          ], 429);
     }
 
@@ -560,6 +606,8 @@ function lacadev_handle_contact_submit() {
     $phone   = isset($_POST['phone']) ? sanitize_text_field($_POST['phone']) : '';
     $email   = isset($_POST['email']) ? sanitize_email($_POST['email']) : '';
     $message = isset($_POST['message']) ? sanitize_textarea_field($_POST['message']) : '';
+    $service = isset($_POST['service']) ? sanitize_key((string) $_POST['service']) : '';
+    $budget  = isset($_POST['budget']) ? sanitize_key((string) $_POST['budget']) : '';
 
     if (empty($name) || empty($phone) || empty($message)) {
         laca_send_json_error([
@@ -578,6 +626,8 @@ function lacadev_handle_contact_submit() {
             'message' => __('Địa chỉ email không hợp lệ.', 'laca')
         ], 400);
     }
+
+    $message = laca_contact_prepend_selection($message, $service, $budget);
 
     // 5. Prepare Email Data
     $admin_email = carbon_get_theme_option('email') ?: get_option('admin_email');

@@ -12,31 +12,28 @@
 // ─── 1. Back to Top ──────────────────────────────────────────────────────────
 
 export function initBackToTop() {
-	if ( document.getElementById( 'laca-back-top' ) ) {
+	const btn = document.getElementById( 'laca-back-top' );
+	if ( ! btn || btn.dataset.bttReady === '1' ) {
 		return;
 	}
+	btn.dataset.bttReady = '1';
 
-	const btn = document.createElement( 'button' );
-	btn.id = 'laca-back-top';
-	btn.type = 'button';
-	btn.className = 'ed-back-top';
-	btn.setAttribute( 'aria-label', 'Về đầu trang' );
-	btn.setAttribute( 'title', 'Về đầu trang' );
-	btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-		stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">
-		<polyline points="18 15 12 9 6 15"/>
-	</svg>`;
-	document.body.appendChild( btn );
-
+	const threshold = btn.closest( '.laca-floating-stack' ) ? 600 : 300;
 	const toggle = () => {
-		const show = window.scrollY > 300;
+		const show = window.scrollY > threshold;
 		btn.classList.toggle( 'is-visible', show );
 	};
 
 	window.addEventListener( 'scroll', toggle, { passive: true } );
-	btn.addEventListener( 'click', () =>
-		window.scrollTo( { top: 0, behavior: 'smooth' } )
-	);
+	btn.addEventListener( 'click', () => {
+		const reduced =
+			window.matchMedia &&
+			window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+		window.scrollTo( {
+			top: 0,
+			behavior: reduced ? 'instant' : 'smooth',
+		} );
+	} );
 	toggle();
 }
 

@@ -3,7 +3,10 @@ import './public-path.js';
 import '@images/favicon.ico';
 import '@styles/tailwind.css'; // Tailwind v3: PostCSS only, no sass-loader
 import '@styles/theme';
-import './pages/*.js';
+import './pages/global.js';
+import './pages/login.js';
+import './pages/register.js';
+import './pages/search.js';
 import './ajax-search.js';
 
 import gsap from 'gsap';
@@ -22,8 +25,8 @@ import { initHeaderScroll } from './components/header.js';
 import { initMobileMenu } from './components/mobile-menu.js';
 import { initPageLoader, shouldShowLoader } from './components/loader.js';
 import { initAboutLacaHero } from './pages/about-laca.js';
-import { initContactPage } from './pages/contact.js';
 import { initCommentForm } from './pages/comments.js';
+import { initFloatingContact } from './components/floating-contact.js';
 import {
 	initScrollReveal,
 	initCounters,
@@ -88,7 +91,6 @@ function initPageFeatures() {
 	initScrollReveal();
 	initCounters();
 
-	initContactPage();
 	initCommentForm();
 	initReadingProgress();
 	initContactFormMultiSteps();
@@ -157,6 +159,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	initMobileMenu();
 	initToggleDarkMode();
 	initBackToTop(); // single fixed button — must only run once
+	initFloatingContact(); // bottom-right floating contact group — must only run once
 	initArchiveInstantNav( initSwappedRegion ); // document-level delegation — must only run once
 	initShopQuantityButtons(); // document-level delegation — must only run once
 	initHeaderCartSync(); // page-cache-safe cart badge sync

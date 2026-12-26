@@ -1,0 +1,616 @@
+@use "../abstracts/variables.scss" as *;
+@use "../abstracts/mixin.scss" as mix;
+@use "../../../../block-gutenberg/_shared/editorial-mixins" as *;
+
+// =============================================================================
+// Floating Contact Stack + Integrated Back-to-Top + Editorial AI Chatbot (HUB-28B)
+// =============================================================================
+
+.laca-floating-stack {
+  position: fixed;
+  right: $edSpace5;
+  bottom: $edSpace5;
+  z-index: 9980;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: $edSpace2;
+  pointer-events: none;
+  transition: bottom $edDurFast $edEase;
+
+  @include mix.maxWidth($sm) {
+    right: $edSpace4;
+    bottom: calc(#{$edSpace4} + env(safe-area-inset-bottom, 0px));
+  }
+
+  &__slot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: $edSpace2;
+
+    &:empty {
+      display: none;
+    }
+  }
+}
+
+@include mix.maxWidth($sm) {
+  body:has(.laca-sticky-cta:not(.laca-sticky-cta--hidden)) {
+    .laca-floating-stack {
+      bottom: calc(rem(64) + rem(12) + env(safe-area-inset-bottom, 0px));
+    }
+
+    .laca-cbot-panel.laca-cbot-panel--editorial {
+      bottom: calc(rem(64) + rem(128) + env(safe-area-inset-bottom, 0px));
+    }
+  }
+}
+
+.laca-float-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: rem(48);
+  height: rem(48);
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid $edLine;
+  background-color: $edPaper;
+  color: $edInk;
+  box-shadow: $shSm;
+  cursor: pointer;
+  text-decoration: none;
+  pointer-events: auto;
+  transition: background-color $edDurFast $edEase, border-color $edDurFast $edEase, color $edDurFast $edEase, opacity $edDurFast $edEase, transform $edDurFast $edEase;
+
+  &:hover {
+    background-color: $edInk;
+    border-color: $edInk;
+    color: $edPaper;
+  }
+
+  &:focus-visible {
+    @include ed-focus-ring;
+  }
+
+  &--top {
+    opacity: 0;
+    transform: translateY(rem(6));
+    pointer-events: none;
+
+    &.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+  }
+}
+
+.laca-floating-contact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: $edSpace2;
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: $edSpace2;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__item {
+    margin: 0;
+    padding: 0;
+  }
+
+  &__link {
+    width: rem(44);
+    height: rem(44);
+  }
+
+  &__badge {
+    font-family: $edFontDisplay;
+    font-size: $edFsSm;
+    font-weight: $bold;
+    line-height: 1;
+  }
+
+  &__tooltip {
+    position: absolute;
+    right: calc(100% + #{$edSpace3});
+    top: 50%;
+    transform: translateY(-50%) translateX(rem(4));
+    padding: $edSpace1 $edSpace3;
+    background-color: $edInk;
+    color: $edPaper;
+    font-family: $edFontText;
+    font-size: $edFsXs;
+    font-weight: $medium;
+    line-height: $edLhUi;
+    white-space: nowrap;
+    border-radius: $edRadius;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity $edDurFast $edEase, transform $edDurFast $edEase;
+  }
+
+  &__link:hover &__tooltip,
+  &__link:focus-visible &__tooltip {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+
+  &__toggle {
+    .laca-floating-contact__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .laca-floating-contact__icon--close {
+      display: none;
+    }
+  }
+
+  &.is-open {
+    .laca-floating-contact__toggle {
+      background-color: $edInk;
+      border-color: $edInk;
+      color: $edPaper;
+    }
+
+    .laca-floating-contact__icon--open {
+      display: none;
+    }
+
+    .laca-floating-contact__icon--close {
+      display: inline-flex;
+    }
+  }
+}
+
+// =============================================================================
+// Editorial Frontend Chatbot Skin (when `laca_chatbot_enabled === '1'`)
+// =============================================================================
+
+.laca-cbot-toggle.laca-cbot-toggle--stacked {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  font-family: $edFontDisplay;
+  font-size: rem(18);
+  line-height: 1;
+
+  &.has-new::after {
+    content: "";
+    position: absolute;
+    top: rem(3);
+    right: rem(3);
+    width: rem(10);
+    height: rem(10);
+    border-radius: 50%;
+    background-color: $edAccent;
+    border: 2px solid $edPaper;
+  }
+}
+
+.laca-cbot-panel.laca-cbot-panel--editorial {
+  position: fixed;
+  right: calc(#{$edSpace5} + rem(60));
+  bottom: $edSpace5;
+  width: min(rem(380), calc(100vw - rem(32)));
+  height: min(rem(520), calc(100vh - rem(120)));
+  background-color: $edPaper;
+  color: $edInk;
+  border: 1px solid $edLine;
+  border-radius: $edRadius;
+  box-shadow: $shMd;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: 9990;
+  font-family: $edFontText;
+  transform: translateY(rem(10));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity $edDurFast $edEase, transform $edDurFast $edEase;
+
+  @include mix.maxWidth($sm) {
+    right: $edSpace4;
+    left: $edSpace4;
+    bottom: calc(#{$edSpace4} + rem(116));
+    width: auto;
+    height: min(rem(460), calc(100vh - rem(160)));
+  }
+
+  &.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .laca-cbot-head {
+    background-color: $edInk;
+    color: $edPaper;
+    padding: $edSpace3 $edSpace4;
+    font-family: $edFontDisplay;
+    font-size: $edFsSm;
+    font-weight: $semiBold;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $edSpace3;
+  }
+
+  .laca-cbot-head-main {
+    display: flex;
+    flex-direction: column;
+    gap: rem(2);
+    min-width: 0;
+  }
+
+  .laca-cbot-status {
+    font-family: $edFontText;
+    font-size: $edFs2xs;
+    font-weight: $regular;
+    opacity: 0.85;
+  }
+
+  .laca-cbot-head-tools {
+    display: flex;
+    align-items: center;
+    gap: $edSpace2;
+  }
+
+  .laca-cbot-end {
+    background-color: transparent;
+    border: 1px solid color-mix(in srgb, #{$edPaper} 40%, transparent);
+    border-radius: $edRadius;
+    color: $edPaper;
+    padding: $edSpace1 $edSpace2;
+    font-size: $edFsXs;
+    cursor: pointer;
+    font-family: $edFontText;
+  }
+
+  .laca-cbot-close {
+    background: none;
+    border: 0;
+    color: $edPaper;
+    font-size: rem(16);
+    line-height: 1;
+    width: rem(32);
+    height: rem(32);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.85;
+
+    &:hover {
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+  }
+
+  .laca-cbot-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: $edSpace4;
+    background-color: $edPaperAlt;
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace3;
+  }
+
+  .laca-cbot-msg {
+    max-width: 86%;
+    padding: $edSpace2 $edSpace3;
+    border-radius: $edRadius;
+    font-size: $edFsSm;
+    line-height: $edLhBody;
+    word-wrap: break-word;
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    &.assistant,
+    &.bot,
+    &.agent {
+      align-self: flex-start;
+      background-color: $edPaper;
+      border: 1px solid $edLine;
+      color: $edInk;
+    }
+
+    &.agent {
+      border-left: 2px solid $edAccent;
+    }
+
+    &.user {
+      align-self: flex-end;
+      background-color: $edInk;
+      color: $edPaper;
+    }
+
+    &.error {
+      align-self: flex-start;
+      background-color: $edTipBg;
+      border: 1px solid $edAccent;
+      color: $edInk;
+    }
+
+    &.loading {
+      align-self: flex-start;
+      background-color: $edPaper;
+      border: 1px solid $edLine;
+      color: $edMuted;
+    }
+  }
+
+  .laca-cbot-agent {
+    display: block;
+    font-family: $edFontDisplay;
+    font-size: $edFs2xs;
+    font-weight: $semiBold;
+    color: $edMuted;
+    margin-bottom: rem(2);
+  }
+
+  .laca-cbot-sources {
+    margin-top: $edSpace2;
+    font-size: $edFsXs;
+    color: $edMuted;
+
+    a {
+      display: block;
+      color: $edInkSoft;
+    }
+  }
+
+  .laca-cbot-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $edSpace2;
+    margin-top: $edSpace2;
+  }
+
+  .laca-cbot-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $edSpace2;
+  }
+
+  .laca-cbot-chip,
+  .laca-cbot-rate {
+    display: inline-flex;
+    align-items: center;
+    min-height: rem(34);
+    padding: $edSpace1 $edSpace3;
+    background-color: transparent;
+    border: 1px solid color-mix(in srgb, #{$edInk} 22%, transparent);
+    border-radius: $edRadius;
+    color: $edInkSoft;
+    font-family: $edFontText;
+    font-size: $edFsXs;
+    line-height: $edLhUi;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color $edDurFast $edEase, color $edDurFast $edEase, background-color $edDurFast $edEase;
+
+    &:hover,
+    &.is-on {
+      border-color: $edInk;
+      color: $edInk;
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+  }
+
+  .laca-cbot-chip--lead {
+    background-color: $edInk;
+    border-color: $edInk;
+    color: $edPaper;
+
+    &:hover {
+      background-color: transparent;
+      color: $edInk;
+    }
+  }
+
+  .laca-cbot-lead {
+    align-self: stretch;
+    background-color: $edPaper;
+    border: 1px solid $edLine;
+    border-radius: $edRadius;
+    padding: $edSpace3;
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace2;
+    font-size: $edFsSm;
+
+    input,
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      border: 0;
+      border-bottom: 1px solid $edLine;
+      border-radius: $edRadius;
+      background-color: transparent;
+      color: $edInk;
+      padding: $edSpace2 0;
+      font-size: $edFsSm;
+      font-family: $edFontText;
+
+      &:focus,
+      &:focus-visible {
+        outline: none;
+        border-bottom-color: $edInk;
+        box-shadow: 0 1px 0 0 $edInk;
+      }
+    }
+
+    textarea {
+      min-height: rem(64);
+      resize: vertical;
+    }
+
+    .laca-cbot-hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+  }
+
+  .laca-cbot-lead-row {
+    display: flex;
+    gap: $edSpace2;
+    justify-content: flex-end;
+    margin-top: $edSpace2;
+  }
+
+  .laca-cbot-btn {
+    min-height: rem(36);
+    padding: $edSpace1 $edSpace4;
+    border: 1px solid $edInk;
+    border-radius: $edRadius;
+    font-family: $edFontDisplay;
+    font-size: $edFsXs;
+    font-weight: $medium;
+    cursor: pointer;
+
+    &--primary {
+      background-color: $edInk;
+      color: $edPaper;
+    }
+
+    &--ghost {
+      background-color: transparent;
+      border-color: $edLine;
+      color: $edInkSoft;
+    }
+  }
+
+  .laca-cbot-handoff {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: $edSpace2;
+    padding: $edSpace2 $edSpace4;
+    background-color: $edPaper;
+    border-top: 1px solid $edLine;
+    font-size: $edFsXs;
+    color: $edMuted;
+
+    a,
+    button {
+      padding: $edSpace1 $edSpace2;
+      border: 1px solid color-mix(in srgb, #{$edInk} 22%, transparent);
+      border-radius: $edRadius;
+      color: $edInkSoft;
+      background-color: transparent;
+      text-decoration: none;
+      font-size: $edFsXs;
+      cursor: pointer;
+      font-family: $edFontText;
+
+      &:hover {
+        border-color: $edInk;
+        color: $edInk;
+      }
+    }
+  }
+
+  .laca-cbot-form {
+    display: flex;
+    align-items: center;
+    gap: $edSpace2;
+    padding: $edSpace2 $edSpace4;
+    background-color: $edPaper;
+    border-top: 1px solid $edLine;
+  }
+
+  .laca-cbot-input {
+    flex: 1;
+    min-width: 0;
+    min-height: rem(40);
+    border: 0;
+    border-bottom: 1px solid $edLine;
+    border-radius: $edRadius;
+    background-color: transparent;
+    color: $edInk;
+    padding: $edSpace2 0;
+    font-family: $edFontText;
+    font-size: $edFsSm;
+
+    &::placeholder {
+      color: $edMuted;
+    }
+
+    &:focus,
+    &:focus-visible {
+      outline: none;
+      border-bottom-color: $edInk;
+      box-shadow: 0 1px 0 0 $edInk;
+    }
+  }
+
+  .laca-cbot-send {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(36);
+    height: rem(36);
+    flex: 0 0 auto;
+    border: 1px solid $edInk;
+    border-radius: $edRadius;
+    background-color: $edInk;
+    color: $edPaper;
+    cursor: pointer;
+    font-size: $edFsSm;
+
+    &:hover {
+      background-color: transparent;
+      color: $edInk;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .laca-floating-stack,
+  .laca-float-btn,
+  .laca-floating-contact__tooltip,
+  .laca-cbot-panel.laca-cbot-panel--editorial {
+    transition: none;
+  }
+}

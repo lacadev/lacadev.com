@@ -31,18 +31,6 @@ export const initCommentForm = () => {
 			: '' );
 	const submittingLabel = labels.submittingLabel || defaultSubmitLabel;
 
-	const getThemeColors = () => {
-		const isDark =
-			document.documentElement.getAttribute( 'data-theme' ) === 'dark';
-		const styles = window.getComputedStyle( document.documentElement );
-		const paper = styles.getPropertyValue( '--ed-paper' ).trim();
-		const ink = styles.getPropertyValue( '--ed-ink' ).trim();
-		return {
-			background: paper || ( isDark ? '#141413' : '#ffffff' ),
-			color: ink || ( isDark ? '#f2f0ec' : '#121212' ),
-		};
-	};
-
 	form.addEventListener( 'submit', async function ( e ) {
 		let isValid = true;
 		let errorMessage = '';
@@ -86,7 +74,6 @@ export const initCommentForm = () => {
 				text: errorMessage,
 				icon: 'warning',
 				confirmButtonText: labels.closeLabel,
-				...getThemeColors(),
 			} );
 			return;
 		}
@@ -111,7 +98,6 @@ export const initCommentForm = () => {
 						text: labels.okText || '',
 						icon: 'success',
 						confirmButtonText: labels.closeLabel,
-						...getThemeColors(),
 					} ).then( () => {
 						form.reset();
 						if ( submitBtn ) {
@@ -136,7 +122,6 @@ export const initCommentForm = () => {
 						text: errText,
 						icon: 'error',
 						confirmButtonText: labels.closeLabel,
-						...getThemeColors(),
 					} );
 
 					if ( submitBtn ) {
@@ -152,7 +137,6 @@ export const initCommentForm = () => {
 					text: labels.errNetwork || '',
 					icon: 'error',
 					confirmButtonText: labels.closeLabel,
-					...getThemeColors(),
 				} );
 				if ( submitBtn ) {
 					setSubmitLabel( submitBtn, defaultSubmitLabel );
