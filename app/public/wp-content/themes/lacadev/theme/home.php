@@ -68,6 +68,7 @@ $main_posts = !empty($wp_query->posts) && is_array($wp_query->posts) ? $wp_query
     </section>
 
     <?php
+    $feed_layout = function_exists('laca_ed_feed_layout') ? laca_ed_feed_layout(null) : 'list';
     get_template_part('template-parts/archive/notebook-feed', null, [
         'main_posts' => $main_posts,
         'paged'      => $paged,
@@ -75,6 +76,7 @@ $main_posts = !empty($wp_query->posts) && is_array($wp_query->posts) ? $wp_query
         'post_type'  => $post_type,
         'wp_query'   => $wp_query,
         'featured'   => true,
+        'layout'     => $feed_layout,
     ]);
     ?>
 </div>

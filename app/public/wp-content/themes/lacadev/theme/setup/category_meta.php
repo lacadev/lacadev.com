@@ -30,6 +30,15 @@ Container::make('term_meta', __('Cài đặt hiển thị chuyên mục', 'laca'
             ))
             ->set_default_value('card')
             ->set_help_text(__('Không áp dụng cho danh mục thuộc Hành trình.', 'laca')),
+        Field::make('select', 'crb_craft_layout', __('Bố cục Ghi chép nghề', 'laca'))
+            ->set_options(array(
+                'inherit' => __('Theo danh mục cha', 'laca'),
+                'list'    => __('Danh sách gọn (ảnh nhỏ)', 'laca'),
+                'grid'    => __('Lưới thẻ 3 cột', 'laca'),
+                'text'    => __('Chỉ chữ (không ảnh)', 'laca'),
+            ))
+            ->set_default_value('inherit')
+            ->set_help_text(__('Chỉ áp dụng cho danh mục thuộc Ghi chép nghề.', 'laca')),
         Field::make('select', 'crb_journey_layout', __('Kiểu khối bài nổi bật', 'laca'))
             ->set_options(array(
                 'inherit'  => __('Theo danh mục cha', 'laca'),

@@ -10,8 +10,10 @@
   color: $edInk;
 
   .container {
+    width: 100%;
     max-width: rem(1240);
-    padding-inline: clamp($edSpace4, 4vw, $edSpace7);
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 40px);
   }
 
   .block-header {
@@ -53,10 +55,9 @@
 
   .process-item {
     position: relative;
-    padding: $edSpace5 0 0;
+    padding: 0;
     background-color: transparent;
     border: 0;
-    border-top: 1px solid $edLine;
     border-radius: $edRadius;
     box-shadow: none;
   }
