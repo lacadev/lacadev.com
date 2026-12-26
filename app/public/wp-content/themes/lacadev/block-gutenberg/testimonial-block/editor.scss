@@ -1,0 +1,42 @@
+.ed-ts-inspector-list {
+  margin-top: 8px;
+}
+
+.ed-ts-inspector-label {
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.ed-ts-inspector-empty {
+  color: #757575;
+  font-size: 12px;
+}
+
+.ed-ts-inspector-card {
+  border: 1px solid #ddd;
+  margin-bottom: 10px;
+}
+
+.ed-ts-inspector-card__head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: #f7f7f7;
+  border: 0;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ed-ts-inspector-card__body {
+  padding: 10px;
+}
+
+.ed-ts-inspector-card__actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}

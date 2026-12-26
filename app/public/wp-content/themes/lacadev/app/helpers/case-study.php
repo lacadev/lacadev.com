@@ -826,6 +826,126 @@ if (!function_exists('laca_cs_format_metric_value')) {
     }
 }
 
+if (!function_exists('laca_cs_headline_metric')) {
+    /**
+     * Return the primary headline outcome metric (`cs_metrics[0]`) for a case study,
+     * formatted as "before → after" when `before` is present, or "after" otherwise.
+     * Respects `cs_anonymous` client scrubbing.
+     *
+     * @param int $post_id Case study post ID.
+     * @return array{headline: string, label: string, before: string, after: string, source: string} Empty array when no metric exists.
+     */
+    function laca_cs_headline_metric(int $post_id): array
+    {
+        if ($post_id <= 0) {
+            return [];
+        }
+        $meta = laca_cs_meta($post_id);
+        if (empty($meta['metrics'][0]) || !is_array($meta['metrics'][0])) {
+            return [];
+        }
+
+        $m      = $meta['metrics'][0];
+        $scrub  = static fn(string $v): string => function_exists('laca_cs_scrub_client') ? laca_cs_scrub_client($v, $meta) : $v;
+        $before = $scrub(trim((string) ($m['before'] ?? '')));
+        $after  = $scrub(trim((string) ($m['after'] ?? '')));
+        $unit   = $scrub(trim((string) ($m['unit'] ?? '')));
+        $label  = $scrub(trim((string) ($m['label'] ?? '')));
+        $source = $scrub(trim((string) ($m['source'] ?? '')));
+
+        if ($after === '') {
+            return [];
+        }
+
+        $after_fmt  = laca_cs_format_metric_value($after, $unit);
+        $before_fmt = '';
+        if ($before !== '') {
+            // Append unit to `before` only for physical units or absolute % (never relative +X% / -X% deltas)
+            $is_relative_pct = $unit === '%' && (str_starts_with($after, '+') || str_starts_with($after, '-'));
+            $unit_on_before  = preg_match('/^\d+(?:[.,]\d+)?$/', $before)
+                && in_array($unit, ['s', 'ms', '%', 'điểm', 'giây'], true)
+                && !$is_relative_pct;
+            $before_fmt      = $unit_on_before ? laca_cs_format_metric_value($before, $unit) : $before;
+        }
+
+        $headline = $before_fmt !== '' ? ($before_fmt . ' → ' . $after_fmt) : $after_fmt;
+
+        return [
+            'headline' => $headline,
+            'label'    => $label,
+            'before'   => $before_fmt,
+            'after'    => $after_fmt,
+            'source'   => $source,
+        ];
+    }
+}
+
+if (!function_exists('laca_cs_headline_metrics_by_service')) {
+    /**
+     * Batch-fetch one representative headline metric per `service` ID (cached, 0 N+1 in service archive loop).
+     *
+     * @return array<int, array{headline: string, label: string, post_id: int, url: string}>
+     */
+    function laca_cs_headline_metrics_by_service(): array
+    {
+        $ver       = laca_cs_cache_version();
+        $cache_key = 'headline_metrics_by_svc_v' . $ver;
+
+        $cached = wp_cache_get($cache_key, 'laca_cs');
+        if (is_array($cached)) {
+            return $cached;
+        }
+
+        $posts = get_posts([
+            'post_type'              => 'case_study',
+            'post_status'            => 'publish',
+            'has_password'           => false,
+            'posts_per_page'         => 50,
+            'orderby'                => 'date',
+            'order'                  => 'DESC',
+            'no_found_rows'          => true,
+            'update_post_meta_cache' => true,
+            'update_post_term_cache' => false,
+            'lang'                   => '',
+        ]);
+
+        $map = [];
+        if (is_array($posts)) {
+            foreach ($posts as $cs) {
+                if (!$cs instanceof \WP_Post) {
+                    continue;
+                }
+                $cid     = (int) $cs->ID;
+                $meta    = laca_cs_meta($cid);
+                $svc_ids = array_values(array_unique(array_filter(array_merge(
+                    [(int) ($meta['primary_service'] ?? 0)],
+                    is_array($meta['services'] ?? null) ? $meta['services'] : []
+                ))));
+                if (empty($svc_ids)) {
+                    continue;
+                }
+                $hm = laca_cs_headline_metric($cid);
+                if (empty($hm['headline'])) {
+                    continue;
+                }
+                foreach ($svc_ids as $sid) {
+                    if (!isset($map[$sid])) {
+                        $map[$sid] = [
+                            'headline' => $hm['headline'],
+                            'label'    => $hm['label'],
+                            'post_id'  => $cid,
+                            'url'      => (string) get_permalink($cid),
+                        ];
+                    }
+                }
+            }
+        }
+
+        wp_cache_set($cache_key, $map, 'laca_cs', HOUR_IN_SECONDS);
+        return $map;
+    }
+}
+
 if (!function_exists('laca_cs_prime_posts')) {
     /**
      * Prime post, meta, and featured thumbnail caches in batch for an array of case study posts.

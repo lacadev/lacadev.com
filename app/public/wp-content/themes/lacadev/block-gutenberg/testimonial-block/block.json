@@ -1,0 +1,75 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/testimonial-block",
+	"title": "Editorial: Nhận xét khách hàng",
+	"description": "Hiển thị nhận xét từ Dự án tiêu biểu (case_study) hoặc nhập tay theo bố cục trích dẫn lớn hoặc lưới 2–3 cột, không tự chạy.",
+	"category": "lacadev-blocks",
+	"icon": "format-quote",
+	"editorScript": "lacadev-block-testimonial-block-editor",
+	"editorStyle": "lacadev-block-testimonial-block-editor",
+	"style": "lacadev-block-testimonial-block",
+	"keywords": [
+		"testimonial",
+		"quote",
+		"review",
+		"client",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"mode": {
+			"type": "string",
+			"default": "auto"
+		},
+		"layout": {
+			"type": "string",
+			"default": "grid"
+		},
+		"count": {
+			"type": "number",
+			"default": 3
+		},
+		"postIds": {
+			"type": "array",
+			"default": []
+		},
+		"manualItems": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		},
+		"surface": {
+			"type": "string",
+			"default": "default"
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}
