@@ -178,9 +178,7 @@ if (!empty($main_posts)) {
                                             ?>
                                         </div>
                                     <?php else : ?>
-                                        <div class="ed-media ed-media--empty ed-media--16x10">
-                                            <span><?php esc_html_e('Chưa có ảnh', 'laca'); ?></span>
-                                        </div>
+                                        <div class="ed-media ed-media--empty ed-media--16x10" aria-hidden="true"></div>
                                     <?php endif; ?>
                                 </div>
 

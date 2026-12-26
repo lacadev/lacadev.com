@@ -49,11 +49,9 @@ if ($term instanceof \WP_Term && function_exists('laca_journey_nav_terms')) {
             <li class="ed-jr-regions__item">
                 <span class="ed-jr-regions__dot" aria-hidden="true"></span>
                 <a class="ed-jr-regions__link" href="<?php echo esc_url((string) $item['url']); ?>">
-                    <span class="ed-jr-regions__thumb ed-media<?php echo $cover_html === '' ? ' ed-media--empty' : ''; ?>">
+                    <span class="ed-jr-regions__thumb ed-media<?php echo $cover_html === '' ? ' ed-media--empty' : ''; ?>" aria-hidden="true">
                         <?php if ($cover_html !== '') : ?>
                             <?php echo $cover_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in getResponsiveImage ?>
-                        <?php else : ?>
-                            <span><?php echo esc_html(mb_substr((string) $item['name'], 0, 1)); ?></span>
                         <?php endif; ?>
                     </span>
                     <span class="ed-jr-regions__body">

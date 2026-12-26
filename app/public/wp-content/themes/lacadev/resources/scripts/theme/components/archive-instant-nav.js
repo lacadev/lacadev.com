@@ -545,6 +545,62 @@ function getStickyHeaderOffset() {
 }
 
 /**
+ * Scroll cleanly to the top of the new page's article list/featured block and
+ * move keyboard focus to the first article title link without scrolling.
+ *
+ * @param {Element} newSwapEl Freshly inserted `[data-ed-swap]` container.
+ * @param {string}  finalUrl  Resolved URL for history state update.
+ */
+function scrollAndFocusPageNav( newSwapEl, finalUrl ) {
+	const reduce = prefersReducedMotion();
+	resetHeaderState();
+
+	window.requestAnimationFrame( () => {
+		const scrollTarget =
+			newSwapEl.querySelector(
+				'.block-featured-post, .ed-journey-featured'
+			) ||
+			newSwapEl.querySelector(
+				'.post-feed__list, .ed-jr-grid, .ed-jp-grid, .ed-template-grid, .ed-shop-catalog'
+			) ||
+			newSwapEl;
+
+		const headerOffset = getStickyHeaderOffset();
+		const targetRect = scrollTarget.getBoundingClientRect();
+		const targetTop = Math.max(
+			0,
+			Math.round( window.scrollY + targetRect.top - headerOffset - 24 )
+		);
+
+		window.scrollTo( {
+			top: targetTop,
+			behavior: reduce ? 'instant' : 'smooth',
+		} );
+
+		const firstTitleLink = scrollTarget.querySelector(
+			'.featured-post__link, .ed-card__title-link, .ed-tpl-card__link, a'
+		);
+		if ( firstTitleLink ) {
+			firstTitleLink.focus( { preventScroll: true } );
+		} else {
+			const h1 = newSwapEl.querySelector( 'h1' );
+			if ( h1 ) {
+				if ( ! h1.hasAttribute( 'tabindex' ) ) {
+					h1.setAttribute( 'tabindex', '-1' );
+				}
+				h1.focus( { preventScroll: true } );
+			}
+		}
+
+		window.history.replaceState(
+			{ edNav: true, scrollY: targetTop },
+			'',
+			finalUrl
+		);
+	} );
+}
+
+/**
  * Manage scroll position and keyboard focus after DOM swap.
  *
  * @param {Element} newSwapEl Freshly inserted `[data-ed-swap]` container.
@@ -559,6 +615,11 @@ function handleScrollAndFocus( newSwapEl, options ) {
 			behavior: 'instant',
 		} );
 		resetHeaderState();
+		return;
+	}
+
+	if ( navType === 'page' ) {
+		scrollAndFocusPageNav( newSwapEl, finalUrl );
 		return;
 	}
 
@@ -588,7 +649,7 @@ function handleScrollAndFocus( newSwapEl, options ) {
 		return;
 	}
 
-	// Chip or pagination click: only scroll if toolbar is scrolled above viewport.
+	// Chip click: only scroll if toolbar is scrolled above viewport.
 	const toolbar = newSwapEl.querySelector( TOOLBAR_SELECTOR );
 	if ( toolbar ) {
 		const toolbarTop = toolbar.getBoundingClientRect().top;
@@ -629,14 +690,6 @@ function handleScrollAndFocus( newSwapEl, options ) {
 
 	if ( matched ) {
 		matched.focus( { preventScroll: true } );
-	} else if ( navType === 'page' ) {
-		const currentPage = newSwapEl.querySelector(
-			'.ed-pagination .page-numbers.current'
-		);
-		if ( currentPage ) {
-			currentPage.setAttribute( 'tabindex', '-1' );
-			currentPage.focus( { preventScroll: true } );
-		}
 	}
 }
 
@@ -729,7 +782,7 @@ async function navigateTo( rawUrl, options, onSwapped ) {
 	const finalUrl = payload.finalUrl || url;
 	const reduce = prefersReducedMotion();
 
-	const applySwap = () => {
+	const applySwap = ( deferPageScroll = false ) => {
 		const liveSwap = document.querySelector( SWAP_SELECTOR );
 		if ( ! liveSwap ) {
 			fallbackNavigate( finalUrl, false );
@@ -753,20 +806,22 @@ async function navigateTo( rawUrl, options, onSwapped ) {
 
 			currentContentUrl = normalizeUrl( finalUrl );
 
-			handleScrollAndFocus( imported, {
-				navType,
-				finalUrl,
-				isPopState,
-				restoreScrollY,
-			} );
+			if ( ! ( deferPageScroll && navType === 'page' ) ) {
+				handleScrollAndFocus( imported, {
+					navType,
+					finalUrl,
+					isPopState,
+					restoreScrollY,
+				} );
 
-			// Record settled scrollY for the new state right after scroll/focus logic.
-			if ( ! isPopState ) {
-				window.history.replaceState(
-					{ edNav: true, scrollY: window.scrollY },
-					'',
-					finalUrl
-				);
+				// Record settled scrollY for the new state right after scroll/focus logic.
+				if ( ! isPopState && navType !== 'page' ) {
+					window.history.replaceState(
+						{ edNav: true, scrollY: window.scrollY },
+						'',
+						finalUrl
+					);
+				}
 			}
 
 			const h1 = imported.querySelector( 'h1' );
@@ -797,9 +852,10 @@ async function navigateTo( rawUrl, options, onSwapped ) {
 			}
 		}
 		document.documentElement.classList.add( 'is-ed-vt-active' );
+		let insertedEl = null;
 		try {
 			const transition = document.startViewTransition( () => {
-				applySwap();
+				insertedEl = applySwap( true );
 			} );
 			activeTransition = transition;
 			await transition.finished;
@@ -811,8 +867,11 @@ async function navigateTo( rawUrl, options, onSwapped ) {
 				document.documentElement.classList.remove( 'is-ed-vt-active' );
 			}
 		}
+		if ( seq === navSeq && navType === 'page' && insertedEl ) {
+			scrollAndFocusPageNav( insertedEl, finalUrl );
+		}
 	} else {
-		const inserted = applySwap();
+		const inserted = applySwap( false );
 		if ( inserted && ! reduce ) {
 			inserted.classList.add( 'is-ed-nav-entering' );
 			window.requestAnimationFrame( () => {

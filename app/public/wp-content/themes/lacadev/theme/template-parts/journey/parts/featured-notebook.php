@@ -55,9 +55,7 @@ $feat_thumb_id = (int) get_post_thumbnail_id($feat_id);
                         ?>
                     </div>
                 <?php else : ?>
-                    <div class="ed-media ed-media--empty ed-jn-feat__frame">
-                        <span><?php esc_html_e('Chưa có ảnh', 'laca'); ?></span>
-                    </div>
+                    <div class="ed-media ed-media--empty ed-jn-feat__frame" aria-hidden="true"></div>
                 <?php endif; ?>
             </div>
 

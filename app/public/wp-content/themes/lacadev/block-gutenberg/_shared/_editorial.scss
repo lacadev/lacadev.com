@@ -316,15 +316,37 @@ section.ed-section,
   }
 
   &--empty {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: rem(180);
-    padding: $edSpace4;
-    border: 1px solid $edLine;
-    text-align: center;
+    background-color: $edPaperAlt;
 
-    @include ed-eyebrow;
+    // Default card/thumbnail placeholder: centered brush logo mark via CSS mask.
+    // Preserves bordered text placeholders in admin/editor blocks (about-split, hero-editorial, photo-essay).
+    &:not(:has(> span:not(.ed-card__km-stamp, .ed-card__region-tag)))::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: clamp(rem(28), 28%, rem(96));
+      max-height: 60%;
+      aspect-ratio: 1 / 1;
+      background-color: $edMuted;
+      opacity: 0.35;
+      pointer-events: none;
+      -webkit-mask: url("~@images/placeholder/mark.svg") center / contain no-repeat;
+      mask: url("~@images/placeholder/mark.svg") center / contain no-repeat;
+    }
+
+    &:has(> span:not(.ed-card__km-stamp, .ed-card__region-tag)) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: rem(180);
+      padding: $edSpace4;
+      border: 1px solid $edLine;
+      text-align: center;
+
+      @include ed-eyebrow;
+    }
   }
 }
 
@@ -391,12 +413,119 @@ section.ed-section,
     margin-top: $edSpace2;
   }
 
-  &--row {
-    border-top: 1px solid $edLine;
-    padding: $edSpace6 0;
+  &--list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) rem(176);
+    gap: $edSpace6;
+    align-items: start;
 
     @include mix.maxWidth($sm) {
-      padding: $edSpace5 0;
+      grid-template-columns: minmax(0, 1fr) rem(104);
+      gap: $edSpace4;
+    }
+
+    &-no-thumb {
+      grid-template-columns: minmax(0, 1fr);
+
+      &:has(.ed-card__title-link:focus-visible) {
+        @include ed-focus-ring;
+      }
+    }
+
+    .ed-card__body {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace2;
+      min-width: 0;
+    }
+
+    .ed-card__meta {
+      @include ed-meta;
+
+      margin: 0;
+    }
+
+    .ed-card__title {
+      @include ed-type(h3);
+      @include ed-item-title;
+
+      margin: 0;
+    }
+
+    .ed-card__excerpt {
+      @include ed-type(sm);
+
+      color: $edInkSoft;
+      margin: 0;
+      max-width: $edMeasure;
+
+      @include mix.limitLine(2);
+    }
+
+    .ed-card__thumb {
+      display: block;
+      width: 100%;
+    }
+  }
+
+  &--text {
+    display: grid;
+    grid-template-columns: rem(56) minmax(0, 1fr);
+    gap: $edSpace5;
+    align-items: baseline;
+
+    &:has(.ed-card__title-link:focus-visible) {
+      @include ed-focus-ring;
+    }
+
+    @include mix.maxWidth($sm) {
+      grid-template-columns: rem(48) minmax(0, 1fr);
+      gap: $edSpace3;
+    }
+
+    .ed-card__date {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .ed-card__body {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace1;
+      min-width: 0;
+    }
+
+    .ed-card__title {
+      @include ed-type(h3);
+      @include ed-item-title;
+
+      margin: 0;
+    }
+
+    .ed-card__excerpt {
+      @include ed-type(sm);
+
+      color: $edInkSoft;
+      margin: 0;
+      max-width: $edMeasure;
+
+      @include mix.limitLine(1);
+    }
+
+    .ed-card__cat {
+      margin-top: $edSpace1;
+    }
+  }
+
+  &--row {
+    padding: 0;
+
+    & + .ed-card--row {
+      margin-top: $edSpace8;
+
+      @include mix.maxWidth($sm) {
+        margin-top: $edSpace7;
+      }
     }
 
     .ed-card__row-head {
@@ -458,8 +587,7 @@ section.ed-section,
   }
 
   &--compact {
-    border-bottom: 1px solid $edLine;
-    padding: $edSpace5 0;
+    padding: $edSpace4 0;
 
     &:has(.ed-card__title-link:focus-visible) {
       @include ed-focus-ring;
@@ -509,12 +637,23 @@ section.ed-section,
     flex-wrap: nowrap;
     align-items: flex-end;
     gap: rem(16);
-    border-bottom: 1px solid $edInk;
+    border-bottom: 1px solid $edLine;
+    transition: border-color $edDurFast $edEase, box-shadow $edDurFast $edEase;
+
+    &:focus-within {
+      border-bottom-color: $edInk;
+      box-shadow: 0 1px 0 0 $edInk;
+    }
 
     @include mix.maxWidth($xs) {
       flex-wrap: wrap;
       border-bottom: 0;
+      box-shadow: none;
       gap: rem(12);
+
+      &:focus-within {
+        box-shadow: none;
+      }
     }
   }
 
@@ -530,18 +669,25 @@ section.ed-section,
     background-color: transparent;
     border: 0;
     border-radius: 0;
-    transition: border-color 0.15s ease;
+    transition: border-color $edDurFast $edEase, box-shadow $edDurFast $edEase;
 
     @include mix.maxWidth($xs) {
-      border-bottom: 1px solid $edInk;
+      border-bottom: 1px solid $edLine;
+
+      &:focus,
+      &:focus-visible {
+        border-bottom-color: $edInk;
+        box-shadow: 0 1px 0 0 $edInk;
+      }
     }
 
     &::placeholder {
       color: $edMuted;
     }
 
+    &:focus,
     &:focus-visible {
-      @include ed-focus-ring;
+      outline: none;
     }
   }
 
@@ -608,8 +754,6 @@ section.ed-section,
 
 .ed-archive-toolbar {
   padding: rem(16) 0;
-  border-top: 1px solid $edLine;
-  border-bottom: 1px solid $edLine;
   background-color: $edPaper;
 
   &__inner {
@@ -653,12 +797,14 @@ section.ed-section,
 
   &__search {
     margin-left: auto;
-    min-width: min(100%, rem(260));
+    width: min(100%, rem(420));
+    flex: 0 1 rem(420);
 
     @include mix.maxWidth($sm) {
       order: -1;
       margin-left: 0;
       width: 100%;
+      flex: 0 0 auto;
     }
   }
 }
@@ -668,7 +814,13 @@ section.ed-section,
   display: flex;
   align-items: center;
   width: 100%;
-  border-bottom: 1px solid $edInk;
+  border-bottom: 1px solid $edLine;
+  transition: border-color $edDurFast $edEase, box-shadow $edDurFast $edEase;
+
+  &:focus-within {
+    border-bottom-color: $edInk;
+    box-shadow: 0 1px 0 0 $edInk;
+  }
 
   &__input {
     flex: 1 1 auto;
@@ -687,8 +839,9 @@ section.ed-section,
       color: $edMuted;
     }
 
+    &:focus,
     &:focus-visible {
-      @include ed-focus-ring;
+      outline: none;
     }
   }
 
@@ -720,7 +873,7 @@ section.ed-section,
 }
 
 .ed-pagination {
-  margin-top: rem(48);
+  margin-top: $edSpace7;
 
   &__list {
     display: flex;
@@ -846,8 +999,6 @@ section.ed-section,
   flex-wrap: wrap;
   align-items: center;
   gap: $edSpace2 $edSpace4;
-  border-top: 1px solid $edLine;
-  border-bottom: 1px solid $edLine;
   padding: $edSpace4 0;
   margin: $edSpace6 0 0;
   background-color: transparent;
@@ -977,8 +1128,6 @@ section.ed-section,
   gap: $edSpace4 $edSpace6;
   margin: $edSpace7 0 0;
   padding: $edSpace5 0;
-  border-top: 1px solid $edLine;
-  border-bottom: 1px solid $edLine;
 
   @include mix.maxWidth($md) {
     flex-direction: column;
@@ -996,7 +1145,6 @@ section.ed-section,
 .post-share {
   margin-top: $edSpace6;
   padding-top: $edSpace5;
-  border-top: 1px solid $edLine;
 }
 
 .ed-share {
@@ -1117,11 +1265,9 @@ section.ed-section,
     #ez-toc-container {
       width: 100% !important;
       margin: 0 !important;
-      padding: $edSpace4 0 !important;
-      background: transparent !important;
+      padding: $edSpace5 !important;
+      background: $edPaperAlt !important;
       border: 0 !important;
-      border-top: 1px solid $edLine !important;
-      border-bottom: 1px solid $edLine !important;
       border-radius: $edRadius !important;
       box-shadow: none !important;
 
@@ -1443,7 +1589,7 @@ section.ed-section,
   }
 }
 
-#laca-back-top,
+#laca-back-top:not(.laca-float-btn),
 .ed-back-top {
   position: fixed;
   bottom: rem(24);
@@ -1544,7 +1690,9 @@ p.is-style-lead {
   }
 
   &__list {
-    border-top: 1px solid $edLine;
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace4;
   }
 }
 
@@ -1553,8 +1701,7 @@ p.is-style-lead {
   justify-content: space-between;
   align-items: baseline;
   gap: $edSpace4;
-  padding: $edSpace4 0;
-  border-bottom: 1px solid $edLine;
+  padding: $edSpace2 0;
 
   @include mix.maxWidth($xs) {
     flex-direction: column;
@@ -1604,7 +1751,263 @@ p.is-style-lead {
   }
 }
 
+.ed-journal-archive {
+  .block-featured-post {
+    .featured-post__media {
+      max-height: rem(420);
+
+      @include mix.maxWidth($md) {
+        max-height: none;
+      }
+    }
+  }
+
+  .block-post-feed .post-feed__list {
+    &--list {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace6;
+
+      @include mix.maxWidth($sm) {
+        gap: $edSpace5;
+      }
+    }
+
+    &--grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: $edSpace7 $edGridGap;
+
+      @include mix.maxWidth($lg) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      @include mix.maxWidth($sm) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: $edSpace6;
+      }
+    }
+
+    &--text {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace5;
+    }
+  }
+}
+
 .ed-service-archive {
+  .service-archive {
+    &__hero {
+      padding: rem(48) 0 $edSpace6;
+      background-color: $edPaper;
+
+      @include mix.maxWidth($md) {
+        padding: rem(32) 0 $edSpace5;
+      }
+    }
+
+    &__breadcrumb {
+      margin-bottom: $edSpace5;
+      letter-spacing: 0;
+      text-transform: none;
+
+      a {
+        @include ed-breadcrumb-link;
+      }
+    }
+
+    &__title {
+      max-width: rem(920);
+      margin: 0;
+    }
+
+    &__lead {
+      @include ed-type(lead);
+
+      max-width: $edMeasure;
+      margin: $edSpace4 0 0;
+    }
+
+    &__section {
+      padding-top: $edSpace6;
+    }
+
+    &__list {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace8;
+
+      @include mix.maxWidth($sm) {
+        gap: $edSpace7;
+      }
+    }
+  }
+
+  .service-row {
+    display: grid;
+    grid-template-columns: rem(96) minmax(0, 1fr) rem(220);
+    gap: $edSpace6;
+    align-items: start;
+
+    @include mix.maxWidth($md) {
+      grid-template-columns: rem(72) minmax(0, 1fr);
+      gap: $edSpace4 $edSpace5;
+    }
+
+    @include mix.maxWidth($sm) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: $edSpace3;
+    }
+
+    &__num {
+      font-family: $edFontDisplay;
+      font-size: $edFsH2;
+      font-weight: $semiBold;
+      line-height: $edLhTight;
+      font-variant-numeric: tabular-nums;
+      color: $edMuted;
+    }
+
+    &__main {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace3;
+      min-width: 0;
+    }
+
+    &__title {
+      margin: 0;
+    }
+
+    &__title-link {
+      @include ed-title-link;
+    }
+
+    &__excerpt {
+      @include ed-type(base);
+
+      color: $edInkSoft;
+      max-width: $edMeasure;
+      margin: 0;
+
+      @include mix.limitLine(2);
+    }
+
+    &__highlights {
+      list-style: none;
+      margin: $edSpace1 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace2;
+
+      li {
+        @include ed-type(sm);
+
+        position: relative;
+        padding-left: $edSpace4;
+        color: $edInkSoft;
+
+        &::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 0.7em;
+          width: rem(8);
+          height: 1px;
+          background-color: $edMuted;
+        }
+      }
+    }
+
+    &__result {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: $edSpace2;
+      margin: $edSpace2 0 0;
+      font-family: $edFontText;
+      font-size: $edFsSm;
+      line-height: $edLhUi;
+      color: $edInkSoft;
+    }
+
+    &__result-val {
+      font-family: $edFontDisplay;
+      font-weight: $semiBold;
+      font-variant-numeric: tabular-nums;
+      color: $edInk;
+    }
+
+    &__result-desc {
+      color: $edMuted;
+    }
+
+    &__aside {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $edSpace2;
+      min-width: 0;
+
+      @include mix.maxWidth($md) {
+        grid-column: 2;
+        padding-top: $edSpace2;
+      }
+
+      @include mix.maxWidth($sm) {
+        grid-column: auto;
+      }
+    }
+
+    &__price-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace1;
+    }
+
+    &__price-label {
+      margin: 0;
+    }
+
+    &__price {
+      font-family: $edFontDisplay;
+      font-size: $edFsH3;
+      font-weight: $semiBold;
+      line-height: $edLhTight;
+      font-variant-numeric: tabular-nums;
+      color: $edInk;
+    }
+
+    &__count {
+      margin: 0;
+    }
+
+    &__cta {
+      margin-top: $edSpace1;
+    }
+  }
+}
+
+.single-service-template {
+  .ed-reading-col .block-pricing {
+    width: min(rem(1160), calc(100vw - 2 * clamp(16px, 4vw, 40px)));
+    max-width: none;
+    margin-inline: calc(50% - min(rem(1160), calc(100vw - 2 * clamp(16px, 4vw, 40px))) / 2);
+
+    .ed-wrap {
+      padding-inline: 0;
+    }
+
+    @include mix.maxWidth($md) {
+      width: 100%;
+      margin-inline: 0;
+    }
+  }
+}
+
+.ed-service-archive-legacy {
   .block-service__list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1620,8 +2023,6 @@ p.is-style-lead {
   }
 
   .block-service__item {
-    border-top: 1px solid $edLine;
-
     .item__link {
       display: flex;
       flex-direction: column;
@@ -1811,5 +2212,210 @@ html.is-ed-vt-active {
   .ed-archive-search__submit,
   .ed-pagination__item .page-numbers {
     transition: none;
+  }
+}
+
+// =============================================================================
+// Post Series Box, Next-Part Link & Journey Author Cross-Link CTA (HUB-32)
+// =============================================================================
+
+.ed-series-box {
+  background-color: $edPaperAlt;
+  padding: $edSpace4 $edSpace5;
+  margin-bottom: $edSpace6;
+
+  &__label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: $edSpace2;
+    margin: 0;
+  }
+
+  &__name {
+    font-family: $edFontDisplay;
+    font-size: $edFsSm;
+    font-weight: $semiBold;
+    color: $edInk;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: $edAccentText;
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+  }
+
+  &__sep {
+    color: $edMuted;
+  }
+
+  &__details {
+    margin-top: $edSpace3;
+  }
+
+  &__summary {
+    display: inline-flex;
+    align-items: center;
+    gap: $edSpace2;
+    font-family: $edFontText;
+    font-size: $edFsSm;
+    font-weight: $medium;
+    color: $edInkSoft;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "↓";
+      font-size: $edFsXs;
+      color: $edMuted;
+    }
+
+    &:hover {
+      color: $edInk;
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+  }
+
+  &__details[open] &__summary::after {
+    content: "↑";
+  }
+
+  &__list {
+    list-style: none;
+    margin: $edSpace3 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace2;
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: rem(28) minmax(0, 1fr);
+    gap: $edSpace2;
+    align-items: baseline;
+    font-size: $edFsSm;
+    line-height: $edLhUi;
+
+    &.is-current {
+      .ed-series-box__num {
+        color: $edAccentText;
+      }
+    }
+  }
+
+  &__current {
+    font-weight: $semiBold;
+    color: $edInk;
+  }
+
+  &__link {
+    color: $edInkSoft;
+    text-decoration: none;
+    transition: color $edDurFast $edEase;
+
+    &:hover,
+    &:focus-visible {
+      color: $edAccentText;
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+  }
+}
+
+.ed-series-next {
+  margin-top: $edSpace7;
+
+  &__link {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace1;
+    padding: $edSpace4 $edSpace5;
+    background-color: $edPaperAlt;
+    text-decoration: none;
+    color: $edInk;
+    transition: color $edDurFast $edEase;
+
+    &:hover .ed-series-next__title,
+    &:focus-visible .ed-series-next__title {
+      color: $edAccentText;
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+  }
+
+  &__title {
+    @include ed-type(h3);
+
+    margin: 0;
+    color: $edInk;
+    transition: color $edDurFast $edEase;
+  }
+}
+
+.ed-journey-author-cta {
+  display: flex;
+  align-items: center;
+  gap: $edSpace3;
+  margin-top: $edSpace6;
+  padding: $edSpace4 $edSpace5;
+  background-color: $edPaperAlt;
+
+  &__avatar {
+    flex-shrink: 0;
+    width: rem(40);
+    height: rem(40);
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: $edPaper;
+
+    &-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__text {
+    margin: 0;
+    font-family: $edFontText;
+    font-size: $edFsSm;
+    line-height: $edLhUi;
+    color: $edInkSoft;
+  }
+
+  &__link {
+    color: $edInk;
+    font-weight: $medium;
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-underline-offset: 3px;
+    transition: color $edDurFast $edEase, text-decoration-color $edDurFast $edEase;
+
+    &:hover,
+    &:focus-visible {
+      color: $edAccentText;
+      text-decoration-color: $edAccent;
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
   }
 }

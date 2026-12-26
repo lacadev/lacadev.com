@@ -16,10 +16,11 @@
   &__panel {
     position: absolute;
     top: calc(100% + #{$edSpace2});
+    left: 0;
     right: 0;
     z-index: 90; // strictly below sticky header ($zHeader: 1000)
-    width: max(100%, rem(360));
-    max-width: min(rem(420), calc(100vw - #{$edSpace5}));
+    width: 100%;
+    max-width: none;
     background-color: $edPaper;
     border: 1px solid $edLine;
     border-radius: $edRadius;
@@ -28,13 +29,6 @@
 
     &[hidden] {
       display: none;
-    }
-
-    @include mix.maxWidth($sm) {
-      left: 0;
-      right: 0;
-      width: 100%;
-      max-width: 100%;
     }
   }
 
@@ -127,8 +121,8 @@
     mark {
       background-color: color-mix(in srgb, #{$edAccent} 18%, transparent);
       color: $edInk;
-      padding: 0 rem(2);
-      border-radius: $edRadius;
+      padding: 0;
+      border-radius: 0;
     }
   }
 
@@ -143,8 +137,8 @@
     mark {
       background-color: color-mix(in srgb, #{$edAccent} 18%, transparent);
       color: $edInk;
-      padding: 0 rem(2);
-      border-radius: $edRadius;
+      padding: 0;
+      border-radius: 0;
     }
   }
 

@@ -124,6 +124,7 @@ module.exports = {
                 },
             }),
             new ImageMinimizerPlugin({
+                test: /\.(jpe?g|png|gif)$/i,
                 minimizer: {
                     implementation: ImageMinimizerPlugin.sharpMinify,
                     options: {

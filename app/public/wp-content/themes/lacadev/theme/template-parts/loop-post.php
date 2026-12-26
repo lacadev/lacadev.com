@@ -35,9 +35,7 @@ if ($post_type_slug === 'product') {
             ?>
         </div>
     <?php else : ?>
-        <div class="ed-media ed-media--empty ed-media--4x3">
-            <span><?php echo esc_html($type_label !== '' ? $type_label : __('Nội dung', 'laca')); ?></span>
-        </div>
+        <div class="ed-media ed-media--empty ed-media--4x3" aria-hidden="true"></div>
     <?php endif; ?>
 
     <div class="ed-card__body">
