@@ -15,10 +15,14 @@ if (!defined('ABSPATH')) {
 $queried_post_type = get_query_var('post_type');
 $is_core_post_arch = (empty($queried_post_type) || $queried_post_type === 'post');
 
-if ($is_core_post_arch && (is_tag() || is_author() || is_date())) {
+if ($is_core_post_arch && (is_tax('series') || is_tag() || is_author() || is_date())) {
     global $wp_query;
 
-    if (is_tag()) {
+    if (is_tax('series')) {
+        $arch_eyebrow = __('Chuỗi bài', 'laca');
+        $arch_lead    = trim(wp_strip_all_tags((string) term_description()));
+        $arch_term    = get_queried_object() instanceof \WP_Term ? get_queried_object() : null;
+    } elseif (is_tag()) {
         $arch_eyebrow = __('Thẻ', 'laca');
         $arch_lead    = trim(wp_strip_all_tags((string) term_description()));
         $arch_term    = get_queried_object() instanceof \WP_Term ? get_queried_object() : null;
@@ -32,7 +36,9 @@ if ($is_core_post_arch && (is_tag() || is_author() || is_date())) {
         $arch_term    = null;
     }
 
-    $arch_title = trim(wp_strip_all_tags((string) get_the_archive_title()));
+    $arch_title = $arch_term instanceof \WP_Term && is_tax('series')
+        ? $arch_term->name
+        : trim(wp_strip_all_tags((string) get_the_archive_title()));
     $blog_id    = function_exists('laca_ed_blog_page_id') ? laca_ed_blog_page_id() : (int) get_option('page_for_posts');
     $blog_label = ($blog_id > 0 && trim((string) get_the_title($blog_id)) !== '')
         ? trim((string) get_the_title($blog_id))
@@ -81,6 +87,7 @@ if ($is_core_post_arch && (is_tag() || is_author() || is_date())) {
             'post_type'  => 'post',
             'wp_query'   => $wp_query,
             'featured'   => false,
+            'layout'     => 'list',
         ]);
         ?>
     </div>

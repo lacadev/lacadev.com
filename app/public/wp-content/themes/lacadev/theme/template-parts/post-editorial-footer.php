@@ -52,12 +52,49 @@ $root_term_ids  = array_values(array_unique($root_term_ids));
 $related_posts = [];
 $exclude_ids   = [$post_id];
 
+// Query 0 (HUB-32): prioritize posts in the same `series` first
+if ($post_type === 'post' && taxonomy_exists('series')) {
+    $series_terms = get_the_terms($post_id, 'series');
+    if (is_array($series_terms) && !empty($series_terms)) {
+        $series_term_ids = array_values(array_filter(array_map(
+            static fn($t) => $t instanceof \WP_Term ? (int) $t->term_id : 0,
+            $series_terms
+        )));
+        if (!empty($series_term_ids)) {
+            $q_series = new \WP_Query([
+                'post_type'              => 'post',
+                'post_status'            => 'publish',
+                'posts_per_page'         => $limit,
+                'post__not_in'           => $exclude_ids,
+                'ignore_sticky_posts'    => true,
+                'no_found_rows'          => true,
+                'update_post_meta_cache' => true,
+                'update_post_term_cache' => true,
+                'tax_query'              => [
+                    [
+                        'taxonomy' => 'series',
+                        'field'    => 'term_id',
+                        'terms'    => $series_term_ids,
+                    ],
+                ],
+            ]);
+            if (!empty($q_series->posts)) {
+                $related_posts = $q_series->posts;
+                foreach ($related_posts as $p) {
+                    $exclude_ids[] = (int) $p->ID;
+                }
+            }
+        }
+    }
+}
+
 // Query 1: prioritize child terms (same region or sub-topic)
-if (!empty($child_term_ids)) {
+$remaining_after_series = $limit - count($related_posts);
+if ($remaining_after_series > 0 && !empty($child_term_ids)) {
     $q_child = new \WP_Query([
         'post_type'              => $post_type,
         'post_status'            => 'publish',
-        'posts_per_page'         => $limit,
+        'posts_per_page'         => $remaining_after_series,
         'post__not_in'           => $exclude_ids,
         'ignore_sticky_posts'    => true,
         'no_found_rows'          => true,
@@ -72,9 +109,11 @@ if (!empty($child_term_ids)) {
             ],
         ],
     ]);
-    $related_posts = $q_child->posts;
-    foreach ($related_posts as $p) {
-        $exclude_ids[] = (int) $p->ID;
+    if (!empty($q_child->posts)) {
+        $related_posts = array_merge($related_posts, $q_child->posts);
+        foreach ($q_child->posts as $p) {
+            $exclude_ids[] = (int) $p->ID;
+        }
     }
 }
 

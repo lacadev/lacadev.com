@@ -18,6 +18,7 @@ if (!defined('ABSPATH')) {
 
 $post_id    = (int) get_the_ID();
 $is_journey = function_exists('laca_ed_post_in_notebook') && laca_ed_post_in_notebook($post_id, 'journey');
+$series_ctx = function_exists('laca_series_post_context') ? laca_series_post_context($post_id) : null;
 ?>
 
 <article class="single-post-template single-template<?php echo $is_journey ? ' ed-single-journey' : ' ed-single-article'; ?>">
@@ -26,6 +27,10 @@ $is_journey = function_exists('laca_ed_post_in_notebook') && laca_ed_post_in_not
     <div class="ed-wrap">
         <div class="ed-single-layout ed-single-layout--centered">
             <div class="post-content-wrapper ed-reading-col">
+                <?php if (!empty($series_ctx)) : ?>
+                    <?php get_template_part('template-parts/post-series-box', null, ['series_ctx' => $series_ctx]); ?>
+                <?php endif; ?>
+
                 <?php if (!$is_journey && shortcode_exists('ez-toc')) : ?>
                     <div class="toc">
                         <?php echo do_shortcode('[ez-toc]'); ?>
@@ -36,10 +41,18 @@ $is_journey = function_exists('laca_ed_post_in_notebook') && laca_ed_post_in_not
                     <?php theContent(); ?>
                 </div>
 
+                <?php if (!empty($series_ctx['next'])) : ?>
+                    <?php get_template_part('template-parts/post-series-next', null, ['series_ctx' => $series_ctx]); ?>
+                <?php endif; ?>
+
                 <footer class="ed-post-end">
                     <?php get_template_part('template-parts/rating-box'); ?>
                     <?php get_template_part('template-parts/share_box'); ?>
                 </footer>
+
+                <?php if ($is_journey) : ?>
+                    <?php get_template_part('template-parts/journey-author-cta'); ?>
+                <?php endif; ?>
             </div>
         </div>
 
