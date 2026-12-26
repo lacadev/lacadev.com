@@ -7,6 +7,11 @@ html[data-theme="dark"] .footer-brand__logo--light {
   display: none;
 }
 
+html[data-theme="dark"] .footer-brand__logo--dark {
+  filter: brightness(0.92) contrast(1.35);
+  mix-blend-mode: lighten;
+}
+
 .site-footer {
   background-color: $edPaper;
   color: $edInkSoft;
@@ -15,7 +20,6 @@ html[data-theme="dark"] .footer-brand__logo--light {
 
   .footer-bottom {
     padding: $edSpace5 0 0;
-    border-top: 1px solid $edLine;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -62,10 +66,10 @@ html[data-theme="dark"] .footer-brand__logo--light {
 }
 
 // =============================================================================
-// VARIANT 1: EDITORIAL (compact — 2px --ed-rule top, logo + contact, no menu)
+// VARIANT 1: EDITORIAL (compact — 1px --ed-line top, logo + contact, no menu)
 // =============================================================================
 .site-footer--editorial {
-  border-top: 2px solid $edRule;
+  border-top: 1px solid $edLine;
   padding: $edSpace7 0 $edSpace7;
 
   @include mix.maxWidth($md) {
@@ -74,9 +78,7 @@ html[data-theme="dark"] .footer-brand__logo--light {
 
   .footer-cta {
     text-align: left;
-    margin-bottom: $edSpace6;
-    padding-bottom: $edSpace6;
-    border-bottom: 1px solid $edLine;
+    margin-bottom: $edSpace7;
 
     .cta-label {
       @include ed-eyebrow;
@@ -110,50 +112,101 @@ html[data-theme="dark"] .footer-brand__logo--light {
   }
 
   .footer-newsletter {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: $edSpace5 $edSpace7;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, rem(440));
+    column-gap: $edSpace7;
+    row-gap: $edSpace4;
+    align-items: start;
     margin-bottom: $edSpace6;
-    padding-bottom: $edSpace6;
-    border-bottom: 1px solid $edLine;
 
     @include mix.maxWidth($md) {
-      flex-direction: column;
-      align-items: flex-start;
+      grid-template-columns: minmax(0, 1fr);
       gap: $edSpace4;
     }
 
     &__copy {
       min-width: 0;
-      flex: 1 1 auto;
     }
 
     &__title {
+      font-family: $edFontDisplay;
+      font-size: $edFsSm;
+      font-weight: $semiBold;
+      line-height: $edLhUi;
+      letter-spacing: 0;
+      color: $edInk;
       margin: 0 0 $edSpace1;
     }
 
     &__caption {
+      font-family: $edFontText;
+      font-size: $edFsXs;
+      font-weight: $regular;
+      line-height: $edLhUi;
+      color: $edMuted;
       margin: 0;
     }
 
     &__form {
       width: 100%;
       max-width: rem(440);
-      flex: 0 1 rem(440);
 
       @include mix.maxWidth($md) {
         max-width: 100%;
-        flex-basis: auto;
+      }
+
+      .ed-nl-form__row {
+        border-bottom: 1px solid $edLine;
+        transition: border-color $edDurFast $edEase, box-shadow $edDurFast $edEase;
+
+        &:focus-within {
+          border-bottom-color: $edInk;
+          box-shadow: 0 1px 0 0 $edInk;
+        }
+
+        @include mix.maxWidth($xs) {
+          border-bottom: 0;
+          box-shadow: none;
+
+          &:focus-within {
+            box-shadow: none;
+          }
+        }
+      }
+
+      .ed-nl-form__input {
+        font-size: $edFsSm;
+        color: $edInk;
+
+        &::placeholder {
+          color: $edMuted;
+        }
+
+        @include mix.maxWidth($xs) {
+          border-bottom-color: $edLine;
+
+          &:focus,
+          &:focus-visible {
+            border-bottom-color: $edInk;
+            box-shadow: 0 1px 0 0 $edInk;
+          }
+        }
+      }
+
+      .ed-nl-form__submit.ed-btn {
+        font-size: $edFsSm;
+        font-weight: $medium;
+        color: $edInk;
       }
     }
   }
 
   .footer-main {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: $edSpace7;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, rem(440));
+    column-gap: $edSpace7;
+    row-gap: $edSpace5;
+    align-items: start;
     margin-bottom: $edSpace5;
 
     &:last-child {
@@ -161,8 +214,7 @@ html[data-theme="dark"] .footer-brand__logo--light {
     }
 
     @include mix.maxWidth($md) {
-      flex-direction: column;
-      align-items: flex-start;
+      grid-template-columns: minmax(0, 1fr);
       gap: $edSpace5;
     }
   }
@@ -209,6 +261,10 @@ html[data-theme="dark"] .footer-brand__logo--light {
     &__desc {
       margin: 0;
       max-width: rem(360);
+      font-family: $edFontText;
+      font-size: $edFsSm;
+      font-weight: $regular;
+      line-height: $edLhBody;
       color: $edMuted;
     }
   }
@@ -216,14 +272,10 @@ html[data-theme="dark"] .footer-brand__logo--light {
   .footer-contact {
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
+    align-items: flex-start;
     gap: $edSpace2;
     min-width: 0;
-
-    @include mix.maxWidth($md) {
-      align-items: flex-start;
-      width: 100%;
-    }
+    width: 100%;
 
     &__links {
       list-style: none;
@@ -232,7 +284,7 @@ html[data-theme="dark"] .footer-brand__logo--light {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: flex-start;
       gap: $edSpace1 0;
 
       @include mix.maxWidth($md) {
@@ -281,15 +333,9 @@ html[data-theme="dark"] .footer-brand__logo--light {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: flex-start;
     gap: $edSpace1;
-    margin-right: rem(-11); // optical flush alignment with right edge of contact row
-
-    @include mix.maxWidth($md) {
-      justify-content: flex-start;
-      margin-right: 0;
-      margin-left: rem(-11);
-    }
+    margin-left: rem(-11); // optical flush alignment with left edge of email input & contact row
 
     &__link {
       display: inline-flex;

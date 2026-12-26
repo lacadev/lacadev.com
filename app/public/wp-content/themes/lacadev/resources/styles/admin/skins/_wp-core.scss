@@ -253,6 +253,64 @@ body.wp-admin {
       cursor: not-allowed;
     }
   }
+
+  // Form controls: Checkbox & Radio
+  input[type="checkbox"],
+  input[type="radio"] {
+    border: 1px solid var(--laca-border-emphasized) !important;
+    background-color: var(--laca-bg) !important;
+    color: var(--laca-fg) !important;
+
+    &:checked {
+      background-color: var(--laca-accent) !important;
+      border-color: var(--laca-accent) !important;
+      color: var(--laca-chrome-fg-active) !important;
+
+      &::before {
+        filter: brightness(10) !important;
+      }
+    }
+
+    &:focus {
+      border-color: var(--laca-accent) !important;
+      outline: 2px solid var(--laca-focus-ring) !important;
+      outline-offset: 2px !important;
+      box-shadow: none !important;
+    }
+  }
+
+  .cf-checkbox__input:checked,
+  .laca-checkbox:checked,
+  .laca-seo-module-toggle:checked {
+    background-color: var(--laca-accent) !important;
+    border-color: var(--laca-accent) !important;
+    color: var(--laca-chrome-fg-active) !important;
+  }
+
+  // General Admin Links — Monochromatic, no blue
+  a:not(.button):not(.laca-btn):not(.nav-tab):not(.ab-item):not(.page-title-action):not(.components-button):not(.laca-seo-tabs-list__link):not(.laca-admin-dock__item),
+  a:not(.button):not(.laca-btn):not(.nav-tab):not(.ab-item):not(.page-title-action):not(.components-button):not(.laca-seo-tabs-list__link):not(.laca-admin-dock__item):visited {
+    color: var(--laca-fg) !important;
+
+    &:hover {
+      color: var(--laca-fg-hover) !important;
+      text-decoration: underline !important;
+    }
+  }
+
+  .row-actions a,
+  .row-actions button,
+  .button-link,
+  button.button-link,
+  .editinline {
+    color: var(--laca-fg) !important;
+
+    &:hover,
+    &:focus {
+      color: var(--laca-fg-hover) !important;
+      text-decoration: underline !important;
+    }
+  }
 }
 
 // Notices & Alerts
@@ -598,68 +656,6 @@ div.error {
 }
 
 
-
-// Form controls: Checkbox & Radio
-body.wp-admin {
-  input[type="checkbox"],
-  input[type="radio"] {
-    border: 1px solid var(--laca-border-emphasized) !important;
-    background-color: var(--laca-bg) !important;
-    color: var(--laca-fg) !important;
-
-    &:checked {
-      background-color: var(--laca-accent) !important;
-      border-color: var(--laca-accent) !important;
-      color: var(--laca-chrome-fg-active) !important;
-
-      &::before {
-        filter: brightness(10) !important;
-      }
-    }
-
-    &:focus {
-      border-color: var(--laca-accent) !important;
-      outline: 2px solid var(--laca-focus-ring) !important;
-      outline-offset: 2px !important;
-      box-shadow: none !important;
-    }
-  }
-
-  .cf-checkbox__input:checked,
-  .laca-checkbox:checked,
-  .laca-seo-module-toggle:checked {
-    background-color: var(--laca-accent) !important;
-    border-color: var(--laca-accent) !important;
-    color: var(--laca-chrome-fg-active) !important;
-  }
-}
-
-// General Admin Links — Monochromatic, no blue
-body.wp-admin {
-  a:not(.button):not(.laca-btn):not(.nav-tab):not(.ab-item):not(.page-title-action):not(.components-button):not(.laca-seo-tabs-list__link):not(.laca-admin-dock__item),
-  a:not(.button):not(.laca-btn):not(.nav-tab):not(.ab-item):not(.page-title-action):not(.components-button):not(.laca-seo-tabs-list__link):not(.laca-admin-dock__item):visited {
-    color: var(--laca-fg) !important;
-
-    &:hover {
-      color: var(--laca-fg-hover) !important;
-      text-decoration: underline !important;
-    }
-  }
-
-  .row-actions a,
-  .row-actions button,
-  .button-link,
-  button.button-link,
-  .editinline {
-    color: var(--laca-fg) !important;
-
-    &:hover,
-    &:focus {
-      color: var(--laca-fg-hover) !important;
-      text-decoration: underline !important;
-    }
-  }
-}
 
 // Gutenberg primary buttons
 .components-button.is-primary {

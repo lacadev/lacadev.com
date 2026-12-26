@@ -1513,6 +1513,22 @@ input[type="file"] {
     * {
         box-sizing: border-box;
     }
+
+    h1, h2, h3, h4, h5, h6,
+    .laca-alert__title,
+    .laca-alert__description {
+        color: var(--laca-fg);
+    }
+
+    .laca-alert {
+        background-color: var(--laca-bg-subtle);
+        border: 1px solid var(--laca-border);
+        color: var(--laca-fg);
+
+        &__icon {
+            color: var(--laca-fg-subtle);
+        }
+    }
 }
 
 .laca-google-report-header {
@@ -1551,6 +1567,7 @@ input[type="file"] {
 }
 
 .laca-google-report-container {
+    position: relative;
     transition: opacity 0.2s ease-in-out;
 
     &.is-collapsed {
@@ -1575,15 +1592,6 @@ input[type="file"] {
         grid-template-columns: 1fr;
         gap: 16px;
     }
-}
-
-.laca-google-card {
-    min-width: 0;
-    max-width: 100%;
-}
-
-.laca-google-report-container {
-    position: relative;
 }
 
 .laca-google-report-body {
@@ -2045,27 +2053,6 @@ input[type="file"] {
     }
 }
 
-// Report Container Monochromatic Base
-#laca-google-report {
-    color: var(--laca-fg);
-
-    h1, h2, h3, h4, h5, h6,
-    .laca-alert__title,
-    .laca-alert__description {
-        color: var(--laca-fg);
-    }
-
-    .laca-alert {
-        background-color: var(--laca-bg-subtle);
-        border: 1px solid var(--laca-border);
-        color: var(--laca-fg);
-
-        &__icon {
-            color: var(--laca-fg-subtle);
-        }
-    }
-}
-
 // Toolbar
 .laca-google-toolbar {
     margin-bottom: 20px;
@@ -2334,6 +2321,9 @@ input[type="file"] {
 
 // Card Details
 .laca-google-card {
+    min-width: 0;
+    max-width: 100%;
+
     &__title {
         font-size: 15.5px;
         display: flex;

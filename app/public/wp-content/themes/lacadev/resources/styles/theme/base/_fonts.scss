@@ -1,13 +1,4 @@
-// Quicksand
-@font-face {
-  font-family: "Quicksand";
-  src: url("~@fonts/Quicksand-Light.woff2") format('woff2'),
-       url("~@fonts/Quicksand-Light.ttf") format('truetype');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
+// Quicksand (bỏ Light 300 — không dùng trong hệ editorial; giữ file trên đĩa)
 @font-face {
   font-family: "Quicksand";
   src: url("~@fonts/Quicksand-Regular.woff2") format('woff2'),
@@ -44,16 +35,7 @@
   font-display: swap;
 }
 
-// Be Vietnam Pro (bỏ Thin 100 & Black 900 — không dùng trong SCSS; giữ file .ttf trên đĩa)
-@font-face {
-  font-family: "Be Vietnam Pro";
-  src: url("~@fonts/BeVietnamPro-Light.woff2") format('woff2'),
-       url("~@fonts/BeVietnamPro-Light.ttf") format('truetype');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
+// Be Vietnam Pro (bỏ Thin 100, Light 300 & Black 900 — không dùng trong SCSS; giữ file trên đĩa)
 @font-face {
   font-family: "Be Vietnam Pro";
   src: url("~@fonts/BeVietnamPro-Regular.woff2") format('woff2'),

@@ -115,15 +115,14 @@ $anchor_attr = !empty($attributes['anchor'])
                         echo getResponsivePostThumbnail($pid, 'desktop', [
                             'alt'             => '',
                             'data-decorative' => '1',
-                            'loading'         => 'lazy',
+                            'loading'         => 'eager',
+                            'fetchpriority'   => 'high',
                             'decoding'        => 'async',
                         ]);
                         ?>
                     </div>
                 <?php else : ?>
-                    <div class="ed-media ed-media--empty ed-media--3x2 featured-post__media">
-                        <span><?php esc_html_e('Chưa có ảnh', 'laca'); ?></span>
-                    </div>
+                    <div class="ed-media ed-media--empty ed-media--3x2 featured-post__media" aria-hidden="true"></div>
                 <?php endif; ?>
 
                 <div class="featured-post__body">

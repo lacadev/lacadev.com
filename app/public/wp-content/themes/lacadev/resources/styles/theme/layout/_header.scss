@@ -18,6 +18,8 @@ html {
 
       .header__logo-img--dark {
         display: block;
+        filter: brightness(0.92) contrast(1.35);
+        mix-blend-mode: lighten;
       }
     }
 
@@ -41,7 +43,7 @@ html {
   left: 0;
   width: 100%;
   background-color: $edPaper;
-  border-bottom: 1px solid $edLine;
+  border-bottom: 1px solid transparent;
   transition: transform 0.25s ease, background-color 0.15s ease, border-color 0.15s ease;
 
   body.admin-bar & {
@@ -60,8 +62,9 @@ html {
     transform: translateY(-100%);
   }
 
-  &--scrolled {
+  &.header--scrolled {
     background-color: $edPaper;
+    border-bottom-color: $edLine;
   }
 
   & > .ed-wrap {
