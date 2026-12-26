@@ -439,7 +439,7 @@ class NotebookSearchEndpoint
         }
 
         $chars = preg_split('//u', $text, -1, PREG_SPLIT_NO_EMPTY);
-        if (!is_array($chars) || empty($chars)) {
+        if (!is_array($chars)) {
             return null;
         }
 
