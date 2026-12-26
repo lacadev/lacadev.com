@@ -16,7 +16,8 @@
     }
 
     &__list {
-      border-bottom: 1px solid $edLine;
+      display: flex;
+      flex-direction: column;
     }
 
     &__grid {

@@ -35,9 +35,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: rem(12);
-      padding-bottom: rem(12);
-      border-bottom: 1px solid $edLine;
-      margin-bottom: rem(8);
+      margin-bottom: $edSpace4;
     }
 
     &__col-title {

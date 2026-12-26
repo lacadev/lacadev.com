@@ -27,11 +27,22 @@ function stripHtml( value ) {
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { __unstableIsPreviewMode } = useBlockEditContext();
-	const { layout = 'wide-2tall', images = [] } = attributes;
+	const {
+		eyebrow = '',
+		title = '',
+		linkText = '',
+		linkUrl = '',
+		layout = 'wide-2tall',
+		images = [],
+	} = attributes;
 	const [ openIndex, setOpenIndex ] = useState( 0 );
 
+	const hasHead = Boolean( eyebrow || title || ( linkText && linkUrl ) );
+
 	const blockProps = useBlockProps( {
-		className: `block-photo-essay block-photo-essay--${ layout }`,
+		className: `block-photo-essay block-photo-essay--${ layout }${
+			hasHead ? ' block-photo-essay--headed' : ''
+		}`,
 	} );
 
 	const resolvedMediaMap = useSelect(
@@ -122,6 +133,41 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
+				<PanelBody
+					title={ __( 'Tiêu đề & Liên kết (tùy chọn)', 'laca' ) }
+					initialOpen={ false }
+				>
+					<TextControl
+						label={ __( 'Nhãn nhỏ (Eyebrow)', 'laca' ) }
+						value={ eyebrow }
+						onChange={ ( val ) =>
+							setAttributes( { eyebrow: val } )
+						}
+					/>
+					<TextControl
+						label={ __( 'Tiêu đề', 'laca' ) }
+						value={ title }
+						placeholder={ __( 'Ngoài giờ làm', 'laca' ) }
+						onChange={ ( val ) => setAttributes( { title: val } ) }
+					/>
+					<TextControl
+						label={ __( 'Chữ liên kết', 'laca' ) }
+						value={ linkText }
+						placeholder={ __( 'Xem Hành trình →', 'laca' ) }
+						onChange={ ( val ) =>
+							setAttributes( { linkText: val } )
+						}
+					/>
+					<TextControl
+						label={ __( 'Đường dẫn liên kết', 'laca' ) }
+						value={ linkUrl }
+						placeholder="/category/hanh-trinh/"
+						onChange={ ( val ) =>
+							setAttributes( { linkUrl: val } )
+						}
+					/>
+				</PanelBody>
+
 				<PanelBody
 					title={ __( 'Bố cục & Thư viện ảnh', 'laca' ) }
 					initialOpen={ true }
@@ -264,6 +310,26 @@ export default function Edit( { attributes, setAttributes } ) {
 
 			<div { ...blockProps }>
 				<div className="ed-wrap">
+					{ hasHead && (
+						<div className="ed-section-head photo-essay__head">
+							<div className="photo-essay__head-text">
+								{ eyebrow && (
+									<p className="ed-eyebrow photo-essay__eyebrow">
+										{ eyebrow }
+									</p>
+								) }
+								{ title && (
+									<h2 className="ed-h2">{ title }</h2>
+								) }
+							</div>
+							{ linkText && linkUrl && (
+								<span className="ed-section-head__link">
+									{ linkText }
+								</span>
+							) }
+						</div>
+					) }
+
 					{ visibleImages.length === 0 ? (
 						<Notice status="info" isDismissible={ false }>
 							{ __(

@@ -3,8 +3,6 @@
 @use "../_shared/editorial-mixins" as *;
 
 .block-cta-band {
-  border-top: 1px solid $edLine;
-
   .cta-band {
     &__inner {
       display: flex;

@@ -11,6 +11,7 @@ import {
 	PanelBody,
 	TextControl,
 	SelectControl,
+	ToggleControl,
 	Button,
 } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
@@ -22,17 +23,32 @@ export default function Edit( { attributes, setAttributes } ) {
 	const {
 		imageId,
 		imageUrl,
+		asIntro = false,
 		title,
+		lead = '',
 		content,
+		tags = '',
 		linkText,
 		linkUrl,
+		link2Text = '',
+		link2Url = '',
 		imagePosition = 'left',
+		imageShape = 'circle',
 	} = attributes;
 
+	const classList = [ 'ed-section', 'block-about-split' ];
+	if ( imagePosition === 'right' ) {
+		classList.push( 'block-about-split--right' );
+	}
+	if ( asIntro ) {
+		classList.push( 'block-about-split--intro' );
+	}
+	if ( imageShape === 'portrait' ) {
+		classList.push( 'block-about-split--portrait' );
+	}
+
 	const blockProps = useBlockProps( {
-		className: `ed-section block-about-split${
-			imagePosition === 'right' ? ' block-about-split--right' : ''
-		}`,
+		className: classList.join( ' ' ),
 	} );
 
 	const mediaUrl = useSelect(
@@ -71,6 +87,13 @@ export default function Edit( { attributes, setAttributes } ) {
 		);
 	}
 
+	const portraitCls =
+		imageShape === 'portrait'
+			? 'ed-media ed-media--4x5 about-sp__portrait about-sp__portrait--4x5'
+			: 'ed-media about-sp__portrait';
+
+	const hasLink2 = Boolean( link2Text && link2Url );
+
 	return (
 		<>
 			<InspectorControls>
@@ -78,6 +101,36 @@ export default function Edit( { attributes, setAttributes } ) {
 					title={ __( 'Bố cục & Ảnh chân dung', 'laca' ) }
 					initialOpen={ true }
 				>
+					<ToggleControl
+						label={ __( 'Dùng làm mở đầu trang', 'laca' ) }
+						help={ __(
+							'Hiển thị breadcrumb, dùng thẻ H1 và nút hành động dạng chính/viền.',
+							'laca'
+						) }
+						checked={ Boolean( asIntro ) }
+						onChange={ ( val ) =>
+							setAttributes( { asIntro: val } )
+						}
+					/>
+
+					<SelectControl
+						label={ __( 'Dáng ảnh', 'laca' ) }
+						value={ imageShape }
+						options={ [
+							{
+								label: __( 'Tròn 1:1', 'laca' ),
+								value: 'circle',
+							},
+							{
+								label: __( 'Chân dung 4:5', 'laca' ),
+								value: 'portrait',
+							},
+						] }
+						onChange={ ( val ) =>
+							setAttributes( { imageShape: val } )
+						}
+					/>
+
 					<SelectControl
 						label={ __( 'Vị trí ảnh', 'laca' ) }
 						value={ imagePosition }
@@ -88,6 +141,17 @@ export default function Edit( { attributes, setAttributes } ) {
 						onChange={ ( val ) =>
 							setAttributes( { imagePosition: val } )
 						}
+					/>
+
+					<TextControl
+						label={ __( 'Dòng công cụ / thẻ', 'laca' ) }
+						value={ tags }
+						placeholder="WordPress · PHP · SCSS"
+						help={ __(
+							'In dạng dòng meta không viền dưới đoạn nội dung.',
+							'laca'
+						) }
+						onChange={ ( val ) => setAttributes( { tags: val } ) }
 					/>
 
 					<MediaUploadCheck>
@@ -138,7 +202,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					initialOpen={ true }
 				>
 					<TextControl
-						label={ __( 'Chữ liên kết', 'laca' ) }
+						label={ __( 'Chữ liên kết 1', 'laca' ) }
 						value={ linkText }
 						placeholder={ __( 'Đọc thêm về mình', 'laca' ) }
 						onChange={ ( val ) =>
@@ -146,7 +210,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 					<TextControl
-						label={ __( 'Đường dẫn liên kết', 'laca' ) }
+						label={ __( 'Đường dẫn liên kết 1', 'laca' ) }
 						value={ linkUrl }
 						placeholder="/gioi-thieu/"
 						help={ __(
@@ -157,15 +221,37 @@ export default function Edit( { attributes, setAttributes } ) {
 							setAttributes( { linkUrl: val } )
 						}
 					/>
+					<TextControl
+						label={ __( 'Chữ liên kết 2', 'laca' ) }
+						value={ link2Text }
+						placeholder={ __( 'Liên hệ', 'laca' ) }
+						onChange={ ( val ) =>
+							setAttributes( { link2Text: val } )
+						}
+					/>
+					<TextControl
+						label={ __( 'Đường dẫn liên kết 2', 'laca' ) }
+						value={ link2Url }
+						placeholder="/lien-he/"
+						onChange={ ( val ) =>
+							setAttributes( { link2Url: val } )
+						}
+					/>
 				</PanelBody>
 			</InspectorControls>
 
 			<section { ...blockProps }>
 				<div className="ed-wrap">
+					{ asIntro && (
+						<div className="about-sp__breadcrumb ed-meta">
+							{ __( 'Trang chủ / Giới thiệu', 'laca' ) }
+						</div>
+					) }
+
 					<div className="about-sp__grid">
 						<div className="about-sp__media-col">
 							{ resolvedImageUrl ? (
-								<div className="ed-media about-sp__portrait">
+								<div className={ portraitCls }>
 									<img
 										src={ resolvedImageUrl }
 										alt={
@@ -175,7 +261,9 @@ export default function Edit( { attributes, setAttributes } ) {
 									/>
 								</div>
 							) : (
-								<div className="ed-media ed-media--empty about-sp__portrait">
+								<div
+									className={ `${ portraitCls } ed-media--empty` }
+								>
 									<span>{ __( 'Chưa có ảnh', 'laca' ) }</span>
 								</div>
 							) }
@@ -183,8 +271,10 @@ export default function Edit( { attributes, setAttributes } ) {
 
 						<div className="about-sp__content-col">
 							<RichText
-								tagName="h2"
-								className="ed-h2"
+								tagName={ asIntro ? 'h1' : 'h2' }
+								className={
+									asIntro ? 'ed-h1 about-sp__title' : 'ed-h2'
+								}
 								value={ title }
 								onChange={ ( val ) =>
 									setAttributes( { title: val } )
@@ -195,6 +285,22 @@ export default function Edit( { attributes, setAttributes } ) {
 								) }
 								allowedFormats={ [] }
 							/>
+
+							{ ( asIntro || lead ) && (
+								<RichText
+									tagName="p"
+									className="about-sp__lead"
+									value={ lead }
+									onChange={ ( val ) =>
+										setAttributes( { lead: val } )
+									}
+									placeholder={ __(
+										'Nhập câu dẫn ngắn dưới tiêu đề…',
+										'laca'
+									) }
+									allowedFormats={ [] }
+								/>
+							) }
 
 							<RichText
 								tagName="div"
@@ -215,11 +321,42 @@ export default function Edit( { attributes, setAttributes } ) {
 								] }
 							/>
 
-							{ linkText && (
-								<div className="about-sp__action">
-									<span className="ed-link">
-										{ linkText }
-									</span>
+							{ tags && (
+								<p className="about-sp__tags ed-meta">
+									{ tags }
+								</p>
+							) }
+
+							{ ( linkText || hasLink2 ) && (
+								<div
+									className={ `about-sp__action${
+										asIntro || hasLink2
+											? ' about-sp__actions'
+											: ''
+									}` }
+								>
+									{ linkText && (
+										<span
+											className={
+												asIntro
+													? 'ed-btn ed-btn--primary'
+													: 'ed-link'
+											}
+										>
+											{ linkText }
+										</span>
+									) }
+									{ hasLink2 && (
+										<span
+											className={
+												asIntro
+													? 'ed-btn ed-btn--outline'
+													: 'ed-link'
+											}
+										>
+											{ link2Text }
+										</span>
+									) }
 								</div>
 							) }
 						</div>

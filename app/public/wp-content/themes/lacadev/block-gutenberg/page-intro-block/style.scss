@@ -5,7 +5,6 @@
 .block-page-intro {
   padding-top: rem(48);
   padding-bottom: rem(40);
-  border-bottom: 1px solid $edLine;
 
   @include mix.maxWidth($md) {
     padding-top: rem(32);
@@ -92,7 +91,6 @@
     &__anchors-bar {
       margin-top: rem(32);
       padding-top: rem(16);
-      border-top: 1px solid $edLine;
       background-color: $edPaper;
     }
 

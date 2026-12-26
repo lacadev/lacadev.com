@@ -31,7 +31,21 @@
 			"default": "",
 			"translatable": true
 		},
+		"asIntro": {
+			"type": "boolean",
+			"default": false
+		},
+		"lead": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
 		"content": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"tags": {
 			"type": "string",
 			"default": "",
 			"translatable": true
@@ -45,9 +59,22 @@
 			"type": "string",
 			"default": ""
 		},
+		"link2Text": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"link2Url": {
+			"type": "string",
+			"default": ""
+		},
 		"imagePosition": {
 			"type": "string",
 			"default": "left"
+		},
+		"imageShape": {
+			"type": "string",
+			"default": "circle"
 		},
 		"__isPreview": {
 			"type": "boolean",

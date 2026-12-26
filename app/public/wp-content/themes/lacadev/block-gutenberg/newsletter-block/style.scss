@@ -2,8 +2,6 @@
 @use "../../resources/styles/theme/abstracts/mixin" as mix;
 
 .block-newsletter {
-  border-top: 1px solid $edLine;
-
   .newsletter-ed {
     &__grid {
       display: grid;

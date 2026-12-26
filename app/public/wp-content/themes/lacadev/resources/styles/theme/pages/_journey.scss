@@ -15,7 +15,6 @@
 .ed-journey-topbar {
   padding-top: $edSpace6;
   padding-bottom: $edSpace4;
-  border-bottom: 1px solid $edLine;
 
   @include mix.maxWidth($sm) {
     padding-top: $edSpace5;
@@ -261,8 +260,6 @@
 .ed-journey-nav {
   padding-top: $edSpace4;
   padding-bottom: $edSpace4;
-  border-top: 1px solid $edLine;
-  border-bottom: 1px solid $edLine;
 
   &__chips {
     display: flex;
@@ -603,12 +600,11 @@
   }
 }
 
-// Page-1 Horizontal Bordered Featured Card (7/12 media + 5/12 details)
+// Page-1 Horizontal Featured Card (7/12 media + 5/12 details)
 .ed-jr-feat {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  border: 1px solid $edLine;
-  background-color: $edPaper;
+  background-color: $edPaperAlt;
 
   @include mix.maxWidth($md) {
     grid-template-columns: minmax(0, 1fr);

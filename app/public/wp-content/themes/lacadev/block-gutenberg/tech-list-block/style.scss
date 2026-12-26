@@ -68,8 +68,7 @@
       align-items: center;
       gap: $edSpace3;
       min-width: 0;
-      border-top: 1px solid $edLine;
-      padding-block: $edSpace4 $edSpace2;
+      padding-block: $edSpace2;
     }
 
     &__icon {
@@ -101,10 +100,6 @@
   }
 
   &.ed-section--ink {
-    .tech-ed__item {
-      border-top-color: $edOnBandMuted;
-    }
-
     .tech-ed__name {
       color: $edOnBand;
     }

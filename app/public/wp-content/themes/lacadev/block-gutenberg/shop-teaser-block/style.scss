@@ -2,8 +2,6 @@
 @use "../../resources/styles/theme/abstracts/mixin" as mix;
 
 .block-shop-teaser {
-  border-top: 1px solid $edLine;
-
   .shop-teaser {
     &__grid {
       display: grid;

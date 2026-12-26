@@ -19,6 +19,25 @@
 	],
 	"textdomain": "laca",
 	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"linkText": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"linkUrl": {
+			"type": "string",
+			"default": ""
+		},
 		"layout": {
 			"type": "string",
 			"default": "wide-2tall"

@@ -6,7 +6,6 @@
   background-color: $edPaper;
   padding: rem(40) 0 rem(36);
   text-align: left;
-  border-bottom: 1px solid $edLine;
 
   @include mix.maxWidth($md) {
     padding: rem(28) 0 rem(28);

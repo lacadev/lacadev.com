@@ -99,22 +99,14 @@ if (!defined('ABSPATH')) {
         </div>
     </div>
 
-    <!-- Custom Mouse Cursor -->
-    <div class="mouse-cursor cursor-outer"></div>
-    <div class="mouse-cursor cursor-inner">
-        <svg class="cursor-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M7 17L17 7M17 7H7M17 7V17" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-    </div>
-
 	<!-- Skip to content link for accessibility -->
 	<a class="skip-link screen-reader-text" href="#main_content">
 		<?php esc_html_e('Bỏ qua đến nội dung chính', 'laca'); ?>
 	</a>
 
 	<?php
-	$has_editorial_h1 = false;
-	if (is_front_page() && is_page() && function_exists('has_block')) {
+	$has_editorial_h1 = is_home();
+	if (!$has_editorial_h1 && is_front_page() && is_page() && function_exists('has_block')) {
 		$front_id = get_queried_object_id();
 		$has_editorial_h1 = $front_id > 0 && (
 			has_block('lacadev/hero-editorial-block', $front_id) ||

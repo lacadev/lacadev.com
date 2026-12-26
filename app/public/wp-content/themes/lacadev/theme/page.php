@@ -13,11 +13,21 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$page_id             = (int) get_queried_object_id();
+$page_id         = (int) get_queried_object_id();
+$has_about_intro = false;
+if ($page_id > 0 && has_block('lacadev/about-split-block', $page_id)) {
+    foreach (parse_blocks((string) get_post_field('post_content', $page_id)) as $block) {
+        if (($block['blockName'] ?? '') === 'lacadev/about-split-block' && !empty($block['attrs']['asIntro'])) {
+            $has_about_intro = true;
+            break;
+        }
+    }
+}
 $has_editorial_intro = $page_id > 0 && (
     has_block('lacadev/page-intro-block', $page_id)
     || has_block('lacadev/hero-editorial-block', $page_id)
     || has_block('lacadev/profile-hero-block', $page_id)
+    || $has_about_intro
 );
 
 if (!is_front_page() && is_page() && !$has_editorial_intro) :

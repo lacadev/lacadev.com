@@ -19,6 +19,12 @@ $layout          = isset($attributes['layout']) && in_array($attributes['layout'
     ? $attributes['layout']
     : 'wide-2tall';
 
+$eyebrow   = isset($attributes['eyebrow']) ? trim((string) $attributes['eyebrow']) : '';
+$title     = isset($attributes['title']) ? trim((string) $attributes['title']) : '';
+$link_text = isset($attributes['linkText']) ? trim((string) $attributes['linkText']) : '';
+$link_url  = isset($attributes['linkUrl']) ? trim((string) $attributes['linkUrl']) : '';
+$has_head  = $eyebrow !== '' || $title !== '' || ($link_text !== '' && $link_url !== '');
+
 $raw_images = !empty($attributes['images']) && is_array($attributes['images']) ? $attributes['images'] : [];
 $images     = [];
 foreach ($raw_images as $entry) {
@@ -44,6 +50,9 @@ if ($layout === 'single-wide') {
 }
 
 $classes = ['block-photo-essay', 'block-photo-essay--' . $layout];
+if ($has_head) {
+    $classes[] = 'block-photo-essay--headed';
+}
 if (!empty($attributes['className'])) {
     $classes[] = sanitize_text_field((string) $attributes['className']);
 }
@@ -58,6 +67,24 @@ $anchor_attr = !empty($attributes['anchor'])
 
 <div<?php echo $anchor_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="<?php echo esc_attr(implode(' ', $classes)); ?>">
     <div class="ed-wrap">
+        <?php if ($has_head) : ?>
+            <div class="ed-section-head photo-essay__head">
+                <div class="photo-essay__head-text">
+                    <?php if ($eyebrow !== '') : ?>
+                        <p class="ed-eyebrow photo-essay__eyebrow"><?php echo esc_html($eyebrow); ?></p>
+                    <?php endif; ?>
+                    <?php if ($title !== '') : ?>
+                        <h2 class="ed-h2"><?php echo esc_html($title); ?></h2>
+                    <?php endif; ?>
+                </div>
+                <?php if ($link_text !== '' && $link_url !== '') : ?>
+                    <a class="ed-section-head__link" href="<?php echo esc_url($link_url); ?>">
+                        <?php echo esc_html($link_text); ?>
+                    </a>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
+
         <div class="photo-essay__grid">
             <?php foreach ($images as $idx => $item) :
                 $is_wide   = ($layout === 'single-wide') || ($layout === 'wide-2tall' && $idx === 0);
