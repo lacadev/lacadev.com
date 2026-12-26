@@ -93,7 +93,7 @@ class JsonLd
             Snippets\PrimaryImage::class  => is_singular() && !post_password_required() && $canAddGlobal,
             Snippets\Breadcrumbs::class   => $this->canAddBreadcrumb(),
             Snippets\Webpage::class       => $canAddGlobal,
-            Snippets\Author::class        => is_author() || (is_singular() && $canAddGlobal),
+            Snippets\Author::class        => is_author() || (is_singular() && $canAddGlobal && (bool) Db::getDefaultSchemaType($this->postId)),
             Snippets\ProductsPage::class  => $isProductArchive,
             Snippets\Singular::class      => !post_password_required() && is_singular(),
             Pro\BlockParser::class        => is_singular(),
@@ -127,7 +127,9 @@ class JsonLd
         }
 
         $defaultType = Db::getDefaultSchemaType($this->postId);
-        return (bool) $defaultType;
+        $canAdd = (bool) $defaultType;
+
+        return (bool) apply_filters('laca_seo/schema/can_add_global_entities', $canAdd, $this->postId, $data, $isProductArchive);
     }
 
     private function canAddBreadcrumb(): bool

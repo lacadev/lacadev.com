@@ -41,6 +41,12 @@ class Archive implements IPaper
             $robots = Paper::robots_combine((array) Settings::get("titles.pt_{$pt}_robots", []));
         }
 
+        // Empty archive safeguard: 0 posts -> noindex, follow (prevents empty EN archive thin content)
+        if (isset($GLOBALS['wp_query']->found_posts) && (int) $GLOBALS['wp_query']->found_posts === 0) {
+            $robots['index']  = 'noindex';
+            $robots['follow'] = 'follow';
+        }
+
         if (is_paged() && Settings::get('titles.noindex_archive_subpages', 'off') === 'on') {
             $robots['index'] = 'noindex';
         }

@@ -42,17 +42,32 @@ class Webpage implements Snippet
         return $data;
     }
 
+    private function isPageOrTranslation(int $pageId): bool
+    {
+        if ($pageId <= 0 || !is_page()) {
+            return false;
+        }
+        $ids = [$pageId];
+        if (function_exists('pll_get_post_translations')) {
+            $translations = pll_get_post_translations($pageId);
+            if (is_array($translations)) {
+                $ids = array_values(array_unique(array_merge($ids, array_map('intval', $translations))));
+            }
+        }
+        return is_page($ids);
+    }
+
     private function getType(): string
     {
-        $aboutPage = (int) Settings::get('titles.local_seo_about_page', 0);
+        $aboutPage   = (int) Settings::get('titles.local_seo_about_page', 0);
         $contactPage = (int) Settings::get('titles.local_seo_contact_page', 0);
 
         $hash = [
             'SearchResultsPage' => is_search(),
             'ProfilePage'       => is_author(),
             'CollectionPage'    => is_home() || is_archive(),
-            'AboutPage'         => ($aboutPage > 0 && is_page($aboutPage)),
-            'ContactPage'       => ($contactPage > 0 && is_page($contactPage)),
+            'AboutPage'         => $this->isPageOrTranslation($aboutPage),
+            'ContactPage'       => $this->isPageOrTranslation($contactPage),
         ];
 
         $filtered = array_filter($hash);

@@ -70,9 +70,11 @@ class Taxonomy implements IPaper
             $robots = Paper::robots_combine((array) Settings::get("titles.tax_{$tax}_robots", []), true);
         }
 
-        // Empty taxonomy check
-        if (Settings::get('titles.noindex_empty_taxonomies', 'on') === 'on' && $term->count === 0) {
-            $robots['index'] = 'noindex';
+        // Empty taxonomy check (respect hierarchical categories whose posts live in child terms)
+        $query_found = isset($GLOBALS['wp_query']->found_posts) ? (int) $GLOBALS['wp_query']->found_posts : (int) $term->count;
+        if (Settings::get('titles.noindex_empty_taxonomies', 'on') === 'on' && $term->count === 0 && $query_found === 0) {
+            $robots['index']  = 'noindex';
+            $robots['follow'] = 'follow';
         }
 
         // Subpages check
