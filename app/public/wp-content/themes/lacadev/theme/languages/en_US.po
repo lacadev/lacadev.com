@@ -1238,7 +1238,7 @@ msgstr "You have sent too many requests. Please try again in a few minutes."
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:100
 #: app/src/Settings/LacaTools/Management/LargeFileScanner.php:279
 msgid "Khác"
-msgstr ""
+msgstr "Other"
 
 #: app/src/Features/ContactForm/ContactFormAjaxHandler.php:198
 #: app/src/Features/ContactForm/ContactFormAjaxHandler.php:471
@@ -4518,7 +4518,7 @@ msgstr ""
 #: theme/template-parts/breadcrumb.php:24
 #: theme/template-parts/journey/archive.php:158
 msgid "Đường dẫn trang"
-msgstr "Page URL"
+msgstr "Breadcrumb"
 
 #: app/src/Features/GoogleServices/views/partials/google-report.php:570
 #: app/src/Features/GoogleServices/views/search-console.php:189
@@ -4971,7 +4971,7 @@ msgstr ""
 #: app/src/Features/ProjectManagement/Views/meta-box-col2.php:28
 #: app/src/Features/ProjectManagement/Views/meta-box-col2.php:92
 msgid "SEO"
-msgstr ""
+msgstr "SEO"
 
 #: app/src/Features/LacaSeo/Admin/ListScreens/PostList.php:125
 #: app/src/Features/LacaSeo/Admin/ListScreens/PostList.php:131
@@ -7540,7 +7540,7 @@ msgstr ""
 #: app/src/Features/ProjectManagement/FleetPage.php:690
 #: app/src/Features/ProjectManagement/FleetPage.php:725
 msgid "Chưa rõ"
-msgstr ""
+msgstr "Not sure yet"
 
 #: app/src/Features/ProjectManagement/FleetPage.php:140
 msgid "Chưa có website nào trong hệ thống hoặc chưa cấu hình live URL."
@@ -12827,7 +12827,7 @@ msgstr ""
 
 #: app/src/Settings/LacaAdmin/LacaDashboard.php:164
 msgid "Xem chi tiết →"
-msgstr ""
+msgstr "View details →"
 
 #: app/src/Settings/LacaAdmin/LacaDashboard.php:186
 msgid "Website đang ổn định"
@@ -18324,7 +18324,7 @@ msgstr "Your full name"
 
 #: theme/page_templates/template-contact.php:148
 msgid "09xx xxx xxx"
-msgstr "+84 9xx xxx xxx"
+msgstr "Phone number"
 
 #: theme/page_templates/template-contact.php:157
 msgid "Email liên hệ"
@@ -22845,3 +22845,339 @@ msgstr "Used for the Poster style: choose 3–5 images and drag to reorder; stri
 
 msgid "Số nhỏ hiện trước trong hàng chip lọc (ví dụ xếp Bắc → Nam). Để trống sẽ xếp theo tên."
 msgstr "Smaller numbers appear first in the filter chip bar (e.g. North to South). Leave empty to sort alphabetically."
+
+msgid "Dùng làm mở đầu trang"
+msgstr "Use as page intro"
+
+msgid "Hiển thị breadcrumb, dùng thẻ H1 và nút hành động dạng chính/viền."
+msgstr "Shows breadcrumb, uses H1 heading, and styles primary/outline buttons."
+
+msgid "Dáng ảnh"
+msgstr "Image shape"
+
+msgid "Tròn 1:1"
+msgstr "Circle 1:1"
+
+msgid "Chân dung 4:5"
+msgstr "Portrait 4:5"
+
+msgid "Dòng công cụ / thẻ"
+msgstr "Tools / tags line"
+
+msgid "In dạng dòng meta không viền dưới đoạn nội dung."
+msgstr "Printed as a borderless meta line below the body copy."
+
+msgid "Chữ liên kết 1"
+msgstr "Link 1 label"
+
+msgid "Đường dẫn liên kết 1"
+msgstr "Link 1 URL"
+
+msgid "Chữ liên kết 2"
+msgstr "Link 2 label"
+
+msgid "Đường dẫn liên kết 2"
+msgstr "Link 2 URL"
+
+msgid "Trang chủ / Giới thiệu"
+msgstr "Home / About"
+
+msgid "Nhập câu dẫn ngắn dưới tiêu đề…"
+msgstr "Enter a short lead below the heading…"
+
+msgid "Tiêu đề & Liên kết (tùy chọn)"
+msgstr "Heading & Link (optional)"
+
+msgid "Nhãn nhỏ (Eyebrow)"
+msgstr "Eyebrow label"
+
+msgid "Ngoài giờ làm"
+msgstr "Off the clock"
+
+msgid "Xem Hành trình →"
+msgstr "Explore Journeys →"
+
+msgid "Bố cục Ghi chép nghề"
+msgstr "Work notes layout"
+
+msgid "Danh sách gọn (ảnh nhỏ)"
+msgstr "Compact list (small thumbnail)"
+
+msgid "Lưới thẻ 3 cột"
+msgstr "3-column card grid"
+
+msgid "Chỉ chữ (không ảnh)"
+msgstr "Text only (no images)"
+
+msgid "Chỉ áp dụng cho danh mục thuộc Ghi chép nghề."
+msgstr "Applies only to categories under Work notes."
+
+msgid "Bố cục trang Blog"
+msgstr "Blog archive layout"
+
+msgid "Áp dụng cho trang Blog ở mọi ngôn ngữ."
+msgstr "Applies to the Blog page across all languages."
+
+msgid "Thông tin trên trang Dịch vụ"
+msgstr "Services archive display"
+
+msgid "Giá từ"
+msgstr "Starting price"
+
+msgid "Hiện dạng 'Từ …' trên trang Dịch vụ. Để trống thì ẩn."
+msgstr "Displayed as 'From …' on the Services page. Leave blank to hide."
+
+msgid "Điểm nổi bật"
+msgstr "Highlights"
+
+msgid "Mỗi dòng 1 ý, hiện tối đa 3 dòng."
+msgstr "One point per line, up to 3 lines shown."
+
+msgid "Ba việc mình làm tốt nhất — gọn, nhanh, dễ quản trị."
+msgstr "Three things I do best — lean, fast, and easy to manage."
+
+msgid "Từ"
+msgstr "From"
+
+msgid "Kể mình nghe về dự án của bạn."
+msgstr "Tell me about your project."
+
+msgid "Gửi vài dòng về việc bạn cần — mình đọc hết và trả lời trong vòng 24 giờ."
+msgstr "Drop a few lines about what you need — I read every note and reply within 24 hours."
+
+msgid "Thường trả lời trong 24 giờ"
+msgstr "Usually replies within 24 hours"
+
+msgid "Bạn cần gì?"
+msgstr "What do you need?"
+
+msgid "Ngân sách dự kiến"
+msgstr "Estimated budget"
+
+msgid "Dưới 15 triệu"
+msgstr "Under 15M VND"
+
+msgid "15–30 triệu"
+msgstr "15–30M VND"
+
+msgid "Trên 30 triệu"
+msgstr "Over 30M VND"
+
+msgid "Để mình gửi phản hồi (không bắt buộc)"
+msgstr "So I can write back (optional)"
+
+msgid "Chia sẻ đôi nét về dự án, thời gian mong muốn hoặc câu hỏi của bạn…"
+msgstr "Share a bit about your project, timeline, or question…"
+
+msgid "Gửi lời nhắn →"
+msgstr "Send message →"
+
+msgid "Dịch vụ: %s"
+msgstr "Service: %s"
+
+msgid "Ngân sách: %s"
+msgstr "Budget: %s"
+
+msgid "Về dự án"
+msgstr "About the project"
+
+msgid "Thông tin liên hệ"
+msgstr "Contact details"
+
+msgid "(không bắt buộc)"
+msgstr "(optional)"
+
+msgid "Nguyễn Văn A"
+msgstr "Jane Doe"
+
+msgid "ban@email.com"
+msgstr "you@email.com"
+
+msgid "Dự án là gì, cần xong khi nào?"
+msgstr "What's the project, and when do you need it?"
+
+msgid "Mình chỉ dùng thông tin này để trả lời bạn."
+msgstr "I only use these details to reply to you."
+
+msgid "Mặc định (Form Liên hệ)"
+msgstr "Default (Contact Form)"
+
+msgid "Form #%d"
+msgstr "Form #%d"
+
+msgid "Nội dung trang Liên hệ"
+msgstr "Contact page content"
+
+msgid "Tiêu đề chính (H1)"
+msgstr "Main heading (H1)"
+
+msgid "Để trống sẽ dùng câu mặc định theo ngôn ngữ."
+msgstr "Leave blank to use the default localized heading."
+
+msgid "Câu dẫn mở đầu"
+msgstr "Intro lead text"
+
+msgid "Hiển thị ở cột trái phía trên thông tin liên hệ."
+msgstr "Shown in the left column above contact details."
+
+msgid "Biểu mẫu sử dụng (Form liên hệ)"
+msgstr "Form to display (Contact Form)"
+
+msgid "Chọn form đã tạo trong Laca Admin → Form liên hệ. Để mặc định sẽ dùng \"Form Liên hệ\"."
+msgstr "Pick a form created in Laca Admin → Contact Forms. Defaults to \"Contact Form\"."
+
+msgid "Chưa cấu hình biểu mẫu liên hệ."
+msgstr "No contact form configured yet."
+
+msgid "Hiển thị cụm nút liên hệ nổi góc dưới phải"
+msgstr "Show floating quick-contact stack (bottom right)"
+
+msgid "Gom nút gọi điện, Zalo, Messenger, trang Liên hệ cùng nút lên đầu trang và trợ lý AI."
+msgstr "Groups Phone, Zalo, Messenger, Contact page link with Back-to-top and AI assistant."
+
+msgid "Gọi điện"
+msgstr "Call"
+
+msgid "Nhắn Messenger"
+msgstr "Message on Messenger"
+
+msgid "Lên đầu trang"
+msgstr "Back to top"
+
+msgid "Kênh liên hệ nhanh"
+msgstr "Quick contact channels"
+
+msgid "Mở kênh liên hệ nhanh"
+msgstr "Open quick contact menu"
+
+msgid "Đóng kênh liên hệ nhanh"
+msgstr "Close quick contact menu"
+
+msgid "Mình vừa nhận tin nhắn của bạn lúc %s rồi. Nếu cần bổ sung gì thêm, bạn có thể đợi vài phút hoặc gửi tiếp ngay nhé."
+msgstr "I just received your message at %s. If you want to add more details, feel free to wait a moment or send another note."
+
+msgid "Khách hàng nói gì"
+msgstr "What clients say"
+
+msgid "Thêm nhận xét ở Dự án tiêu biểu (hoặc chuyển sang chế độ nhập tay) — khối này tự ẩn ngoài trang khi chưa có nhận xét."
+msgstr "Add testimonials in Case Studies (or switch to manual mode) — this block hides automatically on the frontend when empty."
+
+msgid "Kết quả tiêu biểu:"
+msgstr "Headline outcome:"
+
+msgid "Phản hồi"
+msgstr "Testimonials"
+
+msgid "Chuỗi bài"
+msgstr "Series"
+
+msgid "Tìm chuỗi bài"
+msgstr "Search series"
+
+msgid "Chuỗi bài phổ biến"
+msgstr "Popular series"
+
+msgid "Tất cả chuỗi bài"
+msgstr "All series"
+
+msgid "Sửa chuỗi bài"
+msgstr "Edit series"
+
+msgid "Cập nhật chuỗi bài"
+msgstr "Update series"
+
+msgid "Thêm chuỗi bài mới"
+msgstr "Add new series"
+
+msgid "Tên chuỗi bài mới"
+msgstr "New series name"
+
+msgid "Phân tách chuỗi bài bằng dấu phẩy"
+msgstr "Separate series with commas"
+
+msgid "Thêm hoặc gỡ chuỗi bài"
+msgstr "Add or remove series"
+
+msgid "Chọn từ chuỗi bài dùng nhiều"
+msgstr "Choose from the most used series"
+
+msgid "Không tìm thấy chuỗi bài nào."
+msgstr "No series found."
+
+msgid "Chuỗi bài viết"
+msgstr "Article series"
+
+msgid "Thứ tự trong chuỗi"
+msgstr "Order in series"
+
+msgid "Số thứ tự của bài trong chuỗi bài (1, 2, 3…). Để trống sẽ xếp theo ngày đăng."
+msgstr "Part number in the series (1, 2, 3…). Leave blank to order by publish date."
+
+msgid "Chuỗi bài:"
+msgstr "Series:"
+
+msgid "Phần %1$d/%2$d"
+msgstr "Part %1$d of %2$d"
+
+msgid "Xem tất cả %d phần"
+msgstr "View all %d parts"
+
+msgid "Phần tiếp theo trong chuỗi bài"
+msgstr "Next part in series"
+
+msgid "Phần tiếp theo (%1$d/%2$d) →"
+msgstr "Next part (%1$d/%2$d) →"
+
+msgid "Về tác giả"
+msgstr "About the author"
+
+msgid "Người viết những dòng này làm web —"
+msgstr "The person behind these notes builds websites —"
+
+msgid "xem dịch vụ"
+msgstr "view services"
+
+msgid "giới thiệu"
+msgstr "about me"
+
+msgid "Hiển thị dòng giới thiệu dịch vụ ở cuối bài Hành trình"
+msgstr "Show author services note at bottom of Journey posts"
+
+msgid "Hiển thị 1 dòng ngắn liên kết sang trang Dịch vụ và Giới thiệu ở cuối mỗi bài thuộc Hành trình."
+msgstr "Shows a 1-line link to Services and About at the end of each Journey post."
+
+msgid "Cách mình làm"
+msgstr "How I work"
+
+msgid "Quy trình gọn bốn bước — rõ đầu việc, rõ mốc thời gian và không phát sinh bất ngờ."
+msgstr "A clean four-step process — clear deliverables, clear timeline, and no surprises."
+
+msgid "Lắng nghe"
+msgstr "Listen"
+
+msgid "Trao đổi mục tiêu, nội dung hiện có và những gì bạn thực sự cần từ website."
+msgstr "Discuss your goals, existing content, and what you truly need from the site."
+
+msgid "Phác thảo"
+msgstr "Outline"
+
+msgid "Chốt cấu trúc trang, bố cục và phạm vi công việc bằng văn bản trước khi viết mã."
+msgstr "Lock in page structure, layout, and scope in writing before any code is written."
+
+msgid "Dựng & kiểm thử"
+msgstr "Build & test"
+
+msgid "Lập trình theme gọn, kiểm tra tốc độ, SEO kỹ thuật và hiển thị trên điện thoại."
+msgstr "Build a lean theme, verify speed, technical SEO, and mobile responsiveness."
+
+msgid "Bàn giao & đồng hành"
+msgstr "Handover & support"
+
+msgid "Hướng dẫn tự cập nhật nội dung, theo dõi sau khi lên sóng và hỗ trợ khi cần mở rộng."
+msgstr "Walk through content updates, monitor after launch, and support future growth."
+
+msgid "Người viết những dòng này làm web — %1$s / %2$s"
+msgstr "The person who wrote this builds websites — %1$s / %2$s"
+
+msgid "Người viết những dòng này làm web — %s"
+msgstr "The person who wrote this builds websites — %s"
