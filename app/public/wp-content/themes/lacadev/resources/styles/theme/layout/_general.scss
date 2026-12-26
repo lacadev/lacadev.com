@@ -16,22 +16,6 @@ html {
 
   &[data-theme="dark"] {
     color-scheme: dark;
-
-    .cursor-outer {
-      border-color: $edLine;
-    }
-
-    .cursor-inner {
-      background-color: $edInk;
-
-      &.is-hover {
-        background-color: $edInk;
-
-        .cursor-arrow path {
-          stroke: $edPaper;
-        }
-      }
-    }
   }
 }
 
@@ -164,6 +148,23 @@ p:empty {
   outline-offset: 3px;
   border-radius: $edRadius;
   box-shadow: none;
+}
+
+input:not(
+    [type="checkbox"],
+    [type="radio"],
+    [type="submit"],
+    [type="button"],
+    [type="reset"],
+    [type="range"],
+    [type="file"]
+  ),
+textarea,
+select {
+  &:focus,
+  &:focus-visible {
+    outline: none;
+  }
 }
 
 .skip-link {

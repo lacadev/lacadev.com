@@ -87,9 +87,12 @@
     color: $edInk;
     font-family: $edFontText;
     font-size: $edFsSm;
+    transition: border-color $edDurFast $edEase;
 
-    &:focus {
+    &:focus,
+    &:focus-visible {
       border-color: $edInk;
+      outline: none;
     }
 
     &::placeholder {

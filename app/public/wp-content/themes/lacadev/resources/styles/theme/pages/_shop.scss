@@ -150,13 +150,16 @@
       color: $edInk;
       background-color: transparent;
       border: 0;
-      border-bottom: 1px solid $edInk;
+      border-bottom: 1px solid $edLine;
       border-radius: 0;
       cursor: pointer;
+      transition: border-color $edDurFast $edEase, box-shadow $edDurFast $edEase;
 
+      &:focus,
       &:focus-visible {
-        outline: 2px solid $edAccent;
-        outline-offset: 2px;
+        outline: none;
+        border-bottom-color: $edInk;
+        box-shadow: 0 1px 0 0 $edInk;
       }
 
       option {
@@ -571,13 +574,16 @@
           color: $edInk;
           background-color: transparent;
           border: 0;
-          border-bottom: 1px solid $edInk;
+          border-bottom: 1px solid $edLine;
           border-radius: 0;
           cursor: pointer;
+          transition: border-color $edDurFast $edEase, box-shadow $edDurFast $edEase;
 
+          &:focus,
           &:focus-visible {
-            outline: 2px solid $edAccent;
-            outline-offset: 2px;
+            outline: none;
+            border-bottom-color: $edInk;
+            box-shadow: 0 1px 0 0 $edInk;
           }
 
           option {
@@ -655,9 +661,11 @@
         background-color: $edPaperAlt;
       }
 
+      &:focus,
       &:focus-visible {
-        outline: 2px solid $edAccent;
-        outline-offset: -2px;
+        outline: none;
+        border-left-color: $edInk;
+        border-right-color: $edInk;
       }
     }
 
@@ -683,9 +691,11 @@
         margin: 0;
       }
 
+      &:focus,
       &:focus-visible {
-        outline: 2px solid $edAccent;
-        outline-offset: -2px;
+        outline: none;
+        border-left-color: $edInk;
+        border-right-color: $edInk;
       }
     }
   }
@@ -1027,10 +1037,10 @@
         font-family: $edFontText;
         font-size: rem(15);
 
-        &:focus {
+        &:focus,
+        &:focus-visible {
           border-color: $edInk;
-          outline: 2px solid $edAccent;
-          outline-offset: 2px;
+          outline: none;
         }
       }
 
@@ -1204,10 +1214,11 @@
     box-shadow: none !important;
     font-family: $edFontText !important;
 
-    &:focus {
+    &:focus,
+    &:focus-visible {
       border-color: $edInk !important;
-      outline: 2px solid $edAccent !important;
-      outline-offset: 1px;
+      outline: none !important;
+      box-shadow: none !important;
     }
   }
 
@@ -1473,10 +1484,10 @@
       font-family: $edFontText;
       font-size: rem(15);
 
-      &:focus {
+      &:focus,
+      &:focus-visible {
         border-color: $edInk;
-        outline: 2px solid $edAccent;
-        outline-offset: 2px;
+        outline: none;
       }
     }
 
@@ -1545,10 +1556,10 @@
       font-family: $edFontText;
       font-size: rem(15);
 
-      &:focus {
+      &:focus,
+      &:focus-visible {
         border-color: $edInk;
-        outline: 2px solid $edAccent;
-        outline-offset: 2px;
+        outline: none;
       }
     }
 

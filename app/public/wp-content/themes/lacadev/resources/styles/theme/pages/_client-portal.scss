@@ -462,12 +462,10 @@ body.has-client-portal {
     box-sizing: border-box;
     transition: border-color $edDurFast $edEase;
 
-    &:focus {
-      border-color: var(--cp-border-strong);
-    }
-
+    &:focus,
     &:focus-visible {
-      @include ed-focus-ring;
+      border-color: var(--cp-border-strong);
+      outline: none;
     }
   }
 
@@ -879,12 +877,10 @@ body.has-client-portal {
     color: var(--cp-text);
     font-family: $edFontText;
 
-    &:focus {
-      border-color: var(--cp-border-strong);
-    }
-
+    &:focus,
     &:focus-visible {
-      @include ed-focus-ring;
+      border-color: var(--cp-border-strong);
+      outline: none;
     }
   }
 

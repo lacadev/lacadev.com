@@ -213,15 +213,10 @@
         color: $edMuted;
       }
 
-      &:focus {
-        border-color: $edInk;
-        outline: none;
-      }
-
+      &:focus,
       &:focus-visible {
         border-color: $edInk;
-
-        @include ed-focus-ring;
+        outline: none;
       }
     }
 
