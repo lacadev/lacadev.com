@@ -31,6 +31,9 @@ class SvgUploadGuard
 
         // Sửa nhận diện filetype cho SVG (WP đôi khi chặn nhầm)
         add_filter('wp_check_filetype_and_ext', [$this, 'fixSvgFiletype'], 10, 5);
+
+        // Giữ xem trước ảnh SVG trong ô ảnh Carbon Fields (REST của Carbon Fields không gửi nonce)
+        add_filter('carbon_fields_attachment_metadata', [$this, 'fixSvgAttachmentPreview'], 10, 3);
     }
 
     /**
@@ -119,6 +122,42 @@ class SvgUploadGuard
         }
 
         return $data;
+    }
+
+    /**
+     * Trả đúng metadata xem trước ảnh SVG cho Carbon Fields.
+     *
+     * REST `/wp-json/carbon-fields/v1/attachment` không gửi X-WP-Nonce nên chạy như user 0,
+     * khiến `wp_check_filetype()` không nhận SVG do `filterUploadMimes()` chặn khách upload.
+     * Chỉ đọc `post_mime_type` đã lưu trong DB để hiển thị xem trước, không nới quyền upload.
+     *
+     * @param array      $meta Metadata trả về từ Carbon Fields.
+     * @param int|string $id   Attachment ID hoặc URL.
+     * @param string     $type Kiểu định danh ('id' hoặc 'url').
+     * @return array
+     */
+    public function fixSvgAttachmentPreview(array $meta, $id, string $type): array
+    {
+        $attId = 0;
+        if (is_numeric($id)) {
+            $attId = absint($id);
+        } elseif ($type === 'url') {
+            $attId = attachment_url_to_postid((string) $id);
+        }
+        if ($attId === 0 && !empty($meta['id'])) {
+            $attId = absint($meta['id']);
+        }
+
+        if ($attId > 0 && get_post_mime_type($attId) === 'image/svg+xml') {
+            $meta['file_type'] = 'image';
+            $meta['filetype']  = ['ext' => 'svg', 'type' => 'image/svg+xml'];
+            $url               = wp_get_attachment_url($attId);
+            if (is_string($url) && $url !== '') {
+                $meta['thumb_url'] = $url;
+            }
+        }
+
+        return $meta;
     }
 
     /**
