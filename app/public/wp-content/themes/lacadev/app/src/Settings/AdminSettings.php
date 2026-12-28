@@ -162,11 +162,12 @@ class AdminSettings
 		add_action('wp_dashboard_setup', static function () {
 			wp_add_dashboard_widget('custom_help_widget', 'Giới thiệu', static function () { ?>
 				<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 0;">
-					<a target="_blank" href="<?php echo AUTHOR['website'] ?>" title="<?php echo AUTHOR['name'] ?>"
+					<a target="_blank" href="<?php echo esc_url(AUTHOR['website']); ?>" title="<?php echo esc_attr(AUTHOR['name']); ?>"
 						style="opacity: 0.9; transition: opacity 0.2s;">
 						<img style="max-width: 160px; height: auto; display: block;"
-							src="<?php echo esc_url(get_template_directory_uri() . '/../resources/images/dev/moomsdev-black.png') ?>"
-							alt="<?php echo AUTHOR['name'] ?>">
+							width="330" height="112"
+							src="<?php echo esc_url(get_template_directory_uri() . '/../resources/images/logo/logo-horizontal-brush.svg'); ?>"
+							alt="<?php echo esc_attr(AUTHOR['name']); ?>">
 					</a>
 					<div style="margin-top: 20px; text-align: center;">
 
@@ -355,8 +356,8 @@ class AdminSettings
 
 	public function customizeAdminBar()
 	{
-		$author = AUTHOR;
-		add_action('wp_before_admin_bar_render', static function () use ($author) {
+		// Logo tác giả đã bỏ khỏi admin bar theo yêu cầu; nhận diện site dùng node `site-name`.
+		add_action('wp_before_admin_bar_render', static function () {
 			global $wp_admin_bar;
 			$wp_admin_bar->remove_menu('wp-logo');          // Remove the Wordpress logo
 			$wp_admin_bar->remove_menu('about');            // Remove the about Wordpress link
@@ -372,18 +373,6 @@ class AdminSettings
 			$wp_admin_bar->remove_menu('w3tc');             // If you use w3 total cache remove the performance link
 			// $wp_admin_bar->remove_menu('my-account');       // Remove the user details tab
 		}, 7);
-
-		add_action('admin_bar_menu', static function ($wp_admin_bar) use ($author) {
-			$args = [
-				'id' => 'logo_author',
-				'title' => '<img src="' . esc_url(get_template_directory_uri() . '/../resources/images/dev/moomsdev-white.png') . '" class="logo-admin-bar" alt="' . AUTHOR['name'] . '">',
-				'href' => $author['website'],
-				'meta' => [
-					'target' => '_blank',
-				],
-			];
-			$wp_admin_bar->add_node($args);
-		}, 10);
 	}
 
 	public function renameUploadFileName()
@@ -645,7 +634,7 @@ class AdminSettings
 
 	public function setupErrorMessage()
 	{
-		$logoUrl = get_template_directory_uri() . '/../resources/images/dev/moomsdev-black.png';
+		$logoUrl = get_template_directory_uri() . '/../resources/images/logo/logo-horizontal-brush-dark.svg';
 		$adminUrl = admin_url();
 		$website = AUTHOR['website'];
 		$authorName = AUTHOR['name'];
@@ -732,7 +721,7 @@ class AdminSettings
 					z-index: 20 !important;
 					margin-top: -10vh;
 				}
-				.denied-logo { display: inline-block; width: 22rem; margin-bottom: 4rem; filter: brightness(0) invert(1); opacity: 0.8; }
+				.denied-logo { display: inline-block; width: 22rem; height: auto; margin-bottom: 4rem; opacity: 0.95; }
 				.denied-content h2 { font-size: 3.2rem; font-weight: 800; margin-bottom: 2rem; color: #fff; letter-spacing: -0.01em; }
 				.denied-content p { font-size: 1.8rem; line-height: 1.7; margin-bottom: 4.5rem; color: rgba(255, 255, 255, 0.7); }
 				.back-link { display: inline-flex; align-items: center; justify-content: center; padding: 0 5rem; height: 6.4rem; background: #fff; color: #05050a !important; text-decoration: none !important; border-radius: 1.6rem; font-weight: 800; font-size: 1.6rem; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
@@ -761,7 +750,7 @@ class AdminSettings
 			<div class="denied-card">
 				<div style="text-align:center">
 					<a target="_blank" href="' . esc_url($website) . '">
-						<img class="denied-logo" src="' . esc_url($logoUrl) . '" alt="' . esc_attr($authorName) . '">
+						<img class="denied-logo" width="330" height="112" src="' . esc_url($logoUrl) . '" alt="' . esc_attr($authorName) . '">
 					</a>
 				</div>
 				<div class="denied-content">

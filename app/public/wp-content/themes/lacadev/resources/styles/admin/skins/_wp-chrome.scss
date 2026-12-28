@@ -189,16 +189,6 @@ ul#adminmenu {
     color: var(--laca-chrome-fg-active) !important;
   }
 
-  #wp-admin-bar-logo_author a {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .logo-admin-bar {
-    max-height: 0.75rem;
-  }
-
   #wp-admin-bar-user-info {
     .username {
       display: none;

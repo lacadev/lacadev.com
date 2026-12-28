@@ -329,9 +329,9 @@ body.login {
     --lf-toggle-bg: rgba(255, 255, 255, 0.06);
     --lf-toggle-border: rgba(255, 255, 255, 0.12);
 
-    // Logo trắng trên card tối (logo tuỳ chỉnh trong Theme Options vẫn thắng vì có !important)
+    // Logo bản tối (chữ sáng + cam) trên card tối (logo tuỳ chỉnh trong Theme Options vẫn thắng vì có !important)
     #login h1 a {
-      background-image: url("~@images/dev/moomsdev-white.png");
+      background-image: url("~@images/logo/logo-horizontal-brush-dark.svg");
     }
   }
 
@@ -448,8 +448,8 @@ body.login {
       a {
         display: inline-block;
         width: 10rem;
-        height: 2.5rem;
-        background-image: url("~@images/dev/moomsdev-black.png");
+        height: 3.4rem;
+        background-image: url("~@images/logo/logo-horizontal-brush.svg");
         background-size: contain;
         background-position: center;
         background-repeat: no-repeat;
