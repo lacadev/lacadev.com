@@ -23181,3 +23181,1549 @@ msgstr "The person who wrote this builds websites — %1$s / %2$s"
 
 msgid "Người viết những dòng này làm web — %s"
 msgstr "The person who wrote this builds websites — %s"
+
+# HUB-IDEAS-38 translations
+msgid "Til"
+msgstr "TIL"
+
+msgid "Tên hoặc biệt danh…"
+msgstr "Your name or nickname…"
+
+msgid "Lỗi gửi lời nhắn"
+msgstr "Could not send note"
+
+msgid "Vui lòng nhập tên của bạn trước khi gửi lời nhắn."
+msgstr "Please enter your name before posting a note."
+
+msgid "Thiếu tên"
+msgstr "Name required"
+
+msgid "Vui lòng viết lời nhắn của bạn."
+msgstr "Please write a short note."
+
+msgid "Thiếu nội dung"
+msgstr "Note required"
+
+msgid "Lời nhắn trong Sổ lưu bút tối đa 280 ký tự."
+msgstr "Guestbook notes are limited to 280 characters."
+
+msgid "Lời nhắn quá dài"
+msgstr "Note too long"
+
+msgid "⬇ Xuất CSV người đăng ký"
+msgstr "⬇ Export Subscribers CSV"
+
+msgid "⬇ Xuất CSV"
+msgstr "⬇ Export CSV"
+
+msgid "Đã ghi nhận yêu cầu báo giá. Mình sẽ liên hệ lại sớm!"
+msgstr "Estimate request received. I will get back to you soon!"
+
+msgid "Bạn đã gửi quá nhiều yêu cầu trong giờ này. Vui lòng thử lại sau."
+msgstr "You have sent too many requests this hour. Please try again later."
+
+msgid "Vui lòng nhập tên cùng số điện thoại/Zalo hoặc email để mình liên hệ."
+msgstr "Please provide your name along with a phone/Zalo or email so I can follow up."
+
+msgid "Đã nhận cấu hình dự án. Mình sẽ gửi báo giá chi tiết trong 24 giờ."
+msgstr "Project configuration received. I will send a detailed quote within 24 hours."
+
+msgid "SĐT / Zalo"
+msgstr "Phone / Zalo"
+
+msgid "Loại dự án"
+msgstr "Project type"
+
+msgid "Khoảng giá ước tính"
+msgstr "Estimated range"
+
+msgid "Chi tiết cấu hình"
+msgstr "Configuration details"
+
+msgid "Trang nguồn"
+msgstr "Source page"
+
+msgid "Yêu cầu báo giá mới [$name — $estimate]"
+msgstr "New quote request [$name — $estimate]"
+
+msgid "Giá tham khảo, báo giá chính thức sau khi trao đổi."
+msgstr "Ballpark estimate only — final quote follows a discovery chat."
+
+msgid "Landing page"
+msgstr "Landing page"
+
+msgid "Website giới thiệu"
+msgstr "Company website"
+
+msgid "Website bán hàng"
+msgstr "E-commerce website"
+
+msgid "Nhận diện thương hiệu"
+msgstr "Brand identity"
+
+msgid "SEO hằng tháng"
+msgstr "Monthly SEO"
+
+msgid "Giỏ hàng & thanh toán"
+msgstr "Cart & checkout"
+
+msgid "Blog / Ghi chép"
+msgstr "Blog / Journal"
+
+msgid "Đặt lịch hẹn"
+msgstr "Appointment booking"
+
+msgid "Trợ lý AI / Chatbot"
+msgstr "AI assistant / Chatbot"
+
+msgid "Khoảng %1$s – %2$s triệu"
+msgstr "Approx. %1$s – %2$sM VND"
+
+msgid "Khoảng %1$s – %2$s triệu / tháng"
+msgstr "Approx. %1$s – %2$sM VND / month"
+
+msgid "Giá gốc:"
+msgstr "Base:"
+
+msgid "Trang thêm:"
+msgstr "Extra pages:"
+
+msgid "Tính năng:"
+msgstr "Features:"
+
+msgid "Gói nhận diện đi kèm:"
+msgstr "Brand identity add-on:"
+
+msgid "Đa ngôn ngữ:"
+msgstr "Multilingual:"
+
+msgid "Tiến độ gấp:"
+msgstr "Rush timeline:"
+
+msgid "triệu"
+msgstr "M VND"
+
+msgid "Gửi cấu hình này để nhận báo giá chi tiết"
+msgstr "Send this setup for a detailed quote"
+
+msgid "Vui lòng nhập tên cùng SĐT/Zalo hoặc email."
+msgstr "Please enter your name along with a phone or email."
+
+msgid "Không thể gửi lúc này. Vui lòng thử lại sau."
+msgstr "Could not send right now. Please try again later."
+
+msgid "01. Loại dự án"
+msgstr "01. Project type"
+
+msgid "Chọn loại dự án"
+msgstr "Choose project type"
+
+msgid "02. Số trang thêm ngoài khung cơ bản"
+msgstr "02. Extra pages beyond base scope"
+
+msgid "03. Tính năng bổ sung"
+msgstr "03. Optional features"
+
+msgid "04. Tuỳ chọn thêm"
+msgstr "04. Additional options"
+
+msgid "Đa ngôn ngữ (VI + EN)"
+msgstr "Multilingual (VI + EN)"
+
+msgid "Thêm gói nhận diện thương hiệu"
+msgstr "Add brand identity package"
+
+msgid "Cần làm gấp (×1.3)"
+msgstr "Rush delivery (×1.3)"
+
+msgid "Họ và tên *"
+msgstr "Full name *"
+
+msgid "Số điện thoại / Zalo *"
+msgstr "Phone / Zalo *"
+
+msgid "Email (tuỳ chọn)"
+msgstr "Email (optional)"
+
+msgid "Đã ghi nhận email. Cảm ơn bạn đã dùng công cụ kiểm tra!"
+msgstr "Email recorded. Thanks for using the website check!"
+
+msgid "Vui lòng nhập địa chỉ website cần kiểm tra."
+msgstr "Please enter a website URL to check."
+
+msgid "Địa chỉ URL không hợp lệ. Ví dụ: https://tenmien.com"
+msgstr "Invalid URL. Example: https://example.com"
+
+msgid "Chỉ hỗ trợ giao thức http hoặc https."
+msgstr "Only http and https URLs are supported."
+
+msgid "Không thể kiểm tra địa chỉ nội bộ hoặc máy chủ cục bộ."
+msgstr "Cannot inspect local or private hostnames."
+
+msgid "Không thể kiểm tra địa chỉ IP nội bộ hoặc vòng lặp."
+msgstr "Cannot inspect private or loopback IP addresses."
+
+msgid "Địa chỉ URL không hợp lệ hoặc bị chặn vì lý do bảo mật."
+msgstr "URL is invalid or blocked for security reasons."
+
+msgid "Bạn đã kiểm tra quá 5 lần trong giờ này. Vui lòng quay lại sau ít phút."
+msgstr "You have run more than 5 checks this hour. Please try again shortly."
+
+msgid "Công cụ đã đạt giới hạn lượt kiểm tra hôm nay. Vui lòng thử lại vào ngày mai."
+msgstr "Daily check quota has been reached. Please come back tomorrow."
+
+msgid "Trang đích phản hồi quá lâu (hơn 10 giây). Hãy kiểm tra lại máy chủ hoặc thử lại sau."
+msgstr "Target page took too long to respond (over 10 seconds). Check the server or try again."
+
+msgid "Không thể kết nối tới trang này (có thể trang đang chặn bot hoặc không phản hồi)."
+msgstr "Could not connect to this URL (it may block automated requests or be offline)."
+
+msgid "Trang trả về mã lỗi HTTP %d — có thể đang chặn truy cập tự động hoặc đường dẫn không tồn tại."
+msgstr "The page returned HTTP %d — it may block automated requests or not exist."
+
+msgid "HTTPS và chứng chỉ SSL"
+msgstr "HTTPS & SSL certificate"
+
+msgid "Trang chạy HTTPS và tự chuyển hướng từ HTTP sang HTTPS."
+msgstr "Site runs over HTTPS and redirects HTTP to HTTPS automatically."
+
+msgid "Trang đang sử dụng kết nối bảo mật HTTPS."
+msgstr "Site is served over secure HTTPS."
+
+msgid "Duy trì gia hạn chứng chỉ SSL tự động và bật HSTS nếu phù hợp."
+msgstr "Keep SSL auto-renewal active and enable HSTS where appropriate."
+
+msgid "Trang có HTTPS nhưng bản HTTP chưa tự chuyển hướng 301 sang HTTPS."
+msgstr "HTTPS works, but HTTP does not 301-redirect to HTTPS."
+
+msgid "Cấu hình chuyển hướng 301 toàn bộ lưu lượng HTTP sang HTTPS trên máy chủ hoặc Cloudflare."
+msgstr "Configure a 301 redirect from HTTP to HTTPS at the server or Cloudflare."
+
+msgid "Trang chưa dùng HTTPS nên trình duyệt có thể cảnh báo không bảo mật."
+msgstr "Site is not using HTTPS, which triggers browser security warnings."
+
+msgid "Cài đặt chứng chỉ SSL (Let's Encrypt miễn phí) và chuyển hướng toàn bộ URL sang HTTPS."
+msgstr "Install a free Let's Encrypt SSL certificate and redirect all URLs to HTTPS."
+
+msgid "Thời gian phản hồi & dung lượng HTML"
+msgstr "Response time & HTML size"
+
+msgid "Máy chủ phản hồi trong %1$d ms, dung lượng HTML %2$s KB."
+msgstr "Server responded in %1$d ms with %2$s KB of HTML."
+
+msgid "Bật page cache, nén Gzip/Brotli và dọn mã inline thừa để phản hồi dưới 800 ms và HTML dưới 200 KB."
+msgstr "Enable page caching, Gzip/Brotli compression, and trim inline bloat to stay under 800 ms and 200 KB."
+
+msgid "Thẻ tiêu đề (<title>)"
+msgstr "Title tag (<title>)"
+
+msgid "Độ dài hợp lý (%1$d ký tự): \"%2$s\"."
+msgstr "Healthy length (%1$d chars): \"%2$s\"."
+
+msgid "Giữ tiêu đề ngắn gọn 30–60 ký tự, chứa từ khoá chính ở đầu câu."
+msgstr "Keep titles concise (30–60 characters) with the primary keyword upfront."
+
+msgid "Hiện có %1$d ký tự (nên nằm trong khoảng 30–60 ký tự): \"%2$s\"."
+msgstr "Currently %1$d characters (recommended 30–60): \"%2$s\"."
+
+msgid "Chỉnh lại thẻ <title> trong khoảng 30–60 ký tự để không bị cắt trên kết quả tìm kiếm Google."
+msgstr "Adjust <title> to 30–60 characters so it does not truncate in search results."
+
+msgid "Không tìm thấy thẻ <title> trong trang."
+msgstr "No <title> tag found on this page."
+
+msgid "Thêm thẻ <title> duy nhất mô tả rõ nội dung trang (30–60 ký tự)."
+msgstr "Add a unique <title> tag describing the page (30–60 characters)."
+
+msgid "Thẻ mô tả (meta description)"
+msgstr "Meta description"
+
+msgid "Độ dài chuẩn SEO (%d ký tự)."
+msgstr "Good SEO length (%d characters)."
+
+msgid "Giữ mô tả súc tích 70–160 ký tự, nêu rõ giá trị chính của trang."
+msgstr "Keep descriptions concise (70–160 characters) highlighting the main value."
+
+msgid "Độ dài hiện tại %d ký tự (khuyến nghị 70–160 ký tự)."
+msgstr "Currently %d characters (recommended 70–160)."
+
+msgid "Viết lại meta description trong khoảng 70–160 ký tự để hiển thị trọn vẹn trên Google."
+msgstr "Rewrite meta description to 70–160 characters for clean search snippets."
+
+msgid "Trang chưa có thẻ meta description."
+msgstr "Page has no meta description tag."
+
+msgid "Bổ sung thẻ <meta name=\"description\"> dài 70–160 ký tự tóm tắt nội dung trang."
+msgstr "Add a <meta name=\"description\"> tag of 70–160 characters summarizing the page."
+
+msgid "Tiêu đề chính (<h1>)"
+msgstr "Primary heading (<h1>)"
+
+msgid "Trang có đúng 1 thẻ <h1> rõ ràng."
+msgstr "Page has exactly one clear <h1> heading."
+
+msgid "Giữ nguyên cấu trúc 1 thẻ <h1> duy nhất trên mỗi trang."
+msgstr "Maintain a single <h1> heading per page."
+
+msgid "Phát hiện %d thẻ <h1> trên cùng một trang."
+msgstr "Detected %d <h1> tags on the same page."
+
+msgid "Chỉ giữ 1 thẻ <h1> cho tiêu đề chính của trang, chuyển các tiêu đề phụ sang <h2>/<h3>."
+msgstr "Keep one <h1> for the main heading and demote secondary headings to <h2>/<h3>."
+
+msgid "Trang không có thẻ <h1> nào."
+msgstr "Page has no <h1> heading."
+
+msgid "Thêm đúng 1 thẻ <h1> mô tả chủ đề chính ngay phần đầu trang."
+msgstr "Add one <h1> heading describing the primary topic near the top."
+
+msgid "Thuộc tính alt cho hình ảnh"
+msgstr "Image alt attributes"
+
+msgid "Tất cả %d ảnh đều có mô tả alt hợp lệ."
+msgstr "All %d images have valid alt attributes."
+
+msgid "Tiếp tục điền mô tả ngắn gọn cho ảnh nội dung, để alt=\"\" kèm aria-hidden=\"true\" cho ảnh trang trí."
+msgstr "Keep concise alt text on content images and alt=\"\" with aria-hidden=\"true\" on decorative ones."
+
+msgid "Có %1$d/%2$d ảnh (%3$d%%) thiếu thuộc tính alt."
+msgstr "%1$d of %2$d images (%3$d%%) are missing alt attributes."
+
+msgid "Bổ sung thuộc tính alt mô tả nội dung ảnh để hỗ trợ SEO hình ảnh và trình đọc màn hình."
+msgstr "Add descriptive alt attributes for image SEO and screen reader accessibility."
+
+msgid "Thẻ canonical"
+msgstr "Canonical tag"
+
+msgid "Đã khai báo canonical: %s"
+msgstr "Canonical declared: %s"
+
+msgid "Chưa có thẻ <link rel=\"canonical\">."
+msgstr "Missing <link rel=\"canonical\"> tag."
+
+msgid "Thêm thẻ canonical trỏ về URL gốc của trang để tránh trùng lặp nội dung trên công cụ tìm kiếm."
+msgstr "Add a canonical link pointing to the primary URL to prevent duplicate indexing."
+
+msgid "Trạng thái lập chỉ mục (robots)"
+msgstr "Indexing status (robots)"
+
+msgid "Trang đang gắn \"%s\" — Google sẽ không lập chỉ mục trang này."
+msgstr "Page declares \"%s\" — search engines will not index it."
+
+msgid "Trang cho phép công cụ tìm kiếm lập chỉ mục bình thường."
+msgstr "Page is open for search engine indexing."
+
+msgid "Gỡ thẻ noindex nếu đây là trang công khai cần xuất hiện trên Google."
+msgstr "Remove noindex if this page should appear in search results."
+
+msgid "Thẻ viewport di động"
+msgstr "Mobile viewport meta"
+
+msgid "Đã có thẻ viewport tương thích màn hình điện thoại."
+msgstr "Mobile-friendly viewport meta tag is present."
+
+msgid "Thiếu thẻ <meta name=\"viewport\">."
+msgstr "Missing <meta name=\"viewport\"> tag."
+
+msgid "Thêm <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> vào <head>."
+msgstr "Add <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> to <head>."
+
+msgid "Ngôn ngữ tài liệu (html lang)"
+msgstr "Document language (html lang)"
+
+msgid "Đã khai báo lang=\"%s\"."
+msgstr "Declared lang=\"%s\"."
+
+msgid "Thẻ <html> chưa khai báo thuộc tính lang."
+msgstr "The <html> element is missing a lang attribute."
+
+msgid "Khai báo lang=\"vi\" hoặc ngôn ngữ tương ứng trên thẻ <html>."
+msgstr "Declare the appropriate lang attribute on the <html> tag."
+
+msgid "Đã có đủ og:title và og:image khi chia sẻ mạng xã hội."
+msgstr "Both og:title and og:image are present for social sharing."
+
+msgid "Thiếu một trong hai thẻ og:title hoặc og:image."
+msgstr "Missing either og:title or og:image."
+
+msgid "Chưa có thẻ Open Graph (og:title, og:image)."
+msgstr "Missing Open Graph tags (og:title, og:image)."
+
+msgid "Thẻ chia sẻ Open Graph"
+msgstr "Open Graph social tags"
+
+msgid "Bổ sung og:title, og:description và ảnh og:image tỉ lệ 1200×630px để link chia sẻ hiển thị đẹp."
+msgstr "Add og:title, og:description, and a 1200×630px og:image for rich link previews."
+
+msgid "Biểu tượng tab trình duyệt (Favicon)"
+msgstr "Browser tab icon (Favicon)"
+
+msgid "Đã khai báo biểu tượng favicon trong mã HTML."
+msgstr "Favicon link declared in HTML."
+
+msgid "Chưa thấy thẻ <link rel=\"icon\"> trong <head>."
+msgstr "No <link rel=\"icon\"> found in <head>."
+
+msgid "Thêm favicon PNG/SVG kích thước chuẩn (32×32, 180×180) để nhận diện rõ trên tab trình duyệt và Google."
+msgstr "Add standard PNG/SVG favicons (32×32, 180×180) for browser tabs and search results."
+
+msgid "Dữ liệu có cấu trúc (JSON-LD Schema)"
+msgstr "Structured data (JSON-LD Schema)"
+
+msgid "Tìm thấy %d khối JSON-LD hợp lệ."
+msgstr "Found %d valid JSON-LD blocks."
+
+msgid "Chưa có dữ liệu có cấu trúc JSON-LD."
+msgstr "No JSON-LD structured data found."
+
+msgid "Thêm Schema JSON-LD (WebSite, Organization/Person, Article, Service) để Google hiểu rõ thực thể của trang."
+msgstr "Add JSON-LD Schema (WebSite, Organization/Person, Article, Service) so search engines understand the page."
+
+msgid "Chưa đo được tốc độ (chưa cấu hình PageSpeed API key)."
+msgstr "Speed check unavailable (PageSpeed API key not configured)."
+
+msgid "Chưa đo được tốc độ lúc này."
+msgstr "Could not measure speed right now."
+
+msgid "[%1$s] Kết quả kiểm tra website: %2$s"
+msgstr "[%1$s] Website check report: %2$s"
+
+msgid "Website kiểm tra"
+msgstr "Checked website"
+
+msgid "Điểm tổng"
+msgstr "Overall score"
+
+msgid "Lượt kiểm tra website mới [$url]"
+msgstr "New website check [$url]"
+
+msgid "Kiểm tra"
+msgstr "Run check"
+
+msgid "Đang đọc trang của bạn…"
+msgstr "Inspecting your page…"
+
+msgid "HTML"
+msgstr "HTML"
+
+msgid "Tốc độ thực tế (PageSpeed)"
+msgstr "Real-world speed (PageSpeed)"
+
+msgid "Chưa đo được tốc độ"
+msgstr "Speed unavailable"
+
+msgid "Hiệu năng"
+msgstr "Performance"
+
+msgid "Cần sửa"
+msgstr "Fix"
+
+msgid "Nên tối ưu"
+msgstr "Improve"
+
+msgid "Đạt"
+msgstr "Pass"
+
+msgid "Gợi ý khắc phục:"
+msgstr "Suggested fix:"
+
+msgid "Nhờ mình sửa giúp"
+msgstr "Ask me to fix this"
+
+msgid "Gửi kết quả cho tôi"
+msgstr "Email me this report"
+
+msgid "Gửi kết quả"
+msgstr "Send report"
+
+msgid "Không thể kiểm tra lúc này. Vui lòng thử lại sau."
+msgstr "Could not run check right now. Please try again later."
+
+msgid "Vui lòng nhập địa chỉ website hợp lệ."
+msgstr "Please enter a valid website URL."
+
+msgid "Địa chỉ website cần kiểm tra"
+msgstr "Website URL to check"
+
+msgid "Snippet"
+msgstr "Snippet"
+
+msgid "Snippets"
+msgstr "Snippets"
+
+msgid "Tên đoạn mã snippet…"
+msgstr "Snippet title…"
+
+msgid "Thẻ snippet"
+msgstr "Snippet tag"
+
+msgid "Tất cả thẻ snippet"
+msgstr "All snippet tags"
+
+msgid "Thêm thẻ snippet"
+msgstr "Add snippet tag"
+
+msgid "Sửa thẻ snippet"
+msgstr "Edit snippet tag"
+
+msgid "Thông tin Snippet"
+msgstr "Snippet details"
+
+msgid "Ngôn ngữ lập trình"
+msgstr "Language"
+
+msgid "Môi trường áp dụng"
+msgstr "Environment"
+
+msgid "Kho đoạn mã ngắn"
+msgstr "Code Snippets"
+
+msgid "Các đoạn mã nhỏ dùng hằng ngày cho WordPress, WooCommerce, bảo mật và hiệu năng — sao chép dùng ngay."
+msgstr "Small daily snippets for WordPress, WooCommerce, security, and performance — ready to copy."
+
+msgid "Lọc snippet theo thẻ"
+msgstr "Filter snippets by tag"
+
+msgid "Tìm snippet"
+msgstr "Search snippets"
+
+msgid "Tìm nhanh đoạn mã…"
+msgstr "Quick search snippets…"
+
+msgid "Không tìm thấy snippet phù hợp."
+msgstr "No matching snippets found."
+
+msgid "Copy"
+msgstr "Copy"
+
+msgid "Sao chép đoạn mã"
+msgstr "Copy snippet"
+
+msgid "← Xem tất cả Snippets"
+msgstr "← All Snippets"
+
+msgid "Chọn đủ 2 ảnh Trước và Sau trong thanh cài đặt bên phải."
+msgstr "Select both Before and After images in the right sidebar."
+
+msgid "Đang hiện %1$d%% %2$s / %3$s"
+msgstr "Showing %1$d%% %2$s / %3$s"
+
+msgid "Kéo để so sánh ảnh trước và sau"
+msgstr "Drag to compare before and after images"
+
+msgid "Thêm 2–3 lựa chọn trong thanh cài đặt bên phải."
+msgstr "Add 2–3 options in the right sidebar."
+
+msgid "Nên chọn gì khi…"
+msgstr "What to pick when…"
+
+msgid "Tiêu chí"
+msgstr "Criteria"
+
+msgid "Khuyên dùng"
+msgstr "Recommended"
+
+msgid "Tổng điểm"
+msgstr "Total score"
+
+msgid "Thêm nhóm đồ dùng trong thanh cài đặt bên phải."
+msgstr "Add gear groups in the right sidebar."
+
+msgid "Link tiếp thị"
+msgstr "Affiliate link"
+
+msgid "%1$s — %2$d bài viết"
+msgstr "%1$s — %2$d posts"
+
+msgid "%d bài viết"
+msgstr "%d posts"
+
+msgid "Chọn một tỉnh/thành đã đánh dấu màu cam để xem danh sách bài viết."
+msgstr "Select an orange-highlighted province to view its trip journals."
+
+msgid "Chưa có bài viết nào cho tỉnh/thành này."
+msgstr "No trip posts recorded for this province yet."
+
+msgid "Tỉnh / thành đã đi"
+msgstr "Provinces visited"
+
+msgid "Tổng quãng đường"
+msgstr "Total distance"
+
+msgid "Số chuyến đi"
+msgstr "Total trips"
+
+msgid "Tổng số ngày"
+msgstr "Total days"
+
+msgid "Danh sách tỉnh / thành đã đi qua"
+msgstr "Visited provinces"
+
+msgid "Cập nhật lần cuối: %s"
+msgstr "Last updated: %s"
+
+msgid "Xem thêm →"
+msgstr "Read more →"
+
+msgid "Trang /now là nơi ghi lại ngắn gọn những việc mình đang ưu tiên ở thời điểm hiện tại — giống lời hỏi thăm nhanh với người quen lâu ngày gặp lại."
+msgstr "A /now page is a short snapshot of what I am focused on at this moment in time — like catching up with an old friend."
+
+msgid "Chi phí thực tế"
+msgstr "Actual trip costs"
+
+msgid "Xăng"
+msgstr "Fuel"
+
+msgid "Ăn"
+msgstr "Food"
+
+msgid "Ở"
+msgstr "Stay"
+
+msgid "Vé"
+msgstr "Tickets"
+
+msgid "Thêm khoản chi trong thanh cài đặt bên phải."
+msgstr "Add cost items in the right sidebar."
+
+msgid "%d người"
+msgstr "%d people"
+
+msgid "Năm %s"
+msgstr "Year %s"
+
+msgid "Tổng chi phí"
+msgstr "Total cost"
+
+msgid "Mỗi người"
+msgstr "Per person"
+
+msgid "Độ khó"
+msgstr "Difficulty"
+
+msgid "Dễ"
+msgstr "Easy"
+
+msgid "Vừa"
+msgstr "Moderate"
+
+msgid "Khó"
+msgstr "Hard"
+
+msgid "Tải GPX"
+msgstr "Download GPX"
+
+msgid "Mở Google Maps"
+msgstr "Open Google Maps"
+
+msgid "Lưu thẻ chuyến đi"
+msgstr "Save trip card"
+
+msgid "Bài viết gốc: %s"
+msgstr "Original article: %s"
+
+msgid "Nhiều"
+msgstr "Plenty"
+
+msgid "Ít"
+msgstr "Limited"
+
+msgid "Địa chỉ"
+msgstr "Address"
+
+msgid "Wifi"
+msgstr "Wi-Fi"
+
+msgid "Ổ điện"
+msgstr "Power outlets"
+
+msgid "Độ ồn"
+msgstr "Noise level"
+
+msgid "Giá đồ uống"
+msgstr "Drink price"
+
+msgid "Giờ mở cửa"
+msgstr "Opening hours"
+
+msgid "Điểm làm việc"
+msgstr "Work score"
+
+msgid "Thông số làm việc"
+msgstr "Workspace facts"
+
+msgid "Góc làm việc"
+msgstr "Workspace"
+
+msgid "Công cụ miễn phí"
+msgstr "Free tools"
+
+msgid "Tự kiểm tra"
+msgstr "Self-audit"
+
+msgid "Kiểm tra website miễn phí"
+msgstr "Free website check"
+
+msgid "Nhập địa chỉ trang web để rà soát nhanh 13 tiêu chí SEO kỹ thuật, bảo mật HTTPS và tốc độ tải."
+msgstr "Enter a URL to inspect 13 technical SEO, HTTPS security, and performance essentials."
+
+msgid "Thử ngay →"
+msgstr "Try now →"
+
+msgid "Ước tính chi phí"
+msgstr "Cost estimate"
+
+msgid "Tính giá nhanh"
+msgstr "Quick estimate"
+
+msgid "Chọn loại website, tính năng và tiến độ mong muốn để xem khoảng chi phí dự kiến ngay lập tức."
+msgstr "Pick your website type, features, and timeline to get an instant ballpark estimate."
+
+msgid "Tính thử →"
+msgstr "Estimate now →"
+
+msgid "Liên kết khám phá"
+msgstr "Explore links"
+
+msgid "/now"
+msgstr "/now"
+
+msgid "/uses"
+msgstr "/uses"
+
+msgid "Sổ lưu bút"
+msgstr "Guestbook"
+
+msgid "Ghé qua để lại vài dòng ngắn — lời nhắn sẽ hiển thị lên tường sau khi mình duyệt."
+msgstr "Drop by and leave a short note — it will appear on the wall once approved."
+
+msgid "Viết một mảnh giấy note"
+msgstr "Pin a short note"
+
+msgid "Tối đa 280 ký tự. Lời nhắn được kiểm duyệt trước khi hiển thị."
+msgstr "Up to 280 characters. Notes are moderated before appearing on the wall."
+
+msgid "Gửi lên tường"
+msgstr "Post to wall"
+
+msgid "Lời nhắn"
+msgstr "Note"
+
+msgid "Để lại vài dòng ngắn (tối đa 280 ký tự)…"
+msgstr "Leave a short note (max 280 characters)…"
+
+msgid "Tường lời nhắn"
+msgstr "Guestbook wall"
+
+msgid "Chưa có lời nhắn nào. Hãy là người đầu tiên ký tên vào sổ lưu bút!"
+msgstr "No notes yet. Be the first to sign the guestbook!"
+
+msgid "Series"
+msgstr "Series"
+
+msgid "Code ở đâu cũng được"
+msgstr "Code from anywhere"
+
+msgid "Xem bản đồ"
+msgstr "View map"
+
+msgid "Bạn nhận được gì"
+msgstr "What you get"
+
+# HUB-IDEAS-38 C1 Iteration 1 translations
+msgid "Quần đảo Hoàng Sa"
+msgstr "Hoang Sa Archipelago"
+
+msgid "Quần đảo Trường Sa"
+msgstr "Truong Sa Archipelago"
+
+msgid "Bản đồ hành trình Việt Nam gồm 34 tỉnh, thành phố cùng quần đảo Hoàng Sa và quần đảo Trường Sa"
+msgstr "Vietnam travel map featuring 34 provinces and municipalities alongside Hoang Sa and Truong Sa archipelagos"
+
+msgid "Chọn một tỉnh/thành đã đi trên bản đồ hoặc trong danh sách để xem bài viết."
+msgstr "Select a visited province on the map or from the list to view its stories."
+
+msgid "tỉnh / thành đã đi"
+msgstr "provinces visited"
+
+msgid "km đã đi"
+msgstr "km traveled"
+
+msgid "chuyến đi"
+msgstr "trips"
+
+msgid "ngày trên đường"
+msgstr "days on the road"
+
+msgid "Chú giải bản đồ"
+msgstr "Map legend"
+
+msgid "Đã đi"
+msgstr "Visited"
+
+msgid "Chưa đi"
+msgstr "Not yet visited"
+
+#, php-format
+msgid "%1$s: %2$d bài"
+msgid_plural "%1$s: %2$d bài"
+msgstr[0] "%1$s: %2$d post"
+msgstr[1] "%1$s: %2$d posts"
+
+# HUB-IDEAS-38 Iteration 2 translations
+msgid "Hãy chạy kiểm tra trước khi gửi kết quả về email."
+msgstr "Please run a check before emailing the report."
+
+msgid "Bạn đã gửi kết quả quá 3 lần trong giờ này. Vui lòng thử lại sau ít phút."
+msgstr "You have emailed reports more than 3 times this hour. Please try again shortly."
+
+msgid "Kết quả cho địa chỉ này đã được gửi tới email của bạn trong giờ qua."
+msgstr "A report for this URL was already emailed to you within the last hour."
+
+msgid "[%s] Kết quả kiểm tra website"
+msgstr "[%s] Website check report"
+
+msgid "Công cụ kiểm tra những gì"
+msgstr "What this tool checks"
+
+msgid "Cách tính điểm:"
+msgstr "How scoring works:"
+
+msgid "Thang 100 điểm theo trọng số của 13 tiêu chí — mỗi tiêu chí Đạt tính 100% trọng số, Nên tối ưu tính 50% và Cần sửa tính 0%."
+msgstr "Weighted 100-point scale across 13 criteria — Pass earns 100%, Improve earns 50%, and Fix earns 0%."
+
+msgid "Kiểm tra trang có chạy giao thức bảo mật HTTPS và tự chuyển hướng từ HTTP hay không."
+msgstr "Verifies that the page runs over HTTPS and redirects HTTP traffic automatically."
+
+msgid "Đo tốc độ phản hồi máy chủ ban đầu (TTFB) và độ gọn của mã HTML trả về."
+msgstr "Measures initial server response time (TTFB) and the size of the HTML document."
+
+msgid "Đảm bảo có thẻ tiêu đề duy nhất với độ dài khuyến nghị 30–60 ký tự cho Google."
+msgstr "Checks for a unique title tag within Google’s recommended 30–60 character length."
+
+msgid "Kiểm tra sự hiện diện và độ dài 70–160 ký tự của đoạn mô tả hiển thị trên kết quả tìm kiếm."
+msgstr "Verifies a meta description exists within the 70–160 character search snippet range."
+
+msgid "Xác nhận trang có đúng 1 thẻ H1 rõ ràng xác định chủ đề trọng tâm."
+msgstr "Confirms the page has a single, clear H1 heading defining the primary topic."
+
+msgid "Rà soát tỷ lệ ảnh có mô tả alt phục vụ SEO hình ảnh và trình đọc màn hình."
+msgstr "Audits the ratio of images carrying alt text for image SEO and screen readers."
+
+msgid "Kiểm tra khai báo URL chuẩn để tránh trùng lặp nội dung trên công cụ tìm kiếm."
+msgstr "Checks for a canonical link tag to prevent duplicate indexing in search engines."
+
+msgid "Phát hiện sớm thẻ noindex vô tình chặn Google lập chỉ mục trang công khai."
+msgstr "Detects accidental noindex directives that keep public pages out of search results."
+
+msgid "Đảm bảo trang khai báo viewport chuẩn để hiển thị đúng trên điện thoại."
+msgstr "Ensures a proper viewport meta tag is present for mobile responsiveness."
+
+msgid "Kiểm tra thuộc tính lang trên thẻ html giúp trình duyệt và máy tìm kiếm nhận đúng ngôn ngữ."
+msgstr "Checks the html lang attribute so browsers and search engines detect the page language."
+
+msgid "Kiểm tra og:title và og:image để đường dẫn hiển thị đầy đủ khi chia sẻ lên mạng xã hội."
+msgstr "Checks og:title and og:image tags for rich previews when shared on social networks."
+
+msgid "Xác nhận trang có khai báo biểu tượng nhận diện trên tab trình duyệt và kết quả tìm kiếm."
+msgstr "Verifies a favicon link is declared for browser tabs and search result branding."
+
+msgid "Kiểm tra các khối Schema JSON-LD hợp lệ giúp Google hiểu rõ thực thể và loại nội dung trang."
+msgstr "Checks for valid JSON-LD structured data blocks helping search engines understand the page."
+
+msgid "Lời nhắn từ người ghé Trạm"
+msgstr "Notes from visitors"
+
+msgid "TP. HCM"
+msgstr "HCMC"
+
+msgid "Hoàng Sa"
+msgstr "Hoang Sa"
+
+msgid "Trường Sa"
+msgstr "Truong Sa"
+
+msgid "Bản đồ hành trình Việt Nam gồm 34 tỉnh, thành phố cùng Hoàng Sa và Trường Sa"
+msgstr "Vietnam travel map with 34 provinces and municipalities alongside Hoang Sa and Truong Sa"
+
+msgid "Xem các bài →"
+msgstr "View stories →"
+
+msgid "Số ảnh hiện khi rê vào tỉnh"
+msgstr "Photos shown on province hover"
+
+msgid "Tỉnh / thành đi qua (63 đơn vị trước 01/07/2025)"
+msgstr "Provinces visited (63 units before 01/07/2025)"
+
+msgid "Dùng cho tab bản đồ 63 tỉnh. Chọn ở đây thì ô 34 tỉnh phía trên tự được bổ sung khi lưu."
+msgstr "Used for the 63-province map tab. Selecting here automatically adds the corresponding new provinces above on save."
+
+msgid "Hiện tab bản đồ 63 tỉnh (trước 7/2025)"
+msgstr "Show 63-province map tab (before 7/2025)"
+
+msgid "Bản đồ mở mặc định"
+msgstr "Default open map"
+
+msgid "34 tỉnh, thành (từ 7/2025)"
+msgstr "34 provinces (since 7/2025)"
+
+msgid "63 tỉnh, thành (trước 7/2025)"
+msgstr "63 provinces (before 7/2025)"
+
+msgid "Bản đồ Việt Nam 2 tab (34 tỉnh từ 7/2025 và 63 tỉnh trước 7/2025) cùng Hoàng Sa, Trường Sa và danh sách chuyến đi sẽ hiển thị ngoài trang."
+msgstr "2-tab Vietnam map (34 provinces since 7/2025 and 63 provinces before 7/2025) with Hoang Sa, Truong Sa and trip list will render on the frontend."
+
+msgid "Bản đồ hành trình Việt Nam gồm 63 tỉnh, thành phố (trước 7/2025) cùng Hoàng Sa và Trường Sa"
+msgstr "Vietnam travel map with 63 provinces and municipalities (before 7/2025) alongside Hoang Sa and Truong Sa"
+
+msgid "Chọn phiên bản bản đồ hành chính"
+msgstr "Select administrative map version"
+
+msgid "34 tỉnh, thành"
+msgstr "34 provinces"
+
+msgid "· từ 7/2025"
+msgstr "· since 7/2025"
+
+msgid "63 tỉnh, thành"
+msgstr "63 provinces"
+
+msgid "· trước 7/2025"
+msgstr "· before 7/2025"
+
+msgid "%d bài chưa ghi tỉnh cũ"
+msgid_plural "%d bài chưa ghi tỉnh cũ"
+msgstr[0] "%d post missing old province"
+msgstr[1] "%d posts missing old province"
+
+msgid "[%s] Media Offload R2 đã chạm ngưỡng hạn mức"
+msgstr "[%s] Media Offload R2 reached quota threshold"
+
+msgid ""
+"Dung lượng Media Offload trên Cloudflare R2 hiện là %1$s GB / ngưỡng %2$s GB.\n"
+"\n"
+"Các file mới tải lên đang tự động lưu trên hosting để tránh phát sinh phí vượt 10GB miễn phí của R2 ($0.015/GB/tháng). Ảnh cũ trên R2 vẫn hiển thị bình thường.\n"
+"\n"
+"Xem cài đặt: %3$s"
+msgstr ""
+"Media Offload storage on Cloudflare R2 is currently %1$s GB / %2$s GB threshold.\n"
+"\n"
+"New uploads are automatically saved on local hosting to avoid exceeding R2's 10GB free tier ($0.015/GB/month). Existing R2 media continues to be served normally.\n"
+"\n"
+"Open settings: %3$s"
+
+msgid "Media Offload R2 đã chạm ngưỡng hạn mức (%1$s GB / %2$s GB). File mới đang được lưu trên hosting để tránh phát sinh phí. %3$sMở cài đặt Media Offload%4$s."
+msgstr "Media Offload R2 reached its quota threshold (%1$s GB / %2$s GB). New uploads are staying on hosting to avoid overage charges. %3$sOpen Media Offload settings%4$s."
+
+msgid "Video lớn hơn 50MB không tự động đẩy lên R2 (nên đăng YouTube và nhúng youtube-nocookie). File vẫn được lưu an toàn trên hosting."
+msgstr "Videos larger than 50MB are not automatically offloaded to R2 (use YouTube with youtube-nocookie embed instead). The file remains safely on hosting."
+
+msgid "Chưa cấu hình đủ 5 hằng số LACA_R2_* trong wp-config.php."
+msgstr "All 5 LACA_R2_* constants must be defined in wp-config.php."
+
+msgid "Kết nối thất bại ở bước %1$s (%2$s)."
+msgstr "Connection failed at step %1$s (%2$s)."
+
+msgid "Kết nối thành công (PUT → HEAD → DELETE tệp thử hợp lệ)."
+msgstr "Connection succeeded (PUT → HEAD → DELETE healthcheck passed)."
+
+msgid "Hãy bật Media Offload và cấu hình đủ hằng số trước khi đẩy file."
+msgstr "Enable Media Offload and configure all constants before pushing files."
+
+msgid "Đã tính lại dung lượng sử dụng."
+msgstr "Recalculated storage usage."
+
+msgid "Media Offload (Cloudflare R2)"
+msgstr "Media Offload (Cloudflare R2)"
+
+msgid "Media Offload"
+msgstr "Media Offload"
+
+msgid "Chưa thể bật Media Offload vì thiếu hằng số LACA_R2_* trong wp-config.php."
+msgstr "Cannot enable Media Offload because LACA_R2_* constants are missing in wp-config.php."
+
+msgid "Không thể tắt Media Offload vì còn %d tệp đã xoá bản trên hosting. Hãy chạy \"Kéo file về hosting\" trước khi tắt."
+msgid_plural "Không thể tắt Media Offload vì còn %d tệp đã xoá bản trên hosting. Hãy chạy \"Kéo file về hosting\" trước khi tắt."
+msgstr[0] "Cannot disable Media Offload because %d file no longer has a local copy on hosting. Run \"Pull files to hosting\" first."
+msgstr[1] "Cannot disable Media Offload because %d files no longer have local copies on hosting. Run \"Pull files to hosting\" first."
+
+msgid "Đang kiểm tra kết nối (PUT → HEAD → DELETE)…"
+msgstr "Testing connection (PUT → HEAD → DELETE)…"
+
+msgid "Đang tính lại dung lượng…"
+msgstr "Recalculating storage usage…"
+
+msgid "Đang đẩy file cũ lên R2…"
+msgstr "Pushing existing files to R2…"
+
+msgid "Đang kéo file về hosting…"
+msgstr "Pulling files back to hosting…"
+
+msgid "Đang dừng sau lô hiện tại…"
+msgstr "Stopping after the current batch…"
+
+msgid "Đã dừng."
+msgstr "Stopped."
+
+msgid "Đã chạm hạn mức dung lượng, dừng đẩy thêm file mới."
+msgstr "Quota threshold reached; stopped pushing additional files."
+
+msgid "Hoàn tất đẩy file cũ lên R2."
+msgstr "Finished pushing existing files to R2."
+
+msgid "Hoàn tất kéo file về hosting."
+msgstr "Finished pulling files back to hosting."
+
+msgid "Lỗi kết nối khi gửi yêu cầu AJAX."
+msgstr "Connection error while sending AJAX request."
+
+msgid "Kéo file về hosting sẽ tải lại các bản đã xoá và xoá meta offload (không xoá file trên R2). Tiếp tục?"
+msgstr "Pulling files to hosting will re-download deleted local copies and remove offload metadata (files on R2 are kept). Continue?"
+
+msgid "Đã xử lý: %1$d (thành công: %2$d, bỏ qua: %3$d, lỗi: %4$d)"
+msgstr "Processed: %1$d (succeeded: %2$d, skipped: %3$d, failed: %4$d)"
+
+msgid "Đã xử lý: %1$d (thành công: %2$d, tải lại: %3$d tệp, lỗi: %4$d)"
+msgstr "Processed: %1$d (succeeded: %2$d, restored: %3$d files, failed: %4$d)"
+
+msgid "Media Offload — Cloudflare R2 & CDN"
+msgstr "Media Offload — Cloudflare R2 & CDN"
+
+msgid "Tự động đẩy ảnh/video lên Cloudflare R2 và phục vụ qua domain CDN. Mỗi tệp tự ghi nhận vị trí lưu trong meta _laca_offload nên bật/tắt hoặc đầy hạn mức không làm hỏng ảnh cũ."
+msgstr "Automatically offload images/videos to Cloudflare R2 and serve them via your CDN domain. Each attachment records its storage location in _laca_offload meta so toggling or hitting quota never breaks existing media."
+
+msgid "Chưa cấu hình:"
+msgstr "Not configured:"
+
+msgid "Thiếu hằng số kết nối R2 trong tệp wp-config.php. Khóa bí mật chỉ khai báo bằng hằng số PHP, không lưu trong cơ sở dữ liệu."
+msgstr "Missing R2 connection constants in wp-config.php. Secrets are configured strictly via PHP constants and are never stored in the database."
+
+msgid "Các hằng số còn thiếu:"
+msgstr "Missing constants:"
+
+msgid "Xem hướng dẫn cài đặt từng bước tại tệp %s trong thư mục theme."
+msgstr "See the step-by-step setup guide at %s in the theme directory."
+
+msgid "Trạng thái kết nối & Dung lượng"
+msgstr "Connection Status & Storage"
+
+msgid "Trạng thái module"
+msgstr "Module status"
+
+msgid "Đang bật (hoạt động)"
+msgstr "Enabled (active)"
+
+msgid "Đang tắt (dùng URL hosting)"
+msgstr "Disabled (using hosting URLs)"
+
+msgid "Bucket R2"
+msgstr "R2 Bucket"
+
+msgid "Domain CDN công khai"
+msgstr "Public CDN domain"
+
+msgid "Dung lượng đã dùng / Hạn mức"
+msgstr "Used storage / Quota"
+
+msgid "Lưu ý: Cloudflare R2 không tự chặn ở mức miễn phí 10GB (vượt mức tính $0,015/GB/tháng). Ngưỡng mặc định 9,5GB giúp tự chuyển về hosting trước khi phát sinh phí."
+msgstr "Note: Cloudflare R2 does not auto-cap at the 10GB free tier (overages cost $0.015/GB/month). The default 9.5GB limit automatically falls back to hosting before charges occur."
+
+msgid "Số lượng tệp Media"
+msgstr "Media file counts"
+
+msgid "Đang ở R2: %1$d · Đang ở hosting: %2$d · Đã xoá bản hosting: %3$d"
+msgstr "On R2: %1$d · On hosting: %2$d · Local copy deleted: %3$d"
+
+msgid "Bật Media Offload"
+msgstr "Enable Media Offload"
+
+msgid "Đẩy tệp mới lên Cloudflare R2 và phục vụ qua CDN"
+msgstr "Offload new uploads to Cloudflare R2 and serve via CDN"
+
+msgid "Đang có tệp đã xoá bản trên hosting — cần chạy \"Kéo file về hosting\" trước khi tắt module."
+msgstr "Some attachments no longer have local copies — run \"Pull files to hosting\" before disabling."
+
+msgid "Thư mục gốc trong bucket (prefix)"
+msgstr "Bucket folder prefix"
+
+msgid "Mặc định theo tên miền site để nhiều website có thể dùng chung một bucket R2 mà không ghi đè tệp của nhau."
+msgstr "Defaults to the site hostname so multiple sites can safely share one R2 bucket without collisions."
+
+msgid "Loại tệp đẩy lên R2"
+msgstr "File types to offload"
+
+msgid "Ảnh (WebP, JPG, PNG, GIF và SVG đã qua SvgUploadGuard)"
+msgstr "Images (WebP, JPG, PNG, GIF, and SVG approved by SvgUploadGuard)"
+
+msgid "Video ngắn (MP4, WebM ≤ 50MB; video lớn hơn nên dùng YouTube)"
+msgstr "Short videos (MP4, WebM ≤ 50MB; use YouTube for larger videos)"
+
+msgid "Tài liệu (PDF)"
+msgstr "Documents (PDF)"
+
+msgid "Xoá bản trên hosting"
+msgstr "Delete local copy"
+
+msgid "Xoá tệp trên hosting sau khi HEAD xác minh đúng kích thước trên R2"
+msgstr "Delete local hosting copy after HEAD verifies exact byte size on R2"
+
+msgid "Khuyên chỉ bật sau khi đã kiểm tra kết nối, chạy wp laca-media verify và có bản sao lưu."
+msgstr "Recommended only after testing connection, running wp laca-media verify, and keeping a backup."
+
+msgid "Ngưỡng hạn mức (GB)"
+msgstr "Quota threshold (GB)"
+
+msgid "Khi chạm hạn mức"
+msgstr "When quota is reached"
+
+msgid "Lưu tệp mới ở hosting (mặc định, tránh phát sinh phí R2)"
+msgstr "Save new files on hosting (default, avoids R2 overage fees)"
+
+msgid "Tiếp tục đẩy lên R2 (chấp nhận trả phí phần vượt 10GB)"
+msgstr "Continue offloading to R2 (accept overage fees above 10GB)"
+
+msgid "Đồng bộ theo lô (20 tệp / lượt)"
+msgstr "Batch sync (20 files / request)"
+
+msgid "Với thư viện lớn, nên dùng WP-CLI: wp laca-media status | push | pull | verify."
+msgstr "For large media libraries, prefer WP-CLI: wp laca-media status | push | pull | verify."
+
+msgid "Đẩy file cũ lên R2"
+msgstr "Push existing files to R2"
+
+msgid "Kéo file về hosting"
+msgstr "Pull files to hosting"
+
+msgid "Dừng"
+msgstr "Stop"
+
+msgid "Media Offload chưa bật hoặc thiếu hằng số LACA_R2_* trong wp-config.php."
+msgstr "Media Offload is disabled or missing LACA_R2_* constants in wp-config.php."
+
+msgid "Đã chạm ngưỡng hạn mức dung lượng, dừng đẩy thêm tệp."
+msgstr "Quota threshold reached; stopped pushing files."
+
+msgid "Hoàn tất push: đã xử lý %1$d (đẩy lên: %2$d, bỏ qua: %3$d, lỗi: %4$d)."
+msgstr "Push complete: processed %1$d (uploaded: %2$d, skipped: %3$d, failed: %4$d)."
+
+msgid "Hoàn tất pull: đã xử lý %1$d (thành công: %2$d, tải lại: %3$d tệp, lỗi: %4$d)."
+msgstr "Pull complete: processed %1$d (succeeded: %2$d, restored: %3$d files, failed: %4$d)."
+
+msgid "Thiếu hằng số LACA_R2_* trong wp-config.php."
+msgstr "Missing LACA_R2_* constants in wp-config.php."
+
+msgid "Phát hiện %1$d tệp thiếu hoặc lệch kích thước (hợp lệ: %2$d tệp, đã kiểm: %3$d attachment)."
+msgstr "Found %1$d missing or size-mismatched files (valid: %2$d files, checked: %3$d attachments)."
+
+msgid "Xác minh sạch: %1$d tệp trên %2$d attachment đều hợp lệ trên R2."
+msgstr "Verification passed: %1$d files across %2$d attachments are valid on R2."
+
+msgid "%1$d tệp chỉ còn trên R2 nhưng thiếu cấu hình R2 trong wp-config.php — ảnh đang bị vỡ. %2$sXem cài đặt & hướng dẫn%3$s."
+msgid_plural "%1$d tệp chỉ còn trên R2 nhưng thiếu cấu hình R2 trong wp-config.php — ảnh đang bị vỡ. %2$sXem cài đặt & hướng dẫn%3$s."
+msgstr[0] "%1$d file exists only on R2 while R2 configuration is missing in wp-config.php — images are broken. %2$sView settings & guide%3$s."
+msgstr[1] "%1$d files exist only on R2 while R2 configuration is missing in wp-config.php — images are broken. %2$sView settings & guide%3$s."
+
+msgid "Kéo file về hosting sẽ tải lại các bản đã xoá, xác minh đủ kích thước rồi xoá bản trên R2 và gỡ meta offload. Tiếp tục?"
+msgstr "Pulling files to hosting will re-download deleted local copies, verify byte sizes, then delete objects on R2 and remove offload metadata. Continue?"
+
+msgid "Kéo file về hosting & xoá bản trên R2"
+msgstr "Pull files to hosting & delete on R2"
+
+msgid "Ảnh ghim quanh bản đồ"
+msgstr "Pinned photos around map"
+
+msgid "Tự động (máy tính bật, điện thoại tắt)"
+msgstr "Auto (on for desktop, off for mobile)"
+
+msgid "Luôn bật"
+msgstr "Always on"
+
+msgid "Luôn tắt"
+msgstr "Always off"
+
+msgid "Số ảnh ghim mỗi tỉnh"
+msgstr "Pinned photos per province"
+
+msgid "Tối đa ảnh ghim"
+msgstr "Maximum pinned photos"
+
+msgid "Hiện nút Ẩn/Hiện ảnh cho người xem"
+msgstr "Show Hide/Show photos toggle"
+
+msgid "Hiện ảnh"
+msgstr "Show photos"
+
+msgid "Ẩn ảnh"
+msgstr "Hide photos"
+
+msgid "Editorial: Album ảnh"
+msgstr "Editorial: Photo Album"
+
+msgid "Album ảnh chưa có ảnh nào — hãy chọn ảnh trong thanh bên."
+msgstr "No photos in album yet — select images in the sidebar."
+
+msgid "Xem ảnh lớn: %s"
+msgstr "View full image: %s"
+
+msgid "Ảnh trong album"
+msgstr "Album photo"
+
+msgid "Ghi chú album"
+msgstr "Album note"
+
+msgid "Điều hướng dải ảnh"
+msgstr "Photo strip navigation"
+
+msgid "Cuộn sang trái"
+msgstr "Scroll left"
+
+msgid "Cuộn sang phải"
+msgstr "Scroll right"
+
+msgid "Lưới khảm"
+msgstr "Mosaic"
+
+msgid "Gợi ý 5–12 ảnh (ô lớn 3×2 + ô nhỏ/ngang kín hàng)."
+msgstr "Suggested 5–12 photos (3×2 hero + smaller tiles filling rows cleanly)."
+
+msgid "Cột so le"
+msgstr "Masonry"
+
+msgid "Gợi ý 6+ ảnh (giữ nguyên tỉ lệ gốc, 3 cột máy tính)."
+msgstr "Suggested 6+ photos (preserves natural aspect ratios, 3 desktop columns)."
+
+msgid "Nhật ký dán ảnh"
+msgstr "Scrapbook"
+
+msgid "Gợi ý 3–7 ảnh (polaroid nghiêng + băng keo + chữ viết tay)."
+msgstr "Suggested 3–7 photos (tilted polaroids, tape, handwritten notes)."
+
+msgid "Collage giấy xé"
+msgstr "Torn Paper Collage"
+
+msgid "Gợi ý 3–4 ảnh (ảnh lớn nghiêng + dải giấy xé viết tay)."
+msgstr "Suggested 3–4 photos (tilted frames with torn paper note strip)."
+
+msgid "Dải chữ dọc"
+msgstr "Filmstrip"
+
+msgid "Gợi ý 4–8 ảnh (chữ dọc bên trái + lưới 2 cột + tiêu đề lớn)."
+msgstr "Suggested 4–8 photos (vertical meta on left, 2-column grid, display title)."
+
+msgid "Dải ngang cuộn"
+msgstr "Horizontal Strip"
+
+msgid "Gợi ý 5+ ảnh (1 hàng cao bằng nhau, cuộn ngang có nút ‹ ›)."
+msgstr "Suggested 5+ photos (equal-height scrollable row with ‹ › buttons)."
+
+msgid "Chọn bố cục album"
+msgstr "Choose album layout"
+
+msgid "Độ rộng khối"
+msgstr "Block width"
+
+msgid "Cột đọc (760px)"
+msgstr "Reading column (760px)"
+
+msgid "Rộng (1240px)"
+msgstr "Wide (1240px)"
+
+msgid "Toàn chiều rộng"
+msgstr "Full width"
+
+msgid "Căn lề tiêu đề / ghi chú"
+msgstr "Title / note alignment"
+
+msgid "Trái"
+msgstr "Left"
+
+msgid "Giữa"
+msgstr "Center"
+
+msgid "Tiêu đề album (tuỳ chọn)"
+msgstr "Album title (optional)"
+
+msgid "Dòng phụ (ngày · địa điểm)"
+msgstr "Meta line (date · location)"
+
+msgid "10/2025 · Hà Giang"
+msgstr "10/2025 · Ha Giang"
+
+msgid "Ghi chú ngắn (chữ viết tay / dòng dưới)"
+msgstr "Short note (handwritten / footer line)"
+
+msgid "Hà Giang mùa tam giác mạch…"
+msgstr "Ha Giang buckwheat blossom season…"
+
+msgid "Tông màu ảnh"
+msgstr "Photo tone"
+
+msgid "Màu gốc"
+msgstr "Original color"
+
+msgid "Trắng đen (rê chuột hiện màu)"
+msgstr "Monochrome (color on hover)"
+
+msgid "Hiện chú thích dưới ảnh"
+msgstr "Show captions under photos"
+
+msgid "Bố cục Nhật ký dán ảnh luôn hiện chú thích viết tay nếu có."
+msgstr "Scrapbook layout always displays handwritten captions when set."
+
+msgid "Mở lightbox xem ảnh lớn"
+msgstr "Open lightbox on click"
+
+msgid "Thư viện ảnh"
+msgstr "Photo gallery"
+
+msgid "Chọn ảnh cho album"
+msgstr "Select album photos"
+
+msgid "Ảnh %d"
+msgstr "Photo %d"
+
+msgid "Văn bản thay thế (alt)"
+msgstr "Alternative text (alt)"
+
+msgid "Để trống để lấy alt từ Media Library"
+msgstr "Leave empty to inherit alt from Media Library"
+
+msgid "Nhập chú thích ngắn…"
+msgstr "Enter a short caption…"
+
+msgid "Kéo thả để đổi thứ tự ảnh:"
+msgstr "Drag to reorder photos:"
+
+msgid "Xem ảnh lớn"
+msgstr "View full image"
+
+msgctxt "lightbox navigation"
+msgid "Ảnh trước"
+msgstr "Previous photo"
+
+msgctxt "lightbox navigation"
+msgid "Ảnh sau"
+msgstr "Next photo"
+
+msgid "%1$d / %2$d"
+msgstr "%1$d / %2$d"
+
+msgid "Đang tải ảnh…"
+msgstr "Loading photo…"
+
+msgid "Viết tay"
+msgstr "Handwritten"
+
+msgid "Chữ hoa trang trí"
+msgstr "Decorative Caps"
+
+msgid "Poster đậm"
+msgstr "Bold Poster"
+
+msgid "Chữ hẹp cao"
+msgstr "Tall Condensed"
+
+msgid "Chữ tròn"
+msgstr "Rounded"
+
+msgid "Mặc định (theo bố cục)"
+msgstr "Default (by layout)"
+
+msgid "Font của theme"
+msgstr "Theme font"
+
+msgid "Font trang trí"
+msgstr "Decorative font"
+
+msgid "Chọn font hiển thị"
+msgstr "Select display font"
+
+msgid "Lưu ý: font poster/hẹp đẹp nhất từ cỡ 28px trở lên (H1–H3)."
+msgstr "Note: poster/narrow fonts look best at 28px or larger (H1–H3)."
+
+msgid "Font nét mảnh sẽ tự giữ cỡ tối thiểu 18px để dễ đọc."
+msgstr "Thin stroke fonts automatically keep a 18px minimum size for readability."
+
+msgid "Font dòng tuyên ngôn"
+msgstr "Statement headline font"
+
+msgid "Font câu trích dẫn"
+msgstr "Quote text font"
+
+msgid "Font tiêu đề"
+msgstr "Heading font"
+
+msgid "+%d ảnh"
+msgid_plural "+%d ảnh"
+msgstr[0] "+%d photo"
+msgstr[1] "+%d photos"
+
+msgid "Xem thêm %1$d ảnh: %2$s"
+msgstr "View %1$d more photos: %2$s"
+
+msgid "Nhật ký theo ngày"
+msgstr "Dated Grid"
+
+msgid "Poster chữ lớn"
+msgstr "Big Type Poster"
+
+msgid "Travel diary"
+msgstr "Travel Diary"
+
+msgid "Khung cắt chéo"
+msgstr "Slanted Panels"
+
+msgid "Bộ ba tối giản"
+msgstr "Minimal Trio"
+
+msgid "Dải sóng"
+msgstr "Wave Ribbon"
+
+msgid "Chữ dọc lớn"
+msgstr "Vertical Big Word"
+
+msgid "Đẹp nhất với 5–12 ảnh."
+msgstr "Best with 5–12 photos."
+
+msgid "Đẹp nhất với 6+ ảnh (giữ tỉ lệ gốc)."
+msgstr "Best with 6+ photos (preserves natural ratios)."
+
+msgid "Đẹp nhất với 3–7 ảnh (polaroid 3 cỡ chồng lên nhau)."
+msgstr "Best with 3–7 photos (overlapping S/M/L polaroids)."
+
+msgid "Đẹp nhất với 3–4 ảnh (ảnh viền xé + dải ghi chú)."
+msgstr "Best with 3–4 photos (torn-edge photos + note strip)."
+
+msgid "Đẹp nhất với 4–8 ảnh (chữ dọc bên trái + tiêu đề lớn)."
+msgstr "Best with 4–8 photos (vertical meta + display title)."
+
+msgid "Đẹp nhất với 5+ ảnh (cuộn ngang có nút ‹ ›)."
+msgstr "Best with 5+ photos (horizontal scroll with ‹ › buttons)."
+
+msgid "Đẹp nhất với 3–9 ảnh (caption thành tiêu đề địa điểm đậm)."
+msgstr "Best with 3–9 photos (captions become bold location headings)."
+
+msgid "Đẹp nhất với 4–7 ảnh (dùng | hoặc xuống dòng ở tiêu đề)."
+msgstr "Best with 4–7 photos (use | or line breaks in title)."
+
+msgid "Đẹp nhất với 5–8 ảnh (ảnh bao quanh thẻ giấy xé ở giữa)."
+msgstr "Best with 5–8 photos (photos surrounding a central torn card)."
+
+msgid "Đẹp nhất với 4–6 ảnh (các ô cắt chéo song song)."
+msgstr "Best with 4–6 photos (parallel diagonal-sliced panels)."
+
+msgid "Đẹp nhất với đúng 3 ảnh (1 đứng lớn + 2 nhỏ lệch tầng)."
+msgstr "Best with 3 photos (1 tall portrait + 2 staggered smaller)."
+
+msgid "Đẹp nhất với 4 ảnh (lưới 2×2 + dải chữ lượn sóng)."
+msgstr "Best with 4 photos (2×2 grid + wavy textPath ribbon)."
+
+msgid "Đẹp nhất với 4–6 ảnh (chữ lớn xếp dọc đè lên lưới ảnh)."
+msgstr "Best with 4–6 photos (large vertical word overlaid on grid)."
+
+msgid "Căn lề"
+msgstr "Alignment & Width"
+
+msgid "Dùng dấu | để ngắt từng dòng chữ lớn (vd: HÀ GIANG | MÙA THU)."
+msgstr "Use | to split stacked display words (e.g. HA GIANG | AUTUMN)."
+
+msgid "Ghi chú ngắn (chữ viết tay / dải sóng)"
+msgstr "Short note (handwritten / wave ribbon)"
+
+msgid "3 NGÀY · 5 THÀNH PHỐ"
+msgstr "3 DAYS · 5 CITIES"
+
+msgid "Font chữ"
+msgstr "Typography"
+
+msgid "Font tiêu đề album"
+msgstr "Album title font"
+
+msgid "Font ghi chú (note)"
+msgstr "Note font"
+
+msgid "Font chú thích ảnh (caption)"
+msgstr "Photo caption font"
+
+msgid "Font chữ lớn (Poster / Dọc / Địa điểm)"
+msgstr "Display word font (Poster / Vertical / Place)"
+
+msgid "Giao diện"
+msgstr "Appearance"
+
+msgid "Bố cục Nhật ký dán ảnh, Travel diary và Nhật ký theo ngày luôn hiện chú thích nếu có."
+msgstr "Scrapbook, Travel diary, and Dated Grid layouts always display captions when set."
+
+msgid "Xem thêm %d ảnh"
+msgid_plural "Xem thêm %d ảnh"
+msgstr[0] "View %d more photo"
+msgstr[1] "View %d more photos"
+
+msgid "Đẹp nhất với 3–9 ảnh (ảnh cùng chú thích liên tiếp gom thành nhóm địa điểm)."
+msgstr "Best with 3–9 photos (consecutive photos sharing a caption group under one location heading)."
+
+msgid "Đẹp nhất với 4–6 ảnh (cột trái chữ xếp chồng bằng dấu |, cột phải 2 cột ảnh so le)."
+msgstr "Best with 4–6 photos (stacked display words on the left via |, staggered 2-column photos on the right)."
+
+msgid "Đẹp nhất với 5–8 ảnh (lưới vuông 3×3 phẳng, ô giữa chứa tiêu đề và ghi chú)."
+msgstr "Best with 5–8 photos (flat 3×3 square grid with title and note in the center cell)."
+
+msgid "Đẹp nhất với 4–5 ảnh (một dải ngang có khe cắt chéo 6° song song)."
+msgstr "Best with 4–5 photos (single horizontal strip with parallel 6° diagonal seams)."
+
+msgid "Đẹp nhất với 3 ảnh (1 ảnh đứng 4:5 bên trái + 2 ảnh ngang 3:2 và tiêu đề bên phải)."
+msgstr "Best with 3 photos (one 4:5 portrait left + two 3:2 landscapes and title on the right)."
+
+msgid "Đẹp nhất với 4 ảnh (lưới 2×2 + một dòng chữ uốn nhẹ ở giữa)."
+msgstr "Best with 4 photos (2×2 grid with a subtle curved text line between rows)."
+
+msgid "Đẹp nhất với 4–6 ảnh (cột chữ dọc tách riêng bên trái + lưới 3 cột ảnh bên phải)."
+msgstr "Best with 4–6 photos (dedicated vertical word column on the left + 3-column photo grid on the right)."
+
+msgid "Poster, Travel diary, Khung cắt chéo và Chữ dọc lớn chỉ hiện chú thích trong lightbox; Nhật ký theo ngày dùng chú thích làm tên địa điểm."
+msgstr "Poster, Travel diary, Slanted, and Big Word show captions only in the lightbox; Dated Grid uses captions as location headings."
+
+msgid "Độ rộng khung"
+msgstr "Frame width"
+
+msgid "Cột đọc"
+msgstr "Reading column"
+
+msgid "Tràn màn hình"
+msgstr "Full width"
+
+msgid "Rộng và Tràn màn hình sẽ vượt ra ngoài cột chữ của bài viết."
+msgstr "Wide and Full width extend beyond the article reading column."
+
+msgid "PC"
+msgstr "PC"
+
+msgid "Tablet"
+msgstr "Tablet"
+
+msgid "Mobile"
+msgstr "Mobile"
+
+msgid "Độ rộng khung (%)"
+msgstr "Frame width (%)"
+
+msgid "Tính theo bề rộng màn hình, kể cả khi album nằm trong bài viết."
+msgstr "Calculated relative to screen width, even inside an article."
+
+msgid "Vị trí khung"
+msgstr "Frame alignment"
+
+msgid "Căn chữ tiêu đề / ghi chú"
+msgstr "Title & note text alignment"
+
+msgid "Hiện tất cả ảnh"
+msgstr "Show all photos"
+
+msgid "Số ảnh hiển thị"
+msgstr "Visible photos"
+
+msgid "Theo bố cục"
+msgstr "Layout default"
+
+msgid "Bố cục này đẹp nhất với %s ảnh. Ảnh dư sẽ gộp vào nhãn \"+N\"."
+msgstr "This layout looks best with %s photos. Extra photos are grouped under the \"+N\" badge."
