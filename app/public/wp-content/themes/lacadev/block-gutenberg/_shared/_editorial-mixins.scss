@@ -273,3 +273,17 @@
   border-bottom: 2px solid $edRule;
   margin-bottom: $edSectionHeadGap;
 }
+
+/// Breakout beyond the reading column, centered to the viewport.
+/// Uses --ed-gutter (page horizontal margin) so content never touches viewport edges.
+@mixin ed-breakout($max: null) {
+  @if $max {
+    width: min(#{$max}, calc(100vw - 2 * var(--ed-gutter)));
+    margin-inline: calc(50% - min(#{$max}, calc(100vw - 2 * var(--ed-gutter))) / 2);
+  } @else {
+    width: calc(100vw - 2 * var(--ed-gutter));
+    margin-inline: calc(50% - calc(100vw - 2 * var(--ed-gutter)) / 2);
+  }
+
+  max-width: none;
+}

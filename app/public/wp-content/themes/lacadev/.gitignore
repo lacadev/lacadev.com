@@ -37,3 +37,4 @@ package-lock.json
 .phpunit.cache
 /tests
 /phpunit.xml.dist
+resources/fontstemp/

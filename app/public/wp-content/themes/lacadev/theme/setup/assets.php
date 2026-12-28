@@ -99,6 +99,15 @@ function app_action_theme_enqueue_assets()
         'isMobile'   => wp_is_mobile(),
         'currentUrl' => get_permalink(),
         'distUrl'    => trailingslashit($dist_url),
+        'lightbox'   => [
+            'dialogLabel' => __('Xem ảnh lớn', 'laca'),
+            'close'       => __('Đóng', 'laca'),
+            'prev'        => _x('Ảnh trước', 'lightbox navigation', 'laca'),
+            'next'        => _x('Ảnh sau', 'lightbox navigation', 'laca'),
+            /* translators: 1: current image index, 2: total images in album */
+            'counter'     => __('%1$d / %2$d', 'laca'),
+            'loading'     => __('Đang tải ảnh…', 'laca'),
+        ],
     ]);
 }
 
@@ -403,8 +412,10 @@ function app_action_login_enqueue_assets()
 
     // Force override login logo in case theme CSS uses !important.
     if (!empty($login_logo_url)) {
-        $safe_logo_url = esc_url_raw($login_logo_url);
-        $login_logo_css = "#login h1 a{background-image:url('{$safe_logo_url}') !important;}";
+        $safe_logo_url      = esc_url_raw($login_logo_url);
+        $safe_dark_logo_url = esc_url_raw(get_template_directory_uri() . '/../resources/images/logo/logo-horizontal-brush-dark.svg');
+        $login_logo_css     = "#login h1 a{background-image:url('{$safe_logo_url}') !important;}"
+            . "body.login-phase-dusk #login h1 a,body.login-phase-night #login h1 a{background-image:url('{$safe_dark_logo_url}') !important;}";
         wp_add_inline_style('theme-login-css-bundle', $login_logo_css);
     }
 }

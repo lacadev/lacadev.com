@@ -47,6 +47,10 @@
 			"default": [],
 			"translatable": true
 		},
+		"titleFont": {
+			"type": "string",
+			"default": ""
+		},
 		"__isPreview": {
 			"type": "boolean",
 			"default": false

@@ -32,10 +32,26 @@ $layout = isset($attributes['layout']) && in_array((string) $attributes['layout'
 
 $count = isset($attributes['count']) ? max(1, min(6, absint($attributes['count']))) : 3;
 
-$eyebrow = isset($attributes['eyebrow']) ? trim((string) $attributes['eyebrow']) : '';
-$title   = isset($attributes['title']) && trim((string) $attributes['title']) !== ''
+$eyebrow    = isset($attributes['eyebrow']) ? trim((string) $attributes['eyebrow']) : '';
+$title      = isset($attributes['title']) && trim((string) $attributes['title']) !== ''
     ? trim((string) $attributes['title'])
     : __('Khách hàng nói gì', 'laca');
+$quote_font = isset($attributes['quoteFont']) ? sanitize_key((string) $attributes['quoteFont']) : '';
+$q_stack    = ($quote_font !== '' && function_exists('laca_display_font_stack')) ? laca_display_font_stack($quote_font) : '';
+$q_weight   = ($q_stack !== '' && function_exists('laca_display_font_weight')) ? laca_display_font_weight($quote_font) : 0;
+$q_thin     = ($q_stack !== '' && function_exists('laca_display_font_is_thin')) ? laca_display_font_is_thin($quote_font) : false;
+$q_fallback = ($q_stack !== '' && function_exists('laca_display_font_inline_fallback'))
+    ? laca_display_font_inline_fallback([$quote_font])
+    : '';
+$q_classes  = ['testimonial-card__quote'];
+$q_style    = '';
+if ($q_stack !== '') {
+    $q_classes[] = 'has-laca-font';
+    if ($q_thin) {
+        $q_classes[] = 'has-laca-font--thin';
+    }
+    $q_style = sprintf(' style="--laca-font:%s;--laca-font-weight:%d;"', esc_attr($q_stack), $q_weight);
+}
 
 $items = [];
 
@@ -189,6 +205,7 @@ $anchor_attr = !empty($attributes['anchor'])
     : '';
 ?>
 
+<?php echo $q_fallback; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- whitelisted font-face style ?>
 <section<?php echo $anchor_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="<?php echo esc_attr(implode(' ', $classes)); ?>">
     <div class="ed-wrap">
         <div class="ed-section-head">
@@ -203,7 +220,7 @@ $anchor_attr = !empty($attributes['anchor'])
         <div class="testimonial-list <?php echo esc_attr($cols_class); ?>">
             <?php foreach ($items as $entry) : ?>
                 <figure class="testimonial-card">
-                    <blockquote class="testimonial-card__quote">
+                    <blockquote class="<?php echo esc_attr(implode(' ', $q_classes)); ?>"<?php echo $q_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
                         <span class="testimonial-card__mark" aria-hidden="true">“</span>
                         <p><?php echo esc_html($entry['quote']); ?></p>
                     </blockquote>

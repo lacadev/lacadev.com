@@ -1,0 +1,231 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixin" as mix;
+
+// Shared Image Lightbox (single legacy images + grouped [data-laca-gallery] albums)
+.laca-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $edSpace6 $edSpace8;
+  background-color: rgba(12, 12, 12, 0.92);
+  color: $edOnBand;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity $edDur $edEase, visibility $edDur $edEase;
+
+  @include mix.maxWidth($sm) {
+    padding: $edSpace6 $edSpace3;
+  }
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  &__topbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $edSpace4 $edSpace5;
+    pointer-events: none;
+    z-index: 3;
+
+    @include mix.maxWidth($sm) {
+      padding: $edSpace3 $edSpace4;
+    }
+  }
+
+  &__counter {
+    margin: 0;
+    font-family: $edFontDisplay;
+    font-size: $edFsSm;
+    font-weight: $medium;
+    letter-spacing: 0.06em;
+    color: $edOnBandMuted;
+    pointer-events: auto;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(44);
+    height: rem(44);
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background-color: rgba(18, 18, 18, 0.55);
+    color: $edOnBand;
+    font-size: rem(24);
+    line-height: 1;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: border-color $edDurFast $edEase, background-color $edDurFast $edEase, color $edDurFast $edEase, opacity $edDurFast $edEase;
+
+    &:hover:not(:disabled) {
+      border-color: $edAccent;
+      color: $edAccent;
+      background-color: rgba(18, 18, 18, 0.82);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $edAccent;
+      outline-offset: 2px;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__close {
+    margin-left: auto;
+    font-size: rem(20);
+  }
+
+  &__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    font-size: rem(30);
+
+    &--prev {
+      left: $edSpace4;
+
+      @include mix.maxWidth($sm) {
+        left: $edSpace2;
+      }
+    }
+
+    &--next {
+      right: $edSpace4;
+
+      @include mix.maxWidth($sm) {
+        right: $edSpace2;
+      }
+    }
+  }
+
+  &__stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 90vw;
+    max-height: 78vh;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  &__img {
+    display: block;
+    max-width: 90vw;
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    box-shadow: 0 12px 44px rgba(0, 0, 0, 0.55);
+    transform: scale(0.96);
+    opacity: 1;
+    transition: transform $edDur $edEase, opacity $edDurFast $edEase;
+  }
+
+  &.is-open &__img {
+    transform: scale(1);
+  }
+
+  &.is-loading &__img {
+    opacity: 0.25;
+  }
+
+  &__spinner {
+    position: absolute;
+    width: rem(32);
+    height: rem(32);
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    border-top-color: $edAccent;
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    animation: laca-lb-spin 0.75s linear infinite;
+  }
+
+  &.is-loading &__spinner {
+    opacity: 1;
+  }
+
+  &__foot {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $edSpace1;
+    padding: $edSpace3 $edSpace5 $edSpace4;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  &__caption {
+    margin: 0;
+    max-width: min(82vw, rem(720));
+    font-family: $edFontText;
+    font-size: $edFsSm;
+    line-height: $edLhUi;
+    color: $edOnBand;
+    pointer-events: auto;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__meta {
+    margin: 0;
+    max-width: min(82vw, rem(720));
+    font-family: $edFontDisplay;
+    font-size: $edFs2xs;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $edOnBandMuted;
+    pointer-events: auto;
+
+    &:empty {
+      display: none;
+    }
+  }
+}
+
+@keyframes laca-lb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .laca-lightbox,
+  .laca-lightbox__img,
+  .laca-lightbox__btn {
+    transition: none;
+  }
+
+  .laca-lightbox__spinner {
+    animation: none;
+  }
+}

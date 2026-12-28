@@ -23,6 +23,9 @@ require_once APP_APP_HELPERS_DIR . 'functions.php';
 require_once APP_APP_HELPERS_DIR . 'ajax.php';
 require_once APP_APP_HELPERS_DIR . 'hooks.php';
 require_once APP_APP_HELPERS_DIR . 'template_tags.php';
+if (file_exists(APP_APP_HELPERS_DIR . 'kses.php')) {
+    require_once APP_APP_HELPERS_DIR . 'kses.php';
+}
 if (file_exists(APP_APP_HELPERS_DIR . 'woocommerce.php')) {
     require_once APP_APP_HELPERS_DIR . 'woocommerce.php';
 }
@@ -44,6 +47,15 @@ if (file_exists(APP_APP_HELPERS_DIR . 'seo-schema.php')) {
 }
 if (file_exists(APP_APP_HELPERS_DIR . 'series.php')) {
     require_once APP_APP_HELPERS_DIR . 'series.php';
+}
+if (file_exists(APP_APP_HELPERS_DIR . 'provinces.php')) {
+    require_once APP_APP_HELPERS_DIR . 'provinces.php';
+}
+if (file_exists(APP_APP_HELPERS_DIR . 'guestbook.php')) {
+    require_once APP_APP_HELPERS_DIR . 'guestbook.php';
+}
+if (file_exists(APP_APP_HELPERS_DIR . 'display-fonts.php')) {
+    require_once APP_APP_HELPERS_DIR . 'display-fonts.php';
 }
 require_once APP_APP_SETUP_DIR . 'users/auth.php';
 require_once get_template_directory() . '/setup/admin-ui.php';

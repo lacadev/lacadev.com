@@ -79,93 +79,337 @@ export function initCopyCode( root = document ) {
 	);
 }
 
-// ─── 3. Image Lightbox ────────────────────────────────────────────────────────
+// ─── 3. Image Lightbox (single + grouped [data-laca-gallery]) ─────────────────
 
-export function initImageLightbox( root = document ) {
-	// Inject styles once
-	if ( ! document.getElementById( 'laca-lightbox-style' ) ) {
-		const style = document.createElement( 'style' );
-		style.id = 'laca-lightbox-style';
-		style.textContent = `
-			#laca-lightbox {
-				position: fixed; inset: 0; z-index: 99999;
-				background: rgba(0,0,0,.92);
-				display: flex; align-items: center; justify-content: center;
-				opacity: 0; pointer-events: none;
-				transition: opacity .25s;
-			}
-			#laca-lightbox.is-open { opacity: 1; pointer-events: auto; }
-			#laca-lightbox img {
-				max-width: 92vw; max-height: 88vh;
-				border-radius: 4px;
-				box-shadow: 0 8px 40px rgba(0,0,0,.6);
-				transform: scale(.94);
-				transition: transform .25s;
-				object-fit: contain;
-			}
-			#laca-lightbox.is-open img { transform: scale(1); }
-			#laca-lightbox-close {
-				position: absolute; top: 16px; right: 20px;
-				color: #fff; font-size: 32px; cursor: pointer;
-				background: none; border: none; line-height: 1;
-				opacity: .7; transition: opacity .15s;
-			}
-			#laca-lightbox-close:hover { opacity: 1; }
-			#laca-lightbox-caption {
-				position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
-				color: rgba(255,255,255,.7); font-size: 13px; max-width: 80vw;
-				text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-			}
-		`;
-		document.head.appendChild( style );
+let lightboxApi = null;
+
+function getLightboxStrings() {
+	const cfg =
+		( typeof window !== 'undefined' &&
+			window.themeData &&
+			window.themeData.lightbox ) ||
+		{};
+	return {
+		dialogLabel: cfg.dialogLabel || 'Xem ảnh lớn',
+		close: cfg.close || 'Đóng',
+		prev: cfg.prev || 'Ảnh trước',
+		next: cfg.next || 'Ảnh sau',
+		counter: cfg.counter || '%1$d / %2$d',
+		loading: cfg.loading || 'Đang tải ảnh…',
+	};
+}
+
+function formatCounter( tpl, index, total ) {
+	return String( tpl )
+		.replace( '%1$d', String( index ) )
+		.replace( '%2$d', String( total ) );
+}
+
+function ensureLightbox() {
+	if ( lightboxApi ) {
+		return lightboxApi;
 	}
 
-	// Build lightbox DOM once
+	const strings = getLightboxStrings();
 	let box = document.getElementById( 'laca-lightbox' );
 	if ( ! box ) {
 		box = document.createElement( 'div' );
 		box.id = 'laca-lightbox';
+		box.className = 'laca-lightbox';
+		box.setAttribute( 'role', 'dialog' );
+		box.setAttribute( 'aria-modal', 'true' );
+		box.setAttribute( 'aria-label', strings.dialogLabel );
+		box.setAttribute( 'aria-hidden', 'true' );
+
 		box.innerHTML = `
-			<button id="laca-lightbox-close" aria-label="Đóng">✕</button>
-			<img alt="" id="laca-lightbox-img">
-			<p id="laca-lightbox-caption"></p>
+			<div class="laca-lightbox__topbar">
+				<p class="laca-lightbox__counter" id="laca-lightbox-counter" hidden></p>
+				<button type="button" class="laca-lightbox__btn laca-lightbox__close" id="laca-lightbox-close" aria-label=""></button>
+			</div>
+			<button type="button" class="laca-lightbox__btn laca-lightbox__nav laca-lightbox__nav--prev" id="laca-lightbox-prev" aria-label="" hidden>&#8249;</button>
+			<div class="laca-lightbox__stage" id="laca-lightbox-stage">
+				<span class="laca-lightbox__spinner" aria-hidden="true"></span>
+				<img class="laca-lightbox__img" alt="" id="laca-lightbox-img">
+			</div>
+			<button type="button" class="laca-lightbox__btn laca-lightbox__nav laca-lightbox__nav--next" id="laca-lightbox-next" aria-label="" hidden>&#8250;</button>
+			<div class="laca-lightbox__foot">
+				<p class="laca-lightbox__caption" id="laca-lightbox-caption"></p>
+				<p class="laca-lightbox__meta" id="laca-lightbox-meta"></p>
+			</div>
 		`;
 		document.body.appendChild( box );
-
-		const close = () => {
-			box.classList.remove( 'is-open' );
-			document.body.style.overflow = '';
-			const lbImg = document.getElementById( 'laca-lightbox-img' );
-			if ( lbImg ) {
-				lbImg.removeAttribute( 'src' );
-			}
-		};
-
-		document
-			.getElementById( 'laca-lightbox-close' )
-			.addEventListener( 'click', close );
-		box.addEventListener( 'click', ( e ) => {
-			if ( e.target === box ) {
-				close();
-			}
-		} );
-		document.addEventListener( 'keydown', ( e ) => {
-			if ( e.key === 'Escape' ) {
-				close();
-			}
-		} );
 	}
 
-	const img = document.getElementById( 'laca-lightbox-img' );
-	const caption = document.getElementById( 'laca-lightbox-caption' );
+	const closeBtn = box.querySelector( '#laca-lightbox-close' );
+	const prevBtn = box.querySelector( '#laca-lightbox-prev' );
+	const nextBtn = box.querySelector( '#laca-lightbox-next' );
+	const counterEl = box.querySelector( '#laca-lightbox-counter' );
+	const stageEl = box.querySelector( '#laca-lightbox-stage' );
+	const imgEl = box.querySelector( '#laca-lightbox-img' );
+	const captionEl = box.querySelector( '#laca-lightbox-caption' );
+	const metaEl = box.querySelector( '#laca-lightbox-meta' );
 
-	// Find all linked images in post content: <a href="*.jpg"><img></a>
+	closeBtn.textContent = '✕';
+	closeBtn.setAttribute( 'aria-label', strings.close );
+	prevBtn.setAttribute( 'aria-label', strings.prev );
+	nextBtn.setAttribute( 'aria-label', strings.next );
+
+	let currentItems = [];
+	let currentIndex = 0;
+	let lastTrigger = null;
+	let isOpen = false;
+	let loadToken = 0;
+
+	const preloadItem = ( idx ) => {
+		if ( idx < 0 || idx >= currentItems.length ) {
+			return;
+		}
+		const url = currentItems[ idx ] && currentItems[ idx ].src;
+		if ( ! url ) {
+			return;
+		}
+		const pre = new window.Image();
+		pre.src = url;
+	};
+
+	const renderSlide = ( idx ) => {
+		if ( ! currentItems.length ) {
+			return;
+		}
+		const total = currentItems.length;
+		currentIndex = ( ( idx % total ) + total ) % total;
+		const item = currentItems[ currentIndex ];
+
+		const multi = total > 1;
+		prevBtn.hidden = ! multi;
+		nextBtn.hidden = ! multi;
+		counterEl.hidden = ! multi;
+		if ( multi ) {
+			counterEl.textContent = formatCounter(
+				strings.counter,
+				currentIndex + 1,
+				total
+			);
+		} else {
+			counterEl.textContent = '';
+		}
+
+		captionEl.textContent = item.caption || '';
+		metaEl.textContent = item.meta || '';
+
+		const token = ++loadToken;
+		box.classList.add( 'is-loading' );
+		imgEl.alt = item.alt || item.caption || '';
+
+		const finishLoad = () => {
+			if ( token === loadToken ) {
+				box.classList.remove( 'is-loading' );
+			}
+		};
+		imgEl.onload = finishLoad;
+		imgEl.onerror = finishLoad;
+		imgEl.src = item.src || '';
+		if ( imgEl.complete && imgEl.naturalWidth > 0 ) {
+			finishLoad();
+		}
+
+		if ( multi ) {
+			preloadItem( ( currentIndex + 1 ) % total );
+			preloadItem( ( currentIndex - 1 + total ) % total );
+		}
+	};
+
+	const getFocusableControls = () =>
+		Array.from(
+			box.querySelectorAll( 'button:not([hidden]):not(:disabled)' )
+		);
+
+	const close = () => {
+		if ( ! isOpen ) {
+			return;
+		}
+		isOpen = false;
+		box.classList.remove( 'is-open', 'is-loading' );
+		box.setAttribute( 'aria-hidden', 'true' );
+		document.body.style.overflow = '';
+		imgEl.onload = null;
+		imgEl.onerror = null;
+		imgEl.removeAttribute( 'src' );
+		const trigger = lastTrigger;
+		lastTrigger = null;
+		if ( trigger && typeof trigger.focus === 'function' ) {
+			trigger.focus();
+		}
+	};
+
+	const open = ( items, startIndex, triggerEl ) => {
+		if ( ! Array.isArray( items ) || items.length === 0 ) {
+			return;
+		}
+		currentItems = items;
+		lastTrigger = triggerEl || box.ownerDocument.activeElement;
+		isOpen = true;
+		box.setAttribute( 'aria-hidden', 'false' );
+		box.classList.add( 'is-open' );
+		document.body.style.overflow = 'hidden';
+		renderSlide( startIndex || 0 );
+		closeBtn.focus();
+	};
+
+	closeBtn.addEventListener( 'click', close );
+	prevBtn.addEventListener( 'click', () => renderSlide( currentIndex - 1 ) );
+	nextBtn.addEventListener( 'click', () => renderSlide( currentIndex + 1 ) );
+
+	box.addEventListener( 'click', ( e ) => {
+		if ( e.target === box || e.target === stageEl ) {
+			close();
+		}
+	} );
+
+	document.addEventListener( 'keydown', ( e ) => {
+		if ( ! isOpen ) {
+			return;
+		}
+		if ( e.key === 'Escape' ) {
+			e.preventDefault();
+			close();
+			return;
+		}
+		if ( e.key === 'ArrowLeft' && currentItems.length > 1 ) {
+			e.preventDefault();
+			renderSlide( currentIndex - 1 );
+			return;
+		}
+		if ( e.key === 'ArrowRight' && currentItems.length > 1 ) {
+			e.preventDefault();
+			renderSlide( currentIndex + 1 );
+			return;
+		}
+		if ( e.key === 'Tab' ) {
+			const focusables = getFocusableControls();
+			if ( focusables.length === 0 ) {
+				return;
+			}
+			const first = focusables[ 0 ];
+			const last = focusables[ focusables.length - 1 ];
+			const active = box.ownerDocument.activeElement;
+			if ( e.shiftKey ) {
+				if ( active === first || ! box.contains( active ) ) {
+					e.preventDefault();
+					last.focus();
+				}
+			} else if ( active === last || ! box.contains( active ) ) {
+				e.preventDefault();
+				first.focus();
+			}
+		}
+	} );
+
+	// Horizontal pointer swipe navigation (40px threshold)
+	let pointerStartX = null;
+	let pointerStartY = null;
+	let activePointerId = null;
+
+	stageEl.addEventListener( 'pointerdown', ( e ) => {
+		if ( ! isOpen || currentItems.length <= 1 ) {
+			return;
+		}
+		pointerStartX = e.clientX;
+		pointerStartY = e.clientY;
+		activePointerId = e.pointerId;
+	} );
+
+	const handlePointerEnd = ( e ) => {
+		if (
+			! isOpen ||
+			pointerStartX === null ||
+			( activePointerId !== null && e.pointerId !== activePointerId )
+		) {
+			return;
+		}
+		const dx = e.clientX - pointerStartX;
+		const dy = e.clientY - pointerStartY;
+		pointerStartX = null;
+		pointerStartY = null;
+		activePointerId = null;
+
+		if ( Math.abs( dx ) >= 40 && Math.abs( dx ) > Math.abs( dy ) ) {
+			if ( dx < 0 ) {
+				renderSlide( currentIndex + 1 );
+			} else {
+				renderSlide( currentIndex - 1 );
+			}
+		}
+	};
+
+	stageEl.addEventListener( 'pointerup', handlePointerEnd );
+	stageEl.addEventListener( 'pointercancel', () => {
+		pointerStartX = null;
+		pointerStartY = null;
+		activePointerId = null;
+	} );
+
+	lightboxApi = { open, close };
+	return lightboxApi;
+}
+
+export function initImageLightbox( root = document ) {
+	const lb = ensureLightbox();
+
+	// 1. Grouped album triggers: [data-laca-gallery="{id}"]
+	root.querySelectorAll( '[data-laca-gallery]' ).forEach( ( trigger ) => {
+		if ( trigger.dataset.lacaLightboxBound === '1' ) {
+			return;
+		}
+		trigger.dataset.lacaLightboxBound = '1';
+
+		trigger.addEventListener( 'click', ( e ) => {
+			e.preventDefault();
+			const groupId = trigger.getAttribute( 'data-laca-gallery' ) || '';
+			const escapedGroup =
+				window.CSS && typeof window.CSS.escape === 'function'
+					? window.CSS.escape( groupId )
+					: groupId.replace( /[^a-zA-Z0-9_-]/g, '\\$&' );
+			const groupNodes = groupId
+				? Array.from(
+						document.querySelectorAll(
+							`[data-laca-gallery="${ escapedGroup }"]`
+						)
+				  )
+				: [ trigger ];
+
+			const items = groupNodes.map( ( node ) => {
+				const innerImg = node.querySelector( 'img' );
+				const src =
+					node.getAttribute( 'data-full' ) ||
+					node.getAttribute( 'href' ) ||
+					( innerImg && ( innerImg.currentSrc || innerImg.src ) ) ||
+					'';
+				const alt = ( innerImg && innerImg.alt ) || '';
+				const cap =
+					node.getAttribute( 'data-caption' ) !== null
+						? node.getAttribute( 'data-caption' )
+						: alt;
+				const meta = node.getAttribute( 'data-meta' ) || '';
+				return { src, alt, caption: cap || '', meta };
+			} );
+
+			const startIdx = Math.max( 0, groupNodes.indexOf( trigger ) );
+			lb.open( items, startIdx, trigger );
+		} );
+	} );
+
+	// 2. Legacy linked images in post content: <a href="*.jpg"><img></a>
 	const imgExtRe = /\.(jpe?g|png|gif|webp|avif|svg)(\?.*)?$/i;
 
 	root.querySelectorAll(
 		'.post-body a[href], .entry-content a[href], .single-template a[href]'
 	).forEach( ( link ) => {
-		if ( link.dataset.lacaLightboxBound === '1' ) {
+		if (
+			link.dataset.lacaLightboxBound === '1' ||
+			link.hasAttribute( 'data-laca-gallery' ) ||
+			link.closest( '.block-photo-album' )
+		) {
 			return;
 		}
 		const href = link.getAttribute( 'href' ) || '';
@@ -179,23 +423,20 @@ export function initImageLightbox( root = document ) {
 
 		link.addEventListener( 'click', ( e ) => {
 			e.preventDefault();
-			img.src = href;
-			img.alt = child.alt || '';
-			caption.textContent = child.alt || '';
-			box.classList.add( 'is-open' );
-			document.body.style.overflow = 'hidden';
+			const alt = child.alt || '';
+			lb.open( [ { src: href, alt, caption: alt, meta: '' } ], 0, link );
 		} );
 	} );
 
-	// Also handle bare <img> not inside a link (in .post-body only)
+	// 3. Legacy bare <img> not inside a link or photo-album block
 	root.querySelectorAll( '.post-body img, .entry-content img' ).forEach(
 		( image ) => {
-			if ( image.dataset.lacaLightboxBound === '1' ) {
+			if (
+				image.dataset.lacaLightboxBound === '1' ||
+				image.closest( 'a, [data-laca-gallery], .block-photo-album' )
+			) {
 				return;
 			}
-			if ( image.closest( 'a' ) ) {
-				return;
-			} // already handled above
 			const src = image.getAttribute( 'data-src' ) || image.src;
 			if ( ! src || ! imgExtRe.test( src ) ) {
 				return;
@@ -205,11 +446,8 @@ export function initImageLightbox( root = document ) {
 			image.style.cursor = 'zoom-in';
 
 			image.addEventListener( 'click', () => {
-				img.src = src;
-				img.alt = image.alt || '';
-				caption.textContent = image.alt || '';
-				box.classList.add( 'is-open' );
-				document.body.style.overflow = 'hidden';
+				const alt = image.alt || '';
+				lb.open( [ { src, alt, caption: alt, meta: '' } ], 0, image );
 			} );
 		}
 	);

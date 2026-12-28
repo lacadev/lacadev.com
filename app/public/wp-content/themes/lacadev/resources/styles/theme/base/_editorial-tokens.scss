@@ -44,6 +44,7 @@
   --ed-lh-body: 1.7; /* Long-form article body */
   --ed-lh-ui: 1.4; /* UI controls, eyebrow, meta */
   --ed-measure: 68ch;
+  --ed-gutter: clamp(16px, 4vw, 40px); /* Page horizontal gutter (shared with .ed-wrap & ed-breakout) */
 
   // Spacing scale (4/8px multiples)
   --ed-space-1: 0.25rem; /* 4px */

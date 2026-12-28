@@ -17,6 +17,9 @@ import {
 } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
+import DisplayFontControl, {
+	getDisplayFontStyle,
+} from '../utils/display-font-control';
 import previewImage from './preview.png';
 
 function stripHtml( value ) {
@@ -34,7 +37,9 @@ export default function Edit( { attributes, setAttributes } ) {
 		linkUrl = '',
 		layout = 'wide-2tall',
 		images = [],
+		titleFont = '',
 	} = attributes;
+	const titleStyle = getDisplayFontStyle( titleFont );
 	const [ openIndex, setOpenIndex ] = useState( 0 );
 
 	const hasHead = Boolean( eyebrow || title || ( linkText && linkUrl ) );
@@ -149,6 +154,14 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ title }
 						placeholder={ __( 'Ngoài giờ làm', 'laca' ) }
 						onChange={ ( val ) => setAttributes( { title: val } ) }
+					/>
+					<DisplayFontControl
+						label={ __( 'Font tiêu đề', 'laca' ) }
+						value={ titleFont }
+						defaultLabel={ __( 'Font của theme', 'laca' ) }
+						onChange={ ( val ) =>
+							setAttributes( { titleFont: val } )
+						}
 					/>
 					<TextControl
 						label={ __( 'Chữ liên kết', 'laca' ) }
@@ -319,7 +332,9 @@ export default function Edit( { attributes, setAttributes } ) {
 									</p>
 								) }
 								{ title && (
-									<h2 className="ed-h2">{ title }</h2>
+									<h2 className="ed-h2" style={ titleStyle }>
+										{ title }
+									</h2>
 								) }
 							</div>
 							{ linkText && linkUrl && (

@@ -1,0 +1,1697 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
+
+// Decorative display fonts are loaded conditionally per page via app/helpers/display-fonts.php
+// (zero bundled @font-face rules here; Caveat removed per HUB-TRAVEL-41 ITERATION 1).
+
+// Frontend only: break out beyond reading column to viewport minus --ed-gutter
+// so __maxwidth percentage is always relative to the screen width minus page margins.
+body:not(.block-editor-iframe__body) .block-photo-album {
+  @include ed-breakout;
+}
+
+.block-photo-album {
+  --album-gap: #{$edSpace2};
+
+  width: 100%;
+  margin-block: $edSpace7;
+  margin-inline: auto;
+  overflow-x: clip;
+  color: $edInk;
+
+  &--head-center {
+    .block-photo-album__head,
+    .block-photo-album__note,
+    .block-photo-album__filmstrip-foot,
+    .block-photo-album__trio-head {
+      text-align: center;
+      align-items: center;
+      margin-inline: auto;
+    }
+  }
+
+  &.has-custom-title-font {
+    .block-photo-album__title,
+    .block-photo-album__filmstrip-title,
+    .block-photo-album__trio-title,
+    .block-photo-album__diary-title {
+      font-family: var(--laca-font-title, #{$edFontDisplay});
+      font-weight: var(--laca-font-title-w, #{$semiBold});
+      font-synthesis: none;
+    }
+  }
+
+  &__maxwidth {
+    width: 100%;
+    max-width: var(--mw-pc, 70%);
+    margin: var(--align-margin-pc, 0 auto);
+    container-type: inline-size;
+    container-name: album;
+
+    @include mix.maxWidth(1024px) {
+      max-width: var(--mw-tablet, 100%);
+      margin: var(--align-margin-tablet, 0 auto);
+    }
+
+    @include mix.maxWidth($sm) {
+      max-width: var(--mw-mobile, 100%);
+      margin: var(--align-margin-mobile, 0 auto);
+    }
+  }
+
+  &__inner {
+    width: 100%;
+    padding-inline: 0;
+
+    @container album (max-width: 599px) {
+      --album-gap: #{$edSpace1};
+    }
+  }
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace2;
+    max-width: 60ch;
+    margin-bottom: $edSpace5;
+  }
+
+  &__meta,
+  &__title {
+    margin: 0;
+  }
+
+  &__head-note {
+    margin: 0;
+    font-family: $edFontText;
+    font-size: $edFsBase;
+    line-height: 1.6;
+    color: $edMuted;
+  }
+
+  &__note {
+    margin: $edSpace4 0 0;
+    font-family: $edFontText;
+    font-size: $edFsBase;
+    line-height: 1.6;
+    color: $edMuted;
+  }
+
+  &__item,
+  &__polaroid,
+  &__torn-card,
+  &__strip-item,
+  &__dated-item,
+  &__poster-item,
+  &__diary-photo,
+  &__slanted-panel,
+  &__trio-item,
+  &__wave-item,
+  &__bigword-item {
+    margin: 0;
+  }
+
+  &__open,
+  &__media {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    overflow: hidden;
+    line-height: 0;
+
+    picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 300ms $edEase;
+    }
+  }
+
+  &__open {
+    cursor: zoom-in;
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+  }
+
+  &__more {
+    position: absolute;
+    right: $edSpace2;
+    bottom: $edSpace2;
+    padding: $edSpace1 $edSpace2;
+    background-color: $edPaper;
+    color: $edInk;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  &__caption {
+    margin-top: $edSpace2;
+    font-family: $edFontText;
+    font-size: rem(13);
+    line-height: 1.4;
+    color: $edMuted;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__hand-caption {
+    margin-top: $edSpace3;
+    font-family: var(--laca-font-caption, "Nha Sach", cursive);
+    font-weight: var(--laca-font-caption-w, 700);
+    font-synthesis: none;
+    font-size: rem(19);
+    line-height: 1.35;
+    color: $edInkSoft;
+    text-align: center;
+  }
+
+  // Tone: monochrome until hover or keyboard focus
+  &--mono {
+    .block-photo-album__open img,
+    .block-photo-album__media img {
+      filter: grayscale(100%);
+    }
+
+    .block-photo-album__open:hover img,
+    .block-photo-album__open:focus-visible img,
+    .block-photo-album__item:hover img,
+    .block-photo-album__polaroid:hover img,
+    .block-photo-album__torn-card:hover img,
+    .block-photo-album__strip-item:hover img,
+    .block-photo-album__dated-item:hover img,
+    .block-photo-album__poster-item:hover img,
+    .block-photo-album__diary-photo:hover img,
+    .block-photo-album__slanted-panel:hover img,
+    .block-photo-album__trio-item:hover img,
+    .block-photo-album__wave-item:hover img,
+    .block-photo-album__bigword-item:hover img {
+      filter: grayscale(0%);
+    }
+  }
+
+  // ── 1. MOSAIC (6-col bento grid, repeating 5-photo pattern, gap-free) ──
+  &--mosaic {
+    .block-photo-album__grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-auto-rows: rem(210);
+      grid-auto-flow: dense;
+      gap: $edSpace2;
+
+      @container album (max-width: 959px) {
+        grid-auto-rows: rem(180);
+      }
+
+      @container album (max-width: 599px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: rem(170);
+      }
+    }
+
+    .block-photo-album__item {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      border-radius: 0;
+
+      .block-photo-album__open,
+      .block-photo-album__media {
+        flex: 1 1 auto;
+        height: 100%;
+      }
+
+      &.is-hero {
+        grid-column: span 3;
+        grid-row: span 2;
+
+        @container album (max-width: 599px) {
+          grid-column: span 2;
+          grid-row: span 2;
+        }
+      }
+
+      &.is-small {
+        grid-column: span 3;
+        grid-row: span 1;
+
+        @container album (max-width: 599px) {
+          grid-column: span 1;
+          grid-row: span 1;
+        }
+      }
+
+      &.is-wide,
+      &.is-span-half {
+        grid-column: span 3;
+        grid-row: span 1;
+
+        @container album (max-width: 599px) {
+          grid-column: span 2;
+          grid-row: span 1;
+        }
+      }
+
+      &.is-span-full {
+        grid-column: 1 / -1;
+        grid-row: span 2;
+
+        @container album (max-width: 599px) {
+          grid-column: 1 / -1;
+          grid-row: span 1;
+        }
+      }
+    }
+  }
+
+  // ── 2. MASONRY (3 / 2 / 1 CSS columns preserving natural aspect ratios) ──
+  &--masonry {
+    .block-photo-album__columns {
+      column-count: 3;
+      column-gap: $edSpace4;
+
+      @container album (max-width: 959px) {
+        column-count: 2;
+      }
+
+      @container album (max-width: 599px) {
+        column-count: 1;
+      }
+    }
+
+    .block-photo-album__item {
+      break-inside: avoid;
+      margin-bottom: $edSpace4;
+
+      img {
+        height: auto;
+        object-fit: cover;
+      }
+    }
+  }
+
+  // ── 3. SCRAPBOOK (G1 redesigned: 12-col collage, 3 sizes S/M/L, ±8deg tilts, 10–20% overlaps, varied corner tape) ──
+  &--scrapbook {
+    .block-photo-album__inner {
+      padding: $edSpace7 $edSpace6 $edSpace8;
+      background-color: $edPaperAlt;
+      background-image: radial-gradient(
+        color-mix(in srgb, #{$edInk} 7%, transparent) 1px,
+        transparent 1px
+      );
+      background-size: 18px 18px;
+      border: 1px solid $edLine;
+
+      @container album (max-width: 599px) {
+        padding: $edSpace5 $edSpace4 $edSpace6;
+      }
+    }
+
+    .block-photo-album__scrap-groups {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace6;
+    }
+
+    .block-photo-album__scrap-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-flow: dense;
+      row-gap: $edSpace3;
+      column-gap: $edSpace2;
+      align-items: start;
+      padding: $edSpace4 $edSpace2;
+
+      @container album (max-width: 599px) {
+        grid-template-columns: minmax(0, 1fr);
+        padding: $edSpace2 0;
+        row-gap: 0;
+      }
+    }
+
+    .block-photo-album__polaroid {
+      position: relative;
+      padding: $edSpace3 $edSpace3 $edSpace5;
+      background-color: $edPaper;
+      border: 1px solid color-mix(in srgb, #{$edInk} 12%, transparent);
+      box-shadow: 0 10px 26px color-mix(in srgb, #000000 12%, transparent);
+      transform: rotate(var(--pa-tilt, 0deg));
+      transition: transform $edDurFast $edEase, box-shadow $edDurFast $edEase;
+      z-index: 1;
+
+      // 3 distinct sizes + overlapping grid placements on 12-col board
+      &--slot-1 {
+        grid-column: 1 / span 7;
+        z-index: 2;
+      }
+
+      &--slot-2 {
+        grid-column: 7 / span 6;
+        margin-top: rem(38);
+        margin-left: rem(-26);
+        z-index: 3;
+      }
+
+      &--slot-3 {
+        grid-column: 2 / span 5;
+        margin-top: rem(-42);
+        z-index: 4;
+      }
+
+      &--slot-4 {
+        grid-column: 6 / span 7;
+        margin-top: rem(-24);
+        margin-left: rem(-22);
+        z-index: 2;
+      }
+
+      &--slot-5 {
+        grid-column: 1 / span 5;
+        margin-top: rem(-34);
+        z-index: 3;
+      }
+
+      &--slot-6 {
+        grid-column: 5 / span 6;
+        margin-top: rem(14);
+        margin-left: rem(-20);
+        z-index: 4;
+      }
+
+      &--slot-7 {
+        grid-column: 7 / span 6;
+        margin-top: rem(-36);
+        z-index: 2;
+      }
+
+      @container album (max-width: 599px) {
+        grid-column: 1 / -1 !important;
+        margin-inline: rem(6) !important;
+        margin-top: 0 !important;
+        transform: rotate(calc(var(--pa-tilt, 0deg) * 0.4));
+
+        & + .block-photo-album__polaroid {
+          margin-top: rem(-16) !important;
+        }
+      }
+
+      // Corner/top masking tape variants
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        width: rem(74);
+        height: rem(22);
+        background-color: color-mix(in srgb, #{$edAccent} 22%, #{$edPaper});
+        opacity: 0.8;
+        border-inline: 1px dashed color-mix(in srgb, #{$edInk} 16%, transparent);
+        pointer-events: none;
+        z-index: 5;
+        display: none;
+      }
+
+      &--tape-top-left::before {
+        display: block;
+        top: rem(-10);
+        left: rem(-12);
+        transform: rotate(-32deg);
+      }
+
+      &--tape-top-right::before {
+        display: block;
+        top: rem(-10);
+        right: rem(-12);
+        transform: rotate(28deg);
+      }
+
+      &--tape-top-center::before {
+        display: block;
+        top: rem(-12);
+        left: 50%;
+        transform: translateX(-50%) rotate(-3deg);
+      }
+
+      &--tape-both::before {
+        display: block;
+        top: rem(-10);
+        left: rem(-12);
+        transform: rotate(-28deg);
+      }
+
+      &--tape-both::after {
+        display: block;
+        bottom: rem(-8);
+        right: rem(-10);
+        transform: rotate(-24deg);
+      }
+
+      &:hover,
+      &:focus-within {
+        transform: rotate(0deg) translateY(rem(-4));
+        z-index: 12;
+      }
+
+      .block-photo-album__open,
+      .block-photo-album__media {
+        aspect-ratio: 4 / 3;
+      }
+
+      &--s {
+        .block-photo-album__open,
+        .block-photo-album__media {
+          aspect-ratio: 1 / 1;
+        }
+      }
+    }
+
+    .block-photo-album__scrap-note {
+      grid-column: 7 / span 5;
+      margin: rem(-26) 0 rem(12) rem(-18);
+      padding: $edSpace4 $edSpace5;
+      background-color: $edTipBg;
+      border: 1px solid color-mix(in srgb, #{$edInk} 12%, transparent);
+      transform: rotate(4.2deg);
+      box-shadow: 0 8px 20px color-mix(in srgb, #000000 10%, transparent);
+      z-index: 6;
+
+      @container album (max-width: 599px) {
+        grid-column: 1 / -1;
+        margin: $edSpace3 rem(4);
+        transform: rotate(-1.5deg);
+      }
+
+      p {
+        margin: 0;
+        font-family: var(--laca-font-note, "Vet Tay", cursive);
+        font-weight: var(--laca-font-note-w, 600);
+        font-synthesis: none;
+        font-size: rem(23);
+        line-height: 1.4;
+        color: $edInk;
+        text-align: center;
+      }
+    }
+  }
+
+  // ── 4. TORN (G1 redesigned: jagged torn-paper polygons on BOTH photos AND strip, off-grid stagger) ──
+  &--torn {
+    .block-photo-album__torn-group {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace4;
+    }
+
+    .block-photo-album__torn-row {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: $edSpace3;
+      align-items: start;
+
+      @container album (max-width: 599px) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: $edSpace4;
+      }
+
+      &--top {
+        .block-photo-album__torn-card:first-child {
+          grid-column: 1 / span 7;
+        }
+
+        .block-photo-album__torn-card:nth-child(2) {
+          grid-column: 7 / span 6;
+          margin-top: rem(44);
+          margin-left: rem(-24);
+          z-index: 2;
+        }
+      }
+
+      &--bottom {
+        .block-photo-album__torn-card:first-child {
+          grid-column: 1 / span 6;
+          margin-top: rem(22);
+          z-index: 2;
+        }
+
+        .block-photo-album__torn-card:nth-child(2) {
+          grid-column: 6 / span 7;
+          margin-left: rem(-24);
+        }
+      }
+
+      @container album (max-width: 599px) {
+        .block-photo-album__torn-card {
+          grid-column: 1 / -1 !important;
+          margin: 0 !important;
+        }
+      }
+    }
+
+    .block-photo-album__torn-card {
+      position: relative;
+      transform: rotate(var(--pa-tilt, 0deg));
+      filter: drop-shadow(0 8px 16px color-mix(in srgb, #000000 14%, transparent));
+      transition: transform $edDurFast $edEase;
+
+      @container album (max-width: 599px) {
+        transform: rotate(calc(var(--pa-tilt, 0deg) * 0.55));
+      }
+
+      &:hover,
+      &:focus-within {
+        transform: rotate(0deg);
+        z-index: 6;
+      }
+
+      &--v1 .block-photo-album__torn-clip {
+        clip-path: polygon(
+          1% 2%, 9% 0%, 19% 2.5%, 31% 0.5%, 44% 2%, 58% 0%, 72% 2.2%, 85% 0.6%, 98% 2%,
+          100% 14%, 98.4% 29%, 100% 45%, 98.5% 62%, 100% 79%, 98.5% 97%,
+          89% 100%, 76% 97.5%, 62% 99.6%, 48% 97.8%, 34% 100%, 20% 97.6%, 8% 99.5%, 0% 97%,
+          1.4% 81%, 0% 63%, 1.5% 44%, 0% 25%
+        );
+      }
+
+      &--v2 .block-photo-album__torn-clip {
+        clip-path: polygon(
+          0% 3%, 12% 0.8%, 25% 2.6%, 39% 0%, 53% 2.4%, 67% 0.5%, 81% 2.8%, 94% 0.6%, 100% 3%,
+          98.6% 20%, 100% 38%, 98.4% 56%, 100% 75%, 98.6% 96%,
+          91% 99.4%, 78% 97%, 65% 99.6%, 51% 97.4%, 37% 99.5%, 23% 97.2%, 11% 99.6%, 0.8% 97%,
+          0% 78%, 1.6% 58%, 0% 39%, 1.5% 19%
+        );
+      }
+
+      &--v3 .block-photo-album__torn-clip {
+        clip-path: polygon(
+          1.2% 1%, 15% 2.8%, 29% 0.4%, 42% 2.5%, 56% 0.3%, 70% 2.4%, 84% 0.5%, 99% 2%,
+          100% 18%, 98.5% 35%, 100% 54%, 98.4% 73%, 99.8% 95%,
+          88% 99.8%, 73% 97.6%, 59% 99.5%, 45% 97.4%, 30% 99.6%, 16% 97.5%, 2% 99.2%,
+          0% 82%, 1.5% 64%, 0% 45%, 1.6% 24%
+        );
+      }
+    }
+
+    .block-photo-album__torn-clip {
+      padding: $edSpace2;
+      background-color: $edPaper;
+
+      .block-photo-album__open,
+      .block-photo-album__media {
+        aspect-ratio: 4 / 3;
+      }
+    }
+
+    .block-photo-album__torn-strip {
+      position: relative;
+      z-index: 4;
+      margin-block: rem(-16);
+      padding: $edSpace6 $edSpace6;
+      background-color: $edPaperAlt;
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 10 L30 3 L65 12 L105 4 L145 11 L190 2 L235 10 L280 5 L330 12 L380 3 L430 10 L480 4 L535 12 L590 3 L645 11 L700 4 L755 12 L810 3 L865 10 L920 4 L975 11 L1030 3 L1085 11 L1140 4 L1200 9 L1200 111 L1150 117 L1100 109 L1045 116 L990 108 L935 117 L880 109 L825 116 L770 108 L715 117 L660 110 L605 117 L550 109 L495 116 L440 108 L385 117 L330 109 L275 116 L220 108 L165 117 L110 109 L55 116 L0 110 Z' fill='%23000'/%3E%3C/svg%3E");
+      mask-size: 100% 100%;
+      mask-repeat: no-repeat;
+
+      @container album (max-width: 599px) {
+        margin-block: 0;
+        padding: $edSpace5 $edSpace4;
+      }
+    }
+
+    .block-photo-album__torn-note {
+      margin: 0;
+      font-family: var(--laca-font-note, "Vet Tay", cursive);
+      font-weight: var(--laca-font-note-w, 600);
+      font-synthesis: none;
+      font-size: clamp(1.375rem, 1.2rem + 0.9vw, 1.875rem);
+      line-height: 1.35;
+      color: $edInk;
+      text-align: center;
+    }
+  }
+
+  // ── 5. FILMSTRIP ──
+  &--filmstrip {
+    .block-photo-album__filmstrip-body {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: $edSpace5;
+      align-items: start;
+
+      @container album (max-width: 599px) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: $edSpace3;
+      }
+    }
+
+    .block-photo-album__vertical-meta {
+      margin: 0;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: var(--laca-font-word, #{$edFontDisplay});
+      font-weight: var(--laca-font-word-w, #{$medium});
+      font-synthesis: none;
+      font-size: rem(16);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: $edMuted;
+      white-space: nowrap;
+      padding-block: $edSpace2;
+
+      @container album (max-width: 599px) {
+        writing-mode: horizontal-tb;
+        transform: none;
+        white-space: normal;
+        padding-block: 0;
+      }
+    }
+
+    .block-photo-album__filmstrip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: $edSpace4;
+      align-items: start;
+
+      @container album (max-width: 599px) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: $edSpace3;
+      }
+
+      .block-photo-album__item {
+        &.is-offset {
+          margin-top: $edSpace6;
+
+          @container album (max-width: 599px) {
+            margin-top: 0;
+          }
+        }
+
+        .block-photo-album__open,
+        .block-photo-album__media {
+          aspect-ratio: 4 / 5;
+        }
+      }
+    }
+
+    .block-photo-album__filmstrip-foot {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace3;
+      margin-top: $edSpace6;
+    }
+
+    .block-photo-album__filmstrip-title {
+      margin: 0;
+      font-family: var(--laca-font-title, #{$edFontDisplay});
+      font-size: $edFsH1;
+      font-weight: var(--laca-font-title-w, #{$semiBold});
+      font-synthesis: none;
+      line-height: $edLhTight;
+      letter-spacing: -0.025em;
+      color: $edInk;
+    }
+
+    .block-photo-album__filmstrip-rule {
+      display: block;
+      width: rem(48);
+      height: 2px;
+      background-color: $edRule;
+    }
+
+    .block-photo-album__filmstrip-note {
+      margin: 0;
+      font-family: var(--laca-font-note, #{$edFontText});
+      font-size: $edFsSm;
+      letter-spacing: 0.14em;
+      color: $edMuted;
+      text-transform: uppercase;
+    }
+  }
+
+  // ── 6. STRIP ──
+  &--strip {
+    .block-photo-album__strip-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace3;
+    }
+
+    .block-photo-album__strip-controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: $edSpace2;
+
+      @container album (max-width: 599px) {
+        display: none;
+      }
+    }
+
+    .block-photo-album__strip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: rem(38);
+      height: rem(38);
+      padding: 0;
+      border: 1px solid $edLine;
+      background-color: transparent;
+      color: $edInk;
+      font-size: rem(22);
+      line-height: 1;
+      cursor: pointer;
+      transition: border-color $edDurFast $edEase, color $edDurFast $edEase, opacity $edDurFast $edEase;
+
+      &:hover:not(:disabled) {
+        border-color: $edInk;
+        color: $edAccentText;
+      }
+
+      &:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+
+      &:focus-visible {
+        @include ed-focus-ring;
+      }
+    }
+
+    .block-photo-album__strip-track {
+      display: flex;
+      gap: $edSpace3;
+      max-width: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: $edSpace2;
+    }
+
+    .block-photo-album__strip-item {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+
+      .block-photo-album__open,
+      .block-photo-album__media {
+        height: rem(340);
+        width: auto;
+
+        @container album (max-width: 599px) {
+          height: rem(240);
+        }
+
+        picture,
+        img {
+          height: 100%;
+          width: auto;
+          max-width: none;
+          object-fit: cover;
+        }
+      }
+    }
+  }
+
+  // ── 7. DATED-GRID (Nhật ký theo ngày — consecutive caption groups: 3/12 place title + 9/12 3-col 4:5 photos) ──
+  &--dated-grid {
+    .block-photo-album__dated-groups {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace6;
+    }
+
+    .block-photo-album__dated-group {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--album-gap);
+      align-items: start;
+
+      @container album (max-width: 599px) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: $edSpace3;
+      }
+
+      &--no-label {
+        .block-photo-album__dated-photos {
+          grid-column: 1 / -1;
+        }
+      }
+    }
+
+    .block-photo-album__dated-label-col {
+      grid-column: 1 / span 3;
+      padding-right: $edSpace3;
+
+      @container album (max-width: 599px) {
+        grid-column: 1 / -1;
+        padding-right: 0;
+      }
+    }
+
+    .block-photo-album__dated-place {
+      margin: 0;
+      font-family: var(--laca-font-word, "PhucNT Tri Thuc", sans-serif);
+      font-weight: var(--laca-font-word-w, 900);
+      font-synthesis: none;
+      font-size: clamp(1.75rem, 3.2cqi, 2.5rem);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: $edInk;
+      overflow-wrap: break-word;
+
+      @container album (max-width: 959px) {
+        font-size: clamp(1.375rem, 3cqi, 2rem);
+      }
+    }
+
+    .block-photo-album__dated-photos {
+      grid-column: 4 / span 9;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--album-gap);
+
+      @container album (max-width: 959px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      @container album (max-width: 599px) {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .block-photo-album__dated-item {
+      .block-photo-album__open,
+      .block-photo-album__media {
+        aspect-ratio: 4 / 5;
+      }
+    }
+  }
+
+  // ── 8. POSTER (Poster chữ lớn — 5/12 bottom-aligned stacked display type + 7/12 staggered 2-col 4:5 mono photos) ──
+  &--poster {
+    .block-photo-album__poster-layout {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--album-gap);
+      align-items: stretch;
+
+      @container album (max-width: 599px) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: $edSpace5;
+      }
+    }
+
+    .block-photo-album__poster-col {
+      grid-column: 1 / span 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-right: $edSpace4;
+      min-width: 0;
+
+      @container album (max-width: 959px) {
+        padding-right: $edSpace2;
+      }
+
+      @container album (max-width: 599px) {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        padding-right: 0;
+      }
+    }
+
+    .block-photo-album__poster-sticky {
+      position: sticky;
+      top: rem(96);
+      bottom: $edSpace4;
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace3;
+
+      @container album (max-width: 599px) {
+        position: static;
+      }
+    }
+
+    .block-photo-album__poster-words {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      font-family: var(--laca-font-word, "PhucNT Que Huong", sans-serif);
+      font-weight: var(--laca-font-word-w, 900);
+      font-synthesis: none;
+      font-size: clamp(2.5rem, 6.4cqi, 6rem);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      overflow-wrap: break-word;
+
+      @container album (max-width: 959px) {
+        font-size: clamp(2.125rem, 6cqi, 3.75rem);
+      }
+
+      @container album (max-width: 599px) {
+        font-size: clamp(2.25rem, 11cqi, 3.5rem);
+      }
+    }
+
+    .block-photo-album__poster-word {
+      display: block;
+      color: $edInk;
+
+      &.is-accent {
+        color: $edAccentText;
+      }
+    }
+
+    .block-photo-album__poster-note {
+      margin: 0;
+      max-width: 42ch;
+      font-family: $edFontText;
+      font-size: $edFsBase;
+      line-height: 1.6;
+      color: $edMuted;
+    }
+
+    .block-photo-album__poster-grid {
+      grid-column: 6 / span 7;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--album-gap);
+      align-items: start;
+
+      @container album (max-width: 599px) {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .block-photo-album__poster-lane {
+      display: flex;
+      flex-direction: column;
+      gap: var(--album-gap);
+
+      &--2 {
+        padding-top: 30%;
+
+        @container album (max-width: 599px) {
+          padding-top: 22%;
+        }
+      }
+    }
+
+    .block-photo-album__poster-item {
+      .block-photo-album__open,
+      .block-photo-album__media {
+        aspect-ratio: 4 / 5;
+      }
+    }
+  }
+
+  // ── 9. DIARY (Travel diary — flat 3×3 equal 1:1 square grid, center cell = text card, 8 straight 1:1 photos) ──
+  &--diary {
+    .block-photo-album__diary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--album-gap);
+      align-items: stretch;
+
+      @container album (max-width: 720px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .block-photo-album__diary-card {
+      grid-column: 2;
+      grid-row: 2;
+      aspect-ratio: 1 / 1;
+      min-width: 0;
+      padding: clamp(#{$edSpace3}, 2cqi, #{$edSpace5});
+      background-color: $edPaperAlt;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: $edSpace2;
+
+      .block-photo-album__meta {
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      @container album (max-width: 720px) {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        aspect-ratio: auto;
+        padding: $edSpace5 $edSpace4;
+      }
+    }
+
+    .block-photo-album__diary-title {
+      margin: 0;
+      max-width: 100%;
+      font-family: var(--laca-font-title, "Uyen Uong", cursive);
+      font-weight: var(--laca-font-title-w, 400);
+      font-synthesis: none;
+      font-size: clamp(1.25rem, 2.2cqi, 2rem);
+      line-height: 1.18;
+      color: $edInk;
+    }
+
+    .block-photo-album__diary-note {
+      margin: 0;
+      max-width: 28ch;
+      font-family: $edFontText;
+      font-size: clamp(0.8125rem, 1.35cqi, 0.9375rem);
+      line-height: 1.45;
+      color: $edMuted;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .block-photo-album__diary-photo {
+      aspect-ratio: 1 / 1;
+      min-width: 0;
+
+      &--slot-1 {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      &--slot-2 {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      &--slot-3 {
+        grid-column: 3;
+        grid-row: 1;
+      }
+
+      &--slot-4 {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      &--slot-5 {
+        grid-column: 3;
+        grid-row: 2;
+      }
+
+      &--slot-6 {
+        grid-column: 1;
+        grid-row: 3;
+      }
+
+      &--slot-7 {
+        grid-column: 2;
+        grid-row: 3;
+      }
+
+      &--slot-8 {
+        grid-column: 3;
+        grid-row: 3;
+      }
+
+      @container album (max-width: 720px) {
+        grid-column: auto !important;
+        grid-row: auto !important;
+      }
+
+      .block-photo-album__open,
+      .block-photo-album__media {
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    .block-photo-album__diary-extra {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--album-gap);
+      margin-top: var(--album-gap);
+
+      @container album (max-width: 720px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  }
+
+  // ── 10. SLANTED (Khung cắt chéo — rows of 5 panels with 6deg parallel cuts; single horizontal scroll strip on mobile) ──
+  &--slanted {
+    .block-photo-album__slanted-rows {
+      --slant-cut: 44px;
+
+      display: flex;
+      flex-direction: column;
+      gap: var(--album-gap);
+
+      @container album (max-width: 959px) {
+        --slant-cut: 35px;
+      }
+
+      @container album (max-width: 599px) {
+        --slant-cut: 31px;
+
+        flex-direction: row;
+        height: rem(300);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+
+    .block-photo-album__slanted-strip {
+      display: flex;
+      gap: var(--album-gap);
+      height: rem(420);
+
+      @container album (max-width: 959px) {
+        height: rem(340);
+      }
+
+      @container album (max-width: 599px) {
+        display: contents;
+      }
+    }
+
+    .block-photo-album__slanted-panel {
+      flex: 1 1 0;
+      min-width: 0;
+      height: 100%;
+
+      & + .block-photo-album__slanted-panel {
+        margin-left: calc(var(--slant-cut) * -1);
+      }
+
+      .block-photo-album__open,
+      .block-photo-album__media {
+        height: 100%;
+        clip-path: polygon(
+          var(--slant-cut) 0,
+          100% 0,
+          calc(100% - var(--slant-cut)) 100%,
+          0 100%
+        );
+      }
+
+      &:first-child {
+        .block-photo-album__open,
+        .block-photo-album__media {
+          clip-path: polygon(
+            0 0,
+            100% 0,
+            calc(100% - var(--slant-cut)) 100%,
+            0 100%
+          );
+        }
+      }
+
+      &:last-child {
+        .block-photo-album__open,
+        .block-photo-album__media {
+          clip-path: polygon(var(--slant-cut) 0, 100% 0, 100% 100%, 0 100%);
+        }
+      }
+
+      &:only-child {
+        .block-photo-album__open,
+        .block-photo-album__media {
+          clip-path: none;
+        }
+      }
+
+      @container album (max-width: 599px) {
+        flex: 0 0 78cqi;
+        scroll-snap-align: start;
+        margin-left: calc(var(--slant-cut) * -1);
+
+        &.is-global-first {
+          margin-left: 0;
+
+          .block-photo-album__open,
+          .block-photo-album__media {
+            clip-path: polygon(
+              0 0,
+              100% 0,
+              calc(100% - var(--slant-cut)) 100%,
+              0 100%
+            );
+          }
+        }
+
+        &:not(.is-global-first):not(.is-global-last) {
+          .block-photo-album__open,
+          .block-photo-album__media {
+            clip-path: polygon(
+              var(--slant-cut) 0,
+              100% 0,
+              calc(100% - var(--slant-cut)) 100%,
+              0 100%
+            );
+          }
+        }
+
+        &.is-global-last:not(.is-global-first) {
+          .block-photo-album__open,
+          .block-photo-album__media {
+            clip-path: polygon(var(--slant-cut) 0, 100% 0, 100% 100%, 0 100%);
+          }
+        }
+      }
+    }
+  }
+
+  // ── 11. TRIO (Bộ ba tối giản — repeating clusters of 3; even clusters reverse portrait to right; header only on cluster 1) ──
+  &--trio {
+    .block-photo-album__trio-clusters {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace6;
+    }
+
+    .block-photo-album__trio-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--album-gap);
+      align-items: start;
+
+      @container album (max-width: 599px) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      &--reverse {
+        .block-photo-album__trio-item--main {
+          grid-column: 6 / span 7;
+          grid-row: 1;
+
+          @container album (max-width: 599px) {
+            grid-column: 1 / -1;
+            grid-row: auto;
+          }
+        }
+
+        .block-photo-album__trio-side {
+          grid-column: 1 / span 5;
+          grid-row: 1;
+
+          @container album (max-width: 599px) {
+            grid-column: 1 / -1;
+            grid-row: auto;
+          }
+        }
+      }
+    }
+
+    .block-photo-album__trio-item--main {
+      grid-column: 1 / span 7;
+
+      @container album (max-width: 599px) {
+        grid-column: 1 / -1;
+      }
+
+      .block-photo-album__open,
+      .block-photo-album__media {
+        aspect-ratio: 4 / 5;
+      }
+    }
+
+    .block-photo-album__trio-side {
+      grid-column: 8 / span 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: $edSpace4;
+      padding-top: 29%;
+
+      @container album (max-width: 599px) {
+        grid-column: 1 / -1;
+        padding-top: 0;
+        gap: $edSpace4;
+      }
+    }
+
+    .block-photo-album__trio-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--album-gap);
+
+      @container album (max-width: 599px) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .block-photo-album__trio-item--sub {
+      .block-photo-album__open,
+      .block-photo-album__media {
+        aspect-ratio: 3 / 2;
+      }
+    }
+
+    .block-photo-album__trio-head {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: $edSpace2;
+      max-width: 60ch;
+    }
+
+    .block-photo-album__trio-title {
+      margin: 0;
+      font-family: var(--laca-font-title, "Uyen Uong", cursive);
+      font-weight: var(--laca-font-title-w, 400);
+      font-synthesis: none;
+      color: $edInk;
+    }
+
+    .block-photo-album__trio-note {
+      margin: 0;
+      font-family: $edFontText;
+      font-size: $edFsBase;
+      line-height: 1.6;
+      color: $edMuted;
+    }
+  }
+
+  // ── 12. WAVE (Dải sóng — shared header + 2×2 3:2 grid + subtle curved SVG uppercase line between rows, no paper/shadow) ──
+  &--wave {
+    .block-photo-album__wave-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--album-gap);
+    }
+
+    .block-photo-album__wave-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--album-gap);
+    }
+
+    .block-photo-album__wave-item {
+      .block-photo-album__open,
+      .block-photo-album__media {
+        aspect-ratio: 3 / 2;
+      }
+    }
+
+    .block-photo-album__wave-line {
+      min-height: $edSpace6;
+      padding-block: $edSpace1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: $edInk;
+    }
+
+    .block-photo-album__wave-svg {
+      display: block;
+      width: 100%;
+      max-width: rem(760);
+      height: auto;
+      overflow: visible;
+
+      @container album (max-width: 599px) {
+        display: none;
+      }
+    }
+
+    .block-photo-album__wave-text {
+      fill: currentcolor;
+      font-family: $edFontDisplay;
+      font-weight: $medium;
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+    }
+
+    .block-photo-album__wave-mobile-note {
+      display: none;
+      margin: 0;
+      color: $edInk;
+      letter-spacing: 0.2em;
+      text-align: center;
+
+      @container album (max-width: 599px) {
+        display: block;
+      }
+    }
+  }
+
+  // ── 13. BIGWORD (Chữ dọc lớn — 2/12 vertical word column aligned strictly to photo grid height + 10/12 3-col 4:5 grid) ──
+  &--bigword {
+    .block-photo-album__bigword-layout {
+      --grid-h: calc(var(--bw-rows, 2) * ((83.33cqi - 2 * var(--album-gap)) / 3) * 1.25 + (var(--bw-rows, 2) - 1) * var(--album-gap));
+      --bw-col-w: calc(16.66cqi - var(--album-gap));
+
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      row-gap: $edSpace4;
+      column-gap: var(--album-gap);
+      align-items: stretch;
+
+      @container album (max-width: 599px) {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: $edSpace4;
+      }
+    }
+
+    .block-photo-album__bigword-col {
+      grid-column: 1 / span 2;
+      grid-row: 1;
+      align-self: stretch;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      @container album (max-width: 599px) {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        justify-content: flex-start;
+      }
+    }
+
+    .block-photo-album__bigword-title {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.04em;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: var(--laca-font-word, "PhucNT Lich Su", serif);
+      font-weight: var(--laca-font-word-w, 900);
+      font-synthesis: none;
+      font-size: min(
+        clamp(rem(32), 7.5cqi, rem(120)),
+        calc(var(--grid-h) / (var(--bw-chars, 10) * 0.68)),
+        calc(var(--bw-col-w) / (var(--bw-lines, 1) * 1.18))
+      );
+      line-height: 1.04;
+      letter-spacing: 0.02em;
+      color: $edInk;
+      white-space: nowrap;
+
+      @container album (max-width: 599px) {
+        display: block;
+        padding-top: 0.08em;
+        writing-mode: horizontal-tb;
+        transform: none;
+        font-size: clamp(rem(36), 10cqi, rem(56));
+        line-height: 1.08;
+        white-space: normal;
+      }
+    }
+
+    .block-photo-album__bigword-line {
+      display: block;
+    }
+
+    .block-photo-album__bigword-grid {
+      grid-column: 3 / span 10;
+      grid-row: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--album-gap);
+      align-content: start;
+
+      @container album (max-width: 599px) {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .block-photo-album__bigword-item {
+      .block-photo-album__open,
+      .block-photo-album__media {
+        aspect-ratio: 4 / 5;
+      }
+    }
+
+    .block-photo-album__bigword-extra {
+      grid-column: 3 / span 10;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--album-gap);
+      margin-top: calc(var(--album-gap) - #{$edSpace4});
+
+      @container album (max-width: 599px) {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .block-photo-album__bigword-foot {
+      grid-column: 3 / span 10;
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace2;
+      max-width: 60ch;
+
+      @container album (max-width: 599px) {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .block-photo-album__bigword-note {
+      margin: 0;
+      font-family: $edFontText;
+      font-size: $edFsBase;
+      line-height: 1.6;
+      color: $edMuted;
+    }
+  }
+}
+
+// Isolate album margins & typography from `.ed-single-article .post-body.ed-prose` (specificity 0,3,1)
+.ed-single-article .post-body.ed-prose .block-photo-album,
+.ed-single-journey .post-body.ed-prose .block-photo-album,
+.ed-prose .block-photo-album {
+  h2,
+  h3,
+  p,
+  figure,
+  figcaption {
+    margin: 0;
+  }
+
+  p.ed-meta,
+  .block-photo-album__meta {
+    @include ed-meta;
+  }
+
+  .block-photo-album__head-note,
+  .block-photo-album__note,
+  .block-photo-album__poster-note,
+  .block-photo-album__trio-note,
+  .block-photo-album__bigword-note {
+    font-size: $edFsBase;
+    line-height: 1.6;
+  }
+
+  .block-photo-album__diary-note {
+    font-size: clamp(0.8125rem, 1.35cqi, 0.9375rem);
+    line-height: 1.45;
+  }
+
+  .block-photo-album__note {
+    margin-top: $edSpace4;
+  }
+
+  .block-photo-album__caption {
+    margin-top: $edSpace2;
+  }
+
+  .block-photo-album__hand-caption {
+    margin-top: $edSpace3;
+  }
+
+  .block-photo-album__vertical-meta {
+    font-size: rem(16);
+    line-height: 1.4;
+  }
+
+  .block-photo-album__filmstrip-note {
+    font-size: $edFsSm;
+    line-height: 1.4;
+  }
+
+  .block-photo-album__torn-note {
+    font-size: clamp(1.375rem, 1.2rem + 0.9vw, 1.875rem);
+    line-height: 1.35;
+  }
+
+  .block-photo-album__scrap-note p {
+    font-size: rem(23);
+    line-height: 1.4;
+  }
+}
+
+html[data-theme="dark"] {
+  .block-photo-album--scrapbook {
+    .block-photo-album__inner {
+      background-color: $edPaper;
+      background-image: radial-gradient(
+        color-mix(in srgb, #{$edInk} 9%, transparent) 1px,
+        transparent 1px
+      );
+    }
+
+    .block-photo-album__polaroid {
+      background-color: $edPaperAlt;
+      border-color: color-mix(in srgb, #{$edInk} 16%, transparent);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+
+      &::before,
+      &::after {
+        background-color: color-mix(in srgb, #{$edAccent} 32%, #{$edPaperAlt});
+      }
+    }
+  }
+
+  .block-photo-album--torn {
+    .block-photo-album__torn-clip,
+    .block-photo-album__torn-strip {
+      background-color: $edPaperAlt;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block-photo-album {
+    .block-photo-album__open img,
+    .block-photo-album__media img,
+    .block-photo-album__polaroid,
+    .block-photo-album__torn-card,
+    .block-photo-album__strip-btn {
+      transition: none;
+    }
+
+    .block-photo-album__strip-track {
+      scroll-behavior: auto;
+    }
+  }
+}

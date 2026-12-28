@@ -20,6 +20,7 @@ import { useSelect } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
 import { decodeEntities } from '@wordpress/html-entities';
 import ServerSideRender from '@wordpress/server-side-render';
+import DisplayFontControl from '../utils/display-font-control';
 import metadata from './block.json';
 import previewImage from './preview.png';
 
@@ -34,6 +35,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		postIds = [],
 		manualItems = [],
 		surface = 'default',
+		quoteFont = '',
 	} = attributes;
 
 	const [ openIdx, setOpenIdx ] = useState( 0 );
@@ -132,6 +134,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		postIds,
 		manualItems,
 		surface,
+		quoteFont,
 	};
 
 	return (
@@ -428,6 +431,15 @@ export default function Edit( { attributes, setAttributes } ) {
 						] }
 						onChange={ ( val ) =>
 							setAttributes( { surface: val } )
+						}
+					/>
+					<DisplayFontControl
+						label={ __( 'Font câu trích dẫn', 'laca' ) }
+						value={ quoteFont }
+						groups={ [ 'hand', 'caps', 'round' ] }
+						defaultLabel={ __( 'Font của theme', 'laca' ) }
+						onChange={ ( val ) =>
+							setAttributes( { quoteFont: val } )
 						}
 					/>
 				</PanelBody>

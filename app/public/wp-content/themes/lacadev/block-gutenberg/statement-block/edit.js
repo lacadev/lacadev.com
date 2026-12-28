@@ -6,12 +6,16 @@ import {
 	useBlockEditContext,
 } from '@wordpress/block-editor';
 import { PanelBody, TextControl } from '@wordpress/components';
+import DisplayFontControl, {
+	getDisplayFontStyle,
+} from '../utils/display-font-control';
 import previewImage from './preview.png';
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { __unstableIsPreviewMode } = useBlockEditContext();
-	const { title, subtitle } = attributes;
+	const { title, subtitle, titleFont = '' } = attributes;
 	const blockProps = useBlockProps( { className: 'block-statement' } );
+	const titleStyle = getDisplayFontStyle( titleFont );
 
 	if (
 		( __unstableIsPreviewMode ?? false ) ||
@@ -48,6 +52,14 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ title }
 						onChange={ ( val ) => setAttributes( { title: val } ) }
 					/>
+					<DisplayFontControl
+						label={ __( 'Font dòng tuyên ngôn', 'laca' ) }
+						value={ titleFont }
+						defaultLabel={ __( 'Font của theme', 'laca' ) }
+						onChange={ ( val ) =>
+							setAttributes( { titleFont: val } )
+						}
+					/>
 				</PanelBody>
 			</InspectorControls>
 			<section { ...blockProps }>
@@ -65,6 +77,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<RichText
 						tagName="h2"
 						className="statement-title"
+						style={ titleStyle }
 						value={ title }
 						onChange={ ( val ) => setAttributes( { title: val } ) }
 						placeholder={ __( 'Nhập tuyên ngôn…', 'laca' ) }

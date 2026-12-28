@@ -54,6 +54,10 @@
 			"type": "string",
 			"default": "default"
 		},
+		"quoteFont": {
+			"type": "string",
+			"default": ""
+		},
 		"__isPreview": {
 			"type": "boolean",
 			"default": false

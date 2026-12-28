@@ -1,0 +1,120 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.1.0",
+	"name": "lacadev/photo-album-block",
+	"title": "Editorial: Album ảnh",
+	"description": "Album ảnh 13 bố cục (Lưới khảm, Cột so le, Nhật ký dán ảnh, Collage giấy xé, Dải chữ dọc, Dải ngang cuộn, Nhật ký theo ngày, Poster chữ lớn, Travel diary, Khung cắt chéo, Bộ ba tối giản, Dải sóng, Chữ dọc lớn) kèm hệ font trang trí Việt hoá, tone trắng đen và lightbox theo nhóm.",
+	"category": "lacadev-blocks",
+	"icon": "images-alt2",
+	"editorScript": "lacadev-block-photo-album-block-editor",
+	"editorStyle": "lacadev-block-photo-album-block-editor",
+	"style": "lacadev-block-photo-album-block",
+	"viewScript": "lacadev-block-photo-album-block-view",
+	"keywords": [
+		"album",
+		"gallery",
+		"photo",
+		"scrapbook",
+		"masonry",
+		"mosaic",
+		"poster",
+		"diary",
+		"travel"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"images": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		},
+		"layout": {
+			"type": "string",
+			"default": "mosaic"
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"note": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"meta": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"tone": {
+			"type": "string",
+			"default": "color"
+		},
+		"showCaptions": {
+			"type": "boolean",
+			"default": false
+		},
+		"lightbox": {
+			"type": "boolean",
+			"default": true
+		},
+		"showAll": {
+			"type": "boolean",
+			"default": false
+		},
+		"visibleCount": {
+			"type": "number",
+			"default": 0
+		},
+		"maxWidth": {
+			"type": "number",
+			"default": 70
+		},
+		"maxWidthTablet": {
+			"type": "number",
+			"default": 100
+		},
+		"maxWidthMobile": {
+			"type": "number",
+			"default": 100
+		},
+		"contentAlign": {
+			"type": "string",
+			"default": "center"
+		},
+		"contentAlignTablet": {
+			"type": "string",
+			"default": "center"
+		},
+		"contentAlignMobile": {
+			"type": "string",
+			"default": "center"
+		},
+		"headAlign": {
+			"type": "string",
+			"default": "left"
+		},
+		"titleFont": {
+			"type": "string",
+			"default": ""
+		},
+		"noteFont": {
+			"type": "string",
+			"default": ""
+		},
+		"captionFont": {
+			"type": "string",
+			"default": ""
+		},
+		"wordFont": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true
+	}
+}

@@ -25,6 +25,10 @@
       "type": "string",
       "default": "Triết lý của chúng tôi"
     },
+    "titleFont": {
+      "type": "string",
+      "default": ""
+    },
     "__isPreview": {
       "type": "boolean",
       "default": false

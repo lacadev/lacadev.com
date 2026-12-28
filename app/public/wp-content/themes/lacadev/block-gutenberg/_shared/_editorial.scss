@@ -13,7 +13,7 @@
   width: 100%;
   max-width: rem(1240);
   margin-inline: auto;
-  padding-inline: clamp(16px, 4vw, 40px);
+  padding-inline: var(--ed-gutter);
 }
 
 section.ed-section,
@@ -1333,12 +1333,11 @@ section.ed-section,
 .ed-single-journey,
 .ed-single-editorial {
   display: flow-root;
+  overflow-x: clip;
   background-color: $edPaper;
   padding-bottom: $edSpace8;
 
   & > .ed-wrap {
-    overflow-x: clip;
-
     & > .post-content-wrapper:last-child,
     & > .ed-single-layout:last-child .post-content-wrapper:last-child {
       margin-bottom: 0;
@@ -1992,9 +1991,7 @@ p.is-style-lead {
 
 .single-service-template {
   .ed-reading-col .block-pricing {
-    width: min(rem(1160), calc(100vw - 2 * clamp(16px, 4vw, 40px)));
-    max-width: none;
-    margin-inline: calc(50% - min(rem(1160), calc(100vw - 2 * clamp(16px, 4vw, 40px))) / 2);
+    @include ed-breakout(rem(1160));
 
     .ed-wrap {
       padding-inline: 0;
@@ -2416,6 +2413,633 @@ html.is-ed-vt-active {
 
     &:focus-visible {
       @include ed-focus-ring;
+    }
+  }
+}
+
+// =============================================================================
+// HUB-IDEAS-38 Shared Editorial Patterns (A2, B1, B2, B4, C6, D, E4, F)
+// =============================================================================
+
+.service-archive__tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $edSpace6 $edGridGap;
+
+  @include mix.maxWidth($sm) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.service-archive__tool-card {
+  padding: $edSpace6;
+  background-color: $edPaper;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $edSpace3;
+
+  h3 {
+    margin: 0;
+
+    a {
+      color: $edInk;
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        color: $edAccentText;
+        text-decoration: none;
+      }
+    }
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.ed-card__badge-til {
+  color: $edAccentText;
+  font-weight: $semiBold;
+}
+
+.ed-craft-series-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $edSpace4;
+
+  @include mix.maxWidth($sm) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ed-craft-series-strip__card {
+  padding: $edSpace5;
+  background-color: $edPaper;
+  display: flex;
+  flex-direction: column;
+  gap: $edSpace2;
+  text-decoration: none;
+  color: $edInk;
+
+  &:hover .ed-craft-series-strip__name,
+  &:focus-visible .ed-craft-series-strip__name {
+    color: $edAccentText;
+  }
+}
+
+.ed-craft-series-strip__name {
+  font-family: $edFontDisplay;
+  font-size: $edFsLead;
+  font-weight: $semiBold;
+  transition: color $edDurFast $edEase;
+}
+
+.ed-craft-workspace-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $edSpace6 $edGridGap;
+
+  @include mix.maxWidth($md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mix.maxWidth($sm) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ed-snippets-archive {
+  &__hero {
+    padding: $edSpace8 0 $edSpace6;
+  }
+
+  &__bc {
+    margin-bottom: $edSpace4;
+  }
+
+  &__lead {
+    margin: $edSpace3 0 0;
+    max-width: $edMeasure;
+  }
+}
+
+.ed-snippets-search {
+  display: flex;
+  align-items: center;
+  gap: $edSpace2;
+
+  &__input {
+    min-height: rem(40);
+    padding: $edSpace2 $edSpace3;
+    background-color: transparent;
+    color: $edInk;
+    border: 0;
+    border-bottom: 1px solid $edLine;
+    font-family: $edFontText;
+    font-size: $edFsSm;
+
+    &:focus,
+    &:focus-visible {
+      outline: none;
+      border-bottom-color: $edInk;
+    }
+  }
+}
+
+.ed-snippets-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $edSpace5 $edGridGap;
+
+  @include mix.maxWidth($md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mix.maxWidth($sm) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ed-snippet-card {
+  padding: $edSpace5;
+  background-color: $edPaperAlt;
+  display: flex;
+  flex-direction: column;
+  gap: $edSpace2;
+
+  &__title {
+    margin: 0;
+
+    a {
+      color: $edInk;
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        color: $edAccentText;
+        text-decoration: none;
+      }
+    }
+  }
+
+  &__desc {
+    @include ed-type(sm);
+
+    color: $edInkSoft;
+    margin: 0;
+  }
+}
+
+.ed-single-snippet {
+  &__hero {
+    padding: $edSpace8 0 $edSpace6;
+  }
+
+  &__bc,
+  &__meta {
+    margin-bottom: $edSpace3;
+  }
+
+  &__title {
+    margin: 0;
+  }
+
+  &__lead {
+    margin: $edSpace4 0 0;
+  }
+
+  &__body {
+    padding-bottom: $edSpace8;
+  }
+
+  &__back {
+    margin-top: $edSpace7;
+  }
+}
+
+.ed-snippet-pre {
+  position: relative;
+}
+
+.ed-snippet-copy-btn {
+  position: absolute;
+  top: $edSpace2;
+  right: $edSpace2;
+  padding: rem(4) $edSpace3;
+  background-color: $edPaper;
+  color: $edInk;
+  border: 1px solid $edLine;
+  font-family: $edFontDisplay;
+  font-size: $edFsXs;
+  cursor: pointer;
+
+  &:hover,
+  &.is-copied {
+    background-color: $edInk;
+    border-color: $edInk;
+    color: $edPaper;
+  }
+}
+
+.ed-woo-receive {
+  margin: $edSpace5 0;
+  padding: $edSpace5;
+  background-color: $edPaperAlt;
+
+  &__title {
+    @include ed-type(h3);
+
+    margin: 0 0 $edSpace3;
+  }
+
+  &__body {
+    font-size: $edFsBase;
+    color: $edInkSoft;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.ed-guestbook {
+  &__hero {
+    padding: $edSpace8 0 $edSpace5;
+  }
+
+  &__bc {
+    margin-bottom: $edSpace4;
+  }
+
+  &__lead {
+    margin: $edSpace3 0 0;
+    max-width: $edMeasure;
+  }
+
+  &__form-wrap {
+    max-width: rem(620);
+
+    .comment-respond {
+      margin: 0;
+      padding: 0;
+    }
+
+    .comment-form {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace4;
+    }
+  }
+
+  &__form-title {
+    margin: 0 0 $edSpace4;
+  }
+
+  &__field {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace2;
+
+    label {
+      font-family: $edFontDisplay;
+      font-size: $edFsSm;
+      font-weight: $medium;
+      color: $edInk;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: $edSpace3 0;
+      background-color: transparent;
+      color: $edInk;
+      border: 0;
+      border-bottom: 1px solid $edLine;
+      font-family: $edFontText;
+      font-size: $edFsBase;
+      transition: border-color $edDurFast $edEase;
+
+      &:focus,
+      &:focus-visible {
+        outline: none;
+        border-bottom-color: $edInk;
+      }
+    }
+  }
+
+  &__mod-note {
+    margin: 0;
+  }
+
+  &__wall {
+    columns: 3 rem(260);
+    column-gap: $edSpace5;
+
+    @include mix.maxWidth($sm) {
+      columns: 1;
+    }
+  }
+
+  &__note {
+    break-inside: avoid;
+    margin: 0 0 $edSpace5;
+    padding: $edSpace5;
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace4;
+    box-shadow: $shXs;
+
+    &--tone-1 {
+      background-color: $edPaper;
+    }
+
+    &--tone-2 {
+      background-color: $edTipBg;
+    }
+
+    &--tone-3 {
+      background-color: $edJPaper;
+    }
+
+    &--tilt-left {
+      transform: rotate(-1.2deg);
+    }
+
+    &--tilt-right {
+      transform: rotate(1.2deg);
+    }
+  }
+
+  &__note-text {
+    @include ed-type(base);
+
+    margin: 0;
+    color: $edInk;
+  }
+
+  &__note-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: $edSpace3;
+  }
+
+  &__note-author {
+    font-family: $edFontDisplay;
+    font-size: $edFsSm;
+    font-weight: $semiBold;
+    color: $edInk;
+  }
+}
+
+.footer-utility-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $edSpace2;
+
+  a {
+    color: $edInkSoft;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: $edAccentText;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-guestbook__note--tilt-left,
+  .ed-guestbook__note--tilt-right {
+    transform: none;
+  }
+}
+
+// Q&A page scoped Contact Form wrapper (Item 3 — matches Contact page style without altering global Form builder)
+.ed-qa-form-section {
+  padding-top: 0;
+}
+
+.ed-qa-form-wrap {
+  max-width: rem(640);
+  padding: $edSpace7;
+  background-color: $edPaperAlt;
+
+  @include mix.maxWidth($sm) {
+    padding: $edSpace5;
+  }
+
+  .laca-contact-form-wrap {
+    margin: 0;
+    padding: 0;
+    max-width: none;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .laca-contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace6;
+  }
+
+  .laca-cf-layout-row {
+    gap: $edSpace6 !important;
+
+    @include mix.maxWidth($sm) {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+  }
+
+  .laca-cf-form-row {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace2;
+    margin: 0;
+  }
+
+  .laca-cf-label {
+    font-family: $edFontText;
+    font-size: $edFsSm;
+    font-weight: $medium;
+    color: $edInk;
+    margin: 0;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .laca-cf-required {
+    color: $edAccentText;
+  }
+
+  .laca-cf-input,
+  textarea.laca-cf-input,
+  input.laca-cf-input {
+    width: 100%;
+    background-color: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid color-mix(in srgb, #{$edInk} 24%, transparent) !important;
+    border-radius: 0 !important;
+    padding: $edSpace2 0 !important;
+    min-height: rem(44);
+    font-family: $edFontText;
+    font-size: $edFsBase;
+    color: $edInk;
+    box-shadow: none !important;
+    transition: border-color $edDurFast $edEase, box-shadow $edDurFast $edEase;
+
+    &::placeholder {
+      font-size: $edFsSm;
+      color: $edMuted;
+      opacity: 0.85;
+    }
+
+    &:focus,
+    &:focus-visible {
+      outline: none !important;
+      border-bottom-color: $edInk !important;
+      box-shadow: 0 1px 0 0 $edInk !important;
+    }
+  }
+
+  textarea.laca-cf-input {
+    min-height: rem(112);
+    resize: vertical;
+  }
+
+  .laca-cf-radio-group {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: $edSpace2 !important;
+    margin-top: $edSpace1;
+  }
+
+  .laca-cf-radio-label {
+    position: relative;
+    display: inline-flex !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
+    align-items: center;
+    gap: $edSpace2;
+    min-height: rem(40);
+    padding: 0 $edSpace4 !important;
+    margin: 0 !important;
+    border: 1px solid color-mix(in srgb, #{$edInk} 22%, transparent);
+    border-radius: $edRadius;
+    background-color: transparent;
+    font-family: $edFontText;
+    font-size: $edFsSm;
+    font-weight: $regular;
+    color: $edInkSoft;
+    cursor: pointer;
+    transition:
+      border-color $edDurFast $edEase,
+      background-color $edDurFast $edEase,
+      color $edDurFast $edEase;
+
+    input[type="radio"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &:hover {
+      border-color: $edInk;
+      color: $edInk;
+    }
+
+    &:has(input[type="radio"]:focus-visible) {
+      @include ed-focus-ring;
+    }
+
+    &:has(input[type="radio"]:checked) {
+      background-color: $edInk;
+      border-color: $edInk;
+      color: $edPaper;
+
+      &::before {
+        content: "✓";
+        font-size: $edFsXs;
+        line-height: 1;
+      }
+    }
+  }
+
+  .laca-cf-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: rem(48);
+    padding: 0 $edSpace6;
+    background-color: $edInk;
+    color: $edPaper;
+    border: 1px solid $edInk;
+    border-radius: $edRadius;
+    font-family: $edFontDisplay;
+    font-size: $edFsSm;
+    font-weight: $medium;
+    cursor: pointer;
+    box-shadow: none;
+    transition: background-color $edDurFast $edEase, border-color $edDurFast $edEase;
+
+    &:hover,
+    &:focus-visible {
+      background-color: $edAccent;
+      border-color: $edAccent;
+      color: $edOnAccent;
+    }
+
+    @include mix.maxWidth($sm) {
+      width: 100%;
+    }
+  }
+}
+
+.post-feed__craft-list {
+  display: flex;
+  flex-direction: column;
+  gap: $edSpace6;
+}
+
+// =============================================================================
+// Decorative Display Fonts Utility (HUB-TRAVEL-41 Part F6)
+// Applies to core/heading, core/quote, core/pullquote, statement, testimonial, photo-essay.
+// =============================================================================
+.has-laca-font {
+  font-family: var(--laca-font);
+  font-weight: var(--laca-font-weight, inherit);
+  font-synthesis: none;
+
+  // For core/quote, core/pullquote, and testimonial blockquotes: apply to inner <p>, keep <cite> in theme font
+  &.wp-block-quote,
+  &.wp-block-pullquote,
+  &.testimonial-card__quote {
+    p {
+      font-family: var(--laca-font);
+      font-weight: var(--laca-font-weight, inherit);
+      font-synthesis: none;
+    }
+
+    cite {
+      font-family: $edFontText;
+      font-weight: $regular;
+    }
+  }
+
+  &--thin {
+    &.wp-block-quote p,
+    &.wp-block-pullquote p,
+    &.testimonial-card__quote p {
+      font-size: max(1.125rem, 1em);
     }
   }
 }

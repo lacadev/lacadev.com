@@ -19,11 +19,19 @@ $layout          = isset($attributes['layout']) && in_array($attributes['layout'
     ? $attributes['layout']
     : 'wide-2tall';
 
-$eyebrow   = isset($attributes['eyebrow']) ? trim((string) $attributes['eyebrow']) : '';
-$title     = isset($attributes['title']) ? trim((string) $attributes['title']) : '';
-$link_text = isset($attributes['linkText']) ? trim((string) $attributes['linkText']) : '';
-$link_url  = isset($attributes['linkUrl']) ? trim((string) $attributes['linkUrl']) : '';
-$has_head  = $eyebrow !== '' || $title !== '' || ($link_text !== '' && $link_url !== '');
+$eyebrow    = isset($attributes['eyebrow']) ? trim((string) $attributes['eyebrow']) : '';
+$title      = isset($attributes['title']) ? trim((string) $attributes['title']) : '';
+$link_text  = isset($attributes['linkText']) ? trim((string) $attributes['linkText']) : '';
+$link_url   = isset($attributes['linkUrl']) ? trim((string) $attributes['linkUrl']) : '';
+$has_head   = $eyebrow !== '' || $title !== '' || ($link_text !== '' && $link_url !== '');
+$title_font = isset($attributes['titleFont']) ? sanitize_key((string) $attributes['titleFont']) : '';
+$t_stack    = ($title !== '' && $title_font !== '' && function_exists('laca_display_font_stack')) ? laca_display_font_stack($title_font) : '';
+$t_weight   = ($t_stack !== '' && function_exists('laca_display_font_weight')) ? laca_display_font_weight($title_font) : 0;
+$t_fallback = ($t_stack !== '' && function_exists('laca_display_font_inline_fallback'))
+    ? laca_display_font_inline_fallback([$title_font])
+    : '';
+$t_class    = $t_stack !== '' ? 'ed-h2 has-laca-font' : 'ed-h2';
+$t_style    = $t_stack !== '' ? sprintf(' style="--laca-font:%s;--laca-font-weight:%d;"', esc_attr($t_stack), $t_weight) : '';
 
 $raw_images = !empty($attributes['images']) && is_array($attributes['images']) ? $attributes['images'] : [];
 $images     = [];
@@ -65,6 +73,7 @@ $anchor_attr = !empty($attributes['anchor'])
     : '';
 ?>
 
+<?php echo $t_fallback; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- whitelisted font-face style ?>
 <div<?php echo $anchor_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="<?php echo esc_attr(implode(' ', $classes)); ?>">
     <div class="ed-wrap">
         <?php if ($has_head) : ?>
@@ -74,7 +83,7 @@ $anchor_attr = !empty($attributes['anchor'])
                         <p class="ed-eyebrow photo-essay__eyebrow"><?php echo esc_html($eyebrow); ?></p>
                     <?php endif; ?>
                     <?php if ($title !== '') : ?>
-                        <h2 class="ed-h2"><?php echo esc_html($title); ?></h2>
+                        <h2 class="<?php echo esc_attr($t_class); ?>"<?php echo $t_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html($title); ?></h2>
                     <?php endif; ?>
                 </div>
                 <?php if ($link_text !== '' && $link_url !== '') : ?>

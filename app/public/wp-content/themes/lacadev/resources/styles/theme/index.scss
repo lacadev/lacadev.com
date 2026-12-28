@@ -15,6 +15,7 @@
 @use "./components/notebook-search.scss";
 @use "./components/comments.scss";
 @use "./components/floating-contact.scss";
+@use "./components/lightbox.scss";
 @use "./components/swal.scss";
 
 @use "./layout/general.scss" as *;
@@ -29,11 +30,6 @@
 @use "./pages/client-portal.scss" as *;
 @use "./pages/journey.scss" as *;
 @use "./pages/case-study.scss" as *;
-
-#wpadminbar .logo-admin-bar {
-  max-height: 0.75rem !important;
-  width: auto !important;
-}
 
 @import "~@csstools/normalize.css";
 @import "swiper/swiper-bundle.css";
