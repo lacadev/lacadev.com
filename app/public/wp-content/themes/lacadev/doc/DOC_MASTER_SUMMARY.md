@@ -21,6 +21,7 @@
 - `DEPLOY_SECURITY_PERFORMANCE_CHECKLIST.md`: Runbook pre/deploy/post theo hiệu năng + bảo mật.
 - `PROJECT_MANAGER_GUIDE.md`: Hướng dẫn nghiệp vụ hệ thống quản lý dự án.
 - `THEME-RECOMMENDATIONS.md`: Backlog tính năng còn thiếu theo mức ưu tiên.
+- `MEDIA-OFFLOAD-R2-GUIDE.md`: Hướng dẫn cài đặt và vận hành Media Offload lên Cloudflare R2 & CDN.
 
 ---
 

@@ -14,6 +14,10 @@ Các class liên quan chính: `App\Settings\LacaTools\ProjectNotificationHandler
 
 Đọc `app/public/wp-content/themes/lacadev/doc/NOTIFICATION_RELIABILITY_AND_BILLING.md` trước — ghi lại chi tiết 4 fix P1: ghi log khi gửi thông báo thất bại, tự động refresh token Zalo OA, tự phát hiện cron trễ, và hiện trạng thái thanh toán trên Client Portal — kèm hướng dẫn cấu hình/test từng phần. Trạng thái: cả 4 đã xong.
 
+## Trước khi đụng vào Media Offload / Cloudflare R2
+
+Đọc `doc/MEDIA-OFFLOAD-R2-GUIDE.md` (có bản giống nhau ở cả `app/public/wp-content/themes/lacadev-client/doc/MEDIA-OFFLOAD-R2-GUIDE.md` và `app/public/wp-content/themes/lacadev/doc/MEDIA-OFFLOAD-R2-GUIDE.md`) trước — tài liệu ghi rõ 5 hằng số `LACA_R2_*` trong `wp-config.php`, cơ chế `_laca_offload`, hạn mức 9.5GB, lệnh `wp laca-media` và cách xử lý sự cố.
+
 ## Parent theme `lacadev-client` & phát hành (Monorepo)
 
 - Từ bản `3.10.0`, nguồn parent theme `lacadev-client` và child toolchain `lacadev-client-child` nằm trực tiếp trong repo `lacadev/lacadev.com` tại `app/public/wp-content/themes/lacadev-client/` và `app/public/wp-content/themes/lacadev-client-child/`. Không còn dùng repo/site `clients.lacadev.com`.

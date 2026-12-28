@@ -449,6 +449,12 @@ add_action('init', function () {
     if (class_exists('\App\Features\ContactForm\NewsletterHandler')) {
         (new \App\Features\ContactForm\NewsletterHandler())->init();
     }
+    if (class_exists('\App\Features\SiteCheck\SiteCheckEndpoint')) {
+        (new \App\Features\SiteCheck\SiteCheckEndpoint())->register();
+    }
+    if (class_exists('\App\Features\QuoteCalculator\QuoteCalculatorHandler')) {
+        (new \App\Features\QuoteCalculator\QuoteCalculatorHandler())->init();
+    }
 }, 10);
 
 /**
@@ -653,6 +659,14 @@ add_action('after_setup_theme', function () {
     } catch (\Throwable $e) {
         error_log('[laca-sepay] Không khởi động được: ' . $e->getMessage());
     }
+
+    try {
+        if (class_exists('\App\Features\MediaOffload\MediaOffload')) {
+            \App\Features\MediaOffload\MediaOffload::boot();
+        }
+    } catch (\Throwable $e) {
+        error_log('[laca-media-offload] Không khởi động được: ' . $e->getMessage());
+    }
 }, 20);
 
 /**
@@ -664,6 +678,9 @@ if (defined('WP_CLI') && \WP_CLI) {
     }
     if (class_exists('\App\Cli\LacaCryptoCommand')) {
         \WP_CLI::add_command('laca crypto', \App\Cli\LacaCryptoCommand::class);
+    }
+    if (class_exists('\App\Cli\LacaMediaCommand')) {
+        \WP_CLI::add_command('laca-media', \App\Cli\LacaMediaCommand::class);
     }
 }
 

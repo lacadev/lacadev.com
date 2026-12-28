@@ -136,10 +136,25 @@ class SecurityHeaders
                 'https://www.youtube-nocookie.com',
                 'https://player.vimeo.com',
             ];
+            $defaultImgHosts = [
+                "'self'",
+                'data:',
+                'https:',
+                'http:',
+            ];
+            if (class_exists('\App\Features\MediaOffload\MediaOffload') && \App\Features\MediaOffload\MediaOffload::isActive()) {
+                $cdnOrigin = \App\Features\MediaOffload\MediaOffload::getCdnOrigin();
+                if ($cdnOrigin !== '') {
+                    $defaultMediaHosts[] = $cdnOrigin;
+                    $defaultImgHosts[]   = $cdnOrigin;
+                }
+            }
             $mediaHosts    = apply_filters('laca_csp_media_src', $defaultMediaHosts);
             $mediaSrcStr   = implode(' ', array_unique(array_filter((array) $mediaHosts)));
             $csp .= "media-src 'self' {$mediaSrcStr}; ";
-            $csp .= "img-src 'self' data: https: http:; ";
+            $imgHosts      = apply_filters('laca_csp_img_src', $defaultImgHosts);
+            $imgSrcStr     = implode(' ', array_unique(array_filter((array) $imgHosts)));
+            $csp .= "img-src {$imgSrcStr}; ";
             $csp .= "worker-src 'self' blob:; ";
             $csp .= "frame-ancestors 'self';";
 

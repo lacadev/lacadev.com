@@ -8,3 +8,4 @@ Tài liệu kiến trúc tổng thể toàn diện của hệ thống Lacadev (H
 - **Theme cha độc lập**: Cung cấp bộ khung tính năng nền tảng cho site khách hàng (Tracker Client, Remote Update, Theme Updater tự động, Client Support Widget, bảo mật, Email Log).
 - **Giao tiếp Hub 2 chiều**: Định kỳ gửi nhật ký FIM/plugins/heartbeat qua HMAC-SHA256 (`POST /wp-json/laca/v1/tracker/log`), nhận lệnh nâng cấp từ xa (`POST /wp-json/laca/v1/remote-update`), và tự động kéo bản cập nhật theme từ Hub (`GET /wp-json/laca/v1/theme-package/lacadev-client`).
 - **Phân tách Theme con**: Mọi tùy biến giao diện, block Gutenberg và logic đặc thù từng khách hàng được đặt hoàn toàn tại child theme (`lacadev-client-child`), giúp việc nâng cấp theme cha diễn ra an toàn 100%.
+- **Media Offload (Cloudflare R2 & CDN)**: Xem hướng dẫn cài đặt và vận hành chi tiết tại `doc/MEDIA-OFFLOAD-R2-GUIDE.md`.
