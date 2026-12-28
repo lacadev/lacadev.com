@@ -32,5 +32,70 @@
       color: $edInk;
       margin: 0;
     }
+
+    &__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: $edSpace2;
+      margin-top: $edSpace5;
+    }
+
+    &__print-head,
+    &__print-url {
+      display: none;
+    }
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .block-trip-facts,
+  .block-trip-facts * {
+    visibility: visible;
+  }
+
+  .block-trip-facts {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: rem(24);
+    background-color: $edPaper;
+
+    .trip-facts {
+      &__actions {
+        display: none;
+      }
+
+      &__print-head {
+        display: block;
+        margin-bottom: $edSpace5;
+      }
+
+      &__print-title {
+        font-family: $edFontDisplay;
+        font-size: $edFsH2;
+        font-weight: $semiBold;
+        color: $edInk;
+        margin: 0 0 $edSpace4;
+      }
+
+      &__print-thumb img {
+        max-width: 100%;
+        max-height: rem(240);
+        object-fit: cover;
+        display: block;
+      }
+
+      &__print-url {
+        display: block;
+        margin-top: $edSpace5;
+        font-size: $edFsSm;
+        color: $edInkSoft;
+        word-break: break-all;
+      }
+    }
   }
 }

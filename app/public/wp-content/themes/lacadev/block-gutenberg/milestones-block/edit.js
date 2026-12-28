@@ -4,6 +4,8 @@ import {
 	useBlockProps,
 	InspectorControls,
 	RichText,
+	MediaUpload,
+	MediaUploadCheck,
 	useBlockEditContext,
 } from '@wordpress/block-editor';
 import {
@@ -43,12 +45,15 @@ export default function Edit( { attributes, setAttributes } ) {
 		lead = '',
 		items = [],
 		surface = 'default',
+		variant = 'default',
 	} = attributes;
 
 	const [ collapsedMap, setCollapsedMap ] = useState( {} );
 
 	const blockProps = useBlockProps( {
-		className: `ed-section${ getSurfaceClass( surface ) } block-milestones`,
+		className: `ed-section${ getSurfaceClass( surface ) } block-milestones${
+			variant === 'project' ? ' block-milestones--project' : ''
+		}`,
 	} );
 
 	if (
@@ -86,7 +91,17 @@ export default function Edit( { attributes, setAttributes } ) {
 
 	const addItem = () => {
 		setAttributes( {
-			items: [ ...items, { year: '', title: '', text: '' } ],
+			items: [
+				...items,
+				{
+					year: '',
+					stage: '',
+					title: '',
+					text: '',
+					imageId: 0,
+					imageUrl: '',
+				},
+			],
 		} );
 	};
 
@@ -177,7 +192,25 @@ export default function Edit( { attributes, setAttributes } ) {
 											/>
 										</div>
 										<TextControl
-											label={ __( 'Năm', 'laca' ) }
+											label={ __(
+												'Nhãn giai đoạn (tuỳ chọn)',
+												'laca'
+											) }
+											value={ item?.stage || '' }
+											placeholder={ __(
+												'Brief / Wireframe / Thiết kế…',
+												'laca'
+											) }
+											onChange={ ( val ) =>
+												updateItem(
+													index,
+													'stage',
+													val
+												)
+											}
+										/>
+										<TextControl
+											label={ __( 'Năm / Ngày', 'laca' ) }
 											value={ item?.year || '' }
 											placeholder="2026"
 											onChange={ ( val ) =>
@@ -211,6 +244,46 @@ export default function Edit( { attributes, setAttributes } ) {
 												updateItem( index, 'text', val )
 											}
 										/>
+										<MediaUploadCheck>
+											<MediaUpload
+												onSelect={ ( media ) => {
+													const next = items.map(
+														( entry, idx ) =>
+															idx === index
+																? {
+																		...entry,
+																		imageId:
+																			media.id,
+																		imageUrl:
+																			media.url,
+																  }
+																: entry
+													);
+													setAttributes( {
+														items: next,
+													} );
+												} }
+												allowedTypes={ [ 'image' ] }
+												value={ item?.imageId || 0 }
+												render={ ( { open } ) => (
+													<Button
+														variant="secondary"
+														size="small"
+														onClick={ open }
+													>
+														{ item?.imageUrl
+															? __(
+																	'Đổi ảnh mốc',
+																	'laca'
+															  )
+															: __(
+																	'Thêm ảnh (tuỳ chọn)',
+																	'laca'
+															  ) }
+													</Button>
+												) }
+											/>
+										</MediaUploadCheck>
 									</div>
 								) }
 							</div>
@@ -229,6 +302,23 @@ export default function Edit( { attributes, setAttributes } ) {
 					title={ __( 'Giao diện', 'laca' ) }
 					initialOpen={ false }
 				>
+					<SelectControl
+						label={ __( 'Biến thể hiển thị', 'laca' ) }
+						value={ variant }
+						options={ [
+							{
+								label: __( 'Mặc định (Dấu mốc)', 'laca' ),
+								value: 'default',
+							},
+							{
+								label: __( 'Nhật ký dự án (Project)', 'laca' ),
+								value: 'project',
+							},
+						] }
+						onChange={ ( val ) =>
+							setAttributes( { variant: val } )
+						}
+					/>
 					<SelectControl
 						label={ __( 'Màu nền khối', 'laca' ) }
 						value={ surface }

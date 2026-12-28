@@ -1,0 +1,72 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/workspace-facts-block",
+	"title": "Editorial: Thông tin góc làm việc (Code ở đâu cũng được)",
+	"description": "Khối thông số quán cà phê / không gian làm việc từ xa: địa chỉ, wifi, ổ điện, độ ồn, giá đồ uống, giờ mở cửa và điểm làm việc.",
+	"category": "lacadev-blocks",
+	"icon": "laptop",
+	"editorScript": "lacadev-block-workspace-facts-block-editor",
+	"editorStyle": "lacadev-block-workspace-facts-block-editor",
+	"style": "lacadev-block-workspace-facts-block",
+	"keywords": [
+		"workspace",
+		"cafe",
+		"remote",
+		"facts"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"placeName": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"address": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"mapUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"wifiMbps": {
+			"type": "string",
+			"default": ""
+		},
+		"powerOutlets": {
+			"type": "string",
+			"default": "many"
+		},
+		"noiseLevel": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"drinkPrice": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"openHours": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"rating": {
+			"type": "number",
+			"default": 4
+		},
+		"notes": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true
+	}
+}

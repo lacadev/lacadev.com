@@ -43,6 +43,10 @@
 			"type": "string",
 			"default": "default"
 		},
+		"variant": {
+			"type": "string",
+			"default": "default"
+		},
 		"__isPreview": {
 			"type": "boolean",
 			"default": false

@@ -1,0 +1,70 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
+
+.block-now {
+  .now-ed {
+    &__wrap {
+      max-width: rem(780);
+    }
+
+    &__head {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace2;
+      margin-bottom: $edSpace3;
+    }
+
+    &__eyebrow,
+    &__title {
+      margin: 0;
+    }
+
+    &__updated {
+      margin: 0 0 $edSpace7;
+      color: $edAccentText;
+    }
+
+    &__list {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace6;
+    }
+
+    &__row {
+      display: grid;
+      grid-template-columns: rem(160) minmax(0, 1fr);
+      gap: $edSpace2 $edSpace6;
+      align-items: baseline;
+
+      @include mix.maxWidth($sm) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    &__label {
+      margin: 0;
+    }
+
+    &__content {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace2;
+
+      p {
+        @include ed-type(base);
+
+        margin: 0;
+      }
+    }
+
+    &__explain {
+      margin: $edSpace8 0 0;
+      padding: $edSpace4 $edSpace5;
+      background-color: $edPaperAlt;
+    }
+  }
+}

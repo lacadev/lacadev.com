@@ -1,0 +1,48 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/now-block",
+	"title": "Editorial: Hiện tại (/now)",
+	"description": "Trang /now liệt kê những gì đang làm, đang ở, đang đọc, đang nghe, đang học cùng ngày cập nhật gần nhất.",
+	"category": "lacadev-blocks",
+	"icon": "clock",
+	"editorScript": "lacadev-block-now-block-editor",
+	"editorStyle": "lacadev-block-now-block-editor",
+	"style": "lacadev-block-now-block",
+	"keywords": [
+		"now",
+		"status",
+		"currently"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		},
+		"surface": {
+			"type": "string",
+			"default": "default"
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

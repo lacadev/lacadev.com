@@ -1,0 +1,92 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
+
+.block-gear-list {
+  .gear-list {
+    &__head {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace3;
+      max-width: $edMeasure;
+      margin-bottom: $edSpace7;
+    }
+
+    &__eyebrow,
+    &__title,
+    &__lead {
+      margin: 0;
+    }
+
+    &__groups {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace8;
+    }
+
+    &__items--grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: $edSpace6 $edGridGap;
+
+      @include mix.maxWidth($md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      @include mix.maxWidth($sm) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    &__items--list {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace5;
+      max-width: $edMeasure;
+    }
+
+    &__media {
+      margin-bottom: $edSpace4;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+    }
+
+    &__name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: $edSpace2 $edSpace3;
+      margin-bottom: $edSpace2;
+    }
+
+    &__name {
+      margin: 0;
+
+      a {
+        color: $edInk;
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+          color: $edAccentText;
+          text-decoration: none;
+        }
+      }
+    }
+
+    &__aff {
+      color: $edAccentText;
+    }
+
+    &__reason {
+      @include ed-type(base);
+
+      margin: 0;
+    }
+  }
+}

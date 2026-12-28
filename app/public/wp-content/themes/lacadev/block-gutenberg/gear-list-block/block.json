@@ -1,0 +1,58 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/gear-list-block",
+	"title": "Editorial: Danh sách đồ dùng / Uses",
+	"description": "Hiển thị nhóm đồ đi phượt (dạng lưới ảnh) hoặc công cụ làm việc /uses (dạng danh sách gọn), có cờ link tiếp thị.",
+	"category": "lacadev-blocks",
+	"icon": "screenoptions",
+	"editorScript": "lacadev-block-gear-list-block-editor",
+	"editorStyle": "lacadev-block-gear-list-block-editor",
+	"style": "lacadev-block-gear-list-block",
+	"keywords": [
+		"gear",
+		"uses",
+		"tools",
+		"equipment"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"lead": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"variant": {
+			"type": "string",
+			"default": "grid"
+		},
+		"groups": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		},
+		"surface": {
+			"type": "string",
+			"default": "default"
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

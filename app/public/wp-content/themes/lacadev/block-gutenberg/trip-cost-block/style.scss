@@ -1,0 +1,132 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
+
+.block-trip-cost {
+  margin: $edSpace7 0;
+  padding: $edSpace6;
+  background-color: $edPaperAlt;
+  font-family: $edFontText;
+
+  .trip-cost {
+    &__head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: $edSpace2 $edSpace4;
+      margin-bottom: $edSpace5;
+    }
+
+    &__title,
+    &__meta {
+      margin: 0;
+    }
+
+    &__totals {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: $edSpace4;
+      margin: 0 0 $edSpace5;
+      padding: 0;
+
+      @include mix.maxWidth($xs) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    &__total-box {
+      padding: $edSpace4;
+      background-color: $edPaper;
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace1;
+
+      dt,
+      dd {
+        margin: 0;
+      }
+    }
+
+    &__total-val {
+      font-family: $edFontDisplay;
+      font-size: $edFsH3;
+      font-weight: $semiBold;
+      color: $edInk;
+
+      &--accent {
+        color: $edAccentText;
+      }
+    }
+
+    &__label,
+    &__item-group {
+      font-family: $edFontText;
+      font-size: $edFsSm;
+      font-weight: $regular;
+      color: $edMuted;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    &__bars {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace3;
+      margin-bottom: $edSpace6;
+    }
+
+    &__bar-head {
+      display: flex;
+      justify-content: space-between;
+      gap: $edSpace3;
+      font-size: $edFsSm;
+      color: $edInk;
+      margin-bottom: rem(4);
+    }
+
+    &__bar-track {
+      height: rem(4);
+      background-color: $edLine;
+      overflow: hidden;
+    }
+
+    &__bar-fill {
+      display: block;
+      height: 100%;
+      background-color: $edAccent;
+    }
+
+    &__items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace3;
+    }
+
+    &__item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: $edSpace4;
+      font-size: $edFsSm;
+    }
+
+    &__item-name {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: $edSpace2;
+      color: $edInkSoft;
+    }
+
+    &__item-amt {
+      font-family: $edFontDisplay;
+      font-weight: $medium;
+      color: $edInk;
+      white-space: nowrap;
+    }
+  }
+}

@@ -14,7 +14,10 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$variant         = isset($attributes['variant']) && $attributes['variant'] === 'photo-grid' ? 'photo-grid' : 'list';
+$allowed_variants = ['list', 'photo-grid', 'craft-list'];
+$variant          = isset($attributes['variant']) && in_array((string) $attributes['variant'], $allowed_variants, true)
+    ? (string) $attributes['variant']
+    : 'list';
 $title           = isset($attributes['title']) ? trim((string) $attributes['title']) : '';
 $term_slug       = !empty($attributes['termSlug']) ? sanitize_title((string) $attributes['termSlug']) : '';
 $count           = isset($attributes['count']) ? max(1, min(24, absint($attributes['count']))) : 6;
@@ -99,6 +102,15 @@ $anchor_attr = !empty($attributes['anchor'])
                     <?php foreach ($query->posts as $post_obj) :
                         echo laca_ed_post_card((int) $post_obj->ID, 'photo', [
                             'ratio'       => '3x4',
+                            'heading_tag' => $title !== '' ? 'h3' : 'h2',
+                            'taxonomy'    => $taxonomy,
+                        ]);
+                    endforeach; ?>
+                </div>
+            <?php elseif ($variant === 'craft-list') : ?>
+                <div class="post-feed__craft-list">
+                    <?php foreach ($query->posts as $post_obj) :
+                        echo laca_ed_post_card((int) $post_obj->ID, 'list', [
                             'heading_tag' => $title !== '' ? 'h3' : 'h2',
                             'taxonomy'    => $taxonomy,
                         ]);

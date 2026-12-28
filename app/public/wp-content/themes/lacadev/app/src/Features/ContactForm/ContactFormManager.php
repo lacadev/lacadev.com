@@ -929,7 +929,11 @@ class ContactFormManager
                         );
                         ?>
                         <a href="<?php echo esc_url($exportUrl); ?>" class="button button-secondary">
-                            ⬇ Xuất CSV
+                            <?php
+                            $isNewsletterForm = ($formId === (int) get_option(\App\Features\ContactForm\NewsletterHandler::FORM_OPTION_KEY, 0))
+                                || strcasecmp((string) ($form['name'] ?? ''), 'Newsletter') === 0;
+                            echo esc_html($isNewsletterForm ? __('⬇ Xuất CSV người đăng ký', 'laca') : __('⬇ Xuất CSV', 'laca'));
+                            ?>
                         </a>
                     <?php endif; ?>
                 </div>
@@ -1462,9 +1466,6 @@ class ContactFormManager
             wp_die(esc_html__('Form không tồn tại.', 'laca'));
         }
 
-        $fields = self::extractFlatFields($form);
-        $subs = ContactFormTable::getSubmissions($formId, 1, 9999);
-
         $filename = 'submissions-form-' . $formId . '-' . date('Y-m-d') . '.csv';
 
         header('Content-Type: text/csv; charset=utf-8');
@@ -1472,35 +1473,57 @@ class ContactFormManager
         header('Pragma: no-cache');
         header('Expires: 0');
 
-        $out = fopen('php://output', 'w');
-        // UTF-8 BOM for Excel compatibility
-        fwrite($out, "\xEF\xBB\xBF");
+        echo self::buildCsvContent($formId); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- raw CSV download stream
+        exit;
+    }
 
-        // Header row
-        $headers = ['#', 'Đọc', 'IP', 'Thời gian'];
-        foreach ($fields as $field) {
-            $headers[] = $field['label'];
+    /**
+     * Build UTF-8 BOM CSV string for a form's submissions with CSV-injection defense.
+     */
+    public static function buildCsvContent(int $formId): string
+    {
+        $form = $formId > 0 ? ContactFormTable::getForm($formId) : null;
+        if (!$form) {
+            return '';
         }
-        fputcsv($out, $headers);
 
-        // Data rows
-        foreach ($subs as $idx => $sub) {
-            $data = json_decode($sub['data'] ?? '{}', true) ?: [];
-            $row = [
+        $fields = self::extractFlatFields($form);
+        $subs   = ContactFormTable::getSubmissions($formId, 1, 9999);
+
+        $stream = fopen('php://temp', 'r+');
+        if ($stream === false) {
+            return '';
+        }
+
+        // UTF-8 BOM for Excel compatibility
+        fwrite($stream, "\xEF\xBB\xBF");
+
+        $headers = ['#', __('Đọc', 'laca'), 'IP', __('Thời gian', 'laca')];
+        foreach ($fields as $field) {
+            $headers[] = self::sanitizeCsvCell((string) ($field['label'] ?? ''));
+        }
+        fputcsv($stream, $headers);
+
+        foreach ($subs as $sub) {
+            $data = json_decode((string) ($sub['data'] ?? '{}'), true) ?: [];
+            $row  = [
                 $sub['id'],
-                $sub['is_read'] ? 'Đã đọc' : 'Chưa đọc',
-                $sub['ip_address'],
-                date_i18n('d/m/Y H:i', strtotime($sub['created_at'])),
+                !empty($sub['is_read']) ? __('Đã đọc', 'laca') : __('Chưa đọc', 'laca'),
+                self::sanitizeCsvCell((string) ($sub['ip_address'] ?? '')),
+                date_i18n('d/m/Y H:i', strtotime((string) ($sub['created_at'] ?? 'now'))),
             ];
             foreach ($fields as $field) {
-                $val = $data[$field['name']] ?? '';
+                $val   = $data[$field['name']] ?? '';
                 $row[] = self::sanitizeCsvCell(is_array($val) ? implode(', ', $val) : $val);
             }
-            fputcsv($out, $row);
+            fputcsv($stream, $row);
         }
 
-        fclose($out);
-        exit;
+        rewind($stream);
+        $csv = (string) stream_get_contents($stream);
+        fclose($stream);
+
+        return $csv;
     }
 
     /**

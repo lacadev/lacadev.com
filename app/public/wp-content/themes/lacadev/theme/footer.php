@@ -208,8 +208,36 @@ $hide_footer_newsletter = is_singular() && has_block('lacadev/newsletter-block',
                 <?php endif; ?>
             </div>
 
-            <?php if ($privacy_policy_url || $terms_of_use_url) : ?>
-                <div class="footer-bottom">
+            <?php
+            $laca_footer_util_lang = function_exists('pll_current_language') ? (string) pll_current_language() : 'vi';
+            $laca_resolve_util = static function (string $vi_slug, string $en_slug) use ($laca_footer_util_lang): string {
+                $base = get_page_by_path($vi_slug);
+                if ($base instanceof \WP_Post && function_exists('pll_get_post')) {
+                    $tr_id = (int) pll_get_post((int) $base->ID, $laca_footer_util_lang);
+                    if ($tr_id > 0) {
+                        return (string) get_permalink($tr_id);
+                    }
+                }
+                $p = get_page_by_path($laca_footer_util_lang === 'en' ? $en_slug : $vi_slug);
+                if (!$p instanceof \WP_Post) {
+                    $p = $base;
+                }
+                return $p instanceof \WP_Post
+                    ? (string) get_permalink((int) $p->ID)
+                    : home_url('/' . ($laca_footer_util_lang === 'en' ? 'en/' . $en_slug : $vi_slug) . '/');
+            };
+            ?>
+            <div class="footer-bottom">
+                <nav class="footer-utility-links ed-caption" aria-label="<?php esc_attr_e('Liên kết khám phá', 'laca'); ?>">
+                    <a href="<?php echo esc_url($laca_resolve_util('cong-cu', 'tools')); ?>"><?php esc_html_e('Công cụ', 'laca'); ?></a>
+                    <span aria-hidden="true"> · </span>
+                    <a href="<?php echo esc_url($laca_resolve_util('now', 'now')); ?>"><?php esc_html_e('/now', 'laca'); ?></a>
+                    <span aria-hidden="true"> · </span>
+                    <a href="<?php echo esc_url($laca_resolve_util('uses', 'uses')); ?>"><?php esc_html_e('/uses', 'laca'); ?></a>
+                    <span aria-hidden="true"> · </span>
+                    <a href="<?php echo esc_url($laca_resolve_util('so-luu-but', 'guestbook')); ?>"><?php esc_html_e('Sổ lưu bút', 'laca'); ?></a>
+                </nav>
+                <?php if ($privacy_policy_url || $terms_of_use_url) : ?>
                     <div class="footer-legal ed-caption">
                         <?php if ($privacy_policy_url) : ?>
                             <a href="<?php echo esc_url($privacy_policy_url); ?>"><?php esc_html_e('Chính sách bảo mật', 'laca'); ?></a>
@@ -218,8 +246,8 @@ $hide_footer_newsletter = is_singular() && has_block('lacadev/newsletter-block',
                             <a href="<?php echo esc_url($terms_of_use_url); ?>"><?php esc_html_e('Điều khoản sử dụng', 'laca'); ?></a>
                         <?php endif; ?>
                     </div>
-                </div>
-            <?php endif; ?>
+                <?php endif; ?>
+            </div>
         <?php else : ?>
             <div class="footer-classic">
                 <?php if ($footer_menu_html !== '') : ?>

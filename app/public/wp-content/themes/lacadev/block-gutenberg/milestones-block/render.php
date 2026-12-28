@@ -14,6 +14,10 @@ $surface = isset($attributes['surface']) && in_array((string) $attributes['surfa
     ? (string) $attributes['surface']
     : 'default';
 
+$variant = isset($attributes['variant']) && in_array((string) $attributes['variant'], ['default', 'project'], true)
+    ? (string) $attributes['variant']
+    : 'default';
+
 $eyebrow = isset($attributes['eyebrow']) ? trim((string) $attributes['eyebrow']) : '';
 $title   = isset($attributes['title']) ? trim((string) $attributes['title']) : '';
 $lead    = isset($attributes['lead']) ? trim((string) $attributes['lead']) : '';
@@ -25,15 +29,23 @@ foreach ($raw_items as $entry) {
         continue;
     }
     $year       = isset($entry['year']) ? trim((string) $entry['year']) : '';
+    $stage      = isset($entry['stage']) ? trim((string) $entry['stage']) : '';
     $item_title = isset($entry['title']) ? trim((string) $entry['title']) : '';
     $item_text  = isset($entry['text']) ? trim((string) $entry['text']) : '';
-    if ($year === '' && $item_title === '' && $item_text === '') {
+    $image_id   = !empty($entry['imageId']) ? absint($entry['imageId']) : 0;
+    $image_url  = !empty($entry['imageUrl']) ? esc_url_raw((string) $entry['imageUrl']) : '';
+    $image_alt  = isset($entry['imageAlt']) ? trim((string) $entry['imageAlt']) : '';
+    if ($year === '' && $stage === '' && $item_title === '' && $item_text === '') {
         continue;
     }
     $items[] = [
-        'year'  => $year,
-        'title' => $item_title,
-        'text'  => $item_text,
+        'year'     => $year,
+        'stage'    => $stage,
+        'title'    => $item_title,
+        'text'     => $item_text,
+        'imageId'  => $image_id,
+        'imageUrl' => $image_url,
+        'imageAlt' => $image_alt !== '' ? $image_alt : $item_title,
     ];
 }
 
@@ -45,6 +57,9 @@ if (empty($items)) {
 }
 
 $classes = ['ed-section', 'block-milestones'];
+if ($variant === 'project') {
+    $classes[] = 'block-milestones--project';
+}
 if ($surface === 'alt') {
     $classes[] = 'ed-section--alt';
 } elseif ($surface === 'ink') {
@@ -82,13 +97,35 @@ $anchor_attr = !empty($attributes['anchor'])
             <ol class="milestones-ed__list">
                 <?php foreach ($items as $item) : ?>
                     <li class="milestones-ed__row">
-                        <div class="milestones-ed__year"><?php echo esc_html($item['year']); ?></div>
+                        <div class="milestones-ed__year">
+                            <?php if ($item['stage'] !== '') : ?>
+                                <span class="milestones-ed__stage ed-eyebrow"><?php echo esc_html($item['stage']); ?></span>
+                            <?php endif; ?>
+                            <?php if ($item['year'] !== '') : ?>
+                                <span class="milestones-ed__date"><?php echo esc_html($item['year']); ?></span>
+                            <?php endif; ?>
+                        </div>
                         <div class="milestones-ed__body">
                             <?php if ($item['title'] !== '') : ?>
                                 <h3 class="milestones-ed__item-title"><?php echo esc_html($item['title']); ?></h3>
                             <?php endif; ?>
                             <?php if ($item['text'] !== '') : ?>
                                 <p class="milestones-ed__item-text"><?php echo esc_html($item['text']); ?></p>
+                            <?php endif; ?>
+                            <?php if ($item['imageId'] > 0 || $item['imageUrl'] !== '') : ?>
+                                <figure class="milestones-ed__media">
+                                    <?php
+                                    if ($item['imageId'] > 0 && function_exists('getResponsiveImage')) {
+                                        echo getResponsiveImage($item['imageId'], 'tablet', [
+                                            'alt'      => $item['imageAlt'],
+                                            'loading'  => 'lazy',
+                                            'decoding' => 'async',
+                                        ]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                                    } else {
+                                        echo '<img src="' . esc_url($item['imageUrl']) . '" alt="' . esc_attr($item['imageAlt']) . '" loading="lazy" decoding="async" />';
+                                    }
+                                    ?>
+                                </figure>
                             <?php endif; ?>
                         </div>
                     </li>

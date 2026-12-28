@@ -1,0 +1,44 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/trip-cost-block",
+	"title": "Editorial: Chi phí chuyến đi thực tế",
+	"description": "Bảng kê chi phí theo nhóm (Xăng, Ăn, Ở, Vé, Khác), tự tính tổng, bình quân mỗi người và tỷ trọng từng nhóm.",
+	"category": "lacadev-blocks",
+	"icon": "money-alt",
+	"editorScript": "lacadev-block-trip-cost-block-editor",
+	"editorStyle": "lacadev-block-trip-cost-block-editor",
+	"style": "lacadev-block-trip-cost-block",
+	"keywords": [
+		"cost",
+		"budget",
+		"trip",
+		"journey"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"people": {
+			"type": "number",
+			"default": 2
+		},
+		"year": {
+			"type": "string",
+			"default": "2026"
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true
+	}
+}

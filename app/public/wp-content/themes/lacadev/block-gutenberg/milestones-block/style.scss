@@ -72,9 +72,32 @@
       grid-column: span 3;
       font-weight: $semiBold;
       margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace1;
 
       @include mix.maxWidth($sm) {
         grid-column: auto;
+      }
+    }
+
+    &__stage {
+      color: $edAccentText;
+    }
+
+    &__date {
+      display: block;
+    }
+
+    &__media {
+      margin: $edSpace3 0 0;
+
+      img {
+        width: 100%;
+        max-width: rem(560);
+        height: auto;
+        display: block;
+        border-radius: $edRadius;
       }
     }
 

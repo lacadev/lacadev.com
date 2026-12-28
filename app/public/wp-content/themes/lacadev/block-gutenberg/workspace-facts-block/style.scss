@@ -1,0 +1,48 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+@use "../_shared/editorial-mixins" as *;
+
+.block-workspace-facts {
+  margin: $edSpace7 0;
+  padding: $edSpace6;
+  background-color: $edPaperAlt;
+  font-family: $edFontText;
+
+  .workspace-facts {
+    &__head {
+      margin-bottom: $edSpace5;
+    }
+
+    &__eyebrow {
+      margin: 0 0 $edSpace1;
+    }
+
+    &__title {
+      margin: 0;
+    }
+
+    &__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, rem(170)), 1fr));
+      gap: $edSpace5 $edSpace6;
+      margin: 0;
+    }
+
+    &__label {
+      margin: 0 0 $edSpace1;
+
+      @include ed-eyebrow;
+    }
+
+    &__value {
+      font-family: $edFontText;
+      font-size: $edFsBase;
+      font-weight: $semiBold;
+      color: $edInk;
+      margin: 0;
+    }
+
+    &__notes {
+      margin: $edSpace5 0 0;
+    }
+  }
+}

@@ -133,6 +133,91 @@ $main_posts = !empty($wp_query->posts) && is_array($wp_query->posts) ? $wp_query
         'featured'   => true,
         'layout'     => $feed_layout,
     ]);
+
+    // B4: Dải "Series" trên trang gốc Ghi chép nghề
+    if ($is_craft && $is_root && taxonomy_exists('series')) :
+        $series_terms = get_terms([
+            'taxonomy'   => 'series',
+            'hide_empty' => true,
+            'number'     => 6,
+        ]);
+        if (is_array($series_terms) && !empty($series_terms)) :
+            ?>
+            <section class="ed-section ed-section--alt ed-craft-series-strip" aria-label="<?php esc_attr_e('Chuỗi bài viết', 'laca'); ?>">
+                <div class="ed-wrap">
+                    <div class="ed-section-head">
+                        <h2 class="ed-h2"><?php esc_html_e('Series', 'laca'); ?></h2>
+                    </div>
+                    <div class="ed-craft-series-strip__grid">
+                        <?php foreach ($series_terms as $s_term) :
+                            if (!$s_term instanceof \WP_Term) {
+                                continue;
+                            }
+                            $s_link = get_term_link($s_term);
+                            if (is_wp_error($s_link)) {
+                                continue;
+                            }
+                        ?>
+                            <a class="ed-craft-series-strip__card" href="<?php echo esc_url((string) $s_link); ?>">
+                                <span class="ed-craft-series-strip__name"><?php echo esc_html($s_term->name); ?></span>
+                                <span class="ed-meta">
+                                    <?php
+                                    /* translators: %d: number of posts in series */
+                                    echo esc_html(sprintf(_n('%d bài', '%d bài', (int) $s_term->count, 'laca'), (int) $s_term->count));
+                                    ?>
+                                </span>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </section>
+            <?php
+        endif;
+    endif;
+
+    // C6: Dải "Code ở đâu cũng được" (3 bài mới nhất) trên trang gốc Ghi chép nghề
+    if ($is_craft && $is_root) :
+        $work_cat = get_category_by_slug('code-o-dau-cung-duoc');
+        if ($work_cat instanceof \WP_Term) :
+            $work_q = new \WP_Query([
+                'post_type'              => 'post',
+                'post_status'            => 'publish',
+                'posts_per_page'         => 3,
+                'cat'                    => (int) $work_cat->term_id,
+                'no_found_rows'          => true,
+                'ignore_sticky_posts'    => true,
+                'update_post_meta_cache' => true,
+                'update_post_term_cache' => true,
+            ]);
+            if (!empty($work_q->posts)) :
+                $work_link = get_term_link($work_cat);
+                ?>
+                <section class="ed-section ed-craft-workspace-strip" aria-label="<?php esc_attr_e('Code ở đâu cũng được', 'laca'); ?>">
+                    <div class="ed-wrap">
+                        <div class="ed-section-head">
+                            <h2 class="ed-h2"><?php esc_html_e('Code ở đâu cũng được', 'laca'); ?></h2>
+                            <?php if (!is_wp_error($work_link)) : ?>
+                                <a class="ed-section-head__link" href="<?php echo esc_url((string) $work_link); ?>">
+                                    <?php esc_html_e('Xem tất cả', 'laca'); ?>
+                                </a>
+                            <?php endif; ?>
+                        </div>
+                        <div class="ed-craft-workspace-strip__grid">
+                            <?php foreach ($work_q->posts as $wp_post) :
+                                if ($wp_post instanceof \WP_Post) {
+                                    echo laca_ed_post_card((int) $wp_post->ID, 'photo-sm', [
+                                        'heading_tag' => 'h3',
+                                        'taxonomy'    => $taxonomy,
+                                    ]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                                }
+                            endforeach; ?>
+                        </div>
+                    </div>
+                </section>
+                <?php
+            endif;
+        endif;
+    endif;
     ?>
 </div>
 
