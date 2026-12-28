@@ -9,16 +9,21 @@ const blocks = fs.readdirSync(blocksDir).filter(dir => {
 
 // Create a separate configuration object for each block
 const blockConfigs = blocks.map(block => {
+  const entry = {
+    index: path.join(blocksDir, block, 'index.js'),
+  };
+  const viewPath = path.join(blocksDir, block, 'view.js');
+  if (fs.existsSync(viewPath)) {
+    entry.view = viewPath;
+  }
   return {
     ...defaultConfig,
-    entry: {
-      index: path.join(blocksDir, block, 'index.js')
-    },
+    entry,
     output: {
       ...defaultConfig.output,
       path: path.join(blocksDir, block, 'build'),
-      filename: '[name].js'
-    }
+      filename: '[name].js',
+    },
   };
 });
 

@@ -1,0 +1,64 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/site-check-block",
+	"title": "Editorial: Kiểm tra website miễn phí",
+	"description": "Công cụ phân tích nhanh SEO kỹ thuật, bảo mật và tốc độ trang web theo URL.",
+	"category": "lacadev-blocks",
+	"icon": "shield",
+	"editorScript": "lacadev-block-site-check-block-editor",
+	"editorStyle": "lacadev-block-site-check-block-editor",
+	"style": "lacadev-block-site-check-block",
+	"viewScript": "lacadev-block-site-check-block-view",
+	"keywords": [
+		"site-check",
+		"seo",
+		"audit",
+		"tool"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"lead": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"placeholder": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"buttonText": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"surface": {
+			"type": "string",
+			"default": "default"
+		},
+		"showGuide": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

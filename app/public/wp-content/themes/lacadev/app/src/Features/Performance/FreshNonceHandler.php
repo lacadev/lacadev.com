@@ -23,6 +23,9 @@ class FreshNonceHandler
         'laca_contact_nonce', // form legacy template-contact.php (field "nonce")
         'laca_footer_contact_nonce',
         'laca_newsletter_nonce',
+        'laca_site_check_nonce',
+        'laca_quote_calc_nonce',
+        'wp_rest',
         'theme_search_nonce',
         'theme_nonce',
     ];

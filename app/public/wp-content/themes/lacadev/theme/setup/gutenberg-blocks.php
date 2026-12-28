@@ -268,6 +268,21 @@ function lacadev_register_custom_blocks() {
                 $block_args['editor_script'] = $editor_script_handle;
                 $block_args['editor_style'] = $editor_style_handle;
                 $block_args['style'] = $style_handle;
+
+                $view_js = $blocks_dir . '/' . $block . '/build/view.js';
+                if (file_exists($view_js)) {
+                    $view_asset_file = $blocks_dir . '/' . $block . '/build/view.asset.php';
+                    $view_asset = file_exists($view_asset_file) ? require $view_asset_file : ['dependencies' => [], 'version' => null];
+                    $view_script_handle = 'lacadev-block-' . $block . '-view';
+                    wp_register_script(
+                        $view_script_handle,
+                        $theme_root_uri . '/block-gutenberg/' . $block . '/build/view.js',
+                        $view_asset['dependencies'] ?? [],
+                        $view_asset['version'] ?? null,
+                        true
+                    );
+                    $block_args['view_script'] = $view_script_handle;
+                }
             } else {
                 // Backward compatibility for blocks that haven't been refactored
                 $block_args['editor_script'] = 'lacadev-gutenberg-blocks';

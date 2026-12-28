@@ -1,0 +1,85 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/quote-calculator-block",
+	"title": "Editorial: Tính giá nhanh (Quote Calculator)",
+	"description": "Công cụ ước tính chi phí dự án theo loại dịch vụ, số trang, đa ngôn ngữ, tính năng và tiến độ.",
+	"category": "lacadev-blocks",
+	"icon": "calculator",
+	"editorScript": "lacadev-block-quote-calculator-block-editor",
+	"editorStyle": "lacadev-block-quote-calculator-block-editor",
+	"style": "lacadev-block-quote-calculator-block",
+	"viewScript": "lacadev-block-quote-calculator-block-view",
+	"keywords": [
+		"quote",
+		"calculator",
+		"pricing",
+		"estimate"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"lead": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"note": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"surface": {
+			"type": "string",
+			"default": "default"
+		},
+		"extraPagePrice": {
+			"type": "number",
+			"default": 1
+		},
+		"multilingualMultiplier": {
+			"type": "number",
+			"default": 1.25
+		},
+		"rushMultiplier": {
+			"type": "number",
+			"default": 1.3
+		},
+		"brandingMin": {
+			"type": "number",
+			"default": 8
+		},
+		"brandingMax": {
+			"type": "number",
+			"default": 15
+		},
+		"projectTypes": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		},
+		"features": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

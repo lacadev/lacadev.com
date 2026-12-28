@@ -140,6 +140,51 @@ $cs_metrics = function_exists('laca_cs_headline_metrics_by_service') ? laca_cs_h
         echo $process_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered block markup
     }
 
+    // Dải "Công cụ miễn phí" (HUB-IDEAS-38 A1 & A2) ngay trước CTA cuối
+    $laca_resolve_page_url = static function (string $vi_slug, string $en_slug): string {
+        $lang = function_exists('pll_current_language') ? (string) pll_current_language() : 'vi';
+        $p    = get_page_by_path($lang === 'en' ? $en_slug : $vi_slug);
+        if (!$p instanceof \WP_Post) {
+            $p = get_page_by_path($vi_slug);
+            if ($p instanceof \WP_Post && function_exists('pll_get_post') && $lang !== '') {
+                $tr = (int) pll_get_post((int) $p->ID, $lang);
+                if ($tr > 0) {
+                    return (string) get_permalink($tr);
+                }
+            }
+        }
+        return $p instanceof \WP_Post ? (string) get_permalink((int) $p->ID) : home_url('/' . ($lang === 'en' ? 'en/' . $en_slug : $vi_slug) . '/');
+    };
+    $site_check_url = $laca_resolve_page_url('kiem-tra-website', 'website-check');
+    $estimate_url   = $laca_resolve_page_url('tinh-gia', 'estimate');
+    ?>
+    <section class="ed-section ed-section--alt service-archive__tools" aria-label="<?php esc_attr_e('Công cụ miễn phí', 'laca'); ?>">
+        <div class="ed-wrap">
+            <div class="ed-section-head">
+                <h2 class="ed-h2"><?php esc_html_e('Công cụ miễn phí', 'laca'); ?></h2>
+            </div>
+            <div class="service-archive__tools-grid">
+                <article class="service-archive__tool-card">
+                    <p class="ed-eyebrow"><?php esc_html_e('Tự kiểm tra', 'laca'); ?></p>
+                    <h3 class="ed-h3">
+                        <a href="<?php echo esc_url($site_check_url); ?>"><?php esc_html_e('Kiểm tra website miễn phí', 'laca'); ?></a>
+                    </h3>
+                    <p class="ed-prose"><?php esc_html_e('Nhập địa chỉ trang web để rà soát nhanh 13 tiêu chí SEO kỹ thuật, bảo mật HTTPS và tốc độ tải.', 'laca'); ?></p>
+                    <a class="ed-link" href="<?php echo esc_url($site_check_url); ?>"><?php esc_html_e('Thử ngay →', 'laca'); ?></a>
+                </article>
+                <article class="service-archive__tool-card">
+                    <p class="ed-eyebrow"><?php esc_html_e('Ước tính chi phí', 'laca'); ?></p>
+                    <h3 class="ed-h3">
+                        <a href="<?php echo esc_url($estimate_url); ?>"><?php esc_html_e('Tính giá nhanh', 'laca'); ?></a>
+                    </h3>
+                    <p class="ed-prose"><?php esc_html_e('Chọn loại website, tính năng và tiến độ mong muốn để xem khoảng chi phí dự kiến ngay lập tức.', 'laca'); ?></p>
+                    <a class="ed-link" href="<?php echo esc_url($estimate_url); ?>"><?php esc_html_e('Tính thử →', 'laca'); ?></a>
+                </article>
+            </div>
+        </div>
+    </section>
+    <?php
+
     $cta_html = render_block([
         'blockName'    => 'lacadev/cta-band-block',
         'attrs'        => [],
