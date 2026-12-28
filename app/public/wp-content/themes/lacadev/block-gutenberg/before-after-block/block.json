@@ -1,0 +1,77 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/before-after-block",
+	"title": "Editorial: Trước / Sau (Before – After)",
+	"description": "So sánh hai ảnh trước và sau bằng thanh kéo hỗ trợ bàn phím kèm hàng chỉ số cải thiện.",
+	"category": "lacadev-blocks",
+	"icon": "image-flip-horizontal",
+	"editorScript": "lacadev-block-before-after-block-editor",
+	"editorStyle": "lacadev-block-before-after-block-editor",
+	"style": "lacadev-block-before-after-block",
+	"viewScript": "lacadev-block-before-after-block-view",
+	"keywords": [
+		"before",
+		"after",
+		"compare",
+		"slider",
+		"case-study"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"beforeImageId": {
+			"type": "number",
+			"default": 0
+		},
+		"beforeImageUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"beforeLabel": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"afterImageId": {
+			"type": "number",
+			"default": 0
+		},
+		"afterImageUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"afterLabel": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"metrics": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		},
+		"surface": {
+			"type": "string",
+			"default": "default"
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

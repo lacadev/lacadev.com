@@ -1,0 +1,217 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
+
+.block-compare-table {
+  .compare-tbl {
+    &__head {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace2;
+      margin-bottom: $edSpace6;
+    }
+
+    &__eyebrow,
+    &__title {
+      margin: 0;
+    }
+
+    &__desktop {
+      @include mix.maxWidth($sm) {
+        display: none;
+      }
+    }
+
+    &__table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+
+      th,
+      td {
+        padding: $edSpace4;
+        vertical-align: top;
+        font-size: $edFsBase;
+        color: $edInkSoft;
+      }
+
+      thead th {
+        font-family: $edFontDisplay;
+        font-size: $edFsLead;
+        font-weight: $semiBold;
+        color: $edInk;
+        background-color: $edPaperAlt;
+        text-transform: none;
+        letter-spacing: 0;
+      }
+
+      tbody tr:nth-child(even) {
+        background-color: $edPaperAlt;
+      }
+
+      tbody th {
+        font-family: $edFontText;
+        font-size: $edFsBase;
+        font-weight: $regular;
+        color: $edInk;
+        text-transform: none;
+        letter-spacing: 0;
+        width: 34%;
+      }
+
+      .is-recommended {
+        background-color: $edTipBg;
+      }
+    }
+
+    &__thumb {
+      display: block;
+      margin-bottom: $edSpace2;
+
+      img {
+        width: rem(40);
+        height: rem(40);
+        object-fit: contain;
+        display: block;
+      }
+    }
+
+    &__opt-name {
+      display: block;
+      font-size: $edFsLead;
+    }
+
+    &__badge {
+      display: inline-block;
+      margin-top: $edSpace1;
+      padding: rem(2) $edSpace2;
+      background-color: $edAccent;
+      color: $edOnAccent;
+      font-family: $edFontDisplay;
+      font-size: $edFs2xs;
+      font-weight: $semiBold;
+    }
+
+    &__score {
+      font-family: $edFontDisplay;
+      color: $edInk;
+    }
+
+    &__total-row {
+      th,
+      td {
+        font-family: $edFontDisplay;
+        font-size: $edFsLead;
+        font-weight: $semiBold;
+        color: $edInk;
+        background-color: $edPaperAlt;
+        text-transform: none;
+        letter-spacing: 0;
+      }
+    }
+
+    &__mobile {
+      display: none;
+      flex-direction: column;
+      gap: $edSpace4;
+
+      @include mix.maxWidth($sm) {
+        display: flex;
+      }
+    }
+
+    &__card {
+      padding: $edSpace5;
+      background-color: $edPaperAlt;
+
+      &.is-recommended {
+        background-color: $edTipBg;
+      }
+    }
+
+    &__card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: $edSpace3;
+      margin-bottom: $edSpace3;
+    }
+
+    &__card-title {
+      margin: 0;
+    }
+
+    &__card-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 0 0 $edSpace4;
+      font-family: $edFontDisplay;
+      font-size: $edFsLead;
+      color: $edInk;
+    }
+
+    &__card-list {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace3;
+    }
+
+    &__card-row {
+      display: flex;
+      justify-content: space-between;
+      gap: $edSpace3;
+      font-size: $edFsSm;
+
+      dt {
+        color: $edMuted;
+      }
+
+      dd {
+        margin: 0;
+        text-align: right;
+        color: $edInk;
+        font-weight: $medium;
+      }
+    }
+
+    &__picks {
+      margin-top: $edSpace7;
+      padding: $edSpace6;
+      background-color: $edPaperAlt;
+    }
+
+    &__picks-title {
+      margin: 0 0 $edSpace4;
+    }
+
+    &__picks-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace3;
+    }
+
+    &__pick {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: $edSpace2 $edSpace4;
+      font-size: $edFsBase;
+    }
+
+    &__pick-scenario {
+      color: $edInkSoft;
+    }
+
+    &__pick-choice {
+      font-family: $edFontDisplay;
+      color: $edAccentText;
+      font-weight: $semiBold;
+    }
+  }
+}
