@@ -576,6 +576,7 @@ new \App\PostTypes\service();
 new \App\PostTypes\project();
 new \App\PostTypes\template();
 new \App\PostTypes\case_study();
+new \App\PostTypes\Snippet();
 
 // Dynamic CPT — đăng ký CPT được tạo qua admin panel (Laca Admin > Custom Post Types)
 new \App\Features\DynamicCPT\DynamicCptManager();

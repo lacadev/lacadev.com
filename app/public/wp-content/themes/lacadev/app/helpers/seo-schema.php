@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 }
 
 add_filter('laca_seo/schema/can_add_global_entities', static function (bool $can_add): bool {
-    if ((is_singular('service') || is_singular('page')) && !post_password_required()) {
+    if ((is_singular('service') || is_singular('page') || is_singular('snippet')) && !post_password_required()) {
         return true;
     }
     return $can_add;
@@ -183,5 +183,52 @@ add_filter('laca_seo/schema/validated_data', static function (array $data): arra
     }
 
     $data['Service'] = $service_entity;
+    return $data;
+}, 20);
+
+add_filter('laca_seo/schema/validated_data', static function (array $data): array {
+    if (!is_singular('snippet') || post_password_required()) {
+        return $data;
+    }
+
+    $post_id = (int) get_queried_object_id();
+    if ($post_id <= 0) {
+        return $data;
+    }
+
+    $canonical = isset($data['WebPage']['url']) && is_string($data['WebPage']['url'])
+        ? $data['WebPage']['url']
+        : (string) get_permalink($post_id);
+
+    $lang = trim((string) get_post_meta($post_id, '_snippet_language', true));
+    if ($lang === '') {
+        $lang = 'PHP';
+    }
+    $runtime = trim((string) get_post_meta($post_id, '_snippet_runtime', true));
+    if ($runtime === '') {
+        $runtime = 'WordPress';
+    }
+
+    $entity = [
+        '@type'               => 'SoftwareSourceCode',
+        '@id'                 => $canonical . '#sourcecode',
+        'name'                => wp_strip_all_tags((string) get_the_title($post_id)),
+        'description'         => wp_strip_all_tags((string) get_the_excerpt($post_id)),
+        'url'                 => $canonical,
+        'programmingLanguage' => $lang,
+        'runtimePlatform'     => $runtime,
+        'datePublished'       => (string) get_the_date('c', $post_id),
+        'dateModified'        => (string) get_the_modified_date('c', $post_id),
+    ];
+
+    if (isset($data['publisher']['@id']) && is_string($data['publisher']['@id'])) {
+        $entity['author'] = ['@id' => $data['publisher']['@id']];
+    }
+    if (isset($data['WebPage']['@id'])) {
+        $entity['mainEntityOfPage']    = ['@id' => $data['WebPage']['@id']];
+        $data['WebPage']['mainEntity'] = ['@id' => $entity['@id']];
+    }
+
+    $data['SoftwareSourceCode'] = $entity;
     return $data;
 }, 20);
