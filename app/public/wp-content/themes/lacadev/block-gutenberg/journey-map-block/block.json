@@ -1,0 +1,78 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.1.0",
+	"name": "lacadev/journey-map-block",
+	"title": "Editorial: Bản đồ hành trình (34 / 63 tỉnh)",
+	"description": "Bản đồ Việt Nam 2 tab (34 tỉnh, thành từ 7/2025 và 63 tỉnh, thành trước 7/2025) hiển thị các tỉnh đã đi, số km, số chuyến và danh sách bài theo từng tỉnh.",
+	"category": "lacadev-blocks",
+	"icon": "location-alt",
+	"editorScript": "lacadev-block-journey-map-block-editor",
+	"editorStyle": "lacadev-block-journey-map-block-editor",
+	"style": "lacadev-block-journey-map-block",
+	"viewScript": "lacadev-block-journey-map-block-view",
+	"keywords": [
+		"map",
+		"vietnam",
+		"journey",
+		"travel"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"lead": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"surface": {
+			"type": "string",
+			"default": "default"
+		},
+		"calloutImages": {
+			"type": "number",
+			"default": 3
+		},
+		"showOldMap": {
+			"type": "boolean",
+			"default": true
+		},
+		"defaultMap": {
+			"type": "string",
+			"default": "new"
+		},
+		"pinnedMode": {
+			"type": "string",
+			"default": "auto"
+		},
+		"pinnedPerProvince": {
+			"type": "number",
+			"default": 1
+		},
+		"pinnedMax": {
+			"type": "number",
+			"default": 12
+		},
+		"showPinnedToggle": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

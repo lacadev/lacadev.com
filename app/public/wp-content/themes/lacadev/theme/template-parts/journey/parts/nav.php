@@ -63,6 +63,20 @@ $all_link = ($all_term instanceof \WP_Term && !is_wp_error(get_term_link($all_te
                             <?php endif; ?>
                         </a>
                     <?php endforeach; ?>
+
+                    <?php
+                    $laca_map_lang = function_exists('pll_current_language') ? (string) pll_current_language() : 'vi';
+                    $laca_map_page = get_page_by_path($laca_map_lang === 'en' ? 'travel-map' : 'ban-do-hanh-trinh');
+                    if (!$laca_map_page instanceof \WP_Post) {
+                        $laca_map_page = get_page_by_path('ban-do-hanh-trinh');
+                    }
+                    $laca_map_url = $laca_map_page instanceof \WP_Post
+                        ? (string) get_permalink((int) $laca_map_page->ID)
+                        : home_url($laca_map_lang === 'en' ? '/en/travel-map/' : '/ban-do-hanh-trinh/');
+                    ?>
+                    <a class="ed-chip ed-journey-nav__chip ed-journey-nav__chip--map" href="<?php echo esc_url($laca_map_url); ?>">
+                        <?php esc_html_e('Xem bản đồ', 'laca'); ?>
+                    </a>
                 </nav>
             <?php endif; ?>
 

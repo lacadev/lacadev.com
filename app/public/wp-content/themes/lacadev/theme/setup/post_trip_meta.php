@@ -47,4 +47,25 @@ Container::make('post_meta', __('Thông tin chuyến đi', 'laca'))
         Field::make('text', 'trip_season', __('Mùa đi đẹp nhất', 'laca'))
             ->set_width(50)
             ->set_attribute('placeholder', __('Ví dụ: Tháng 10 – 11', 'laca')),
+        Field::make('multiselect', 'trip_provinces', __('Tỉnh / thành đi qua (34 đơn vị từ 01/07/2025)', 'laca'))
+            ->add_options(function_exists('laca_vn_province_options') ? laca_vn_province_options() : [])
+            ->set_help_text(__('Dùng để đánh dấu trên Bản đồ hành trình.', 'laca')),
+        Field::make('multiselect', 'trip_provinces_old', __('Tỉnh / thành đi qua (63 đơn vị trước 01/07/2025)', 'laca'))
+            ->add_options(function_exists('laca_vn_province_old_options') ? laca_vn_province_old_options() : [])
+            ->set_help_text(__('Dùng cho tab bản đồ 63 tỉnh. Chọn ở đây thì ô 34 tỉnh phía trên tự được bổ sung khi lưu.', 'laca')),
+        Field::make('select', 'trip_difficulty', __('Độ khó', 'laca'))
+            ->set_width(33)
+            ->add_options([
+                ''       => __('— Chưa chọn —', 'laca'),
+                'easy'   => __('Dễ', 'laca'),
+                'medium' => __('Vừa', 'laca'),
+                'hard'   => __('Khó', 'laca'),
+            ]),
+        Field::make('text', 'trip_map_url', __('Link Google Maps', 'laca'))
+            ->set_width(33)
+            ->set_attribute('type', 'url')
+            ->set_attribute('placeholder', 'https://maps.google.com/...'),
+        Field::make('file', 'trip_gpx', __('File tuyến đường (.gpx)', 'laca'))
+            ->set_width(34)
+            ->set_value_type('url'),
     ]);
