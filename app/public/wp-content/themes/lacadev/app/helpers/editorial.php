@@ -246,13 +246,16 @@ if (!function_exists('laca_ed_trip_meta')) {
     function laca_ed_trip_meta(int $post_id): array
     {
         $field_map = [
-            'location' => 'trip_location',
-            'days'     => 'trip_days',
-            'distance' => 'trip_distance_km',
-            'vehicle'  => 'trip_vehicle',
-            'cost'     => 'trip_cost',
-            'season'   => 'trip_season',
-            'route'    => 'trip_route',
+            'location'   => 'trip_location',
+            'days'       => 'trip_days',
+            'distance'   => 'trip_distance_km',
+            'vehicle'    => 'trip_vehicle',
+            'cost'       => 'trip_cost',
+            'season'     => 'trip_season',
+            'route'      => 'trip_route',
+            'difficulty' => 'trip_difficulty',
+            'map_url'    => 'trip_map_url',
+            'gpx'        => 'trip_gpx',
         ];
 
         $result = [];
@@ -475,11 +478,18 @@ if (!function_exists('laca_ed_post_card')) {
             : ($post->post_type === 'blog' && taxonomy_exists('blog_cat') ? 'blog_cat' : 'category');
 
         $term_name = '';
+        $is_til    = false;
         $terms     = get_the_terms($post_id, $taxonomy);
         if (is_array($terms) && !empty($terms)) {
             $first_term = reset($terms);
             if ($first_term instanceof \WP_Term) {
                 $term_name = $first_term->name;
+            }
+            foreach ($terms as $t_item) {
+                if ($t_item instanceof \WP_Term && $t_item->slug === 'til') {
+                    $is_til = true;
+                    break;
+                }
             }
         }
 
@@ -491,10 +501,12 @@ if (!function_exists('laca_ed_post_card')) {
             $thumb_id  = (int) get_post_thumbnail_id($post_id);
             $has_thumb = $thumb_id > 0 && function_exists('getResponsivePostThumbnail');
 
-            $html  = '<article class="ed-card ed-card--list">';
+            $html  = '<article class="ed-card ed-card--list' . ($is_til ? ' ed-card--til' : '') . '">';
             $html .= '<div class="ed-card__body">';
             $html .= '<div class="ed-card__meta ed-meta">';
-            if ($term_name !== '') {
+            if ($is_til) {
+                $html .= '<span class="ed-card__badge-til">' . esc_html__('Til', 'laca') . '</span><span aria-hidden="true"> · </span>';
+            } elseif ($term_name !== '') {
                 $html .= '<span>' . esc_html($term_name) . '</span><span aria-hidden="true"> · </span>';
             }
             $html .= '<time datetime="' . esc_attr($date_iso) . '">' . esc_html($date_display) . '</time>';

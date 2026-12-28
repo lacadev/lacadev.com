@@ -191,6 +191,13 @@ $anchor_attr = !empty($attributes['anchor'])
                             }
                             ?>
                         </a>
+                    <?php else : ?>
+                        <a
+                            class="cs-showcase__media ed-media ed-media--empty ed-media--16x9"
+                            href="<?php echo esc_url($permalink); ?>"
+                            tabindex="-1"
+                            aria-hidden="true"
+                        ></a>
                     <?php endif; ?>
 
                     <div class="cs-showcase__foot">

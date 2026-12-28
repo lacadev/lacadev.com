@@ -50,7 +50,7 @@ class RelatedPosts
                         <?php if (has_post_thumbnail($post)): ?>
                             <?php echo get_the_post_thumbnail($post, 'medium', ['class' => 'laca-related-posts__thumb', 'loading' => 'lazy']); ?>
                         <?php else: ?>
-                            <div class="laca-related-posts__no-thumb"></div>
+                            <div class="ed-media ed-media--empty laca-related-posts__no-thumb" aria-hidden="true"></div>
                         <?php endif; ?>
                     </a>
                     <div class="laca-related-posts__meta">
@@ -77,14 +77,13 @@ class RelatedPosts
         .laca-related-posts__thumb-link { display: block; border-radius: 6px; overflow: hidden; aspect-ratio: 16/9; }
         .laca-related-posts__thumb { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
         .laca-related-posts__thumb-link:hover .laca-related-posts__thumb { transform: scale(1.04); }
-        .laca-related-posts__no-thumb { width: 100%; height: 100%; background: #f0f0f1; }
+        .laca-related-posts__no-thumb { width: 100%; height: 100%; }
         .laca-related-posts__meta { font-size: 11px; color: #999; }
         .laca-related-posts__post-title { font-size: 14px; font-weight: 700; margin: 0; line-height: 1.4; }
         .laca-related-posts__post-title a { color: inherit; text-decoration: none; }
         .laca-related-posts__post-title a:hover { color: var(--primary-color, #2271b1); }
         .laca-related-posts__excerpt { font-size: 12px; color: #666; margin: 0; line-height: 1.5; }
         [data-theme="dark"] .laca-related-posts { border-color: #333; }
-        [data-theme="dark"] .laca-related-posts__no-thumb { background: #2a2a2a; }
         [data-theme="dark"] .laca-related-posts__excerpt { color: #aaa; }
         </style>
         <?php
