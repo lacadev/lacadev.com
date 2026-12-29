@@ -13,7 +13,11 @@ function setSubmitLabel( btn, label ) {
 
 export const initCommentForm = () => {
 	const form = document.getElementById( 'commentform' );
-	if ( ! form || form.dataset.lacaCommentReady === '1' ) {
+	if (
+		! form ||
+		form.closest( '.ed-guestbook' ) ||
+		form.dataset.lacaCommentReady === '1'
+	) {
 		return;
 	}
 	form.dataset.lacaCommentReady = '1';

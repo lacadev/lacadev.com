@@ -29,6 +29,64 @@
   --ed-j-clay: #c8662c; /* surface accent (4.81:1 with --ed-on-accent #121212) */
   --ed-j-clay-text: #a94f1c; /* 4.75:1 WCAG AA text on --ed-j-paper, 5.49:1 on white */
 
+  // Guestbook moodboard paper tokens (light mode — WCAG AA >= 4.5:1 verified)
+  --ed-gb-paper-torn: #f2eadf;
+  --ed-gb-ink-torn: #231f1a;
+  --ed-gb-muted-torn: #595148;
+  --ed-gb-paper-notebook: #e6ecf0;
+  --ed-gb-ink-notebook: #1b242c;
+  --ed-gb-muted-notebook: #48545e;
+  --ed-gb-paper-sticky: #dce6d8;
+  --ed-gb-ink-sticky: #1c261a;
+  --ed-gb-muted-sticky: #435240;
+  --ed-gb-paper-card: #fbf8f1;
+  --ed-gb-ink-card: #1d1b18;
+  --ed-gb-muted-card: #5c574f;
+  --ed-gb-paper-kraft: #38493b;
+  --ed-gb-ink-kraft: #f4efe6;
+  --ed-gb-muted-kraft: #d6d0c4;
+  --ed-gb-paper-grid: #f7f4ec;
+  --ed-gb-ink-grid: #1e1c19;
+  --ed-gb-muted-grid: #5a564e;
+  --ed-gb-tape: rgba(222, 206, 178, 0.72);
+  --ed-gb-tape-card: rgba(210, 190, 158, 0.76);
+  --ed-gb-line: rgba(27, 36, 44, 0.09);
+  --ed-gb-hole: var(--ed-paper-alt);
+  --ed-gb-shadow: rgba(18, 18, 18, 0.08);
+
+  // Guestbook vintage paper tokens (light mode — WCAG AA >= 4.5:1 even over darkest stain/script)
+  --ed-gb-paper-aged: #f0e6d2;
+  --ed-gb-ink-aged: #231c14;
+  --ed-gb-muted-aged: #55483a;
+  --ed-gb-paper-stack: #efe6d4;
+  --ed-gb-ink-stack: #231c14;
+  --ed-gb-muted-stack: #544739;
+  --ed-gb-paper-ledger: #e8e2d5;
+  --ed-gb-ink-ledger: #221d17;
+  --ed-gb-muted-ledger: #51483d;
+  --ed-gb-paper-rose: #f1e2dc;
+  --ed-gb-ink-rose: #291c19;
+  --ed-gb-muted-rose: #5c4640;
+  --ed-gb-paper-burlap: #f4eedf;
+  --ed-gb-ink-burlap: #231d15;
+  --ed-gb-muted-burlap: #564a3c;
+  --ed-gb-paper-oldgrid: #efe5ce;
+  --ed-gb-ink-oldgrid: #231c14;
+  --ed-gb-muted-oldgrid: #544738;
+  --ed-gb-paper-script: #f2e8d7;
+  --ed-gb-ink-script: #231c14;
+  --ed-gb-muted-script: #55483a;
+  --ed-gb-paper-postcard: #f1e8d6;
+  --ed-gb-ink-postcard: #231c14;
+  --ed-gb-muted-postcard: #54483a;
+  --ed-gb-stain: rgba(136, 104, 64, 0.14);
+  --ed-gb-sketch: rgba(74, 58, 42, 0.21);
+  --ed-gb-back-1: #d9d1c2;
+  --ed-gb-back-2: #ccbca5;
+  --ed-gb-burlap-1: #c5b193;
+  --ed-gb-burlap-2: rgba(94, 72, 46, 0.16);
+  --ed-gb-postmark: rgba(74, 58, 42, 0.24);
+
   // Type scale (fluid clamp in rem, base 16px)
   --ed-fs-2xs: 0.6875rem; /* 11px: meta bài/mục */
   --ed-fs-xs: 0.75rem; /* 12px: eyebrow, labels, breadcrumb */
@@ -97,6 +155,64 @@ html[data-theme="dark"] {
   --ed-j-forest-band: #223727; /* 11.22:1 with #f2f0ec / #ffffff */
   --ed-j-clay: #e8894c; /* 6.84:1 on j-paper, 7.24:1 with --ed-on-accent */
   --ed-j-clay-text: #e8894c; /* 6.84:1 WCAG AA on --ed-j-paper */
+
+  // Guestbook moodboard paper tokens (dark mode — ~15% darker paper, WCAG AA >= 4.5:1)
+  --ed-gb-paper-torn: #cfc5b6;
+  --ed-gb-ink-torn: #1c1814;
+  --ed-gb-muted-torn: #423c34;
+  --ed-gb-paper-notebook: #c2ccd4;
+  --ed-gb-ink-notebook: #161e25;
+  --ed-gb-muted-notebook: #38434c;
+  --ed-gb-paper-sticky: #b8c7b3;
+  --ed-gb-ink-sticky: #151e14;
+  --ed-gb-muted-sticky: #354332;
+  --ed-gb-paper-card: #d6d0c4;
+  --ed-gb-ink-card: #191714;
+  --ed-gb-muted-card: #464139;
+  --ed-gb-paper-kraft: #2b392e;
+  --ed-gb-ink-kraft: #efe9de;
+  --ed-gb-muted-kraft: #cbc4b6;
+  --ed-gb-paper-grid: #d2cdc0;
+  --ed-gb-ink-grid: #191714;
+  --ed-gb-muted-grid: #454139;
+  --ed-gb-tape: rgba(186, 172, 146, 0.72);
+  --ed-gb-tape-card: rgba(176, 158, 128, 0.76);
+  --ed-gb-line: rgba(22, 30, 37, 0.13);
+  --ed-gb-hole: var(--ed-paper-alt);
+  --ed-gb-shadow: rgba(0, 0, 0, 0.28);
+
+  // Guestbook vintage paper tokens (dark mode — ~15% darker paper, WCAG AA >= 4.5:1 even over darkest stain/script)
+  --ed-gb-paper-aged: #cec2aa;
+  --ed-gb-ink-aged: #1a140e;
+  --ed-gb-muted-aged: #3d3327;
+  --ed-gb-paper-stack: #cdc2ac;
+  --ed-gb-ink-stack: #1a140e;
+  --ed-gb-muted-stack: #3d3327;
+  --ed-gb-paper-ledger: #c7c0b2;
+  --ed-gb-ink-ledger: #191510;
+  --ed-gb-muted-ledger: #3b342b;
+  --ed-gb-paper-rose: #d0beb7;
+  --ed-gb-ink-rose: #1f1411;
+  --ed-gb-muted-rose: #382823;
+  --ed-gb-paper-burlap: #d2cab9;
+  --ed-gb-ink-burlap: #1a150f;
+  --ed-gb-muted-burlap: #3e3529;
+  --ed-gb-paper-oldgrid: #cdc1a6;
+  --ed-gb-ink-oldgrid: #1a140e;
+  --ed-gb-muted-oldgrid: #3c3226;
+  --ed-gb-paper-script: #cfc4b0;
+  --ed-gb-ink-script: #1a140e;
+  --ed-gb-muted-script: #362d22;
+  --ed-gb-paper-postcard: #cec3ae;
+  --ed-gb-ink-postcard: #1a140e;
+  --ed-gb-muted-postcard: #362d22;
+  --ed-gb-stain: rgba(102, 74, 42, 0.14);
+  --ed-gb-sketch: rgba(54, 40, 28, 0.26);
+  --ed-gb-back-1: #a79e8e;
+  --ed-gb-back-2: #988872;
+  --ed-gb-burlap-1: #96846a;
+  --ed-gb-burlap-2: rgba(54, 40, 24, 0.2);
+  --ed-gb-postmark: rgba(54, 40, 28, 0.28);
 }
 
 @media (prefers-reduced-motion: reduce) {

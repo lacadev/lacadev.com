@@ -24727,3 +24727,570 @@ msgstr "Layout default"
 
 msgid "Bố cục này đẹp nhất với %s ảnh. Ảnh dư sẽ gộp vào nhãn \"+N\"."
 msgstr "This layout looks best with %s photos. Extra photos are grouped under the \"+N\" badge."
+
+msgid "Mỗi dòng 1 mục. Hiện ở phần chi tiết trang Dịch vụ."
+msgstr "One item per line. Displayed in the service page details."
+
+msgid "Ví dụ: 3–5 tuần"
+msgstr "Example: 3–5 weeks"
+
+msgid "Dịch vụ này chưa hợp nếu…"
+msgstr "Not a fit if…"
+
+msgid "Mỗi dòng 1 mục. Giúp khách hàng tự sàng lọc trước khi liên hệ."
+msgstr "One item per line. Helps prospects self-qualify before reaching out."
+
+msgid "Câu hỏi thường gặp"
+msgstr "Frequently asked questions"
+
+msgid "Câu trả lời"
+msgstr "Answer"
+
+msgid "Phạm vi dịch vụ"
+msgstr "Service scope"
+
+msgid "Thời gian:"
+msgstr "Timeline:"
+
+msgid "Chưa hợp nếu…"
+msgstr "Not a fit if…"
+
+msgid "Dịch vụ liên quan"
+msgstr "Related service"
+
+msgid "Dịch vụ gợi ý cuối bài"
+msgstr "Suggested service at end of post"
+
+msgid "Hiển thị hộp gợi ý dịch vụ ở cuối bài viết Ghi chép nghề. Để trống sẽ dùng dịch vụ mặc định của chuyên mục."
+msgstr "Displays a service CTA box at the end of Craft Notebook posts. Leave blank to use the category default."
+
+msgid "Dịch vụ mặc định"
+msgstr "Default service"
+
+msgid "Bài trong chuyên mục này sẽ gợi ý dịch vụ này nếu bài chưa chọn riêng."
+msgstr "Posts in this category will suggest this service unless overridden on the post."
+
+msgid "Cần làm việc này cho website của bạn?"
+msgstr "Need this done for your website?"
+
+msgid "Giá từ %s"
+msgstr "From %s"
+
+msgid "Xem dịch vụ →"
+msgstr "View service →"
+
+msgid "Quà tặng email"
+msgstr "Email lead magnets"
+
+msgid "Quà tặng khi đăng ký nhận bài"
+msgstr "Newsletter lead magnets"
+
+msgid "Khai báo các tệp PDF/ZIP làm quà tặng. Sau đó chọn mã quà tặng trong khối Đăng ký nhận tin (Newsletter); hệ thống sẽ tự gửi link tải qua email khi khách đăng ký."
+msgstr "Define PDF/ZIP lead magnet files here, then select a key in the Newsletter block; the download link will be emailed automatically upon subscription."
+
+msgid "Danh sách quà tặng"
+msgstr "Lead magnet list"
+
+msgid "Mã quà tặng (key)"
+msgstr "Lead magnet key"
+
+msgid "Chỉ gồm chữ thường a–z, số 0–9 và dấu gạch ngang (-). Ví dụ: checklist-seo"
+msgstr "Lowercase a–z, digits 0–9, and hyphens (-) only. Example: checklist-seo"
+
+msgid "Tên quà tặng"
+msgstr "Lead magnet title"
+
+msgid "Tệp quà tặng (PDF / ZIP)"
+msgstr "Lead magnet file (PDF / ZIP)"
+
+msgid "Quà tặng"
+msgstr "Lead magnet"
+
+msgid "Quà tặng kèm"
+msgstr "Lead magnet gift"
+
+msgid "Quản lý danh sách quà tặng trong Laca Theme → Quà tặng email."
+msgstr "Manage lead magnets in Laca Theme → Email lead magnets."
+
+msgid "Nhận ngay: %s"
+msgstr "Get instantly: %s"
+
+msgid "Quà tặng của bạn: %1$s — %2$s"
+msgstr "Your download: %1$s — %2$s"
+
+msgid "Chào bạn,"
+msgstr "Hi there,"
+
+msgid "Cảm ơn bạn đã đăng ký nhận bài. Dưới đây là liên kết tải \"%s\":"
+msgstr "Thanks for subscribing. Here is your download link for \"%s\":"
+
+msgid "Thân mến, %s"
+msgstr "Warm regards, %s"
+
+msgid "Đã gửi link tải về email của bạn."
+msgstr "The download link has been sent to your email."
+
+msgid "Laca – mẫu bài"
+msgstr "Laca – Content patterns"
+
+msgid "Nhật ký một chuyến đi"
+msgstr "Trip report"
+
+msgid "Khung bài nhật ký hành trình đầy đủ: thông tin chuyến đi, lịch trình, chi phí, đồ mang theo, album ảnh và mẹo."
+msgstr "Full travel journal outline: trip facts, route timeline, costs, gear list, photo album, and tips."
+
+msgid "Lịch trình từng ngày"
+msgstr "Day-by-day itinerary"
+
+msgid "Ngày 2"
+msgstr "Day 2"
+
+msgid "Mang theo gì"
+msgstr "What to pack"
+
+msgid "Đồ mang theo"
+msgstr "Packing list"
+
+msgid "Đồ thiết yếu"
+msgstr "Essentials"
+
+msgid "Mẹo cho người đi sau"
+msgstr "Tips for fellow travelers"
+
+msgid "Một phút một nơi"
+msgstr "One minute, one place"
+
+msgid "Bài ngắn đọc trong 1 phút: dải ảnh, một đoạn ngắn ≤ 120 chữ và thẻ thông tin chuyến đi rút gọn."
+msgstr "1-minute travel note: photo strip, a concise paragraph (≤ 120 words), and compact trip facts."
+
+msgid "Bài trụ cột (SEO)"
+msgstr "Pillar article (SEO)"
+
+msgid "Khung bài chuyên sâu chuẩn SEO: mục lục, tóm tắt, 4 mục H2, hộp lưu ý, bài đọc tiếp và dải CTA."
+msgstr "SEO pillar article outline: table of contents, summary, 4 H2 sections, tip box, related posts, and CTA band."
+
+msgid "Mục lục nội dung"
+msgstr "Table of contents"
+
+msgid "Ghi chú nhanh"
+msgstr "Quick note"
+
+msgid "Đọc tiếp theo chủ đề"
+msgstr "Read more on this topic"
+
+msgid "Cần hỗ trợ triển khai cho website của bạn?"
+msgstr "Need help implementing this on your website?"
+
+msgid "Các khối trang dịch vụ"
+msgstr "Service page sections"
+
+msgid "Bộ 5 khối chuẩn cho trang dịch vụ: bảng giá 3 gói, quy trình, bảng so sánh, nhận xét và dải CTA."
+msgstr "5 core service sections: 3-tier pricing, process, comparison table, testimonials, and CTA band."
+
+msgid "Gói Cơ bản"
+msgstr "Starter plan"
+
+msgid "Gói Nâng cao"
+msgstr "Advanced plan"
+
+msgid "Quy trình làm việc"
+msgstr "How we work"
+
+msgid "Khảo sát & chốt phạm vi"
+msgstr "Discovery & scope"
+
+msgid "Thiết kế & cấu trúc"
+msgstr "Design & architecture"
+
+msgid "Triển khai & kiểm thử"
+msgstr "Development & QA"
+
+msgid "Bàn giao & hướng dẫn"
+msgstr "Handover & training"
+
+msgid "So sánh nhanh"
+msgstr "Quick comparison"
+
+msgid "Nhận xét từ các dự án đã làm"
+msgstr "What clients say"
+
+msgid "Sẵn sàng bắt đầu dự án của bạn?"
+msgstr "Ready to start your project?"
+
+msgid "[cần điền]"
+msgstr "[to be filled]"
+
+msgid "[cần điền] Mở đầu ngắn gọn về lý do lên đường, thời điểm đi và cảm giác chung của chuyến đi."
+msgstr "[to be filled] Brief intro on why you went, when you traveled, and your overall impression."
+
+msgid "[cần điền] Điểm đi → Điểm đến"
+msgstr "[to be filled] Origin → Destination"
+
+msgid "[cần điền] km"
+msgstr "[to be filled] km"
+
+msgid "[cần điền] Ghi chú chặng đường, điểm dừng chân, tình trạng đường."
+msgstr "[to be filled] Notes on route, stops, and road conditions."
+
+msgid "[cần điền] Chặng tiếp theo"
+msgstr "[to be filled] Next leg"
+
+msgid "[cần điền] Ghi chú chặng đường và trải nghiệm đáng nhớ."
+msgstr "[to be filled] Route notes and memorable moments."
+
+msgid "[cần điền] Xăng xe / di chuyển"
+msgstr "[to be filled] Fuel / transport"
+
+msgid "[cần điền] Lưu trú"
+msgstr "[to be filled] Accommodation"
+
+msgid "[cần điền] Ăn uống"
+msgstr "[to be filled] Food & drinks"
+
+msgid "[cần điền] Tên món đồ"
+msgstr "[to be filled] Item name"
+
+msgid "[cần điền] Lý do nên mang theo trong chuyến này."
+msgstr "[to be filled] Why this item was worth packing."
+
+msgid "[cần điền] Bộ ảnh chuyến đi"
+msgstr "[to be filled] Trip photo set"
+
+msgid "[cần điền] Những lưu ý thực tế về thời tiết, giờ xuất phát, chỗ ăn nghỉ hoặc đoạn đường cần cẩn thận."
+msgstr "[to be filled] Practical notes on weather, departure times, stays, or tricky stretches."
+
+msgid "[cần điền] Tên địa điểm"
+msgstr "[to be filled] Place name"
+
+msgid "[cần điền] Viết ngắn gọn trong tối đa 120 chữ về một khoảnh khắc hoặc chi tiết đáng nhớ nhất tại nơi này."
+msgstr "[to be filled] Write up to 120 words about the single most memorable detail here."
+
+msgid "[cần điền] Đoạn tóm tắt nhanh vấn đề bài viết giải quyết và ai nên đọc bài này."
+msgstr "[to be filled] Brief summary of what this guide solves and who it is for."
+
+msgid "[cần điền] Phần 1: Bối cảnh & khái niệm cốt lõi"
+msgstr "[to be filled] Part 1: Context & core concepts"
+
+msgid "[cần điền] Nội dung phân tích phần 1."
+msgstr "[to be filled] Detailed breakdown for part 1."
+
+msgid "[cần điền] Phần 2: Các bước thực hiện chi tiết"
+msgstr "[to be filled] Part 2: Step-by-step guide"
+
+msgid "[cần điền] Nội dung phân tích phần 2."
+msgstr "[to be filled] Detailed breakdown for part 2."
+
+msgid "[cần điền] Phần 3: Lỗi thường gặp & cách tránh"
+msgstr "[to be filled] Part 3: Common mistakes & how to avoid them"
+
+msgid "[cần điền] Nội dung phân tích phần 3."
+msgstr "[to be filled] Detailed breakdown for part 3."
+
+msgid "[cần điền] Phần 4: Kết luận & checklist áp dụng"
+msgstr "[to be filled] Part 4: Takeaways & checklist"
+
+msgid "[cần điền] Nội dung phân tích phần 4."
+msgstr "[to be filled] Detailed breakdown for part 4."
+
+msgid "[cần điền] Tóm gọn 1–2 lưu ý quan trọng nhất trước khi áp dụng."
+msgstr "[to be filled] Summarize 1–2 key cautions before getting started."
+
+msgid "[cần điền] Mô tả ngắn gọn dịch vụ liên quan đến chủ đề bài viết."
+msgstr "[to be filled] Short description of the service related to this topic."
+
+msgid "[cần điền] Giải thích ngắn cách chọn gói phù hợp."
+msgstr "[to be filled] Brief note on choosing the right plan."
+
+msgid "[cần điền] Phù hợp cho nhu cầu khởi đầu."
+msgstr "[to be filled] Best for getting started."
+
+msgid "[cần điền] Hạng mục 1\n[cần điền] Hạng mục 2\n[cần điền] Hạng mục 3"
+msgstr "[to be filled] Deliverable 1\n[to be filled] Deliverable 2\n[to be filled] Deliverable 3"
+
+msgid "[cần điền] Lựa chọn cân bằng nhất cho đa số dự án."
+msgstr "[to be filled] Balanced option for most projects."
+
+msgid "[cần điền] Toàn bộ gói Cơ bản\n[cần điền] Hạng mục mở rộng 1\n[cần điền] Hạng mục mở rộng 2"
+msgstr "[to be filled] Everything in Starter\n[to be filled] Extended deliverable 1\n[to be filled] Extended deliverable 2"
+
+msgid "[cần điền] Tùy biến sâu theo bài toán riêng."
+msgstr "[to be filled] Tailored to custom requirements."
+
+msgid "[cần điền] Toàn bộ gói Tiêu chuẩn\n[cần điền] Tích hợp & tối ưu nâng cao\n[cần điền] Hỗ trợ đồng hành dài hạn"
+msgstr "[to be filled] Everything in Standard\n[to be filled] Advanced integrations & optimization\n[to be filled] Ongoing support"
+
+msgid "[cần điền] Các bước phối hợp rõ ràng từ lúc trao đổi đến khi bàn giao."
+msgstr "[to be filled] Clear steps from kickoff to handover."
+
+msgid "[cần điền] Trao đổi mục tiêu, hiện trạng và các đầu việc cụ thể."
+msgstr "[to be filled] Align on goals, current state, and deliverables."
+
+msgid "[cần điền] Dựng khung giao diện và cấu trúc dữ liệu."
+msgstr "[to be filled] Wireframes, UI layout, and data structure."
+
+msgid "[cần điền] Lập trình, kiểm tốc độ, SEO kỹ thuật và đa thiết bị."
+msgstr "[to be filled] Build, performance testing, technical SEO, and QA."
+
+msgid "[cần điền] Bàn giao quyền quản trị, tài liệu sử dụng và bảo hành."
+msgstr "[to be filled] Admin handover, documentation, and warranty."
+
+msgid "[cần điền] So sánh các phương án triển khai"
+msgstr "[to be filled] Compare implementation approaches"
+
+msgid "[cần điền] Phương án A"
+msgstr "[to be filled] Option A"
+
+msgid "[cần điền] Phương án B"
+msgstr "[to be filled] Option B"
+
+msgid "[cần điền] Tiêu chí 1"
+msgstr "[to be filled] Criterion 1"
+
+msgid "[cần điền] Tiêu chí 2"
+msgstr "[to be filled] Criterion 2"
+
+msgid "[cần điền] Tình huống phù hợp phương án A"
+msgstr "[to be filled] When Option A fits best"
+
+msgid "[cần điền] Tình huống phù hợp phương án B"
+msgstr "[to be filled] When Option B fits best"
+
+msgid "[cần điền] Gửi yêu cầu ngắn gọn để nhận phản hồi và báo giá chi tiết."
+msgstr "[to be filled] Send a brief summary for a tailored estimate."
+
+msgid "Sức khoẻ nội dung"
+msgstr "Content Health"
+
+msgid "Ghi chép nghề mới nhất"
+msgstr "Latest Craft Notebook post"
+
+msgid "Hành trình mới nhất"
+msgstr "Latest Journey post"
+
+msgid "Case study thiếu số liệu hoặc trích dẫn"
+msgstr "Case studies missing metrics or quote"
+
+msgid "Dịch vụ thiếu mục bàn giao hoặc FAQ"
+msgstr "Services missing deliverables or FAQ"
+
+msgid "Trang /now"
+msgstr "/now page"
+
+msgid "Xem trang"
+msgstr "View pages"
+
+msgid "Chưa tìm thấy trang /now."
+msgstr "/now page not found."
+
+msgid "Sửa lần cuối %1$s (%2$d ngày trước — nên cập nhật lại)."
+msgstr "Last edited %1$s (%2$d days ago — due for an update)."
+
+msgid "Cập nhật %1$s (%2$d ngày trước)."
+msgstr "Updated %1$s (%2$d days ago)."
+
+msgid "Sửa bài"
+msgstr "Edit post"
+
+msgid "Chưa có bài viết nào được xuất bản."
+msgstr "No published posts yet."
+
+msgid "%1$s (%2$d ngày trước — quá 30 ngày chưa đăng bài mới)."
+msgstr "%1$s (%2$d days ago — over 30 days since last post)."
+
+msgid "%1$s (%2$d ngày trước)."
+msgstr "%1$s (%2$d days ago)."
+
+msgid "Xem danh sách"
+msgstr "View list"
+
+msgid "Tất cả đều đã đủ thông tin."
+msgstr "All items are complete."
+
+msgid "Bài viết thiếu ảnh đại diện hoặc tóm tắt (%d)"
+msgstr "Published posts missing thumbnail or excerpt (%d)"
+
+msgid "Danh sách bài"
+msgstr "View posts"
+
+msgid "Mọi bài đã xuất bản đều đủ ảnh đại diện và tóm tắt."
+msgstr "All published posts have both featured image and excerpt."
+
+msgid "Thiếu ảnh đại diện: %1$d · Thiếu tóm tắt: %2$d."
+msgstr "Missing thumbnail: %1$d · Missing excerpt: %2$d."
+
+msgid "Trang pháp lý còn ở bản nháp (%d)"
+msgstr "Legal pages still in draft (%d)"
+
+msgid "Xem bản nháp"
+msgstr "View drafts"
+
+msgid "Không còn trang pháp lý nào ở trạng thái nháp."
+msgstr "No legal pages remain in draft."
+
+msgid "Giấy xé"
+msgstr "Torn paper"
+
+msgid "Giấy sổ còng"
+msgstr "Notebook sheet"
+
+msgid "Giấy nhớ"
+msgstr "Sticky note"
+
+msgid "Thẻ kem"
+msgstr "Cream card"
+
+msgid "Bìa rêu"
+msgstr "Moss kraft"
+
+msgid "Giấy ô li"
+msgstr "Grid paper"
+
+msgid "Căn trái"
+msgstr "Align left"
+
+msgid "Căn giữa"
+msgstr "Align center"
+
+msgid "Căn phải"
+msgstr "Align right"
+
+msgid "Phiên gửi lời nhắn đã hết hạn. Vui lòng tải lại trang và thử lại."
+msgstr "Your session has expired. Please reload the page and try again."
+
+msgid "Lỗi xác thực"
+msgstr "Verification error"
+
+msgid "Bạn vừa gửi nhiều lời nhắn liên tiếp. Vui lòng chờ khoảng 10 phút rồi thử lại nhé."
+msgstr "You have posted several notes in a row. Please wait about 10 minutes and try again."
+
+msgid "Gửi quá nhanh"
+msgstr "Too many requests"
+
+msgid "Mẫu giấy"
+msgstr "Paper style"
+
+msgid "Tiêu đề (không bắt buộc)"
+msgstr "Title (optional)"
+
+msgid "Vd: Gửi Trạm một lời chào"
+msgstr "e.g. Saying hello to the Station"
+
+msgid "Chọn mẫu giấy"
+msgstr "Choose paper style"
+
+msgid "Mặc định (font của site)"
+msgstr "Default (site font)"
+
+msgid "Nhập tiêu đề để dùng font"
+msgstr "Add a title to pick a display font"
+
+msgid "Bấm mũi tên để đổi nhanh và xem trước ngay"
+msgstr "Use arrow keys to preview fonts right away"
+
+msgid "Xem trước mảnh giấy note"
+msgstr "Live note preview"
+
+msgid "Lời nhắn của bạn sẽ hiện ở đây…"
+msgstr "Your note will appear here…"
+
+msgid "Tên bạn"
+msgstr "Your name"
+
+msgid "Đã dán note! Mình sẽ duyệt sớm rồi nó sẽ hiện lên tường."
+msgstr "Note pinned! I will review it shortly before it appears on the wall."
+
+msgid "Không cần tài khoản. Lời nhắn hiện lên tường sau khi mình duyệt."
+msgstr "No account needed. Your note appears on the wall once approved."
+
+msgid "Dán lên tường"
+msgstr "Pin to wall"
+
+msgid "Phân trang sổ lưu bút"
+msgstr "Guestbook pagination"
+
+msgid "← Note mới hơn"
+msgstr "← Newer notes"
+
+msgid "Note cũ hơn →"
+msgstr "Older notes →"
+
+msgid "Giấy mới"
+msgstr "Modern papers"
+
+msgid "Giấy cổ"
+msgstr "Vintage papers"
+
+msgid "Giấy cũ"
+msgstr "Aged paper"
+
+msgid "Xấp giấy"
+msgstr "Stacked papers"
+
+msgid "Giấy sổ sách"
+msgstr "Ledger sheet"
+
+msgid "Thư hồng"
+msgstr "Rose letter"
+
+msgid "Giấy kẻ trên vải bố"
+msgstr "Ruled on burlap"
+
+msgid "Ô li cũ"
+msgstr "Aged grid"
+
+msgid "Thư viết tay"
+msgstr "Script letter"
+
+msgid "Bưu thiếp"
+msgstr "Postcard"
+
+msgid "Chữ in (dễ đọc)"
+msgstr "Print (easy to read)"
+
+msgid "Tên viết tay"
+msgstr "Handwritten name"
+
+msgid "Chữ ký mẫu"
+msgstr "Stylized signature"
+
+msgid "Ký trên màn hình"
+msgstr "Draw signature"
+
+msgid "Nét mềm"
+msgstr "Soft stroke"
+
+msgid "Nét mảnh"
+msgstr "Fine stroke"
+
+msgid "Nét bút lông"
+msgstr "Brush stroke"
+
+msgid "%1$s, ngày %2$s"
+msgstr "%1$s, %2$s"
+
+msgid "Ngày %s"
+msgstr "On %s"
+
+msgid "Chữ ký của %s"
+msgstr "Signature of %s"
+
+msgid "Viết từ đâu? (không bắt buộc)"
+msgstr "Where are you writing from? (optional)"
+
+msgid "Vd: Đà Nẵng"
+msgstr "e.g. Da Nang"
+
+msgid "Nét chữ"
+msgstr "Handwriting"
+
+msgid "Ký tên"
+msgstr "Sign off"
+
+msgid "Khung ký tên"
+msgstr "Signature pad"
+
+msgid "Ký lại"
+msgstr "Clear"
+
+msgid "Không ký được? Chọn Tên viết tay hoặc Chữ ký mẫu"
+msgstr "Can’t draw? Choose Handwritten name or Stylized signature"

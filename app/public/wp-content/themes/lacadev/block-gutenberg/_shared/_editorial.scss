@@ -2667,6 +2667,10 @@ html.is-ed-vt-active {
 .ed-guestbook {
   &__hero {
     padding: $edSpace8 0 $edSpace5;
+
+    @include mix.maxWidth($md) {
+      padding: $edSpace7 0 $edSpace4;
+    }
   }
 
   &__bc {
@@ -2678,8 +2682,12 @@ html.is-ed-vt-active {
     max-width: $edMeasure;
   }
 
+  &__composer {
+    padding-top: $edSpace5;
+  }
+
   &__form-wrap {
-    max-width: rem(620);
+    width: 100%;
 
     .comment-respond {
       margin: 0;
@@ -2687,14 +2695,40 @@ html.is-ed-vt-active {
     }
 
     .comment-form {
-      display: flex;
-      flex-direction: column;
-      gap: $edSpace4;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(rem(300), rem(380));
+      column-gap: $edSpace8;
+      row-gap: $edSpace5;
+      align-items: start;
+
+      > * {
+        grid-column: 1;
+      }
+
+      > .ed-gb-preview-slot {
+        grid-column: 2;
+        grid-row: 1 / span 12;
+        position: sticky;
+        top: rem(96);
+        align-self: start;
+      }
+
+      @include mix.maxWidth($md) {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: $edSpace4;
+
+        > *,
+        > .ed-gb-preview-slot {
+          grid-column: 1;
+          grid-row: auto;
+          position: static;
+        }
+      }
     }
   }
 
   &__form-title {
-    margin: 0 0 $edSpace4;
+    margin: 0 0 $edSpace5;
   }
 
   &__field {
@@ -2720,6 +2754,7 @@ html.is-ed-vt-active {
       border-bottom: 1px solid $edLine;
       font-family: $edFontText;
       font-size: $edFsBase;
+      line-height: $edLhBody;
       transition: border-color $edDurFast $edEase;
 
       &:focus,
@@ -2728,71 +2763,1316 @@ html.is-ed-vt-active {
         border-bottom-color: $edInk;
       }
     }
+
+    textarea {
+      resize: vertical;
+      min-height: rem(92);
+    }
   }
 
   &__mod-note {
     margin: 0;
+    color: $edMuted;
+  }
+
+  &__wall-section {
+    overflow-x: clip;
   }
 
   &__wall {
-    columns: 3 rem(260);
+    columns: 3 rem(280);
     column-gap: $edSpace5;
+    padding: $edSpace4 rem(14) 0;
+    overflow: visible;
+
+    @include mix.maxWidth($lg) {
+      columns: 2 rem(260);
+    }
 
     @include mix.maxWidth($sm) {
       columns: 1;
+      padding-inline: rem(12);
     }
   }
+}
 
-  &__note {
-    break-inside: avoid;
-    margin: 0 0 $edSpace5;
-    padding: $edSpace5;
+.ed-gb-status {
+  margin-bottom: $edSpace5;
+  padding: $edSpace4 $edSpace5;
+  background-color: $edTipBg;
+  color: $edInk;
+  font-family: $edFontText;
+  font-size: $edFsSm;
+  line-height: $edLhUi;
+}
+
+.ed-gb-counter {
+  align-self: flex-end;
+  color: $edMuted;
+
+  &.is-warn {
+    color: $edAccentText;
+    font-weight: $semiBold;
+  }
+}
+
+.ed-gb-legend {
+  display: block;
+  margin: 0 0 $edSpace3;
+  padding: 0;
+  font-family: $edFontDisplay;
+  font-size: $edFsSm;
+  font-weight: $medium;
+  color: $edInk;
+}
+
+.ed-gb-papers {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $edSpace4;
+
+  &__group {
     display: flex;
     flex-direction: column;
-    gap: $edSpace4;
-    box-shadow: $shXs;
+    gap: $edSpace2;
+  }
 
-    &--tone-1 {
-      background-color: $edPaper;
+  &__group-label {
+    margin: 0;
+    color: $edMuted;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: $edSpace3;
+
+    @include mix.maxWidth($sm) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: $edSpace2;
+    }
+  }
+}
+
+.ed-gb-paper-opt {
+  position: relative;
+  display: block;
+  cursor: pointer;
+
+  &__input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+
+    &:checked + .ed-gb-paper-opt__card {
+      border-color: $edInk;
+
+      .ed-gb-paper-opt__check {
+        opacity: 1;
+      }
     }
 
-    &--tone-2 {
-      background-color: $edTipBg;
-    }
-
-    &--tone-3 {
-      background-color: $edJPaper;
-    }
-
-    &--tilt-left {
-      transform: rotate(-1.2deg);
-    }
-
-    &--tilt-right {
-      transform: rotate(1.2deg);
+    &:focus-visible + .ed-gb-paper-opt__card {
+      @include ed-focus-ring;
     }
   }
 
-  &__note-text {
+  &__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $edSpace2;
+    padding: $edSpace3 $edSpace2;
+    border: 2px solid $edLine;
+    background-color: $edPaper;
+    transition: border-color $edDurFast $edEase;
+
+    &:hover {
+      border-color: $edMuted;
+    }
+  }
+
+  &__label {
+    font-family: $edFontText;
+    font-size: $edFsXs;
+    font-weight: $medium;
+    color: $edInk;
+    text-align: center;
+    line-height: $edLhUi;
+  }
+
+  &__check {
+    position: absolute;
+    top: $edSpace1;
+    right: $edSpace2;
+    font-size: $edFsXs;
+    font-weight: $bold;
+    color: $edInk;
+    opacity: 0;
+    transition: opacity $edDurFast $edEase;
+  }
+}
+
+.ed-gb-swatch {
+  position: relative;
+  display: block;
+  width: rem(64);
+  height: rem(48);
+  flex-shrink: 0;
+  background-color: var(--gb-paper);
+  box-shadow: 0 1px 2px var(--ed-gb-shadow);
+
+  @include mix.maxWidth($sm) {
+    width: rem(54);
+    height: rem(40);
+  }
+
+  &.ed-gb-note--torn {
+    background-color: transparent;
+    box-shadow: none;
+
+    &::before {
+      width: rem(22);
+      height: rem(7);
+      top: rem(-3);
+    }
+  }
+
+  &.ed-gb-note--notebook {
+    padding-left: 0;
+    background-size: 100% 10px, 12px 12px;
+    background-position: 0 4px, 0 0;
+
+    &::before {
+      width: rem(20);
+      height: rem(7);
+      top: rem(-3);
+    }
+  }
+
+  &.ed-gb-note--sticky,
+  &.ed-gb-note--card,
+  &.ed-gb-note--grid {
+    &::before {
+      width: rem(22);
+      height: rem(7);
+      top: rem(-3);
+    }
+  }
+
+  &.ed-gb-note--kraft {
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+
+    &::before {
+      width: rem(16);
+      height: rem(6);
+      top: rem(2);
+      left: rem(-4);
+    }
+
+    &::after {
+      width: rem(16);
+      height: rem(6);
+      bottom: rem(2);
+      right: rem(-4);
+    }
+  }
+
+  &.ed-gb-note--grid {
+    background-size: 10px 10px, 10px 10px;
+  }
+
+  // Swatch previews for vintage papers (reset note padding/margin; hide corner ornaments)
+  &.ed-gb-note--ledger,
+  &.ed-gb-note--rose,
+  &.ed-gb-note--burlap,
+  &.ed-gb-note--postcard {
+    padding: 0;
+  }
+
+  &.ed-gb-note--stack,
+  &.ed-gb-note--postcard {
+    &::before {
+      inset: 2px -3px -3px 3px;
+    }
+
+    &::after {
+      inset: -2px 3px 2px -3px;
+    }
+  }
+
+  &.ed-gb-note--burlap::before {
+    inset: -3px -4px;
+  }
+
+  &.ed-gb-note--oldgrid .ed-gb-note__paper {
+    background-size: 100% 100%, 10px 10px, 10px 10px;
+  }
+}
+
+.ed-gb-style-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  gap: $edSpace4;
+  align-items: start;
+
+  @include mix.maxWidth($sm) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $edSpace4;
+  }
+}
+
+.ed-gb-aligns {
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  &__group {
+    display: inline-flex;
+    gap: $edSpace2;
+  }
+}
+
+.ed-gb-align-opt {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+
+  &__input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+
+    &:checked + .ed-gb-align-opt__btn {
+      border-color: $edInk;
+      background-color: $edPaperAlt;
+    }
+
+    &:focus-visible + .ed-gb-align-opt__btn {
+      @include ed-focus-ring;
+    }
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(40);
+    height: rem(40);
+    border: 1px solid $edLine;
+    background-color: $edPaper;
+    transition: border-color $edDurFast $edEase, background-color $edDurFast $edEase;
+
+    &:hover {
+      border-color: $edMuted;
+    }
+  }
+}
+
+.ed-gb-align-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: rem(18);
+
+  span {
+    display: block;
+    height: 2px;
+    background-color: $edInk;
+  }
+
+  span:nth-child(1) {
+    width: 100%;
+  }
+
+  span:nth-child(2) {
+    width: 72%;
+  }
+
+  span:nth-child(3) {
+    width: 86%;
+  }
+
+  &--center {
+    align-items: center;
+  }
+
+  &--right {
+    align-items: flex-end;
+  }
+}
+
+.ed-gb-font-picker,
+.ed-gb-hand-picker {
+  display: flex;
+  flex-direction: column;
+  gap: $edSpace2;
+
+  .ed-gb-legend {
+    margin-bottom: 0;
+  }
+}
+
+.ed-gb-font-select {
+  width: 100%;
+  min-height: rem(40);
+  padding: $edSpace2 $edSpace3;
+  background-color: $edPaper;
+  color: $edInk;
+  border: 1px solid $edLine;
+  font-family: $edFontText;
+  font-size: $edFsSm;
+  line-height: $edLhUi;
+  transition: border-color $edDurFast $edEase;
+
+  &:focus,
+  &:focus-visible {
+    outline: none;
+    border-color: $edInk;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background-color: $edPaperAlt;
+  }
+}
+
+.ed-gb-font-hint {
+  color: $edMuted;
+}
+
+.ed-gb-sig-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $edSpace3;
+}
+
+.ed-gb-sig-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $edSpace2;
+}
+
+.ed-gb-sig-mode {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+
+  &__input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+
+    &:checked + .ed-gb-sig-mode__btn {
+      border-color: $edInk;
+      background-color: $edPaperAlt;
+      color: $edInk;
+      font-weight: $semiBold;
+    }
+
+    &:focus-visible + .ed-gb-sig-mode__btn {
+      @include ed-focus-ring;
+    }
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: rem(38);
+    padding: $edSpace2 $edSpace3;
+    border: 1px solid $edLine;
+    background-color: $edPaper;
+    font-family: $edFontText;
+    font-size: $edFsSm;
+    color: $edInkSoft;
+    transition: border-color $edDurFast $edEase, background-color $edDurFast $edEase;
+
+    &:hover {
+      border-color: $edMuted;
+    }
+  }
+}
+
+.ed-gb-sig-panel {
+  &[hidden] {
+    display: none;
+  }
+}
+
+.ed-gb-sig-presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $edSpace3;
+
+  @include mix.maxWidth($sm) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $edSpace2;
+  }
+}
+
+.ed-gb-sig-preset {
+  position: relative;
+  display: block;
+  cursor: pointer;
+
+  &__input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+
+    &:checked + .ed-gb-sig-preset__card {
+      border-color: $edInk;
+      background-color: $edPaperAlt;
+    }
+
+    &:focus-visible + .ed-gb-sig-preset__card {
+      @include ed-focus-ring;
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $edSpace1;
+    padding: $edSpace3 $edSpace2;
+    border: 2px solid $edLine;
+    background-color: $edPaper;
+    color: $edInk;
+    min-height: rem(76);
+    overflow: hidden;
+    transition: border-color $edDurFast $edEase;
+
+    &:hover {
+      border-color: $edMuted;
+    }
+
+    .ed-gb-sig-styled {
+      font-size: rem(21);
+      padding-bottom: rem(9);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  &__label {
+    color: $edMuted;
+  }
+}
+
+.ed-gb-sig-pad {
+  width: 100%;
+  max-width: rem(360);
+  border: 1px dashed $edMuted;
+  background-color: var(--gb-pad-bg, $edPaper);
+}
+
+.ed-gb-sig-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.ed-gb-sig-pad-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $edSpace3;
+  margin-top: $edSpace2;
+}
+
+.ed-gb-sig-clear {
+  min-height: rem(36);
+  padding: $edSpace1 $edSpace3;
+  font-size: $edFsSm;
+}
+
+.ed-gb-sig-a11y {
+  margin: 0;
+  color: $edMuted;
+}
+
+.ed-gb-sig-styled {
+  --gb-sig-line: var(--gb-sig-u1);
+
+  position: relative;
+  display: inline-block;
+  font-family: var(--gb-sig-font, $edFontDisplay);
+  font-weight: var(--gb-sig-weight, $regular);
+  font-synthesis: none;
+  font-size: clamp(rem(24), 1.4rem + 0.3vw, rem(28));
+  line-height: 1.25;
+  padding: rem(4) rem(6) rem(13);
+  color: var(--gb-ink, $edInk);
+  transform: rotate(-4deg);
+  transform-origin: center;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: rem(11);
+    background-color: currentColor;
+    mask: var(--gb-sig-line) no-repeat center / 100% 100%;
+    pointer-events: none;
+  }
+
+  &--sig-1 {
+    --gb-sig-line: var(--gb-sig-u1);
+  }
+
+  &--sig-2 {
+    --gb-sig-line: var(--gb-sig-u2);
+  }
+
+  &--sig-3 {
+    --gb-sig-line: var(--gb-sig-u3);
+  }
+}
+
+.ed-gb-preview-slot {
+  display: flex;
+  flex-direction: column;
+  gap: $edSpace3;
+  padding-top: $edSpace2;
+
+  @include mix.maxWidth($md) {
+    padding-inline: rem(10);
+  }
+}
+
+.ed-gb-preview-label {
+  margin: 0;
+  color: $edMuted;
+}
+
+.ed-gb-submit {
+  margin: $edSpace2 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $edSpace3;
+}
+
+// =============================================================================
+// Moodboard Note Card — 6 Modern + 8 Vintage Pure-CSS Paper Styles (HUB-GUESTBOOK-45)
+// =============================================================================
+// 48-point 4-edge torn polygon + 5 compact inline SVG masks declared ONCE on .ed-guestbook.
+.ed-guestbook {
+  --gb-clip-a: polygon(0 1.4%, 8% 0.2%, 16% 1.8%, 24% 0.4%, 32% 1.5%, 40% 0, 48% 1.6%, 56% 0.3%, 64% 1.8%, 72% 0.4%, 80% 1.5%, 88% 0, 95% 1.5%, 100% 0.8%, 99% 11%, 100% 21%, 98.7% 31%, 99.6% 41%, 98.8% 51%, 100% 61%, 99% 71%, 100% 81%, 98.8% 91%, 100% 98.8%, 93% 100%, 85% 98.4%, 77% 99.6%, 69% 98.2%, 61% 100%, 53% 98.5%, 45% 99.6%, 37% 98.2%, 29% 100%, 21% 98.5%, 13% 99.6%, 6% 98.2%, 0 99.2%, 1% 89%, 0 79%, 1.3% 69%, 0.4% 59%, 1.2% 49%, 0 39%, 1% 29%, 0 19%, 1.3% 9%, 0.4% 4%, 0 1.4%);
+  --gb-clip-tb: polygon(0 1.6%, 9% 0, 18% 2%, 27% 0.4%, 36% 1.6%, 45% 0, 54% 2%, 63% 0.4%, 72% 1.6%, 81% 0, 90% 2%, 100% 0.8%, 100% 98.8%, 91% 100%, 82% 98.2%, 73% 99.6%, 64% 98%, 55% 100%, 46% 98.4%, 37% 99.6%, 28% 98%, 19% 100%, 10% 98.4%, 0 99.2%);
+  --gb-svg-flower: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 64' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M10 58C22 44 36 30 52 16M24 44c-9-3-12-11-7-15 5-2 10 6 7 15zm12-12c9 3 16 0 16-6-2-4-10-1-16 6zM54 6c3 3 3 6 0 6s-3-3 0-6zm8 8c-3 3-6 3-6 0s3-3 6 0zm-8 8c-3-3-3-6 0-6s3 3 0 6zm-8-8c3-3 6-3 6 0s-3 3-6 0z'/%3E%3Ccircle cx='54' cy='14' r='2.4'/%3E%3C/svg%3E");
+  --gb-svg-leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 56' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M72 48C54 38 36 28 12 12M56 39c-8 6-16 5-18 0 4-4 12-4 18 0zM42 31c3-9 0-16-5-16-3 5-1 12 5 16zM28 22c-8 5-15 4-16-1 4-4 10-3 16 1zM18 16c2-7-2-12-7-11-2 5 1 9 7 11z'/%3E%3C/svg%3E");
+  --gb-svg-small: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 44' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M48 38C36 30 24 22 10 10M34 29c-8 4-14 2-14-2 4-3 10-2 14 2zM24 21c2-7-1-12-5-11-2 4 0 9 5 11z'/%3E%3C/svg%3E");
+  --gb-svg-script: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120' fill='none' stroke='%23000' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M8 18c16-9 24 7 44-2 18-7 28 6 48-2 20-7 30 7 50-1 18-8 28 6 48-2 14-5 24 4 34-1M14 48c18-8 28 7 46-2 20-6 28 6 48-1 18-8 28 5 48-2 18-7 28 6 48-2 14-5 20 4 28-1M6 78c18-7 26 6 46-1 18-8 28 6 48-2 20-7 30 5 50-2 18-6 28 6 48-1 16-6 24 4 36-1M16 106c16-8 26 6 46-2 18-7 28 6 48-1 18-7 28 5 48-2 18-7 28 6 48-2 14-5 20 4 26-1'/%3E%3C/svg%3E");
+  --gb-svg-postmark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 56' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round'%3E%3Ccircle cx='28' cy='28' r='22'/%3E%3Ccircle cx='28' cy='28' r='15'/%3E%3Cpath d='M15 24h26M15 32h26M52 16q8-4 16 0t16 0 16 0M52 24q8-4 16 0t16 0 16 0M52 32q8-4 16 0t16 0 16 0M52 40q8-4 16 0t16 0 16 0'/%3E%3C/svg%3E");
+  --gb-sig-u1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 11C38 4 92 2 136 8'/%3E%3C/svg%3E");
+  --gb-sig-u2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 16' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M6 12C44 3 102 3 134 7M28 14C62 10 98 9 124 12'/%3E%3C/svg%3E");
+  --gb-sig-u3: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 10Q36 14 70 8T136 6'/%3E%3C/svg%3E");
+}
+
+.ed-gb-note {
+  --gb-paper: var(--ed-gb-paper-card);
+  --gb-ink: var(--ed-gb-ink-card);
+  --gb-muted: var(--ed-gb-muted-card);
+  --tilt: 0deg;
+
+  position: relative;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  width: 100%;
+  margin: $edSpace3 0 $edSpace6;
+  padding: $edSpace6 $edSpace5 $edSpace5;
+  display: inline-flex;
+  flex-direction: column;
+  gap: $edSpace3;
+  background-color: var(--gb-paper);
+  color: var(--gb-ink);
+  box-shadow: 0 1px 2px var(--ed-gb-shadow);
+  transform: rotate(var(--tilt));
+  transition: transform $edDurFast $edEase, box-shadow $edDurFast $edEase;
+
+  > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  &__paper,
+  &__ornament {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &__paper {
+    inset: 0;
+  }
+
+  &__ornament {
+    display: none;
+    right: rem(12);
+    bottom: rem(10);
+    background-color: var(--ed-gb-sketch);
+    mask: var(--gb-orn) no-repeat center / contain;
+  }
+
+  &:hover,
+  &:focus-within {
+    transform: rotate(0deg) translateY(-2px);
+  }
+
+  &--preview {
+    margin: $edSpace2 0 0;
+    transform: none;
+
+    &:hover,
+    &:focus-within {
+      transform: none;
+    }
+
+    .ed-gb-note__text {
+      white-space: pre-line;
+    }
+  }
+
+  // Alignment modifiers
+  &--align-left {
+    text-align: left;
+
+    .ed-gb-note__foot,
+    .ed-gb-note__signoff {
+      align-items: flex-start;
+    }
+  }
+
+  &--align-center {
+    text-align: center;
+
+    .ed-gb-note__foot,
+    .ed-gb-note__signoff {
+      align-items: center;
+    }
+  }
+
+  &--align-right {
+    text-align: right;
+
+    .ed-gb-note__foot,
+    .ed-gb-note__signoff {
+      align-items: flex-end;
+    }
+  }
+
+  // 1. Torn paper (irregular CSS polygon backing + top center tape)
+  &--torn {
+    --gb-paper: var(--ed-gb-paper-torn);
+    --gb-ink: var(--ed-gb-ink-torn);
+    --gb-muted: var(--ed-gb-muted-torn);
+
+    background-color: transparent;
+    box-shadow: none;
+    filter: drop-shadow(0 1px 2px var(--ed-gb-shadow));
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-color: var(--gb-paper);
+      clip-path: polygon(
+        0% 4px,
+        6% 0%,
+        13% 5px,
+        21% 1px,
+        29% 5px,
+        38% 0%,
+        47% 4px,
+        56% 1px,
+        64% 5px,
+        73% 0%,
+        82% 4px,
+        91% 1px,
+        100% 5px,
+        100% calc(100% - 4px),
+        93% 100%,
+        85% calc(100% - 5px),
+        76% calc(100% - 1px),
+        68% calc(100% - 5px),
+        59% 100%,
+        50% calc(100% - 4px),
+        41% 100%,
+        32% calc(100% - 5px),
+        23% calc(100% - 1px),
+        15% calc(100% - 5px),
+        7% 100%,
+        0% calc(100% - 4px)
+      );
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: rem(-9);
+      left: 50%;
+      width: rem(64);
+      height: rem(18);
+      z-index: 2;
+      background-color: var(--ed-gb-tape);
+      transform: translateX(-50%) rotate(-1.5deg);
+      pointer-events: none;
+    }
+  }
+
+  // 2. Spiral notebook paper (ruled lines + punch holes left + tape right)
+  &--notebook {
+    --gb-paper: var(--ed-gb-paper-notebook);
+    --gb-ink: var(--ed-gb-ink-notebook);
+    --gb-muted: var(--ed-gb-muted-notebook);
+
+    padding-left: rem(38);
+    background-image:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 27px,
+        var(--ed-gb-line) 27px,
+        var(--ed-gb-line) 28px
+      ),
+      radial-gradient(
+        circle 4.5px at 14px 14px,
+        var(--ed-gb-hole) 4px,
+        transparent 4.5px
+      );
+    background-size: 100% 28px, 28px 28px;
+    background-repeat: repeat, repeat-y;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: rem(-9);
+      right: 16%;
+      width: rem(58);
+      height: rem(18);
+      z-index: 2;
+      background-color: var(--ed-gb-tape);
+      transform: rotate(2.5deg);
+      pointer-events: none;
+    }
+  }
+
+  // 3. Sage sticky note (square corners + tape top-left)
+  &--sticky {
+    --gb-paper: var(--ed-gb-paper-sticky);
+    --gb-ink: var(--ed-gb-ink-sticky);
+    --gb-muted: var(--ed-gb-muted-sticky);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: rem(-9);
+      left: 16%;
+      width: rem(58);
+      height: rem(18);
+      z-index: 2;
+      background-color: var(--ed-gb-tape);
+      transform: rotate(-2.5deg);
+      pointer-events: none;
+    }
+  }
+
+  // 4. Clean cream card (beige tape top-center)
+  &--card {
+    --gb-paper: var(--ed-gb-paper-card);
+    --gb-ink: var(--ed-gb-ink-card);
+    --gb-muted: var(--ed-gb-muted-card);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: rem(-9);
+      left: 50%;
+      width: rem(64);
+      height: rem(18);
+      z-index: 2;
+      background-color: var(--ed-gb-tape-card);
+      transform: translateX(-50%) rotate(1deg);
+      pointer-events: none;
+    }
+  }
+
+  // 5. Moss kraft card (cream ink + 1 chamfered corner + 2 diagonal corner tapes)
+  &--kraft {
+    --gb-paper: var(--ed-gb-paper-kraft);
+    --gb-ink: var(--ed-gb-ink-kraft);
+    --gb-muted: var(--ed-gb-muted-kraft);
+
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      width: rem(44);
+      height: rem(14);
+      z-index: 2;
+      background-color: var(--ed-gb-tape);
+      pointer-events: none;
+    }
+
+    &::before {
+      top: rem(4);
+      left: rem(-12);
+      transform: rotate(-38deg);
+    }
+
+    &::after {
+      bottom: rem(4);
+      right: rem(-12);
+      transform: rotate(-38deg);
+    }
+  }
+
+  // 6. Cream graph grid paper (subtle square grid + tape top-center)
+  &--grid {
+    --gb-paper: var(--ed-gb-paper-grid);
+    --gb-ink: var(--ed-gb-ink-grid);
+    --gb-muted: var(--ed-gb-muted-grid);
+
+    background-image:
+      linear-gradient(to right, var(--ed-gb-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--ed-gb-line) 1px, transparent 1px);
+    background-size: 20px 20px, 20px 20px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: rem(-9);
+      left: 50%;
+      width: rem(64);
+      height: rem(18);
+      z-index: 2;
+      background-color: var(--ed-gb-tape);
+      transform: translateX(-50%) rotate(-1deg);
+      pointer-events: none;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 8 Vintage Papers (HUB-GUESTBOOK-45 Section 8)
+  // ---------------------------------------------------------------------------
+  &--aged,
+  &--stack,
+  &--ledger,
+  &--rose,
+  &--burlap,
+  &--oldgrid,
+  &--script,
+  &--postcard {
+    background-color: transparent;
+    box-shadow: none;
+    filter: drop-shadow(0 1px 2px var(--ed-gb-shadow));
+  }
+
+  // Shared 4-edge torn polygon + mirrored odd-ID variant (--edge-b)
+  &--aged,
+  &--stack,
+  &--oldgrid,
+  &--script,
+  &--postcard {
+    .ed-gb-note__paper {
+      clip-path: var(--gb-clip-a);
+    }
+  }
+
+  &--edge-b .ed-gb-note__paper {
+    transform: scaleX(-1);
+  }
+
+  // Shared aged paper surface (vignette + faint circular stains)
+  &--aged,
+  &--stack,
+  &--rose,
+  &--script,
+  &--postcard {
+    .ed-gb-note__paper {
+      background-color: var(--gb-paper);
+      background-image:
+        radial-gradient(ellipse, transparent 56%, var(--ed-gb-stain) 100%),
+        radial-gradient(circle 42px at 18% 22%, var(--ed-gb-stain), transparent 72%),
+        radial-gradient(circle 34px at 84% 78%, var(--ed-gb-stain), transparent 70%);
+    }
+  }
+
+  // Shared 2 tilted back sheets for stack & postcard
+  &--stack,
+  &--postcard {
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+      box-shadow: 0 1px 2px var(--ed-gb-shadow);
+    }
+
+    &::before {
+      inset: 4px -7px -7px 7px;
+      background-color: var(--ed-gb-back-2);
+      transform: rotate(2.4deg);
+    }
+
+    &::after {
+      inset: -5px 6px 5px -7px;
+      background:
+        linear-gradient(to right, var(--ed-gb-line) 1px, transparent 1px) 0 0 / 16px 16px,
+        linear-gradient(to bottom, var(--ed-gb-line) 1px, transparent 1px) 0 0 / 16px 16px,
+        var(--ed-gb-back-1);
+      transform: rotate(-2.2deg);
+    }
+  }
+
+  // Shared faint cursive script overlay (rose, script, postcard)
+  &--rose,
+  &--script,
+  &--postcard {
+    .ed-gb-note__paper::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: var(--ed-gb-sketch);
+      opacity: 0.65;
+      mask: var(--gb-svg-script) repeat top left / 220px 110px;
+    }
+  }
+
+  // 7. Aged paper
+  &--aged {
+    --gb-paper: var(--ed-gb-paper-aged);
+    --gb-ink: var(--ed-gb-ink-aged);
+    --gb-muted: var(--ed-gb-muted-aged);
+  }
+
+  // 8. Stacked papers
+  &--stack {
+    --gb-paper: var(--ed-gb-paper-stack);
+    --gb-ink: var(--ed-gb-ink-stack);
+    --gb-muted: var(--ed-gb-muted-stack);
+  }
+
+  // 9. Accounting ledger (rules + uneven columns + header band + T/B torn + flower sprig)
+  &--ledger {
+    --gb-paper: var(--ed-gb-paper-ledger);
+    --gb-ink: var(--ed-gb-ink-ledger);
+    --gb-muted: var(--ed-gb-muted-ledger);
+
+    padding-top: rem(40);
+    padding-bottom: rem(74);
+
+    .ed-gb-note__paper {
+      clip-path: var(--gb-clip-tb);
+      background:
+        linear-gradient(to bottom, transparent 22px, var(--ed-gb-sketch) 22px 24px, transparent 24px),
+        linear-gradient(var(--ed-gb-sketch), var(--ed-gb-sketch)) 16% 0 / 1px 100% no-repeat,
+        linear-gradient(var(--ed-gb-sketch), var(--ed-gb-sketch)) 72% 0 / 1px 100% no-repeat,
+        linear-gradient(var(--ed-gb-sketch), var(--ed-gb-sketch)) 86% 0 / 1px 100% no-repeat,
+        repeating-linear-gradient(to bottom, transparent 0 25px, var(--ed-gb-line) 25px 26px) 0 24px / 100% 26px,
+        var(--gb-paper);
+    }
+
+    .ed-gb-note__ornament {
+      --gb-orn: var(--gb-svg-flower);
+
+      display: block;
+      left: rem(12);
+      right: auto;
+      width: rem(64);
+      height: rem(54);
+    }
+  }
+
+  // 10. Rose letter (aged rose-beige + faint script upper half + bottom-right leaf sprig)
+  &--rose {
+    --gb-paper: var(--ed-gb-paper-rose);
+    --gb-ink: var(--ed-gb-ink-rose);
+    --gb-muted: var(--ed-gb-muted-rose);
+
+    padding-bottom: rem(72);
+
+    .ed-gb-note__paper::after {
+      bottom: 46%;
+    }
+
+    .ed-gb-note__ornament {
+      --gb-orn: var(--gb-svg-leaf);
+
+      display: block;
+      width: rem(74);
+      height: rem(50);
+    }
+  }
+
+  // 11. Ruled sheet on woven burlap cloth (cross-hatch gradients + margin + small sprig)
+  &--burlap {
+    --gb-paper: var(--ed-gb-paper-burlap);
+    --gb-ink: var(--ed-gb-ink-burlap);
+    --gb-muted: var(--ed-gb-muted-burlap);
+
+    padding-left: rem(34);
+    padding-bottom: rem(66);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -7px -8px;
+      z-index: 0;
+      background:
+        repeating-linear-gradient(0deg, transparent 0 3px, var(--ed-gb-burlap-2) 3px 5px),
+        repeating-linear-gradient(90deg, transparent 0 3px, var(--ed-gb-burlap-2) 3px 5px),
+        var(--ed-gb-burlap-1);
+      transform: rotate(-1.8deg);
+      pointer-events: none;
+    }
+
+    .ed-gb-note__paper {
+      background:
+        linear-gradient(var(--ed-gb-sketch), var(--ed-gb-sketch)) 22px 0 / 1px 100% no-repeat,
+        repeating-linear-gradient(to bottom, transparent 0 25px, var(--ed-gb-line) 25px 26px),
+        var(--gb-paper);
+      box-shadow: 0 1px 2px var(--ed-gb-shadow);
+    }
+
+    .ed-gb-note__ornament {
+      --gb-orn: var(--gb-svg-small);
+
+      display: block;
+      width: rem(54);
+      height: rem(44);
+    }
+  }
+
+  // 12. Old grid paper (4-edge torn + aged stain + fine square grid)
+  &--oldgrid {
+    --gb-paper: var(--ed-gb-paper-oldgrid);
+    --gb-ink: var(--ed-gb-ink-oldgrid);
+    --gb-muted: var(--ed-gb-muted-oldgrid);
+
+    .ed-gb-note__paper {
+      background:
+        radial-gradient(ellipse, transparent 52%, var(--ed-gb-stain) 100%),
+        linear-gradient(to right, var(--ed-gb-line) 1px, transparent 1px) 0 0 / 18px 18px,
+        linear-gradient(to bottom, var(--ed-gb-line) 1px, transparent 1px) 0 0 / 18px 18px,
+        var(--gb-paper);
+    }
+  }
+
+  // 13. Handwritten script paper (4-edge torn + full-background subtle calligraphy loops)
+  &--script {
+    --gb-paper: var(--ed-gb-paper-script);
+    --gb-ink: var(--ed-gb-ink-script);
+    --gb-muted: var(--ed-gb-muted-script);
+  }
+
+  // 14. Postcard stack (stacked sheets + faint top-right script + bottom-right postmark)
+  &--postcard {
+    --gb-paper: var(--ed-gb-paper-postcard);
+    --gb-ink: var(--ed-gb-ink-postcard);
+    --gb-muted: var(--ed-gb-muted-postcard);
+
+    padding-bottom: rem(74);
+
+    .ed-gb-note__paper::after {
+      inset: rem(8) rem(10) auto auto;
+      width: 48%;
+      height: rem(54);
+      mask-repeat: no-repeat;
+      mask-position: top right;
+      mask-size: 180px 90px;
+    }
+
+    &.ed-gb-note--edge-b .ed-gb-note__paper::after {
+      transform: scaleX(-1);
+    }
+
+    .ed-gb-note__ornament {
+      --gb-orn: var(--gb-svg-postmark);
+
+      display: block;
+      right: rem(14);
+      width: rem(102);
+      height: rem(52);
+      background-color: var(--ed-gb-postmark);
+    }
+  }
+
+  &__title {
+    margin: 0;
+    padding-top: rem(3);
+    font-family: $edFontDisplay;
+    font-size: $edFsH3;
+    font-weight: $semiBold;
+    line-height: $edLhTight;
+    color: var(--gb-ink);
+    word-break: break-word;
+
+    &.has-laca-font {
+      font-family: var(--laca-font);
+      font-weight: var(--laca-font-weight, $semiBold);
+      font-synthesis: none;
+    }
+  }
+
+  &__text {
     @include ed-type(base);
 
     margin: 0;
-    color: $edInk;
+    color: var(--gb-ink);
+    word-break: break-word;
+
+    &.is-placeholder {
+      color: var(--gb-muted);
+    }
   }
 
-  &__note-foot {
+  &__foot {
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: $edSpace3;
+    flex-direction: column;
+    gap: $edSpace1;
+    margin-top: $edSpace2;
+    color: var(--gb-muted);
   }
 
-  &__note-author {
+  &__dateline {
+    margin: 0;
+    font-family: $edFontText;
+    font-size: $edFsXs;
+    line-height: $edLhUi;
+    color: var(--gb-muted);
+  }
+
+  &__signoff {
+    display: flex;
+    flex-direction: column;
+    gap: rem(2);
+    max-width: 100%;
+  }
+
+  &__author {
     font-family: $edFontDisplay;
     font-size: $edFsSm;
     font-weight: $semiBold;
-    color: $edInk;
+    color: var(--gb-ink);
+
+    &[hidden] {
+      display: none;
+    }
+
+    &--sub {
+      font-size: $edFsXs;
+      font-weight: $medium;
+      color: var(--gb-muted);
+    }
   }
+
+  &__sig {
+    display: block;
+    width: rem(132);
+    height: rem(44);
+    max-width: 100%;
+    aspect-ratio: 3 / 1;
+    color: var(--gb-ink);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__date {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  // Handwritten note typography (Section 9.1 — body, author, dateline, and title when no override font)
+  &--hand {
+    .ed-gb-note__title:not(.has-laca-font) {
+      font-family: var(--gb-hand-font);
+      font-weight: var(--gb-hand-weight, $regular);
+      font-synthesis: none;
+      font-size: clamp(rem(22), 1.3rem + 0.35vw, rem(26));
+      line-height: 1.3;
+      padding-top: rem(4);
+    }
+
+    .ed-gb-note__text {
+      font-family: var(--gb-hand-font);
+      font-weight: var(--gb-hand-weight, $regular);
+      font-synthesis: none;
+      font-size: clamp(rem(19), 1.12rem + 0.3vw, rem(22));
+      line-height: 1.45;
+      padding-top: rem(4);
+    }
+
+    .ed-gb-note__dateline {
+      font-family: var(--gb-hand-font);
+      font-weight: var(--gb-hand-weight, $regular);
+      font-synthesis: none;
+      font-size: rem(16);
+      line-height: 1.4;
+      padding-top: rem(2);
+    }
+
+    .ed-gb-note__author {
+      font-family: var(--gb-hand-font);
+      font-weight: var(--gb-hand-weight, $regular);
+      font-synthesis: none;
+      font-size: clamp(rem(18), 1.08rem + 0.15vw, rem(20));
+      line-height: 1.35;
+
+      &--sub {
+        font-size: rem(16);
+      }
+    }
+  }
+}
+
+.ed-gb-pagination {
+  margin-top: $edSpace7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $edSpace4;
 }
 
 .footer-utility-links {
@@ -2813,9 +4093,11 @@ html.is-ed-vt-active {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ed-guestbook__note--tilt-left,
-  .ed-guestbook__note--tilt-right {
+  .ed-gb-note,
+  .ed-gb-note:hover,
+  .ed-gb-note:focus-within {
     transform: none;
+    transition: none;
   }
 }
 
@@ -3011,13 +4293,20 @@ html.is-ed-vt-active {
 }
 
 // =============================================================================
-// Decorative Display Fonts Utility (HUB-TRAVEL-41 Part F6)
-// Applies to core/heading, core/quote, core/pullquote, statement, testimonial, photo-essay.
+// Decorative Display Fonts Utility (HUB-TRAVEL-41 Part F6 + HUB-CONTENT-44 Part A)
+// Applies to core/heading, core/quote, core/pullquote, statement, testimonial,
+// photo-essay, page-intro, cta-band, now, trip-cost, gear-list, route-timeline.
 // =============================================================================
-.has-laca-font {
+.has-laca-font,
+body .has-laca-font.has-laca-font {
   font-family: var(--laca-font);
   font-weight: var(--laca-font-weight, inherit);
   font-synthesis: none;
+
+  .page-intro__title-italic {
+    font-family: inherit;
+    font-weight: inherit;
+  }
 
   // For core/quote, core/pullquote, and testimonial blockquotes: apply to inner <p>, keep <cite> in theme font
   &.wp-block-quote,
@@ -3042,4 +4331,279 @@ html.is-ed-vt-active {
       font-size: max(1.125rem, 1em);
     }
   }
+}
+
+// =============================================================================
+// Single Service: Scope (Deliverables / Not-for) & Native <details> FAQ (HUB-CONTENT-44 Part B)
+// =============================================================================
+.ed-service-scope {
+  margin-top: $edSpace8;
+
+  @include mix.maxWidth($md) {
+    margin-top: $edSpace7;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $edSpace7 $edSpace8;
+    align-items: start;
+
+    @include mix.maxWidth($md) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: $edSpace6;
+    }
+
+    &--single {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__col {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace4;
+
+    .ed-h2 {
+      margin: 0;
+    }
+  }
+}
+
+.ed-service-deliverables,
+.ed-service-not-for {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $edSpace3;
+
+  li {
+    position: relative;
+    padding-left: $edSpace5;
+    font-family: $edFontText;
+    font-size: $edFsBase;
+    line-height: $edLhBody;
+  }
+}
+
+.ed-service-deliverables {
+  li {
+    color: $edInk;
+
+    &::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: $edAccentText;
+      font-weight: $semiBold;
+    }
+  }
+}
+
+.ed-service-not-for {
+  li {
+    color: $edMuted;
+
+    &::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: $edMuted;
+    }
+  }
+}
+
+.ed-service-timeline {
+  margin: $edSpace2 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: $edSpace2;
+  font-family: $edFontText;
+  font-size: $edFsBase;
+  color: $edInk;
+}
+
+.ed-service-faq {
+  margin-top: $edSpace8;
+  display: flex;
+  flex-direction: column;
+  gap: $edSpace5;
+
+  @include mix.maxWidth($md) {
+    margin-top: $edSpace7;
+  }
+
+  .ed-h2 {
+    margin: 0;
+  }
+}
+
+.ed-faq {
+  display: flex;
+  flex-direction: column;
+  gap: $edSpace3;
+
+  &__item {
+    border-bottom: 1px solid $edLine;
+
+    &[open] {
+      .ed-faq__question::after {
+        content: "−";
+      }
+    }
+  }
+
+  &__question {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: $edSpace4;
+    padding: $edSpace4 0;
+    font-family: $edFontDisplay;
+    font-size: $edFsH3;
+    font-weight: $semiBold;
+    line-height: $edLhTight;
+    color: $edInk;
+    cursor: pointer;
+    list-style: none;
+    transition: color $edDurFast $edEase;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "+";
+      flex-shrink: 0;
+      font-family: $edFontText;
+      font-size: $edFsH3;
+      font-weight: $regular;
+      line-height: 1;
+      color: $edMuted;
+      transition: color $edDurFast $edEase;
+    }
+
+    &:hover {
+      color: $edAccentText;
+
+      &::after {
+        color: $edAccentText;
+      }
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+  }
+
+  &__answer {
+    padding: 0 0 $edSpace5;
+    max-width: $edMeasure;
+    font-family: $edFontText;
+    font-size: $edFsBase;
+    line-height: $edLhBody;
+    color: $edInkSoft;
+
+    p {
+      margin: 0 0 $edSpace3;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+// =============================================================================
+// Single Craft Post: Service CTA Box (HUB-CONTENT-44 Part C)
+// =============================================================================
+.ed-post-service-cta {
+  margin-top: $edSpace7;
+
+  &__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $edSpace5;
+    padding: $edSpace5 $edSpace6;
+    background-color: $edPaperAlt;
+    color: $edInk;
+    text-decoration: none;
+    transition: background-color $edDurFast $edEase, color $edDurFast $edEase;
+
+    @include mix.maxWidth($sm) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $edSpace3;
+      padding: $edSpace5;
+    }
+
+    &:hover {
+      .ed-post-service-cta__title,
+      .ed-post-service-cta__action {
+        color: $edAccentText;
+      }
+    }
+
+    &:focus-visible {
+      @include ed-focus-ring;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: $edSpace2;
+    min-width: 0;
+  }
+
+  &__eyebrow {
+    color: $edMuted;
+  }
+
+  &__main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: $edSpace2 $edSpace4;
+  }
+
+  &__title {
+    font-family: $edFontDisplay;
+    font-size: $edFsH3;
+    font-weight: $semiBold;
+    line-height: $edLhTight;
+    color: $edInk;
+    transition: color $edDurFast $edEase;
+  }
+
+  &__price {
+    font-family: $edFontText;
+    font-size: $edFsSm;
+    color: $edMuted;
+  }
+
+  &__action {
+    flex-shrink: 0;
+    font-family: $edFontDisplay;
+    font-size: $edFsSm;
+    font-weight: $semiBold;
+    color: $edInk;
+    white-space: nowrap;
+    transition: color $edDurFast $edEase;
+  }
+}
+
+// =============================================================================
+// Newsletter Lead Magnet Caption (HUB-CONTENT-44 Part D)
+// =============================================================================
+.ed-nl-form__gift {
+  margin: $edSpace2 0 0;
+  color: $edMuted;
 }

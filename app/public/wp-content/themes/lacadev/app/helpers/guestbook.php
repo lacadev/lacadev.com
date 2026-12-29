@@ -1,12 +1,14 @@
 <?php
 /**
- * Guestbook ("Sổ lưu bút") Comment Hooks & Validation (HUB-IDEAS-38 E4).
+ * Guestbook ("Sổ lưu bút") Helpers, Validation, Meta & Wall Query (HUB-GUESTBOOK-45).
  *
  * Scoped STRICTLY to pages using `page_templates/template-guestbook.php`:
- * - Form shows only Name + Message (email/url/cookies fields hidden)
- * - Hidden honeypot field (`laca_gb_website`)
- * - Server-side 280-character limit in `preprocess_comment`
+ * - Guest posting without login (`pre_option_comment_registration` / `require_name_email` => '0')
+ * - Hidden honeypot (`laca_gb_website`), 280-char body limit, 60-char sanitized title limit
+ * - IP rate limit: max 3 notes per 10 minutes (HTTP 429)
+ * - Whitelisted paper styles (6), text aligns (3), and display fonts (`laca_display_fonts()`)
  * - Mandatory moderation (`pre_comment_approved => 0`) for non-moderators
+ * - Preloads ONLY the display fonts actually rendered on the current guestbook wall page
  *
  * @package WPEmergeTheme
  */
@@ -25,16 +27,653 @@ if (!function_exists('laca_is_guestbook_post')) {
     }
 }
 
+if (!function_exists('laca_guestbook_paper_groups')) {
+    /**
+     * Grouped guestbook paper styles for the composer picker ("Giấy mới" + "Giấy cổ").
+     *
+     * @return array<string, array{label: string, papers: array<string, string>}>
+     */
+    function laca_guestbook_paper_groups(): array
+    {
+        return [
+            'modern' => [
+                'label'  => __('Giấy mới', 'laca'),
+                'papers' => [
+                    'torn'     => __('Giấy xé', 'laca'),
+                    'notebook' => __('Giấy sổ còng', 'laca'),
+                    'sticky'   => __('Giấy nhớ', 'laca'),
+                    'card'     => __('Thẻ kem', 'laca'),
+                    'kraft'    => __('Bìa rêu', 'laca'),
+                    'grid'     => __('Giấy ô li', 'laca'),
+                ],
+            ],
+            'vintage' => [
+                'label'  => __('Giấy cổ', 'laca'),
+                'papers' => [
+                    'aged'     => __('Giấy cũ', 'laca'),
+                    'stack'    => __('Xấp giấy', 'laca'),
+                    'ledger'   => __('Giấy sổ sách', 'laca'),
+                    'rose'     => __('Thư hồng', 'laca'),
+                    'burlap'   => __('Giấy kẻ trên vải bố', 'laca'),
+                    'oldgrid'  => __('Ô li cũ', 'laca'),
+                    'script'   => __('Thư viết tay', 'laca'),
+                    'postcard' => __('Bưu thiếp', 'laca'),
+                ],
+            ],
+        ];
+    }
+}
+
+if (!function_exists('laca_guestbook_papers')) {
+    /**
+     * Whitelisted guestbook paper styles (14 keys: 6 modern + 8 vintage, key => translated label).
+     *
+     * @return array<string, string>
+     */
+    function laca_guestbook_papers(): array
+    {
+        $flat = [];
+        foreach (laca_guestbook_paper_groups() as $group) {
+            foreach ($group['papers'] as $key => $label) {
+                $flat[$key] = $label;
+            }
+        }
+        return $flat;
+    }
+}
+
+if (!function_exists('laca_guestbook_aligns')) {
+    /**
+     * Whitelisted guestbook text alignments (key => translated label).
+     *
+     * @return array<string, string>
+     */
+    function laca_guestbook_aligns(): array
+    {
+        return [
+            'left'   => __('Căn trái', 'laca'),
+            'center' => __('Căn giữa', 'laca'),
+            'right'  => __('Căn phải', 'laca'),
+        ];
+    }
+}
+
+if (!function_exists('laca_guestbook_hand_fonts')) {
+    /**
+     * Whitelisted handwriting fonts for guestbook body & author name.
+     * Dynamically sourced from `laca_display_fonts()` (`group === 'hand'` excluding `thin` fonts)
+     * plus `'print'` ("Chữ in (dễ đọc)") as the final option.
+     *
+     * @return array<string, string>
+     */
+    function laca_guestbook_hand_fonts(): array
+    {
+        $out = [];
+        if (function_exists('laca_display_fonts')) {
+            $all = laca_display_fonts();
+            // Put default 'vet-tay' first when present so UX opens on the natural default
+            if (isset($all['vet-tay']) && ($all['vet-tay']['group'] ?? '') === 'hand' && empty($all['vet-tay']['thin'])) {
+                $out['vet-tay'] = (string) $all['vet-tay']['family'];
+            }
+            foreach ($all as $slug => $def) {
+                if (isset($out[$slug])) {
+                    continue;
+                }
+                if (($def['group'] ?? '') === 'hand' && empty($def['thin'])) {
+                    $out[$slug] = (string) $def['family'];
+                }
+            }
+        }
+        $out['print'] = __('Chữ in (dễ đọc)', 'laca');
+        return $out;
+    }
+}
+
+if (!function_exists('laca_guestbook_default_hand')) {
+    /**
+     * Default handwriting font slug for guestbook notes.
+     */
+    function laca_guestbook_default_hand(): string
+    {
+        $hands = laca_guestbook_hand_fonts();
+        if (isset($hands['vet-tay'])) {
+            return 'vet-tay';
+        }
+        foreach (array_keys($hands) as $k) {
+            if ($k !== 'print') {
+                return $k;
+            }
+        }
+        return 'print';
+    }
+}
+
+if (!function_exists('laca_guestbook_sig_modes')) {
+    /**
+     * Whitelisted guestbook signature modes (key => translated label).
+     *
+     * @return array<string, string>
+     */
+    function laca_guestbook_sig_modes(): array
+    {
+        return [
+            'name'  => __('Tên viết tay', 'laca'),
+            'style' => __('Chữ ký mẫu', 'laca'),
+            'draw'  => __('Ký trên màn hình', 'laca'),
+        ];
+    }
+}
+
+if (!function_exists('laca_guestbook_sig_styles')) {
+    /**
+     * Whitelisted stylized signature presets (`sig-1..3`), mapping each preset
+     * to a `hand`-group display font (may include `thin` fonts) and flourish variant.
+     *
+     * @return array<string, array{label: string, font: string}>
+     */
+    function laca_guestbook_sig_styles(): array
+    {
+        return [
+            'sig-1' => [
+                'label' => __('Nét mềm', 'laca'),
+                'font'  => 'uyen-uong',
+            ],
+            'sig-2' => [
+                'label' => __('Nét mảnh', 'laca'),
+                'font'  => 'mat-troi',
+            ],
+            'sig-3' => [
+                'label' => __('Nét bút lông', 'laca'),
+                'font'  => 'vet-tay',
+            ],
+        ];
+    }
+}
+
+if (!function_exists('laca_guestbook_sanitize_title')) {
+    /**
+     * Strip HTML, sanitize text, and truncate guestbook note title to 60 UTF-8 characters.
+     */
+    function laca_guestbook_sanitize_title(string $raw): string
+    {
+        $clean = trim(sanitize_text_field($raw));
+        if ($clean === '') {
+            return '';
+        }
+        if (function_exists('mb_substr')) {
+            return trim((string) mb_substr($clean, 0, 60, 'UTF-8'));
+        }
+        return trim(substr($clean, 0, 60));
+    }
+}
+
+if (!function_exists('laca_guestbook_sanitize_place')) {
+    /**
+     * Strip HTML, sanitize text, and truncate guestbook location ("Viết từ đâu?") to 40 UTF-8 characters.
+     */
+    function laca_guestbook_sanitize_place(string $raw): string
+    {
+        $clean = trim(sanitize_text_field($raw));
+        if ($clean === '') {
+            return '';
+        }
+        if (function_exists('mb_substr')) {
+            return trim((string) mb_substr($clean, 0, 40, 'UTF-8'));
+        }
+        return trim(substr($clean, 0, 40));
+    }
+}
+
+if (!function_exists('laca_guestbook_sanitize_font')) {
+    /**
+     * Strictly validate a display font slug against `laca_display_fonts()`.
+     */
+    function laca_guestbook_sanitize_font(string $raw): string
+    {
+        $trimmed = trim($raw);
+        if ($trimmed === '' || preg_match('/^[a-z0-9-]+$/', $trimmed) !== 1) {
+            return '';
+        }
+        $key = sanitize_key($trimmed);
+        if ($key === '' || $key !== $trimmed || !function_exists('laca_display_fonts')) {
+            return '';
+        }
+        $fonts = laca_display_fonts();
+        return array_key_exists($key, $fonts) ? $key : '';
+    }
+}
+
+if (!function_exists('laca_guestbook_sanitize_hand')) {
+    /**
+     * Strictly validate handwriting font selection against `laca_guestbook_hand_fonts()`.
+     * Invalid or empty values fall back to `vet-tay` (`laca_guestbook_default_hand()`).
+     */
+    function laca_guestbook_sanitize_hand(string $raw): string
+    {
+        $default = laca_guestbook_default_hand();
+        $trimmed = trim($raw);
+        if ($trimmed === '' || preg_match('/^[a-z0-9-]+$/', $trimmed) !== 1) {
+            return $default;
+        }
+        $key   = sanitize_key($trimmed);
+        $hands = laca_guestbook_hand_fonts();
+        return ($key !== '' && $key === $trimmed && array_key_exists($key, $hands)) ? $key : $default;
+    }
+}
+
+if (!function_exists('laca_guestbook_sanitize_sig_mode')) {
+    /**
+     * Strictly validate signature mode (`name|style|draw`); fallback `name`.
+     */
+    function laca_guestbook_sanitize_sig_mode(string $raw): string
+    {
+        $trimmed = trim($raw);
+        if ($trimmed === '' || preg_match('/^[a-z0-9-]+$/', $trimmed) !== 1) {
+            return 'name';
+        }
+        $key   = sanitize_key($trimmed);
+        $modes = laca_guestbook_sig_modes();
+        return ($key !== '' && $key === $trimmed && array_key_exists($key, $modes)) ? $key : 'name';
+    }
+}
+
+if (!function_exists('laca_guestbook_sanitize_sig_style')) {
+    /**
+     * Strictly validate signature style preset (`sig-1|sig-2|sig-3`); fallback `sig-1`.
+     */
+    function laca_guestbook_sanitize_sig_style(string $raw): string
+    {
+        $trimmed = trim($raw);
+        if ($trimmed === '' || preg_match('/^[a-z0-9-]+$/', $trimmed) !== 1) {
+            return 'sig-1';
+        }
+        $key    = sanitize_key($trimmed);
+        $styles = laca_guestbook_sig_styles();
+        return ($key !== '' && $key === $trimmed && array_key_exists($key, $styles)) ? $key : 'sig-1';
+    }
+}
+
+if (!function_exists('laca_guestbook_sanitize_sig_path')) {
+    /**
+     * Strictly validate drawn signature SVG path data in 300x100 integer space.
+     *
+     * Rules:
+     * - Whitespace-normalized string must be <= 6000 chars and non-empty
+     * - Matches strictly `^(?:[ML] \d{1,3} \d{1,3} ?)+$` and starts with `M `
+     * - Between 2 and 600 commands/points, with every `0 <= x <= 300` and `0 <= y <= 100`
+     * - Rebuilt from validated integer tuples; returns '' on any violation.
+     */
+    function laca_guestbook_sanitize_sig_path(string $raw): string
+    {
+        if ($raw === '' || strlen($raw) > 6000) {
+            return '';
+        }
+        $norm = trim((string) preg_replace('/\s+/', ' ', $raw));
+        if ($norm === '' || strlen($norm) > 6000) {
+            return '';
+        }
+        if (preg_match('/^(?:[ML] \d{1,3} \d{1,3} ?)+$/', $norm) !== 1) {
+            return '';
+        }
+        if (strpos($norm, 'M ') !== 0) {
+            return '';
+        }
+
+        $count = preg_match_all('/([ML]) (\d{1,3}) (\d{1,3})/', $norm, $matches, PREG_SET_ORDER);
+        if ($count === false || $count < 2 || $count > 600) {
+            return '';
+        }
+
+        $rebuilt = [];
+        foreach ($matches as $m) {
+            $cmd = $m[1];
+            $x   = (int) $m[2];
+            $y   = (int) $m[3];
+            if ($x < 0 || $x > 300 || $y < 0 || $y > 100) {
+                return '';
+            }
+            $rebuilt[] = $cmd . ' ' . $x . ' ' . $y;
+        }
+
+        $out = implode(' ', $rebuilt);
+        return strlen($out) <= 6000 ? $out : '';
+    }
+}
+
+if (!function_exists('laca_guestbook_format_dateline_html')) {
+    /**
+     * Format guestbook note dateline HTML:
+     * - with place: "{Place}, ngày <time datetime="Y-m-d">d/m/Y</time>"
+     * - without:    "Ngày <time datetime="Y-m-d">d/m/Y</time>"
+     *
+     * Always uses `d/m/Y` regardless of site date_format; returns escaped HTML safe for echo.
+     */
+    function laca_guestbook_format_dateline_html(string $place, string $date_display, string $date_iso): string
+    {
+        $time_html = '<time class="ed-gb-note__date" datetime="' . esc_attr($date_iso) . '">' . esc_html($date_display) . '</time>';
+        if ($place !== '') {
+            /* translators: 1: city or place where the note was written, 2: date formatted as d/m/Y */
+            return sprintf(
+                esc_html__('%1$s, ngày %2$s', 'laca'),
+                esc_html($place),
+                $time_html
+            );
+        }
+        /* translators: %s: date formatted as d/m/Y */
+        return sprintf(
+            esc_html__('Ngày %s', 'laca'),
+            $time_html
+        );
+    }
+}
+
+if (!function_exists('laca_guestbook_note_style')) {
+    /**
+     * Resolve display attributes for a guestbook note comment.
+     *
+     * Assumes `update_meta_cache('comment', $ids)` was called prior to looping.
+     * Legacy comments without meta fall back deterministically across the original 6 keys
+     * (`torn`, `notebook`, `sticky`, `card`, `kraft`, `grid`) so existing notes never shift,
+     * and default to `hand = 'vet-tay'`, `sig = 'name'`.
+     *
+     * @param \WP_Comment $comment Comment object.
+     * @return array{
+     *     title: string,
+     *     place: string,
+     *     paper: string,
+     *     align: string,
+     *     font: string,
+     *     hand: string,
+     *     sig: string,
+     *     sig_style: string,
+     *     sig_path: string,
+     *     tilt: int,
+     *     edge: string
+     * }
+     */
+    function laca_guestbook_note_style(\WP_Comment $comment): array
+    {
+        $cid           = (int) $comment->comment_ID;
+        $papers        = array_keys(laca_guestbook_papers());
+        $legacy_papers = ['torn', 'notebook', 'sticky', 'card', 'kraft', 'grid'];
+        $aligns        = array_keys(laca_guestbook_aligns());
+        $edge_papers   = ['aged', 'stack', 'ledger', 'oldgrid', 'script', 'postcard'];
+
+        $raw_title = (string) get_comment_meta($cid, 'laca_gb_title', true);
+        $title     = laca_guestbook_sanitize_title($raw_title);
+
+        $raw_place = (string) get_comment_meta($cid, 'laca_gb_place', true);
+        $place     = laca_guestbook_sanitize_place($raw_place);
+
+        $raw_paper = sanitize_key((string) get_comment_meta($cid, 'laca_gb_paper', true));
+        if ($raw_paper !== '' && in_array($raw_paper, $papers, true)) {
+            $paper = $raw_paper;
+        } else {
+            $paper = $legacy_papers[$cid % 6];
+        }
+
+        $raw_align = sanitize_key((string) get_comment_meta($cid, 'laca_gb_align', true));
+        $align     = in_array($raw_align, $aligns, true) ? $raw_align : 'left';
+
+        $font = '';
+        if ($title !== '') {
+            $raw_font = (string) get_comment_meta($cid, 'laca_gb_font', true);
+            $font     = laca_guestbook_sanitize_font($raw_font);
+        }
+
+        $raw_hand = (string) get_comment_meta($cid, 'laca_gb_hand', true);
+        $hand     = laca_guestbook_sanitize_hand($raw_hand);
+
+        $raw_sig   = (string) get_comment_meta($cid, 'laca_gb_sig', true);
+        $sig       = laca_guestbook_sanitize_sig_mode($raw_sig);
+        $sig_style = 'sig-1';
+        $sig_path  = '';
+
+        if ($sig === 'style') {
+            $sig_style = laca_guestbook_sanitize_sig_style((string) get_comment_meta($cid, 'laca_gb_sig_style', true));
+        } elseif ($sig === 'draw') {
+            // Re-validate stored path on every render before printing SVG
+            $sig_path = laca_guestbook_sanitize_sig_path((string) get_comment_meta($cid, 'laca_gb_sig_path', true));
+            if ($sig_path === '') {
+                $sig = 'name';
+            }
+        }
+
+        $tilts = [-2, 1, -1, 2, 0];
+        $tilt  = $tilts[$cid % count($tilts)];
+        $edge  = (in_array($paper, $edge_papers, true) && ($cid % 2 === 1)) ? 'b' : 'a';
+
+        return [
+            'title'     => $title,
+            'place'     => $place,
+            'paper'     => $paper,
+            'align'     => $align,
+            'font'      => $font,
+            'hand'      => $hand,
+            'sig'       => $sig,
+            'sig_style' => $sig_style,
+            'sig_path'  => $sig_path,
+            'tilt'      => $tilt,
+            'edge'      => $edge,
+        ];
+    }
+}
+
+if (!function_exists('laca_guestbook_page_query')) {
+    /**
+     * Fetch paginated approved guestbook notes once per request, preloading comment meta
+     * and collecting distinct valid display fonts used on the current wall page.
+     *
+     * @param int $post_id  Guestbook page ID.
+     * @param int $paged    Current page number (1-indexed).
+     * @param int $per_page Notes per page (default 24).
+     * @return array{
+     *     notes: \WP_Comment[],
+     *     total: int,
+     *     total_pages: int,
+     *     paged: int,
+     *     used_fonts: string[]
+     * }
+     */
+    function laca_guestbook_page_query(int $post_id, int $paged = 1, int $per_page = 24): array
+    {
+        static $memo = [];
+        $paged    = max(1, $paged);
+        $per_page = max(1, $per_page);
+        $key      = $post_id . ':' . $paged . ':' . $per_page;
+
+        if (isset($memo[$key])) {
+            return $memo[$key];
+        }
+
+        $total = (int) get_comments([
+            'post_id' => $post_id,
+            'status'  => 'approve',
+            'count'   => true,
+        ]);
+
+        $total_pages = max(1, (int) ceil($total / $per_page));
+        $paged       = min($paged, $total_pages);
+        $offset      = ($paged - 1) * $per_page;
+
+        $raw_notes = $total > 0
+            ? get_comments([
+                'post_id'               => $post_id,
+                'status'                => 'approve',
+                'orderby'               => 'comment_date_gmt',
+                'order'                 => 'DESC',
+                'number'                => $per_page,
+                'offset'                => $offset,
+                'update_comment_meta_cache' => false,
+            ])
+            : [];
+
+        $notes = [];
+        $ids   = [];
+        if (is_array($raw_notes)) {
+            foreach ($raw_notes as $c) {
+                if ($c instanceof \WP_Comment) {
+                    $notes[] = $c;
+                    $ids[]   = (int) $c->comment_ID;
+                }
+            }
+        }
+
+        if (!empty($ids)) {
+            update_meta_cache('comment', $ids);
+        }
+
+        $sig_styles     = laca_guestbook_sig_styles();
+        $used_fonts_map = [];
+        foreach ($notes as $note) {
+            $style = laca_guestbook_note_style($note);
+            if ($style['font'] !== '') {
+                $used_fonts_map[$style['font']] = true;
+            }
+            if ($style['hand'] !== '' && $style['hand'] !== 'print') {
+                $used_fonts_map[$style['hand']] = true;
+            }
+            if ($style['sig'] === 'style' && isset($sig_styles[$style['sig_style']]['font'])) {
+                $sig_font = laca_guestbook_sanitize_font((string) $sig_styles[$style['sig_style']]['font']);
+                if ($sig_font !== '') {
+                    $used_fonts_map[$sig_font] = true;
+                }
+            }
+        }
+
+        // Default handwriting font ('vet-tay') is always preloaded on the guestbook page for instant preview
+        $default_hand = laca_guestbook_default_hand();
+        if ($default_hand !== '' && $default_hand !== 'print') {
+            $used_fonts_map[$default_hand] = true;
+        }
+
+        $result = [
+            'notes'       => $notes,
+            'total'       => $total,
+            'total_pages' => $total_pages,
+            'paged'       => $paged,
+            'used_fonts'  => array_keys($used_fonts_map),
+        ];
+
+        $memo[$key] = $result;
+        return $result;
+    }
+}
+
+if (!function_exists('laca_guestbook_font_payload')) {
+    /**
+     * Build safe on-demand FontFace metadata list for the guestbook composer.
+     *
+     * @return array<int, array{key: string, family: string, weight: int, stack: string, thin: bool, url: string}>
+     */
+    function laca_guestbook_font_payload(): array
+    {
+        if (!function_exists('laca_display_fonts') || !function_exists('laca_display_font_url')) {
+            return [];
+        }
+
+        $out = [];
+        foreach (laca_display_fonts() as $slug => $def) {
+            $url = laca_display_font_url($slug);
+            if ($url === '') {
+                continue;
+            }
+            $out[] = [
+                'key'    => $slug,
+                'family' => (string) $def['family'],
+                'weight' => (int) $def['weight'],
+                'stack'  => function_exists('laca_display_font_stack') ? laca_display_font_stack($slug) : '"' . (string) $def['family'] . '", sans-serif',
+                'thin'   => !empty($def['thin']),
+                'url'    => $url,
+            ];
+        }
+
+        return $out;
+    }
+}
+
+if (!function_exists('laca_guestbook_client_ip')) {
+    /**
+     * Resolve client IP address for guestbook rate limiting.
+     */
+    function laca_guestbook_client_ip(): string
+    {
+        if (class_exists('\App\Features\ContactForm\ContactFormAjaxHandler')) {
+            $ip = (string) \App\Features\ContactForm\ContactFormAjaxHandler::getClientIp();
+            if ($ip !== '') {
+                return $ip;
+            }
+        }
+        $remote = isset($_SERVER['REMOTE_ADDR']) && is_scalar($_SERVER['REMOTE_ADDR'])
+            ? trim((string) wp_unslash($_SERVER['REMOTE_ADDR']))
+            : '';
+        return $remote !== '' ? $remote : 'unknown';
+    }
+}
+
+/**
+ * Preload ONLY the distinct display fonts actually rendered on the current guestbook wall page.
+ */
+add_action('wp_head', static function (): void {
+    if (is_admin() || !is_page_template('page_templates/template-guestbook.php')) {
+        return;
+    }
+    if (!function_exists('laca_display_font_url') || !function_exists('laca_display_font_face_css')) {
+        return;
+    }
+
+    $page_id = (int) get_queried_object_id();
+    if ($page_id <= 0) {
+        return;
+    }
+
+    $paged = isset($_GET['gb-page']) ? max(1, absint($_GET['gb-page'])) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    $wall  = laca_guestbook_page_query($page_id, $paged, 24);
+    $slugs = $wall['used_fonts'];
+
+    if (empty($slugs)) {
+        return;
+    }
+
+    $to_print = [];
+    foreach ($slugs as $slug) {
+        if (function_exists('laca_display_font_state') && laca_display_font_state('is_printed', $slug)) {
+            continue;
+        }
+        $url = laca_display_font_url($slug);
+        if ($url !== '') {
+            echo '<link rel="preload" as="font" type="font/woff2" href="' . esc_url($url) . '" crossorigin>' . "\n";
+        }
+        if (function_exists('laca_display_font_use')) {
+            laca_display_font_use($slug);
+        }
+        if (function_exists('laca_display_font_state')) {
+            laca_display_font_state('mark_printed', $slug);
+        }
+        $to_print[] = $slug;
+    }
+
+    if (!empty($to_print)) {
+        $css = laca_display_font_face_css($to_print);
+        if ($css !== '') {
+            echo '<style id="laca-guestbook-fonts">' . $css . "</style>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- whitelisted CSS font-face rules
+        }
+    }
+}, 2);
+
+/**
+ * Strip email/url/cookies fields on guestbook pages; render Name + honeypot.
+ */
 add_filter('comment_form_default_fields', static function (array $fields): array {
     if (!is_page_template('page_templates/template-guestbook.php')) {
         return $fields;
     }
     unset($fields['email'], $fields['url'], $fields['cookies']);
     $commenter = wp_get_current_commenter();
-    $fields['author'] = '<p class="ed-guestbook__field">'
+    $fields['author'] = '<div class="ed-guestbook__field ed-guestbook__field--author">'
         . '<label for="author">' . esc_html__('Tên của bạn', 'laca') . ' <span aria-hidden="true">*</span></label>'
-        . '<input id="author" name="author" type="text" value="' . esc_attr((string) ($commenter['comment_author'] ?? '')) . '" maxlength="60" required placeholder="' . esc_attr__('Tên hoặc biệt danh…', 'laca') . '" />'
-        . '</p>'
+        . '<input id="author" name="author" type="text" value="' . esc_attr((string) ($commenter['comment_author'] ?? '')) . '" maxlength="60" required autocomplete="name" placeholder="' . esc_attr__('Tên hoặc biệt danh…', 'laca') . '" />'
+        . '</div>'
         . '<p class="screen-reader-text" aria-hidden="true">'
         . '<label for="laca-gb-hp">' . esc_html__('Website', 'laca') . '</label>'
         . '<input id="laca-gb-hp" name="laca_gb_website" type="text" value="" tabindex="-1" autocomplete="off" />'
@@ -42,10 +681,26 @@ add_filter('comment_form_default_fields', static function (array $fields): array
     return $fields;
 }, 20);
 
+/**
+ * Put Name (`author`) field BEFORE Title + Message (`comment`) on guestbook pages.
+ */
+add_filter('comment_form_fields', static function (array $fields): array {
+    if (!is_page_template('page_templates/template-guestbook.php')) {
+        return $fields;
+    }
+    if (isset($fields['author'], $fields['comment'])) {
+        $author  = $fields['author'];
+        $comment = $fields['comment'];
+        unset($fields['author'], $fields['comment']);
+        $fields = array_merge(['author' => $author, 'comment' => $comment], $fields);
+    }
+    return $fields;
+}, 20);
+
 add_filter('pre_option_require_name_email', static function ($pre) {
     $post_id = 0;
-    if (isset($_POST['comment_post_ID'])) {
-        $post_id = absint($_POST['comment_post_ID']);
+    if (isset($_POST['comment_post_ID'])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        $post_id = absint($_POST['comment_post_ID']); // phpcs:ignore WordPress.Security.NonceVerification.Missing
     } elseif (is_singular()) {
         $post_id = (int) get_queried_object_id();
     }
@@ -57,8 +712,8 @@ add_filter('pre_option_require_name_email', static function ($pre) {
 
 add_filter('pre_option_comment_registration', static function ($pre) {
     $post_id = 0;
-    if (isset($_POST['comment_post_ID'])) {
-        $post_id = absint($_POST['comment_post_ID']);
+    if (isset($_POST['comment_post_ID'])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        $post_id = absint($_POST['comment_post_ID']); // phpcs:ignore WordPress.Security.NonceVerification.Missing
     } elseif (is_singular()) {
         $post_id = (int) get_queried_object_id();
     }
@@ -68,15 +723,30 @@ add_filter('pre_option_comment_registration', static function ($pre) {
     return $pre;
 });
 
+/**
+ * Validate guestbook submission: honeypot, IP rate limit (3/10min), author, title (<=60), body (<=280).
+ */
 add_filter('preprocess_comment', static function (array $commentdata): array {
     $post_id = isset($commentdata['comment_post_ID']) ? (int) $commentdata['comment_post_ID'] : 0;
     if (!laca_is_guestbook_post($post_id)) {
         return $commentdata;
     }
 
+    // Nonce verification (added in template-guestbook.php; allow core CLI/REST tests if not a POST form submit)
+    if (
+        isset($_POST['laca_gb_nonce']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        && !wp_verify_nonce(sanitize_text_field((string) wp_unslash($_POST['laca_gb_nonce'])), 'laca_guestbook_submit') // phpcs:ignore WordPress.Security.NonceVerification.Missing
+    ) {
+        wp_die(
+            esc_html__('Phiên gửi lời nhắn đã hết hạn. Vui lòng tải lại trang và thử lại.', 'laca'),
+            esc_html__('Lỗi xác thực', 'laca'),
+            ['response' => 403, 'back_link' => true]
+        );
+    }
+
     // Honeypot check
-    $hp = isset($_POST['laca_gb_website']) && is_scalar($_POST['laca_gb_website'])
-        ? trim((string) wp_unslash($_POST['laca_gb_website']))
+    $hp = isset($_POST['laca_gb_website']) && is_scalar($_POST['laca_gb_website']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        ? trim((string) wp_unslash($_POST['laca_gb_website'])) // phpcs:ignore WordPress.Security.NonceVerification.Missing
         : '';
     if ($hp !== '') {
         wp_die(
@@ -84,6 +754,38 @@ add_filter('preprocess_comment', static function (array $commentdata): array {
             esc_html__('Lỗi gửi lời nhắn', 'laca'),
             ['response' => 400, 'back_link' => true]
         );
+    }
+
+    // IP rate limit: max 3 notes / 10 minutes
+    $ip     = laca_guestbook_client_ip();
+    $rl_key = 'laca_gb_rl_' . md5($ip);
+    $now    = time();
+    $window = 10 * MINUTE_IN_SECONDS;
+    $state  = get_transient($rl_key);
+    if (!is_array($state) || empty($state['expires']) || (int) $state['expires'] <= $now) {
+        $state = [
+            'count'   => 0,
+            'expires' => $now + $window,
+        ];
+    }
+    if ((int) $state['count'] >= 3) {
+        wp_die(
+            esc_html__('Bạn vừa gửi nhiều lời nhắn liên tiếp. Vui lòng chờ khoảng 10 phút rồi thử lại nhé.', 'laca'),
+            esc_html__('Gửi quá nhanh', 'laca'),
+            ['response' => 429, 'back_link' => true]
+        );
+    }
+    $state['count'] = (int) $state['count'] + 1;
+    set_transient($rl_key, $state, max(1, (int) $state['expires'] - $now));
+
+    // Allow logged-in users who edited their display name in the guestbook author field
+    if (!empty($commentdata['user_id']) && isset($_POST['author']) && is_scalar($_POST['author'])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        $custom_author = trim(sanitize_text_field((string) wp_unslash($_POST['author']))); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        if ($custom_author !== '') {
+            $commentdata['comment_author'] = function_exists('mb_substr')
+                ? (string) mb_substr($custom_author, 0, 60, 'UTF-8')
+                : substr($custom_author, 0, 60);
+        }
     }
 
     $author  = trim((string) ($commentdata['comment_author'] ?? ''));
@@ -113,10 +815,113 @@ add_filter('preprocess_comment', static function (array $commentdata): array {
         );
     }
 
+    // Sanitize & truncate optional title (<= 60 chars) for comment_post hook
+    $raw_title = isset($_POST['laca_gb_title']) && is_scalar($_POST['laca_gb_title']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        ? (string) wp_unslash($_POST['laca_gb_title']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        : '';
+    $GLOBALS['laca_gb_sanitized_title'] = laca_guestbook_sanitize_title($raw_title);
+
     $commentdata['comment_content'] = $content;
     return $commentdata;
 }, 10);
 
+/**
+ * Save whitelisted guestbook meta on comment creation.
+ */
+add_action('comment_post', static function (int $comment_id): void {
+    $comment = get_comment($comment_id);
+    if (!$comment instanceof \WP_Comment || !laca_is_guestbook_post((int) $comment->comment_post_ID)) {
+        return;
+    }
+
+    $title = isset($GLOBALS['laca_gb_sanitized_title']) && is_string($GLOBALS['laca_gb_sanitized_title'])
+        ? $GLOBALS['laca_gb_sanitized_title']
+        : laca_guestbook_sanitize_title(
+            isset($_POST['laca_gb_title']) && is_scalar($_POST['laca_gb_title']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+                ? (string) wp_unslash($_POST['laca_gb_title']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+                : ''
+        );
+    unset($GLOBALS['laca_gb_sanitized_title']);
+
+    if ($title !== '') {
+        add_comment_meta($comment_id, 'laca_gb_title', $title, true);
+    }
+
+    $valid_papers = array_keys(laca_guestbook_papers());
+    $raw_paper    = isset($_POST['laca_gb_paper']) && is_scalar($_POST['laca_gb_paper']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        ? trim((string) wp_unslash($_POST['laca_gb_paper'])) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        : '';
+    $paper_key = (preg_match('/^[a-z0-9-]+$/', $raw_paper) === 1) ? sanitize_key($raw_paper) : '';
+    $paper     = in_array($paper_key, $valid_papers, true) ? $paper_key : 'card';
+    add_comment_meta($comment_id, 'laca_gb_paper', $paper, true);
+
+    $valid_aligns = array_keys(laca_guestbook_aligns());
+    $raw_align    = isset($_POST['laca_gb_align']) && is_scalar($_POST['laca_gb_align']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        ? trim((string) wp_unslash($_POST['laca_gb_align'])) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        : '';
+    $align_key = (preg_match('/^[a-z0-9-]+$/', $raw_align) === 1) ? sanitize_key($raw_align) : '';
+    $align     = in_array($align_key, $valid_aligns, true) ? $align_key : 'left';
+    add_comment_meta($comment_id, 'laca_gb_align', $align, true);
+
+    // Save font ONLY when title is non-empty AND font slug is strictly whitelisted
+    if ($title !== '') {
+        $raw_font = isset($_POST['laca_gb_font']) && is_scalar($_POST['laca_gb_font']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            ? (string) wp_unslash($_POST['laca_gb_font']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            : '';
+        $font = laca_guestbook_sanitize_font($raw_font);
+        if ($font !== '') {
+            add_comment_meta($comment_id, 'laca_gb_font', $font, true);
+        }
+    }
+
+    // Handwriting font (default vet-tay)
+    $raw_hand = isset($_POST['laca_gb_hand']) && is_scalar($_POST['laca_gb_hand']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        ? (string) wp_unslash($_POST['laca_gb_hand']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        : '';
+    $hand = laca_guestbook_sanitize_hand($raw_hand);
+    add_comment_meta($comment_id, 'laca_gb_hand', $hand, true);
+
+    // Optional place ("Viết từ đâu?", <= 40 chars; empty not saved)
+    $raw_place = isset($_POST['laca_gb_place']) && is_scalar($_POST['laca_gb_place']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        ? (string) wp_unslash($_POST['laca_gb_place']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        : '';
+    $place = laca_guestbook_sanitize_place($raw_place);
+    if ($place !== '') {
+        add_comment_meta($comment_id, 'laca_gb_place', $place, true);
+    }
+
+    // Signature mode (name | style | draw) + strict path / preset validation
+    $raw_sig = isset($_POST['laca_gb_sig']) && is_scalar($_POST['laca_gb_sig']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        ? (string) wp_unslash($_POST['laca_gb_sig']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        : '';
+    $sig = laca_guestbook_sanitize_sig_mode($raw_sig);
+
+    if ($sig === 'style') {
+        $raw_sig_style = isset($_POST['laca_gb_sig_style']) && is_scalar($_POST['laca_gb_sig_style']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            ? (string) wp_unslash($_POST['laca_gb_sig_style']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            : '';
+        $sig_style = laca_guestbook_sanitize_sig_style($raw_sig_style);
+        add_comment_meta($comment_id, 'laca_gb_sig', 'style', true);
+        add_comment_meta($comment_id, 'laca_gb_sig_style', $sig_style, true);
+    } elseif ($sig === 'draw') {
+        $raw_sig_path = isset($_POST['laca_gb_sig_path']) && is_scalar($_POST['laca_gb_sig_path']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            ? (string) wp_unslash($_POST['laca_gb_sig_path']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            : '';
+        $sig_path = laca_guestbook_sanitize_sig_path($raw_sig_path);
+        if ($sig_path !== '') {
+            add_comment_meta($comment_id, 'laca_gb_sig', 'draw', true);
+            add_comment_meta($comment_id, 'laca_gb_sig_path', $sig_path, true);
+        } else {
+            add_comment_meta($comment_id, 'laca_gb_sig', 'name', true);
+        }
+    } else {
+        add_comment_meta($comment_id, 'laca_gb_sig', 'name', true);
+    }
+}, 10, 1);
+
+/**
+ * Always hold non-moderator guestbook comments for approval.
+ */
 add_filter('pre_comment_approved', static function ($approved, array $commentdata) {
     $post_id = isset($commentdata['comment_post_ID']) ? (int) $commentdata['comment_post_ID'] : 0;
     if (!laca_is_guestbook_post($post_id)) {
@@ -128,3 +933,56 @@ add_filter('pre_comment_approved', static function ($approved, array $commentdat
     }
     return $approved;
 }, 20, 2);
+
+/**
+ * Redirect back to composer with confirmation query arg after submitting a guestbook note.
+ */
+add_filter('comment_post_redirect', static function (string $location, \WP_Comment $comment): string {
+    $post_id = (int) $comment->comment_post_ID;
+    if (!laca_is_guestbook_post($post_id)) {
+        return $location;
+    }
+    $permalink = (string) get_permalink($post_id);
+    if ($permalink === '') {
+        return $location;
+    }
+    return add_query_arg('gb', 'sent', $permalink) . '#gb-composer';
+}, 20, 2);
+
+/**
+ * Admin Comments table: add "Mẫu giấy" column for guestbook comments.
+ */
+add_filter('manage_edit-comments_columns', static function (array $columns): array {
+    $columns['laca_gb_paper'] = __('Mẫu giấy', 'laca');
+    return $columns;
+});
+
+add_action('manage_comments_custom_column', static function (string $column, string $comment_id): void {
+    if ($column !== 'laca_gb_paper') {
+        return;
+    }
+    $comment = get_comment((int) $comment_id);
+    if (!$comment instanceof \WP_Comment || !laca_is_guestbook_post((int) $comment->comment_post_ID)) {
+        echo '<span aria-hidden="true">—</span>';
+        return;
+    }
+    $style  = laca_guestbook_note_style($comment);
+    $papers = laca_guestbook_papers();
+    $label  = $papers[$style['paper']] ?? $style['paper'];
+    echo '<div><strong>' . esc_html($label) . '</strong></div>';
+    if ($style['place'] !== '') {
+        echo '<div style="color:#555;font-size:12px;">' . esc_html($style['place']) . '</div>';
+    }
+    if ($style['sig'] === 'draw' && $style['sig_path'] !== '') {
+        $verified_path = laca_guestbook_sanitize_sig_path($style['sig_path']);
+        if ($verified_path !== '') {
+            /* translators: %s: author name */
+            $aria = sprintf(__('Chữ ký của %s', 'laca'), trim((string) $comment->comment_author));
+            echo '<div style="margin-top:4px;">'
+                . '<svg viewBox="0 0 300 100" width="84" height="28" role="img" aria-label="' . esc_attr($aria) . '" style="width:84px;height:28px;max-width:100%;display:block;color:#1d2327;">'
+                . '<path d="' . esc_attr($verified_path) . '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />'
+                . '</svg>'
+                . '</div>';
+        }
+    }
+}, 10, 2);

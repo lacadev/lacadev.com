@@ -26,6 +26,7 @@ import { initMobileMenu } from './components/mobile-menu.js';
 import { initPageLoader, shouldShowLoader } from './components/loader.js';
 import { initAboutLacaHero } from './pages/about-laca.js';
 import { initCommentForm } from './pages/comments.js';
+import { initGuestbookComposer } from './pages/guestbook.js';
 import { initFloatingContact } from './components/floating-contact.js';
 import {
 	initScrollReveal,
@@ -92,6 +93,7 @@ function initPageFeatures() {
 	initCounters();
 
 	initCommentForm();
+	initGuestbookComposer();
 	initReadingProgress();
 	initContactFormMultiSteps();
 	initCopyCode();
@@ -126,6 +128,7 @@ export function initSwappedRegion( root = document ) {
 	initRatingStarsA11y( root );
 	initAuthorAvatarFallback( root );
 	initNewsletterForms();
+	initGuestbookComposer( root );
 	initNotebookSearch( root );
 	initProfileCopyEmail( root );
 
