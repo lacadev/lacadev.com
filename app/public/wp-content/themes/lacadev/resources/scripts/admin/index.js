@@ -10,7 +10,6 @@ import { initReleaseChecklistAjax } from './release-checklist.js';
 import { initCarbonFieldsAutoSave } from './carbon-autosave.js';
 import { initListTableInlineEditor } from './list-table-inline.js';
 
-
 import Swal from 'sweetalert2';
 window.Swal = Swal;
 
@@ -270,7 +269,6 @@ document.addEventListener( 'DOMContentLoaded', function () {
 // Log fields support (Laca Admin)
 // My project.js now handles password toggle and copy functionality for all fields
 // with .laca-password-input and .laca-copyable-input classes.
-
 
 // ===== LacaDashboard - Vanilla JS conversion =====
 ( function () {

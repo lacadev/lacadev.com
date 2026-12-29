@@ -1,3 +1,4 @@
+/* global RadioNodeList, HTMLSelectElement */
 /**
  * Universal Auto-Save Engine for Laca Admin
  *
@@ -8,14 +9,14 @@
  * - MutationObserver chỉ dùng để báo hiệu form có thể đổi (complex, media),
  *   sau 600ms yên tĩnh mới tính lại snapshot và so sánh.
  *
- * @package LacaDevClient
+ * @package
  */
 
 /**
  * Chuẩn hoá giá trị form thành snapshot map { [name]: string }.
  *
  * @param {HTMLFormElement} form
- * @return {Record<string, string>}
+ * @return {Record<string, string>} Snapshot map of form field values.
  */
 export function createFormSnapshot( form ) {
 	const snapshot = {};
@@ -57,7 +58,8 @@ export function createFormSnapshot( form ) {
 
 		if (
 			field instanceof RadioNodeList ||
-			( field.length !== undefined && ! ( field instanceof HTMLSelectElement ) )
+			( field.length !== undefined &&
+				! ( field instanceof HTMLSelectElement ) )
 		) {
 			const values = [];
 			for ( let i = 0; i < field.length; i++ ) {
@@ -78,11 +80,18 @@ export function createFormSnapshot( form ) {
 		} else {
 			const item = field;
 			if ( item.type === 'checkbox' ) {
-				snapshot[ name ] = item.checked ? ( item.value ? item.value.trim() : '1' ) : '';
+				// eslint-disable-next-line no-nested-ternary -- giữ nguyên logic cũ không đổi hành vi
+				snapshot[ name ] = item.checked
+					? item.value
+						? item.value.trim()
+						: '1'
+					: '';
 			} else if ( item.type === 'radio' ) {
 				snapshot[ name ] = item.checked ? item.value.trim() : '';
 			} else if ( item instanceof HTMLSelectElement && item.multiple ) {
-				const values = Array.from( item.selectedOptions ).map( ( o ) => o.value.trim() );
+				const values = Array.from( item.selectedOptions ).map( ( o ) =>
+					o.value.trim()
+				);
 				snapshot[ name ] = values.join( '\u0001' );
 			} else {
 				snapshot[ name ] = String( item.value || '' ).trim();
@@ -98,7 +107,7 @@ export function createFormSnapshot( form ) {
  *
  * @param {Record<string, string>} prev
  * @param {Record<string, string>} curr
- * @return {string[]}
+ * @return {string[]} List of changed field names.
  */
 export function diffSnapshots( prev, curr ) {
 	const changed = new Set();
@@ -118,13 +127,13 @@ export function diffSnapshots( prev, curr ) {
 /**
  * Khởi tạo engine tự lưu cho một form.
  *
- * @param {Object} options
+ * @param {Object}          options
  * @param {HTMLFormElement} options.form
- * @param {string} [options.saveUrl]
- * @param {Function} [options.buildFormData]
- * @param {Function} [options.onStatusChange]
- * @param {boolean} [options.isCarbon=false]
- * @param {string} [options.containerSelector]
+ * @param {string}          [options.saveUrl]
+ * @param {Function}        [options.buildFormData]
+ * @param {Function}        [options.onStatusChange]
+ * @param {boolean}         [options.isCarbon=false]
+ * @param {string}          [options.containerSelector]
  * @return {Object} Controller
  */
 export function createAutoSaveEngine( options ) {
@@ -192,7 +201,12 @@ export function createAutoSaveEngine( options ) {
 				if ( res && ( res.success || res.status === 'success' ) ) {
 					// Cập nhật baseline theo trạng thái hiện tại đã lưu thành công
 					baseline = createFormSnapshot( form );
-					const time = res.data?.timestamp || new Date().toLocaleTimeString( 'vi-VN', { hour: '2-digit', minute: '2-digit' } );
+					const time =
+						res.data?.timestamp ||
+						new Date().toLocaleTimeString( 'vi-VN', {
+							hour: '2-digit',
+							minute: '2-digit',
+						} );
 					setStatus( 'saved', `Đã lưu lúc ${ time }` );
 				} else {
 					const msg = res?.data?.message || 'Chưa lưu — Thử lại';
@@ -232,7 +246,10 @@ export function createAutoSaveEngine( options ) {
 	// 1. Lắng nghe change: checkbox, radio, select đơn, hoặc khi input rời focus sau khi đổi
 	form.addEventListener( 'change', ( e ) => {
 		const target = e.target;
-		if ( ! target || /search/i.test( target.name || target.id || target.className ) ) {
+		if (
+			! target ||
+			/search/i.test( target.name || target.id || target.className )
+		) {
 			return;
 		}
 		checkAndSave();
@@ -247,7 +264,11 @@ export function createAutoSaveEngine( options ) {
 				return;
 			}
 			if ( [ 'INPUT', 'TEXTAREA' ].includes( target.tagName ) ) {
-				if ( /search/i.test( target.name || target.id || target.className ) ) {
+				if (
+					/search/i.test(
+						target.name || target.id || target.className
+					)
+				) {
 					return;
 				}
 				checkAndSave();
@@ -258,7 +279,12 @@ export function createAutoSaveEngine( options ) {
 
 	// 3. Phím Enter trong input đơn dòng: blur để kích hoạt lưu
 	form.addEventListener( 'keydown', ( e ) => {
-		if ( e.key === 'Enter' && e.target && e.target.tagName === 'INPUT' && e.target.type !== 'submit' ) {
+		if (
+			e.key === 'Enter' &&
+			e.target &&
+			e.target.tagName === 'INPUT' &&
+			e.target.type !== 'submit'
+		) {
 			e.target.blur();
 		}
 	} );
@@ -270,7 +296,9 @@ export function createAutoSaveEngine( options ) {
 	} );
 
 	// 5. Nút Save thủ công
-	const saveBtn = form.querySelector( '#publish, .laca-seo-save-btn, input[type="submit"]' );
+	const saveBtn = form.querySelector(
+		'#publish, .laca-seo-save-btn, input[type="submit"]'
+	);
 	if ( saveBtn ) {
 		saveBtn.addEventListener( 'click', ( e ) => {
 			e.preventDefault();
@@ -293,7 +321,10 @@ export function createAutoSaveEngine( options ) {
 		const observer = new MutationObserver( ( mutations ) => {
 			let isDomStructureChanged = false;
 			for ( const m of mutations ) {
-				if ( m.type === 'childList' && ( m.addedNodes.length > 0 || m.removedNodes.length > 0 ) ) {
+				if (
+					m.type === 'childList' &&
+					( m.addedNodes.length > 0 || m.removedNodes.length > 0 )
+				) {
 					isDomStructureChanged = true;
 					break;
 				}

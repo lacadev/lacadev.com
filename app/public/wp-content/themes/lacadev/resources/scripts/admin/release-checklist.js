@@ -36,7 +36,9 @@ export function initReleaseChecklistAjax() {
 						li.classList.remove( 'is-saving' );
 					}
 					// eslint-disable-next-line no-alert
-					alert( res.data?.message || 'Có lỗi xảy ra khi lưu trạng thái.' );
+					alert(
+						res.data?.message || 'Có lỗi xảy ra khi lưu trạng thái.'
+					);
 					return;
 				}
 
@@ -44,13 +46,16 @@ export function initReleaseChecklistAjax() {
 
 				// 1. Cập nhật thẻ mục li hiện tại
 				if ( li && data.item_html ) {
-					const wasOpen = li.querySelector( '.laca-rc__detail' )?.hasAttribute( 'open' );
+					const wasOpen = li
+						.querySelector( '.laca-rc__detail' )
+						?.hasAttribute( 'open' );
 					const temp = document.createElement( 'div' );
 					temp.innerHTML = data.item_html.trim();
 					const newLi = temp.firstElementChild;
 					if ( newLi ) {
 						if ( wasOpen ) {
-							const newDetail = newLi.querySelector( '.laca-rc__detail' );
+							const newDetail =
+								newLi.querySelector( '.laca-rc__detail' );
 							if ( newDetail ) {
 								newDetail.setAttribute( 'open', '' );
 							}
@@ -62,7 +67,10 @@ export function initReleaseChecklistAjax() {
 				// 2. Cập nhật header section
 				const rcSection = document.querySelector( '.laca-rc' );
 				if ( rcSection ) {
-					rcSection.classList.toggle( 'is-complete', Boolean( data.all_done ) );
+					rcSection.classList.toggle(
+						'is-complete',
+						Boolean( data.all_done )
+					);
 				}
 
 				const titleEl = document.getElementById( 'laca-rc-title' );
@@ -77,7 +85,10 @@ export function initReleaseChecklistAjax() {
 
 				const barEl = document.querySelector( '.laca-rc__bar' );
 				if ( barEl && typeof data.percent !== 'undefined' ) {
-					barEl.setAttribute( 'aria-valuenow', String( data.percent ) );
+					barEl.setAttribute(
+						'aria-valuenow',
+						String( data.percent )
+					);
 					const barFill = barEl.querySelector( 'span' );
 					if ( barFill ) {
 						barFill.style.width = `${ data.percent }%`;
@@ -91,16 +102,25 @@ export function initReleaseChecklistAjax() {
 
 				// 3. Cập nhật group count
 				if ( data.groups ) {
-					Object.entries( data.groups ).forEach( ( [ key, gStat ] ) => {
-						const groupEl = document.querySelector( `.laca-rc__group[data-group-key="${ key }"]` );
-						if ( groupEl ) {
-							const countBadge = groupEl.querySelector( '.laca-rc__group-count' );
-							if ( countBadge ) {
-								countBadge.textContent = gStat.text;
-								countBadge.classList.toggle( 'is-complete', Boolean( gStat.is_complete ) );
+					Object.entries( data.groups ).forEach(
+						( [ key, gStat ] ) => {
+							const groupEl = document.querySelector(
+								`.laca-rc__group[data-group-key="${ key }"]`
+							);
+							if ( groupEl ) {
+								const countBadge = groupEl.querySelector(
+									'.laca-rc__group-count'
+								);
+								if ( countBadge ) {
+									countBadge.textContent = gStat.text;
+									countBadge.classList.toggle(
+										'is-complete',
+										Boolean( gStat.is_complete )
+									);
+								}
 							}
 						}
-					} );
+					);
 				}
 			} )
 			.catch( ( err ) => {

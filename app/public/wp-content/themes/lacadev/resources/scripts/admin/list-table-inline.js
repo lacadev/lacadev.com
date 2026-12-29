@@ -6,7 +6,9 @@
  */
 
 export function initListTableInlineEditor() {
-	const table = document.querySelector( '#posts-filter .wp-list-table, table.wp-list-table' );
+	const table = document.querySelector(
+		'#posts-filter .wp-list-table, table.wp-list-table'
+	);
 	if ( ! table ) {
 		finishLoading();
 		return;
@@ -54,7 +56,10 @@ function setupTableScroll( table ) {
 
 	// Thêm thanh cuộn phụ phía trên bảng
 	let topScroll = wrapper.previousElementSibling;
-	if ( ! topScroll || ! topScroll.classList.contains( 'laca-table-scroll-top' ) ) {
+	if (
+		! topScroll ||
+		! topScroll.classList.contains( 'laca-table-scroll-top' )
+	) {
 		topScroll = document.createElement( 'div' );
 		topScroll.className = 'laca-table-scroll-top';
 		topScroll.setAttribute( 'aria-hidden', 'true' );
@@ -116,7 +121,9 @@ function setupTableScroll( table ) {
 			wrapper.classList.remove( 'has-col-thumb' );
 		}
 
-		const cb = table.querySelector( 'thead th.check-column, thead td.check-column, thead .column-cb' );
+		const cb = table.querySelector(
+			'thead th.check-column, thead td.check-column, thead .column-cb'
+		);
 		let cbWidth = 44;
 		if ( cb ) {
 			const rect = cb.getBoundingClientRect();
@@ -139,9 +146,14 @@ function setupTableScroll( table ) {
 			}
 		}
 
-		const inner = topScroll ? topScroll.querySelector( '.laca-table-scroll-top-inner' ) : null;
+		const inner = topScroll
+			? topScroll.querySelector( '.laca-table-scroll-top-inner' )
+			: null;
 		if ( topScroll && inner ) {
-			if ( window.innerWidth > 782 && wrapper.scrollWidth > wrapper.clientWidth + 2 ) {
+			if (
+				window.innerWidth > 782 &&
+				wrapper.scrollWidth > wrapper.clientWidth + 2
+			) {
 				topScroll.style.display = 'block';
 				inner.style.width = `${ table.scrollWidth }px`;
 			} else {
@@ -150,38 +162,55 @@ function setupTableScroll( table ) {
 		}
 
 		if ( window.innerWidth <= 782 ) {
-			table.querySelectorAll( 'th.check-column, td.check-column, td.column-cb, th.column-thumb, td.column-thumb, td.thumb, th.column-lacadev_thumb, td.column-lacadev_thumb, th.column-featured_image, td.column-featured_image, th.column-image, td.column-image, th.column-name, td.column-name, td.name, th.column-title, td.column-title' ).forEach( ( el ) => {
-				el.style.position = 'static';
-				el.style.left = 'auto';
-			} );
+			table
+				.querySelectorAll(
+					'th.check-column, td.check-column, td.column-cb, th.column-thumb, td.column-thumb, td.thumb, th.column-lacadev_thumb, td.column-lacadev_thumb, th.column-featured_image, td.column-featured_image, th.column-image, td.column-image, th.column-name, td.column-name, td.name, th.column-title, td.column-title'
+				)
+				.forEach( ( el ) => {
+					el.style.position = 'static';
+					el.style.left = 'auto';
+				} );
 			return;
 		}
 
 		const titleLeft = cbWidth + thumbWidth;
 
 		table.style.setProperty( '--laca-col-cb-width', `${ cbWidth }px` );
-		table.style.setProperty( '--laca-col-thumb-width', `${ thumbWidth }px` );
+		table.style.setProperty(
+			'--laca-col-thumb-width',
+			`${ thumbWidth }px`
+		);
 		table.style.setProperty( '--laca-col-title-left', `${ titleLeft }px` );
 
 		// Áp dụng inline style trực tiếp cho các cell sticky để bảo đảm tương thích 100%
-		table.querySelectorAll( 'thead th.check-column, tbody th.check-column, tfoot th.check-column, .column-cb' ).forEach( ( el ) => {
-			el.style.position = 'sticky';
-			el.style.left = '0px';
-		} );
+		table
+			.querySelectorAll(
+				'thead th.check-column, tbody th.check-column, tfoot th.check-column, .column-cb'
+			)
+			.forEach( ( el ) => {
+				el.style.position = 'sticky';
+				el.style.left = '0px';
+			} );
 
 		if ( hasThumb ) {
-			table.querySelectorAll(
-				'th.column-thumb, td.column-thumb, th.column-lacadev_thumb, td.column-lacadev_thumb, th.column-featured_image, td.column-featured_image, th.column-image, td.column-image'
-			).forEach( ( el ) => {
-				el.style.position = 'sticky';
-				el.style.left = `${ cbWidth }px`;
-			} );
+			table
+				.querySelectorAll(
+					'th.column-thumb, td.column-thumb, th.column-lacadev_thumb, td.column-lacadev_thumb, th.column-featured_image, td.column-featured_image, th.column-image, td.column-image'
+				)
+				.forEach( ( el ) => {
+					el.style.position = 'sticky';
+					el.style.left = `${ cbWidth }px`;
+				} );
 		}
 
-		table.querySelectorAll( 'th.column-name, td.column-name, th.column-title, td.column-title' ).forEach( ( el ) => {
-			el.style.position = 'sticky';
-			el.style.left = `${ titleLeft }px`;
-		} );
+		table
+			.querySelectorAll(
+				'th.column-name, td.column-name, th.column-title, td.column-title'
+			)
+			.forEach( ( el ) => {
+				el.style.position = 'sticky';
+				el.style.left = `${ titleLeft }px`;
+			} );
 
 		// Đảm bảo nền đục 100% cho thead/tfoot và từng ô sticky trên mỗi hàng
 		table.querySelectorAll( 'thead th, tfoot th' ).forEach( ( th ) => {
@@ -190,7 +219,9 @@ function setupTableScroll( table ) {
 
 		table.querySelectorAll( 'tbody tr' ).forEach( ( tr, idx ) => {
 			const isAlt = tr.classList.contains( 'alternate' ) || idx % 2 === 1;
-			const rowBg = isAlt ? 'var(--laca-bg-subtle, #fafafa)' : 'var(--laca-bg, #ffffff)';
+			const rowBg = isAlt
+				? 'var(--laca-bg-subtle, #fafafa)'
+				: 'var(--laca-bg, #ffffff)';
 			tr.style.backgroundColor = rowBg;
 
 			tr.querySelectorAll(
@@ -225,7 +256,11 @@ function setupInlineEditing( table ) {
 		}
 
 		// Không kích hoạt nếu click trực tiếp vào form input/select đã hiển thị
-		if ( [ 'INPUT', 'SELECT', 'OPTION', 'BUTTON', 'LABEL' ].includes( e.target.tagName ) ) {
+		if (
+			[ 'INPUT', 'SELECT', 'OPTION', 'BUTTON', 'LABEL' ].includes(
+				e.target.tagName
+			)
+		) {
 			return;
 		}
 
@@ -270,7 +305,17 @@ function closeAnyOpenTaxonomyPopover() {
 	} );
 }
 
-function saveTaxonomy( cell, postId, key, newValues, originalDisplay, originalRaw, i18n, ajaxUrl, nonce ) {
+function saveTaxonomy(
+	cell,
+	postId,
+	key,
+	newValues,
+	originalDisplay,
+	originalRaw,
+	i18n,
+	ajaxUrl,
+	nonce
+) {
 	const valSpan = cell.querySelector( '.laca-inline-val' );
 	const rawSpan = cell.querySelector( '.laca-inline-raw' );
 
@@ -297,7 +342,8 @@ function saveTaxonomy( cell, postId, key, newValues, originalDisplay, originalRa
 		.then( ( res ) => {
 			cell.classList.remove( 'is-saving' );
 			if ( res && res.success && res.data ) {
-				const newDisplay = res.data.display !== '' ? res.data.display : i18n.empty;
+				const newDisplay =
+					res.data.display !== '' ? res.data.display : i18n.empty;
 				if ( valSpan ) {
 					valSpan.textContent = newDisplay;
 					if ( res.data.display === '' ) {
@@ -310,13 +356,19 @@ function saveTaxonomy( cell, postId, key, newValues, originalDisplay, originalRa
 					rawSpan.setAttribute( 'data-value', res.data.value );
 				}
 				cell.classList.add( 'laca-save-success' );
-				setTimeout( () => cell.classList.remove( 'laca-save-success' ), 1200 );
+				setTimeout(
+					() => cell.classList.remove( 'laca-save-success' ),
+					1200
+				);
 			} else {
 				if ( valSpan ) {
 					valSpan.textContent = originalDisplay;
 				}
 				cell.classList.add( 'laca-save-error' );
-				setTimeout( () => cell.classList.remove( 'laca-save-error' ), 1200 );
+				setTimeout(
+					() => cell.classList.remove( 'laca-save-error' ),
+					1200
+				);
 			}
 		} )
 		.catch( () => {
@@ -325,7 +377,10 @@ function saveTaxonomy( cell, postId, key, newValues, originalDisplay, originalRa
 				valSpan.textContent = originalDisplay;
 			}
 			cell.classList.add( 'laca-save-error' );
-			setTimeout( () => cell.classList.remove( 'laca-save-error' ), 1200 );
+			setTimeout(
+				() => cell.classList.remove( 'laca-save-error' ),
+				1200
+			);
 		} );
 }
 
@@ -349,8 +404,13 @@ function openTaxonomyPopover( cell ) {
 	const valSpan = cell.querySelector( '.laca-inline-val' );
 	const rawSpan = cell.querySelector( '.laca-inline-raw' );
 	const originalDisplay = valSpan ? valSpan.textContent.trim() : '';
-	const originalRaw = rawSpan ? String( rawSpan.getAttribute( 'data-value' ) || '' ) : '';
-	const initialValues = originalRaw.split( ',' ).map( ( s ) => s.trim() ).filter( Boolean );
+	const originalRaw = rawSpan
+		? String( rawSpan.getAttribute( 'data-value' ) || '' )
+		: '';
+	const initialValues = originalRaw
+		.split( ',' )
+		.map( ( s ) => s.trim() )
+		.filter( Boolean );
 
 	closeAnyOpenTaxonomyPopover();
 
@@ -370,7 +430,8 @@ function openTaxonomyPopover( cell ) {
 
 	const listContainer = document.createElement( 'div' );
 	listContainer.className = 'laca-popover-list';
-	listContainer.innerHTML = '<div class="laca-popover-empty">Đang tải...</div>';
+	listContainer.innerHTML =
+		'<div class="laca-popover-empty">Đang tải...</div>';
 	popover.appendChild( listContainer );
 
 	const footer = document.createElement( 'div' );
@@ -394,7 +455,10 @@ function openTaxonomyPopover( cell ) {
 		let top = rect.bottom + 4;
 		let left = rect.left;
 
-		if ( top + popoverHeight > window.innerHeight && rect.top - popoverHeight > 0 ) {
+		if (
+			top + popoverHeight > window.innerHeight &&
+			rect.top - popoverHeight > 0
+		) {
 			top = rect.top - popoverHeight - 4;
 		}
 		if ( left + popoverWidth > window.innerWidth - 10 ) {
@@ -414,7 +478,8 @@ function openTaxonomyPopover( cell ) {
 	function renderList( optionsList ) {
 		listContainer.innerHTML = '';
 		if ( ! optionsList || optionsList.length === 0 ) {
-			listContainer.innerHTML = '<div class="laca-popover-empty">(Không có mục nào)</div>';
+			listContainer.innerHTML =
+				'<div class="laca-popover-empty">(Không có mục nào)</div>';
 			return;
 		}
 
@@ -447,7 +512,11 @@ function openTaxonomyPopover( cell ) {
 	} else if ( taxonomyCache[ taxonomySlug ] ) {
 		renderList( taxonomyCache[ taxonomySlug ] );
 	} else {
-		fetch( `${ ajaxUrl }?action=laca_inline_get_options&taxonomy=${ encodeURIComponent( taxonomySlug ) }&nonce=${ encodeURIComponent( nonce ) }` )
+		fetch(
+			`${ ajaxUrl }?action=laca_inline_get_options&taxonomy=${ encodeURIComponent(
+				taxonomySlug
+			) }&nonce=${ encodeURIComponent( nonce ) }`
+		)
 			.then( ( res ) => res.json() )
 			.then( ( res ) => {
 				if ( res && res.success && res.data && res.data.options ) {
@@ -462,10 +531,12 @@ function openTaxonomyPopover( cell ) {
 
 	searchInput.addEventListener( 'input', () => {
 		const q = removeAccents( searchInput.value.trim() );
-		listContainer.querySelectorAll( '.laca-popover-item' ).forEach( ( item ) => {
-			const text = removeAccents( item.textContent.trim() );
-			item.style.display = text.includes( q ) ? 'flex' : 'none';
-		} );
+		listContainer
+			.querySelectorAll( '.laca-popover-item' )
+			.forEach( ( item ) => {
+				const text = removeAccents( item.textContent.trim() );
+				item.style.display = text.includes( q ) ? 'flex' : 'none';
+			} );
 	} );
 
 	let closed = false;
@@ -489,7 +560,9 @@ function openTaxonomyPopover( cell ) {
 			return;
 		}
 
-		const selectedCbs = Array.from( listContainer.querySelectorAll( 'input[type="checkbox"]:checked' ) );
+		const selectedCbs = Array.from(
+			listContainer.querySelectorAll( 'input[type="checkbox"]:checked' )
+		);
 		const newValues = selectedCbs.map( ( c ) => c.value );
 		const newRaw = newValues.join( ',' );
 
@@ -497,7 +570,17 @@ function openTaxonomyPopover( cell ) {
 			return;
 		}
 
-		saveTaxonomy( cell, postId, key, newValues, originalDisplay, originalRaw, i18n, ajaxUrl, nonce );
+		saveTaxonomy(
+			cell,
+			postId,
+			key,
+			newValues,
+			originalDisplay,
+			originalRaw,
+			i18n,
+			ajaxUrl,
+			nonce
+		);
 	}
 
 	popover._closeHandler = closePopover;
@@ -573,7 +656,9 @@ function startEditingCell( cell ) {
 	const rawSpan = cell.querySelector( '.laca-inline-raw' );
 
 	const originalDisplay = valSpan ? valSpan.textContent.trim() : '';
-	const originalRaw = rawSpan ? String( rawSpan.getAttribute( 'data-value' ) || '' ) : '';
+	const originalRaw = rawSpan
+		? String( rawSpan.getAttribute( 'data-value' ) || '' )
+		: '';
 
 	cell.classList.add( 'is-editing' );
 
@@ -639,10 +724,16 @@ function startEditingCell( cell ) {
 
 		if ( isSuccess === true ) {
 			cell.classList.add( 'laca-save-success' );
-			setTimeout( () => cell.classList.remove( 'laca-save-success' ), 1200 );
+			setTimeout(
+				() => cell.classList.remove( 'laca-save-success' ),
+				1200
+			);
 		} else if ( isSuccess === false ) {
 			cell.classList.add( 'laca-save-error' );
-			setTimeout( () => cell.classList.remove( 'laca-save-error' ), 1200 );
+			setTimeout(
+				() => cell.classList.remove( 'laca-save-error' ),
+				1200
+			);
 		}
 	}
 
@@ -671,7 +762,8 @@ function startEditingCell( cell ) {
 		fetch( ajaxUrl, {
 			method: 'POST',
 			headers: {
-				'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+				'Content-Type':
+					'application/x-www-form-urlencoded; charset=UTF-8',
 			},
 			body: formData.toString(),
 		} )
@@ -680,7 +772,9 @@ function startEditingCell( cell ) {
 				if ( res && res.success && res.data ) {
 					finish( res.data.display, res.data.value, true );
 				} else {
-					const msg = ( res && res.data && res.data.message ) || i18n.saveError;
+					const msg =
+						( res && res.data && res.data.message ) ||
+						i18n.saveError;
 					finish( originalDisplay, originalRaw, false );
 					if ( window.Swal ) {
 						window.Swal.fire( {
@@ -720,9 +814,13 @@ function startEditingCell( cell ) {
 			save();
 			const row = cell.closest( 'tr' );
 			if ( row ) {
-				const rowCells = Array.from( row.querySelectorAll( '.laca-inline-cell' ) );
+				const rowCells = Array.from(
+					row.querySelectorAll( '.laca-inline-cell' )
+				);
 				const currentIndex = rowCells.indexOf( cell );
-				const nextCell = e.shiftKey ? rowCells[ currentIndex - 1 ] : rowCells[ currentIndex + 1 ];
+				const nextCell = e.shiftKey
+					? rowCells[ currentIndex - 1 ]
+					: rowCells[ currentIndex + 1 ];
 				if ( nextCell ) {
 					setTimeout( () => nextCell.click(), 50 );
 				}

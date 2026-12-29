@@ -2,7 +2,7 @@
  * Carbon Fields Auto-Save Module
  * Provides seamless AJAX auto-saving for Laca Theme and Laca Admin without page reloads.
  *
- * @package LacaDevClient
+ * @package
  */
 
 import { createAutoSaveEngine } from './laca-autosave.js';
@@ -40,7 +40,9 @@ export function initCarbonFieldsAutoSave() {
 	function setStatus( status, message ) {
 		clearTimeout( hideTimer );
 		const inline = indicator.classList.contains( 'is-inline' );
-		indicator.className = `laca-autosave-indicator is-${ status }${ inline ? ' is-inline' : '' }`;
+		indicator.className = `laca-autosave-indicator is-${ status }${
+			inline ? ' is-inline' : ''
+		}`;
 
 		if ( textEl ) {
 			textEl.textContent = message;
@@ -48,11 +50,14 @@ export function initCarbonFieldsAutoSave() {
 
 		if ( iconEl ) {
 			if ( status === 'saving' ) {
-				iconEl.innerHTML = '<svg class="laca-autosave-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>';
+				iconEl.innerHTML =
+					'<svg class="laca-autosave-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>';
 			} else if ( status === 'saved' ) {
-				iconEl.innerHTML = '<svg class="laca-autosave-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>';
+				iconEl.innerHTML =
+					'<svg class="laca-autosave-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>';
 			} else if ( status === 'error' ) {
-				iconEl.innerHTML = '<svg class="laca-autosave-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+				iconEl.innerHTML =
+					'<svg class="laca-autosave-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
 			} else {
 				iconEl.innerHTML = '';
 			}
