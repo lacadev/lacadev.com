@@ -165,6 +165,7 @@ class LacaSyncCommand
         if (!$importRes['success']) {
             \WP_CLI::error($importRes['message']);
         }
+        LocalSafe::flushOptionCaches();
 
         // 5. Làm an toàn local (LocalSafe)
         \WP_CLI::line('🛡️  ' . __('Đang kích hoạt chế độ an toàn local (LocalSafe)...', 'laca'));
@@ -172,6 +173,13 @@ class LacaSyncCommand
 
         foreach ($safeRes['steps'] as $step) {
             \WP_CLI::line('   ✓ ' . $step);
+        }
+
+        if (!empty($safeRes['errors'])) {
+            foreach ($safeRes['errors'] as $err) {
+                \WP_CLI::warning($err);
+            }
+            \WP_CLI::error(__('Chế độ an toàn local chưa hoàn tất — xem cảnh báo ở trên.', 'laca'));
         }
 
         // Ghi nhận lần kéo gần nhất
@@ -440,6 +448,13 @@ class LacaSyncCommand
 
         foreach ($res['steps'] as $step) {
             \WP_CLI::line('   ✓ ' . $step);
+        }
+
+        if (!empty($res['errors'])) {
+            foreach ($res['errors'] as $err) {
+                \WP_CLI::warning($err);
+            }
+            \WP_CLI::error(__('Chế độ an toàn local chưa hoàn tất — xem cảnh báo ở trên.', 'laca'));
         }
 
         \WP_CLI::success(__('Site local đã được bảo vệ an toàn!', 'laca'));

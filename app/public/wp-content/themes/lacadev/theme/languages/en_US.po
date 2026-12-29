@@ -25608,3 +25608,12 @@ msgstr "Turn on/off, root folder, file types and what happens at the quota limit
 #: app/src/Cli/Sync/LocalSafe.php:66
 msgid "Đã xoá khoá truy cập Cloudflare R2, tắt Media Offload và huỷ hàng đợi xoá tệp trên R2."
 msgstr "Removed the Cloudflare R2 access keys, turned off Media Offload and cleared the R2 deletion queue."
+
+#: app/src/Cli/Sync/LocalSafe.php:71
+msgid "Không xoá được khoá truy cập Cloudflare R2 khỏi database local. Hãy xoá option laca_media_offload_secret_keys thủ công trước khi dùng site."
+msgstr "Could not remove the Cloudflare R2 access keys from the local database. Please delete the laca_media_offload_secret_keys option manually before using the site."
+
+#: app/src/Cli/LacaSyncCommand.php:182
+#: app/src/Cli/LacaSyncCommand.php:457
+msgid "Chế độ an toàn local chưa hoàn tất — xem cảnh báo ở trên."
+msgstr "Local safe mode did not complete cleanly — see the warnings above."

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T06:46:54+00:00\n"
+"POT-Creation-Date: 2026-12-29T07:13:20+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -1053,88 +1053,93 @@ msgstr ""
 msgid "Đang giải nén và nhập dữ liệu vào database local..."
 msgstr ""
 
-#: app/src/Cli/LacaSyncCommand.php:170
+#: app/src/Cli/LacaSyncCommand.php:171
 msgid "Đang kích hoạt chế độ an toàn local (LocalSafe)..."
 msgstr ""
 
-#: app/src/Cli/LacaSyncCommand.php:189
+#: app/src/Cli/LacaSyncCommand.php:182
+#: app/src/Cli/LacaSyncCommand.php:457
+msgid "Chế độ an toàn local chưa hoàn tất — xem cảnh báo ở trên."
+msgstr ""
+
+#: app/src/Cli/LacaSyncCommand.php:197
 #, php-format
 msgid "Đồng bộ database thành công trong %s giây!"
 msgstr ""
 
-#: app/src/Cli/LacaSyncCommand.php:192
+#: app/src/Cli/LacaSyncCommand.php:200
 msgid "   - Mật khẩu đăng nhập local giờ đây giống với tài khoản trên production."
 msgstr ""
 
-#: app/src/Cli/LacaSyncCommand.php:193
+#: app/src/Cli/LacaSyncCommand.php:201
 msgid "   - Nếu cần đặt lại mật khẩu admin local, hãy chạy: wp user update <admin-user> --user_pass=<new_pass>"
 msgstr ""
 
-#: app/src/Cli/LacaSyncCommand.php:222
+#: app/src/Cli/LacaSyncCommand.php:230
 msgid "Đang so sánh sai lệch tập tin và phiên bản giữa production và local..."
 msgstr ""
 
-#: app/src/Cli/LacaSyncCommand.php:276
+#: app/src/Cli/LacaSyncCommand.php:284
 #, php-format
 msgid "Local đang có %d tập tin chưa commit git. Hãy chú ý khi kéo file để tránh ghi đè."
 msgstr ""
 
-#: app/src/Cli/LacaSyncCommand.php:288
+#: app/src/Cli/LacaSyncCommand.php:296
 msgid "Tuyệt vời! Không phát hiện sai lệch nào giữa production và local."
 msgstr ""
 
-#: app/src/Cli/LacaSyncCommand.php:292
+#: app/src/Cli/LacaSyncCommand.php:300
 #, php-format
 msgid "Phát hiện %d file và %d mục phiên bản bị lệch giữa production và git."
 msgstr ""
 
-#: app/src/Cli/LacaSyncCommand.php:296
+#: app/src/Cli/LacaSyncCommand.php:304
 msgid "Gợi ý: Dùng lệnh \"wp laca pull-files\" để kéo các thay đổi này về local."
 msgstr ""
 
-#: app/src/Cli/LacaSyncCommand.php:334
+#: app/src/Cli/LacaSyncCommand.php:342
 msgid "Đang kéo các tập tin từ production về local..."
 msgstr ""
 
-#: app/src/Cli/LacaSyncCommand.php:350
+#: app/src/Cli/LacaSyncCommand.php:358
 msgid "Đã kéo các tập tin từ production về local thành công!"
 msgstr ""
 
-#: app/src/Cli/LacaSyncCommand.php:396
+#: app/src/Cli/LacaSyncCommand.php:404
 #, php-format
 msgid "Đang tải hình ảnh uploads trong %s gần nhất từ production..."
 msgstr ""
 
-#: app/src/Cli/LacaSyncCommand.php:410
+#: app/src/Cli/LacaSyncCommand.php:418
 #, php-format
 msgid "Đã tải xong các thư mục: %s"
 msgstr ""
 
-#: app/src/Cli/LacaSyncCommand.php:412
+#: app/src/Cli/LacaSyncCommand.php:420
 msgid "Không có hình ảnh nào được tải."
 msgstr ""
 
-#: app/src/Cli/LacaSyncCommand.php:433
+#: app/src/Cli/LacaSyncCommand.php:441
 msgid "Đang thực thi các bước làm an toàn cho database local..."
 msgstr ""
 
-#: app/src/Cli/LacaSyncCommand.php:445
+#: app/src/Cli/LacaSyncCommand.php:460
 msgid "Site local đã được bảo vệ an toàn!"
 msgstr ""
 
-#: app/src/Cli/LacaSyncCommand.php:477
+#: app/src/Cli/LacaSyncCommand.php:492
 msgid "Đang khôi phục database local..."
 msgstr ""
 
-#: app/src/Cli/LacaSyncCommand.php:499
+#: app/src/Cli/LacaSyncCommand.php:514
 msgid "Đang khởi tạo các mẫu công cụ đồng bộ vào repository..."
 msgstr ""
 
-#: app/src/Cli/LacaSyncCommand.php:518
+#: app/src/Cli/LacaSyncCommand.php:533
 msgid "Đã thêm laca-sync.yml và app/sql/ vào .gitignore"
 msgstr ""
 
-#: app/src/Cli/LacaSyncCommand.php:527
+#: app/src/Cli/LacaSyncCommand.php:542
 msgid "Khởi tạo hoàn tất! Hãy sao chép laca-sync.example.yml thành laca-sync.yml và điền thông tin SSH."
 msgstr ""
 
@@ -1296,42 +1301,46 @@ msgstr ""
 msgid "CHÚ Ý: lacadev-client là theme cha dùng chung cho nhiều site. Nếu có thay đổi, hãy sửa tại bản gốc ~/Documents/wordpress/lacadev/app/public/wp-content/themes/lacadev-client rồi đồng bộ sang các site khác, không nên chỉ sửa ở site này."
 msgstr ""
 
-#: app/src/Cli/Sync/LocalSafe.php:42
+#: app/src/Cli/Sync/LocalSafe.php:45
 #, php-format
 msgid "Đã thay thế URL từ %s sang %s."
 msgstr ""
 
-#: app/src/Cli/Sync/LocalSafe.php:50
+#: app/src/Cli/Sync/LocalSafe.php:53
 msgid "Đã vô hiệu hóa danh tính site và ngắt kết nối Hub/Tracker."
 msgstr ""
 
-#: app/src/Cli/Sync/LocalSafe.php:54
+#: app/src/Cli/Sync/LocalSafe.php:57
 msgid "Đã tắt chế độ cho phép gửi thông báo ngoài production trong Discord Hub."
 msgstr ""
 
-#: app/src/Cli/Sync/LocalSafe.php:58
+#: app/src/Cli/Sync/LocalSafe.php:61
 msgid "Đã xoá secret SePay, dữ liệu thử nghiệm và tắt cổng thanh toán SePay."
 msgstr ""
 
-#: app/src/Cli/Sync/LocalSafe.php:62
+#: app/src/Cli/Sync/LocalSafe.php:65
 msgid "Đã kiểm tra cấu hình gửi email (SMTP)."
 msgstr ""
 
-#: app/src/Cli/Sync/LocalSafe.php:66
+#: app/src/Cli/Sync/LocalSafe.php:69
 msgid "Đã xoá khoá truy cập Cloudflare R2, tắt Media Offload và huỷ hàng đợi xoá tệp trên R2."
 msgstr ""
 
 #: app/src/Cli/Sync/LocalSafe.php:71
+msgid "Không xoá được khoá truy cập Cloudflare R2 khỏi database local. Hãy xoá option laca_media_offload_secret_keys thủ công trước khi dùng site."
+msgstr ""
+
+#: app/src/Cli/Sync/LocalSafe.php:77
 #, php-format
 msgid "Đã tạm tắt các plugin production: %s"
 msgstr ""
 
-#: app/src/Cli/Sync/LocalSafe.php:76
+#: app/src/Cli/Sync/LocalSafe.php:82
 msgid "Đã xóa transient, flush rewrite rules và làm mới bộ đệm ThemeOptionsCache."
 msgstr ""
 
 #. translators: 1: users count, 2: contacts count, 3: email logs count, 4: SePay transactions count
-#: app/src/Cli/Sync/LocalSafe.php:86
+#: app/src/Cli/Sync/LocalSafe.php:92
 #, php-format
 msgid "Đã ẩn danh dữ liệu: %1$d người dùng, %2$d đơn liên hệ, %3$d email log, %4$d giao dịch SePay."
 msgstr ""

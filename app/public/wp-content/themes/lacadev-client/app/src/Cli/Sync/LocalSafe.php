@@ -29,6 +29,8 @@ class LocalSafe
         $steps = [];
         $errors = [];
 
+        self::flushOptionCaches();
+
         if (empty($localUrl)) {
             $localUrl = home_url();
         }
@@ -39,6 +41,7 @@ class LocalSafe
         // 1. Search & Replace URL
         if (!empty($prodUrl) && !empty($localUrl) && $prodUrl !== $localUrl) {
             $srResult = self::replaceUrls($prodUrl, $localUrl);
+            self::flushOptionCaches();
             $steps[] = sprintf(__('Đã thay thế URL từ %s sang %s.', 'laca'), $prodUrl, $localUrl);
             if (!empty($srResult['output'])) {
                 $steps[] = $srResult['output'];
@@ -58,8 +61,11 @@ class LocalSafe
         $steps[] = __('Đã kiểm tra cấu hình gửi email (SMTP).', 'laca');
 
         // 4b. Tẩy khoá truy cập Cloudflare R2, tắt Media Offload và huỷ hàng đợi xoá trên R2
-        self::neutralizeMediaOffload();
-        $steps[] = __('Đã xoá khoá truy cập Cloudflare R2, tắt Media Offload và huỷ hàng đợi xoá tệp trên R2.', 'laca');
+        if (self::neutralizeMediaOffload()) {
+            $steps[] = __('Đã xoá khoá truy cập Cloudflare R2, tắt Media Offload và huỷ hàng đợi xoá tệp trên R2.', 'laca');
+        } else {
+            $errors[] = __('Không xoá được khoá truy cập Cloudflare R2 khỏi database local. Hãy xoá option laca_media_offload_secret_keys thủ công trước khi dùng site.', 'laca');
+        }
 
         // 5. Tắt các plugin chỉ dành riêng cho production
         $deactivated = self::deactivateProductionPlugins();
@@ -90,6 +96,21 @@ class LocalSafe
             'steps'   => $steps,
             'errors'  => $errors,
         ];
+    }
+
+    /**
+     * Xoá bộ đệm option runtime sau khi DB bị thay đổi bởi tiến trình con (import SQL, search-replace).
+     *
+     * WHY: DbPuller::importToLocal() và replaceUrls() chạy ở tiến trình con, nên cache runtime của
+     * tiến trình PHP chính (alloptions, notoptions, option không autoload) vẫn giữ trạng thái DB local cũ;
+     * nếu không xoá, các bước tẩy dùng get_option()/update_option() có thể đọc nhầm hoặc bỏ qua.
+     */
+    public static function flushOptionCaches(): void
+    {
+        wp_cache_flush();
+        if (function_exists('wp_cache_flush_runtime')) {
+            wp_cache_flush_runtime();
+        }
     }
 
     /**
@@ -209,7 +230,7 @@ class LocalSafe
      * (không bí mật) để ảnh đã offload vẫn hiển thị qua CDN mà không vỡ trên local.
      * Hằng số LACA_R2_* khai báo trong wp-config.php local không bị đụng — chủ site tự chịu trách nhiệm.
      */
-    public static function neutralizeMediaOffload(): void
+    public static function neutralizeMediaOffload(): bool
     {
         // MediaOffload::CREDENTIALS_OPTION_KEY
         $creds = get_option('laca_media_offload_secret_keys', null);
@@ -237,6 +258,99 @@ class LocalSafe
 
         // MediaOffload::ORPHAN_CRON_HOOK
         wp_clear_scheduled_hook('laca_media_offload_cleanup_orphans');
+
+        return self::verifyMediaOffloadScrubbed();
+    }
+
+    /**
+     * Xác minh trực tiếp từ DB rằng khoá bí mật R2 đã bị xoá và Media Offload đã tắt.
+     * Nếu cache option bị cũ khiến bước get_option/update_option ở trên bỏ sót, thử tẩy trực tiếp qua $wpdb 1 lần.
+     */
+    public static function verifyMediaOffloadScrubbed(): bool
+    {
+        global $wpdb;
+
+        $credsClean = true;
+        $rawCreds = $wpdb->get_var(
+            $wpdb->prepare(
+                "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s",
+                'laca_media_offload_secret_keys'
+            )
+        );
+        if ($rawCreds !== null) {
+            $creds = maybe_unserialize($rawCreds);
+            if (is_array($creds) && (!empty($creds['access_key_id']) || !empty($creds['secret_access_key']))) {
+                unset($creds['access_key_id'], $creds['secret_access_key']);
+                if ($creds === []) {
+                    $wpdb->delete($wpdb->options, ['option_name' => 'laca_media_offload_secret_keys'], ['%s']);
+                } else {
+                    $wpdb->update(
+                        $wpdb->options,
+                        ['option_value' => maybe_serialize($creds)],
+                        ['option_name' => 'laca_media_offload_secret_keys'],
+                        ['%s'],
+                        ['%s']
+                    );
+                }
+                wp_cache_delete('laca_media_offload_secret_keys', 'options');
+                wp_cache_delete('notoptions', 'options');
+
+                $rawCredsRetry = $wpdb->get_var(
+                    $wpdb->prepare(
+                        "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s",
+                        'laca_media_offload_secret_keys'
+                    )
+                );
+                if ($rawCredsRetry !== null) {
+                    $credsRetry = maybe_unserialize($rawCredsRetry);
+                    if (is_array($credsRetry) && (!empty($credsRetry['access_key_id']) || !empty($credsRetry['secret_access_key']))) {
+                        $credsClean = false;
+                    }
+                }
+            }
+        }
+
+        $settingsClean = true;
+        $rawSettings = $wpdb->get_var(
+            $wpdb->prepare(
+                "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s",
+                'laca_media_offload'
+            )
+        );
+        if ($rawSettings !== null) {
+            $settings = maybe_unserialize($rawSettings);
+            if (is_array($settings) && (!empty($settings['enabled']) || !empty($settings['delete_local']))) {
+                $settings['enabled'] = false;
+                if (array_key_exists('delete_local', $settings)) {
+                    $settings['delete_local'] = false;
+                }
+                $wpdb->update(
+                    $wpdb->options,
+                    ['option_value' => maybe_serialize($settings)],
+                    ['option_name' => 'laca_media_offload'],
+                    ['%s'],
+                    ['%s']
+                );
+                wp_cache_delete('laca_media_offload', 'options');
+                wp_cache_delete('alloptions', 'options');
+                wp_cache_delete('notoptions', 'options');
+
+                $rawSettingsRetry = $wpdb->get_var(
+                    $wpdb->prepare(
+                        "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s",
+                        'laca_media_offload'
+                    )
+                );
+                if ($rawSettingsRetry !== null) {
+                    $settingsRetry = maybe_unserialize($rawSettingsRetry);
+                    if (is_array($settingsRetry) && !empty($settingsRetry['enabled'])) {
+                        $settingsClean = false;
+                    }
+                }
+            }
+        }
+
+        return $credsClean && $settingsClean;
     }
 
     /**
