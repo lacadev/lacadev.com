@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T09:51:44+00:00\n"
+"POT-Creation-Date: 2026-12-29T01:53:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -46,7 +46,7 @@ msgid "Bạn đã gửi lời nhắn vào lúc %s. Bạn có muốn gửi thêm 
 msgstr ""
 
 #: app/helpers/ajax.php:454
-#: app/helpers/guestbook.php:678
+#: app/helpers/guestbook.php:711
 #: app/src/Features/ProjectManagement/FleetPage.php:152
 #: app/src/Settings/AdminSettings.php:1821
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:79
@@ -503,26 +503,30 @@ msgstr ""
 msgid "Ngày %s"
 msgstr ""
 
-#: app/helpers/guestbook.php:674
+#: app/helpers/guestbook.php:640
+msgid "Sổ lưu bút chỉ nhận lời nhắn qua form trên trang."
+msgstr ""
+
+#: app/helpers/guestbook.php:707
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:630
 #: theme/page_templates/template-guestbook.php:84
 msgid "Tên của bạn"
 msgstr ""
 
-#: app/helpers/guestbook.php:675
+#: app/helpers/guestbook.php:708
 #: theme/page_templates/template-guestbook.php:85
 msgid "Tên hoặc biệt danh…"
 msgstr ""
 
-#: app/helpers/guestbook.php:741
+#: app/helpers/guestbook.php:777
 msgid "Phiên gửi lời nhắn đã hết hạn. Vui lòng tải lại trang và thử lại."
 msgstr ""
 
-#: app/helpers/guestbook.php:742
+#: app/helpers/guestbook.php:778
 msgid "Lỗi xác thực"
 msgstr ""
 
-#: app/helpers/guestbook.php:753
+#: app/helpers/guestbook.php:790
 #: app/src/Settings/LacaTools/ClientRequestHandler.php:409
 #: theme/setup/recaptcha.php:213
 #: theme/setup/users/auth.php:50
@@ -532,48 +536,60 @@ msgstr ""
 msgid "Yêu cầu không hợp lệ."
 msgstr ""
 
-#: app/helpers/guestbook.php:754
+#: app/helpers/guestbook.php:791
 msgid "Lỗi gửi lời nhắn"
 msgstr ""
 
-#: app/helpers/guestbook.php:773
+#: app/helpers/guestbook.php:812
 msgid "Bạn vừa gửi nhiều lời nhắn liên tiếp. Vui lòng chờ khoảng 10 phút rồi thử lại nhé."
 msgstr ""
 
-#: app/helpers/guestbook.php:774
+#: app/helpers/guestbook.php:813
 msgid "Gửi quá nhanh"
 msgstr ""
 
-#: app/helpers/guestbook.php:796
+#: app/helpers/guestbook.php:833
 msgid "Vui lòng nhập tên của bạn trước khi gửi lời nhắn."
 msgstr ""
 
-#: app/helpers/guestbook.php:797
+#: app/helpers/guestbook.php:834
 msgid "Thiếu tên"
 msgstr ""
 
-#: app/helpers/guestbook.php:804
+#: app/helpers/guestbook.php:841
 msgid "Vui lòng viết lời nhắn của bạn."
 msgstr ""
 
-#: app/helpers/guestbook.php:805
+#: app/helpers/guestbook.php:842
 msgid "Thiếu nội dung"
 msgstr ""
 
-#: app/helpers/guestbook.php:812
+#: app/helpers/guestbook.php:849
 msgid "Lời nhắn trong Sổ lưu bút tối đa 280 ký tự."
 msgstr ""
 
-#: app/helpers/guestbook.php:813
+#: app/helpers/guestbook.php:850
 msgid "Lời nhắn quá dài"
 msgstr ""
 
-#: app/helpers/guestbook.php:956
+#. translators: %s: guestbook note title
+#: app/helpers/guestbook.php:1033
+#, php-format
+msgid "Tiêu đề sổ lưu bút: %s"
+msgstr ""
+
+#. translators: %s: guestbook note location
+#: app/helpers/guestbook.php:1037
+#, php-format
+msgid "Nơi viết: %s"
+msgstr ""
+
+#: app/helpers/guestbook.php:1064
 msgid "Mẫu giấy"
 msgstr ""
 
 #. translators: %s: author name
-#: app/helpers/guestbook.php:980
+#: app/helpers/guestbook.php:1091
 #: theme/page_templates/template-guestbook.php:354
 #: theme/page_templates/template-guestbook.php:488
 #, php-format
@@ -1506,7 +1522,7 @@ msgstr ""
 
 #: app/src/Databases/ContactFormTable.php:147
 #: app/src/Databases/ContactFormTable.php:156
-#: app/src/Features/ContactForm/NewsletterHandler.php:301
+#: app/src/Features/ContactForm/NewsletterHandler.php:351
 #: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:28
 #: app/src/Features/QuoteCalculator/QuoteCalculatorHandler.php:152
 #: app/src/Features/SiteCheck/SiteCheckEndpoint.php:944
@@ -1534,7 +1550,7 @@ msgstr ""
 
 #: app/src/Features/ContactForm/ContactFormAjaxHandler.php:88
 #: app/src/Features/ContactForm/FooterContactHandler.php:51
-#: app/src/Features/ContactForm/NewsletterHandler.php:68
+#: app/src/Features/ContactForm/NewsletterHandler.php:73
 #: app/src/Features/FrontendChatbot/ChatbotLead.php:55
 #: app/src/Features/FrontendChatbot/ChatbotLive.php:261
 msgid "Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau ít phút."
@@ -1678,7 +1694,7 @@ msgid "Đã lưu thời gian giữ submission và dọn bản cũ."
 msgstr ""
 
 #: app/src/Features/ContactForm/FooterContactHandler.php:31
-#: app/src/Features/ContactForm/NewsletterHandler.php:38
+#: app/src/Features/ContactForm/NewsletterHandler.php:43
 #: app/src/Features/QuoteCalculator/QuoteCalculatorHandler.php:35
 #: app/src/Features/SiteCheck/SiteCheckEndpoint.php:108
 msgid "Phiên làm việc đã hết hạn, vui lòng tải lại trang và thử lại."
@@ -1727,52 +1743,52 @@ msgstr ""
 msgid "Yêu cầu tư vấn mới [$tf_name - $tf_phone]"
 msgstr ""
 
-#: app/src/Features/ContactForm/NewsletterHandler.php:49
+#: app/src/Features/ContactForm/NewsletterHandler.php:54
 msgid "Đã ghi nhận email của bạn. Cảm ơn bạn đã quan tâm!"
 msgstr ""
 
-#: app/src/Features/ContactForm/NewsletterHandler.php:83
+#: app/src/Features/ContactForm/NewsletterHandler.php:88
 #: app/src/Features/SiteCheck/SiteCheckEndpoint.php:132
 #: block-gutenberg/site-check-block/render.php:123
 #: theme/template-parts/newsletter-form.php:61
 msgid "Vui lòng nhập địa chỉ email hợp lệ."
 msgstr ""
 
-#: app/src/Features/ContactForm/NewsletterHandler.php:153
+#: app/src/Features/ContactForm/NewsletterHandler.php:158
 msgid "Không thể lưu đăng ký lúc này. Vui lòng thử lại sau."
 msgstr ""
 
 #. translators: 1: lead magnet title, 2: site name
-#: app/src/Features/ContactForm/NewsletterHandler.php:175
+#: app/src/Features/ContactForm/NewsletterHandler.php:180
 #, php-format
 msgid "Quà tặng của bạn: %1$s — %2$s"
 msgstr ""
 
-#: app/src/Features/ContactForm/NewsletterHandler.php:177
+#: app/src/Features/ContactForm/NewsletterHandler.php:182
 msgid "Chào bạn,"
 msgstr ""
 
 #. translators: %s: lead magnet title
-#: app/src/Features/ContactForm/NewsletterHandler.php:180
+#: app/src/Features/ContactForm/NewsletterHandler.php:185
 #, php-format
 msgid "Cảm ơn bạn đã đăng ký nhận bài. Dưới đây là liên kết tải \"%s\":"
 msgstr ""
 
 #. translators: %s: site name
-#: app/src/Features/ContactForm/NewsletterHandler.php:186
+#: app/src/Features/ContactForm/NewsletterHandler.php:191
 #, php-format
 msgid "Thân mến, %s"
 msgstr ""
 
-#: app/src/Features/ContactForm/NewsletterHandler.php:190
+#: app/src/Features/ContactForm/NewsletterHandler.php:195
 msgid "Đã gửi link tải về email của bạn."
 msgstr ""
 
-#: app/src/Features/ContactForm/NewsletterHandler.php:214
+#: app/src/Features/ContactForm/NewsletterHandler.php:264
 msgid "Đã ghi nhận email của bạn. Cảm ơn bạn đã đăng ký!"
 msgstr ""
 
-#: app/src/Features/ContactForm/NewsletterHandler.php:302
+#: app/src/Features/ContactForm/NewsletterHandler.php:352
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:235
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:259
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:273
@@ -1789,14 +1805,14 @@ msgstr ""
 msgid "Nguồn"
 msgstr ""
 
-#: app/src/Features/ContactForm/NewsletterHandler.php:303
+#: app/src/Features/ContactForm/NewsletterHandler.php:353
 #: app/src/Features/DiscordHub/Monitors/SettingsMonitor.php:139
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:151
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:270
 msgid "Trang"
 msgstr ""
 
-#: app/src/Features/ContactForm/NewsletterHandler.php:306
+#: app/src/Features/ContactForm/NewsletterHandler.php:356
 msgid "Đăng ký nhận tin mới [$email]"
 msgstr ""
 
@@ -10696,8 +10712,8 @@ msgid "Mỗi dòng 1 mục. Giúp khách hàng tự sàng lọc trước khi li�
 msgstr ""
 
 #: app/src/PostTypes/service.php:67
-#: theme/single-service.php:81
-#: theme/single-service.php:82
+#: theme/single-service.php:113
+#: theme/single-service.php:114
 #: block-gutenberg/block-seo-faq/edit.js:126
 msgid "Câu hỏi thường gặp"
 msgstr ""
@@ -12334,7 +12350,7 @@ msgid "Nếu trang tác giả đang noindex, tắt \"Bao gồm trang tác giả 
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:303
-#: theme/footer.php:254
+#: theme/footer.php:259
 msgid "Công cụ"
 msgstr ""
 
@@ -13267,7 +13283,6 @@ msgstr ""
 
 #: app/src/Settings/LacaAdmin/LacaDashboard.php:460
 #: app/src/Settings/Security/SecurityManager.php:192
-#: theme/footer.php:263
 msgid "Bảo mật"
 msgstr ""
 
@@ -17844,7 +17859,7 @@ msgid "Tổng điểm"
 msgstr ""
 
 #: block-gutenberg/cta-band-block/render.php:18
-#: theme/footer.php:107
+#: theme/footer.php:135
 #: block-gutenberg/cta-band-block/edit.js:135
 msgid "Có dự án cần làm?"
 msgstr ""
@@ -18042,7 +18057,7 @@ msgid "Chưa có dấu mốc nào. Hãy thêm mục trong thanh cài đặt bên
 msgstr ""
 
 #: block-gutenberg/newsletter-block/render.php:18
-#: theme/footer.php:115
+#: theme/footer.php:143
 #: block-gutenberg/newsletter-block/edit.js:133
 msgid "Nhận bài viết mới qua email"
 msgstr ""
@@ -18378,7 +18393,7 @@ msgid "Phù hợp:"
 msgstr ""
 
 #: block-gutenberg/service-feature-block/render.php:86
-#: theme/single-service.php:49
+#: theme/single-service.php:81
 #: block-gutenberg/service-feature-block/edit.js:325
 msgid "Bạn nhận được"
 msgstr ""
@@ -19052,7 +19067,6 @@ msgid "Quyền riêng tư"
 msgstr ""
 
 #: theme/comments.php:85
-#: theme/footer.php:267
 msgid "Điều khoản"
 msgstr ""
 
@@ -19096,57 +19110,57 @@ msgstr ""
 msgid "Thiết kế & lập trình WordPress tinh gọn, tối ưu SEO — cùng ghi chép nghề và nhật ký hành trình."
 msgstr ""
 
-#: theme/footer.php:108
+#: theme/footer.php:136
 msgid "Cùng nhau viết nên hành trình mới"
 msgstr ""
 
-#: theme/footer.php:116
+#: theme/footer.php:144
 msgid "Mỗi tháng 1–2 bài, huỷ bất cứ lúc nào."
 msgstr ""
 
-#: theme/footer.php:181
+#: theme/footer.php:209
 msgid "Gửi yêu cầu dự án"
 msgstr ""
 
 #. translators: 1: social network name, 2: site name
-#: theme/footer.php:193
+#: theme/footer.php:221
 #: theme/page_templates/template-contact.php:164
 #, php-format
 msgid "%1$s của %2$s"
 msgstr ""
 
-#: theme/footer.php:253
+#: theme/footer.php:258
 msgid "Liên kết khám phá"
 msgstr ""
 
-#: theme/footer.php:256
+#: theme/footer.php:261
 msgid "/now"
 msgstr ""
 
-#: theme/footer.php:258
+#: theme/footer.php:263
 msgid "/uses"
 msgstr ""
 
 #. Template Name of the theme
-#: theme/footer.php:260
+#: theme/footer.php:265
 msgid "Sổ lưu bút"
+msgstr ""
+
+#: theme/footer.php:270
+#: theme/footer.php:301
+msgid "Chính sách bảo mật"
 msgstr ""
 
 #: theme/footer.php:273
 #: theme/footer.php:304
-msgid "Chính sách bảo mật"
-msgstr ""
-
-#: theme/footer.php:276
-#: theme/footer.php:307
 msgid "Điều khoản sử dụng"
 msgstr ""
 
-#: theme/footer.php:284
+#: theme/footer.php:281
 msgid "Menu chân trang"
 msgstr ""
 
-#: theme/footer.php:299
+#: theme/footer.php:296
 msgid "Bảo lưu mọi quyền."
 msgstr ""
 
@@ -20811,7 +20825,7 @@ msgid "Dự án khác"
 msgstr ""
 
 #: theme/single-case_study.php:453
-#: theme/single-service.php:108
+#: theme/single-service.php:140
 msgid "Xem tất cả dự án →"
 msgstr ""
 
@@ -20879,20 +20893,20 @@ msgstr ""
 msgid "Tổng chi phí xây dựng"
 msgstr ""
 
-#: theme/single-service.php:45
+#: theme/single-service.php:77
 msgid "Phạm vi dịch vụ"
 msgstr ""
 
-#: theme/single-service.php:59
+#: theme/single-service.php:91
 msgid "Thời gian:"
 msgstr ""
 
-#: theme/single-service.php:68
+#: theme/single-service.php:100
 msgid "Chưa hợp nếu…"
 msgstr ""
 
-#: theme/single-service.php:103
-#: theme/single-service.php:105
+#: theme/single-service.php:135
+#: theme/single-service.php:137
 msgid "Dự án đã làm"
 msgstr ""
 

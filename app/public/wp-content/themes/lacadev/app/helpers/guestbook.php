@@ -612,6 +612,39 @@ if (!function_exists('laca_guestbook_client_ip')) {
 }
 
 /**
+ * Prevent full-page caching on guestbook pages so guest nonces never go stale.
+ */
+add_action('template_redirect', static function (): void {
+    if (is_admin() || !is_page_template('page_templates/template-guestbook.php')) {
+        return;
+    }
+    if (!defined('DONOTCACHEPAGE')) {
+        define('DONOTCACHEPAGE', true);
+    }
+    nocache_headers();
+}, 1);
+
+/**
+ * Block REST API comment creation on guestbook pages (must submit via the on-page form).
+ */
+add_filter('rest_pre_insert_comment', static function ($prepared_comment, \WP_REST_Request $request) {
+    $post_id = 0;
+    if (is_array($prepared_comment) && !empty($prepared_comment['comment_post_ID'])) {
+        $post_id = (int) $prepared_comment['comment_post_ID'];
+    } elseif ($request->get_param('post')) {
+        $post_id = absint($request->get_param('post'));
+    }
+    if ($post_id > 0 && laca_is_guestbook_post($post_id)) {
+        return new \WP_Error(
+            'laca_gb_rest_disabled',
+            __('Sổ lưu bút chỉ nhận lời nhắn qua form trên trang.', 'laca'),
+            ['status' => 403]
+        );
+    }
+    return $prepared_comment;
+}, 10, 2);
+
+/**
  * Preload ONLY the distinct display fonts actually rendered on the current guestbook wall page.
  */
 add_action('wp_head', static function (): void {
@@ -732,16 +765,35 @@ add_filter('preprocess_comment', static function (array $commentdata): array {
         return $commentdata;
     }
 
-    // Nonce verification (added in template-guestbook.php; allow core CLI/REST tests if not a POST form submit)
-    if (
-        isset($_POST['laca_gb_nonce']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
-        && !wp_verify_nonce(sanitize_text_field((string) wp_unslash($_POST['laca_gb_nonce'])), 'laca_guestbook_submit') // phpcs:ignore WordPress.Security.NonceVerification.Missing
-    ) {
-        wp_die(
-            esc_html__('Phiên gửi lời nhắn đã hết hạn. Vui lòng tải lại trang và thử lại.', 'laca'),
-            esc_html__('Lỗi xác thực', 'laca'),
-            ['response' => 403, 'back_link' => true]
-        );
+    // Allow moderators replying from wp-admin (admin-ajax.php?action=replyto-comment):
+    // core already verified the `replyto-comment` nonce; skip guestbook nonce, honeypot, rate limit, and 280-char cap.
+    if (wp_doing_ajax() && current_user_can('moderate_comments')) {
+        $content = trim(wp_strip_all_tags((string) ($commentdata['comment_content'] ?? '')));
+        if ($content === '') {
+            wp_die(
+                esc_html__('Vui lòng viết lời nhắn của bạn.', 'laca'),
+                esc_html__('Thiếu nội dung', 'laca'),
+                ['response' => 400, 'back_link' => true]
+            );
+        }
+        $commentdata['comment_content'] = $content;
+        return $commentdata;
+    }
+
+    // Strict nonce verification for form requests (fail-closed; skip only WP_CLI / REST_REQUEST)
+    $is_cli  = defined('WP_CLI') && WP_CLI;
+    $is_rest = defined('REST_REQUEST') && REST_REQUEST;
+    if (!$is_cli && !$is_rest) {
+        $raw_nonce = (isset($_POST['laca_gb_nonce']) && is_scalar($_POST['laca_gb_nonce'])) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            ? sanitize_text_field((string) wp_unslash($_POST['laca_gb_nonce'])) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            : '';
+        if ($raw_nonce === '' || !wp_verify_nonce($raw_nonce, 'laca_guestbook_submit')) {
+            wp_die(
+                esc_html__('Phiên gửi lời nhắn đã hết hạn. Vui lòng tải lại trang và thử lại.', 'laca'),
+                esc_html__('Lỗi xác thực', 'laca'),
+                ['response' => 403, 'back_link' => true]
+            );
+        }
     }
 
     // Honeypot check
@@ -756,7 +808,7 @@ add_filter('preprocess_comment', static function (array $commentdata): array {
         );
     }
 
-    // IP rate limit: max 3 notes / 10 minutes
+    // IP rate limit: max 3 notes / 10 minutes (increment & persist first, then reject when > 3)
     $ip     = laca_guestbook_client_ip();
     $rl_key = 'laca_gb_rl_' . md5($ip);
     $now    = time();
@@ -768,15 +820,15 @@ add_filter('preprocess_comment', static function (array $commentdata): array {
             'expires' => $now + $window,
         ];
     }
-    if ((int) $state['count'] >= 3) {
+    $state['count'] = (int) $state['count'] + 1;
+    set_transient($rl_key, $state, max(1, (int) $state['expires'] - $now));
+    if ((int) $state['count'] > 3) {
         wp_die(
             esc_html__('Bạn vừa gửi nhiều lời nhắn liên tiếp. Vui lòng chờ khoảng 10 phút rồi thử lại nhé.', 'laca'),
             esc_html__('Gửi quá nhanh', 'laca'),
             ['response' => 429, 'back_link' => true]
         );
     }
-    $state['count'] = (int) $state['count'] + 1;
-    set_transient($rl_key, $state, max(1, (int) $state['expires'] - $now));
 
     // Allow logged-in users who edited their display name in the guestbook author field
     if (!empty($commentdata['user_id']) && isset($_POST['author']) && is_scalar($_POST['author'])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
@@ -815,11 +867,17 @@ add_filter('preprocess_comment', static function (array $commentdata): array {
         );
     }
 
-    // Sanitize & truncate optional title (<= 60 chars) for comment_post hook
+    // Sanitize & truncate optional title (<= 60 chars) & place (<= 40 chars) for pre_comment_approved / comment_post
     $raw_title = isset($_POST['laca_gb_title']) && is_scalar($_POST['laca_gb_title']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
         ? (string) wp_unslash($_POST['laca_gb_title']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
         : '';
     $GLOBALS['laca_gb_sanitized_title'] = laca_guestbook_sanitize_title($raw_title);
+
+    $raw_place = isset($_POST['laca_gb_place']) && is_scalar($_POST['laca_gb_place']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        ? (string) wp_unslash($_POST['laca_gb_place']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        : '';
+    $GLOBALS['laca_gb_sanitized_place'] = laca_guestbook_sanitize_place($raw_place);
+    unset($GLOBALS['laca_gb_disallowed_meta']);
 
     $commentdata['comment_content'] = $content;
     return $commentdata;
@@ -834,6 +892,9 @@ add_action('comment_post', static function (int $comment_id): void {
         return;
     }
 
+    $disallowed_meta = !empty($GLOBALS['laca_gb_disallowed_meta']);
+    unset($GLOBALS['laca_gb_disallowed_meta']);
+
     $title = isset($GLOBALS['laca_gb_sanitized_title']) && is_string($GLOBALS['laca_gb_sanitized_title'])
         ? $GLOBALS['laca_gb_sanitized_title']
         : laca_guestbook_sanitize_title(
@@ -843,7 +904,16 @@ add_action('comment_post', static function (int $comment_id): void {
         );
     unset($GLOBALS['laca_gb_sanitized_title']);
 
-    if ($title !== '') {
+    $place = isset($GLOBALS['laca_gb_sanitized_place']) && is_string($GLOBALS['laca_gb_sanitized_place'])
+        ? $GLOBALS['laca_gb_sanitized_place']
+        : laca_guestbook_sanitize_place(
+            isset($_POST['laca_gb_place']) && is_scalar($_POST['laca_gb_place']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+                ? (string) wp_unslash($_POST['laca_gb_place']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+                : ''
+        );
+    unset($GLOBALS['laca_gb_sanitized_place']);
+
+    if (!$disallowed_meta && $title !== '') {
         add_comment_meta($comment_id, 'laca_gb_title', $title, true);
     }
 
@@ -863,8 +933,8 @@ add_action('comment_post', static function (int $comment_id): void {
     $align     = in_array($align_key, $valid_aligns, true) ? $align_key : 'left';
     add_comment_meta($comment_id, 'laca_gb_align', $align, true);
 
-    // Save font ONLY when title is non-empty AND font slug is strictly whitelisted
-    if ($title !== '') {
+    // Save font ONLY when title is saved & non-empty AND font slug is strictly whitelisted
+    if (!$disallowed_meta && $title !== '') {
         $raw_font = isset($_POST['laca_gb_font']) && is_scalar($_POST['laca_gb_font']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
             ? (string) wp_unslash($_POST['laca_gb_font']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
             : '';
@@ -881,12 +951,8 @@ add_action('comment_post', static function (int $comment_id): void {
     $hand = laca_guestbook_sanitize_hand($raw_hand);
     add_comment_meta($comment_id, 'laca_gb_hand', $hand, true);
 
-    // Optional place ("Viết từ đâu?", <= 40 chars; empty not saved)
-    $raw_place = isset($_POST['laca_gb_place']) && is_scalar($_POST['laca_gb_place']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
-        ? (string) wp_unslash($_POST['laca_gb_place']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
-        : '';
-    $place = laca_guestbook_sanitize_place($raw_place);
-    if ($place !== '') {
+    // Optional place ("Viết từ đâu?", <= 40 chars; empty or disallowed not saved)
+    if (!$disallowed_meta && $place !== '') {
         add_comment_meta($comment_id, 'laca_gb_place', $place, true);
     }
 
@@ -920,19 +986,76 @@ add_action('comment_post', static function (int $comment_id): void {
 }, 10, 1);
 
 /**
- * Always hold non-moderator guestbook comments for approval.
+ * Check title + place against WordPress disallowed comment keys, and hold non-moderator notes for approval.
  */
 add_filter('pre_comment_approved', static function ($approved, array $commentdata) {
     $post_id = isset($commentdata['comment_post_ID']) ? (int) $commentdata['comment_post_ID'] : 0;
     if (!laca_is_guestbook_post($post_id)) {
         return $approved;
     }
+
+    if (function_exists('wp_check_comment_disallowed_list')) {
+        $check_title = isset($GLOBALS['laca_gb_sanitized_title']) && is_string($GLOBALS['laca_gb_sanitized_title'])
+            ? $GLOBALS['laca_gb_sanitized_title']
+            : laca_guestbook_sanitize_title(
+                isset($_POST['laca_gb_title']) && is_scalar($_POST['laca_gb_title']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+                    ? (string) wp_unslash($_POST['laca_gb_title']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+                    : ''
+            );
+        $check_place = isset($GLOBALS['laca_gb_sanitized_place']) && is_string($GLOBALS['laca_gb_sanitized_place'])
+            ? $GLOBALS['laca_gb_sanitized_place']
+            : laca_guestbook_sanitize_place(
+                isset($_POST['laca_gb_place']) && is_scalar($_POST['laca_gb_place']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+                    ? (string) wp_unslash($_POST['laca_gb_place']) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+                    : ''
+            );
+        $extra_text = trim($check_title . "\n" . $check_place);
+        if (
+            $extra_text !== ''
+            && wp_check_comment_disallowed_list(
+                (string) ($commentdata['comment_author'] ?? ''),
+                (string) ($commentdata['comment_author_email'] ?? ''),
+                (string) ($commentdata['comment_author_url'] ?? ''),
+                $extra_text,
+                (string) ($commentdata['comment_author_IP'] ?? ''),
+                (string) ($commentdata['comment_agent'] ?? '')
+            )
+        ) {
+            $GLOBALS['laca_gb_disallowed_meta'] = true;
+            return 'spam';
+        }
+    }
+
     // Only demote approved (1 / '1') to pending (0); preserve 'spam', 'trash', WP_Error, etc.
     if (($approved === 1 || $approved === '1') && !current_user_can('moderate_comments')) {
         return 0;
     }
     return $approved;
 }, 20, 2);
+
+/**
+ * Append guestbook title and place to comment moderation notification emails.
+ */
+add_filter('comment_moderation_text', static function (string $notify_message, $comment_id): string {
+    $comment = get_comment((int) $comment_id);
+    if (!$comment instanceof \WP_Comment || !laca_is_guestbook_post((int) $comment->comment_post_ID)) {
+        return $notify_message;
+    }
+    $style = laca_guestbook_note_style($comment);
+    $lines = [];
+    if ($style['title'] !== '') {
+        /* translators: %s: guestbook note title */
+        $lines[] = sprintf(__('Tiêu đề sổ lưu bút: %s', 'laca'), $style['title']);
+    }
+    if ($style['place'] !== '') {
+        /* translators: %s: guestbook note location */
+        $lines[] = sprintf(__('Nơi viết: %s', 'laca'), $style['place']);
+    }
+    if (!empty($lines)) {
+        $notify_message .= "\r\n" . implode("\r\n", $lines) . "\r\n";
+    }
+    return $notify_message;
+}, 10, 2);
 
 /**
  * Redirect back to composer with confirmation query arg after submitting a guestbook note.
@@ -969,7 +1092,10 @@ add_action('manage_comments_custom_column', static function (string $column, str
     $style  = laca_guestbook_note_style($comment);
     $papers = laca_guestbook_papers();
     $label  = $papers[$style['paper']] ?? $style['paper'];
-    echo '<div><strong>' . esc_html($label) . '</strong></div>';
+    if ($style['title'] !== '') {
+        echo '<div style="margin-bottom:2px;"><strong>' . esc_html($style['title']) . '</strong></div>';
+    }
+    echo '<div>' . esc_html($label) . '</div>';
     if ($style['place'] !== '') {
         echo '<div style="color:#555;font-size:12px;">' . esc_html($style['place']) . '</div>';
     }

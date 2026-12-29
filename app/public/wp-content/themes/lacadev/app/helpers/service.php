@@ -264,7 +264,12 @@ if (!function_exists('laca_post_service_cta')) {
         }
 
         $service = get_post($service_id);
-        if (!$service instanceof \WP_Post || $service->post_type !== 'service' || $service->post_status !== 'publish') {
+        if (
+            !$service instanceof \WP_Post
+            || $service->post_type !== 'service'
+            || $service->post_status !== 'publish'
+            || $service->post_password !== ''
+        ) {
             return null;
         }
 

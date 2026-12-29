@@ -25294,3 +25294,12 @@ msgstr "Clear"
 
 msgid "Không ký được? Chọn Tên viết tay hoặc Chữ ký mẫu"
 msgstr "Can’t draw? Choose Handwritten name or Stylized signature"
+
+msgid "Tiêu đề sổ lưu bút: %s"
+msgstr "Guestbook title: %s"
+
+msgid "Nơi viết: %s"
+msgstr "Location: %s"
+
+msgid "Sổ lưu bút chỉ nhận lời nhắn qua form trên trang."
+msgstr "The guestbook only accepts notes via the on-page form."

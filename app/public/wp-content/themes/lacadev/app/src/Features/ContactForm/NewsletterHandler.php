@@ -21,9 +21,14 @@ class NewsletterHandler
 {
     public const FORM_OPTION_KEY = 'laca_newsletter_form_id';
     public const NONCE_ACTION    = 'laca_newsletter_subscribe';
-    private const FORM_NAME      = 'Newsletter';
-    private const RATE_LIMIT_MAX = 5;
-    private const RATE_LIMIT_TTL = HOUR_IN_SECONDS;
+    private const FORM_NAME               = 'Newsletter';
+    private const RATE_LIMIT_MAX          = 5;
+    private const RATE_LIMIT_TTL          = HOUR_IN_SECONDS;
+    private const LEAD_MAGNET_SENT_TTL    = DAY_IN_SECONDS;
+    private const LEAD_MAGNET_CAP_MAX     = 3;
+    private const LEAD_MAGNET_CAP_TTL     = DAY_IN_SECONDS;
+    private const LEAD_MAGNET_GLOBAL_MAX  = 50;
+    private const LEAD_MAGNET_GLOBAL_TTL  = HOUR_IN_SECONDS;
 
     public function init(): void
     {
@@ -193,18 +198,63 @@ class NewsletterHandler
                     restore_previous_locale();
                 }
 
-                $sent = wp_mail($email, $subject, $body);
-                if (!$sent) {
+                $recipientHash = substr(wp_hash($email), 0, 12);
+                $emailNorm     = strtolower($email);
+                $sentKey       = 'laca_lm_sent_' . md5($emailNorm . '|' . $leadMagnet['key']);
+                $capKey        = 'laca_lm_cap_' . md5($emailNorm);
+                $globalKey     = 'laca_lm_global';
+
+                $alreadySent = (get_transient($sentKey) !== false);
+
+                $capState = get_transient($capKey);
+                if (!is_array($capState) || empty($capState['expires']) || (int) $capState['expires'] <= $now) {
+                    $capState = [
+                        'count'   => 0,
+                        'expires' => $now + self::LEAD_MAGNET_CAP_TTL,
+                    ];
+                }
+                $recipientCapped = ((int) $capState['count'] >= self::LEAD_MAGNET_CAP_MAX);
+
+                $globalState = get_transient($globalKey);
+                if (!is_array($globalState) || empty($globalState['expires']) || (int) $globalState['expires'] <= $now) {
+                    $globalState = [
+                        'count'   => 0,
+                        'expires' => $now + self::LEAD_MAGNET_GLOBAL_TTL,
+                    ];
+                }
+                $globalCapped = ((int) $globalState['count'] >= self::LEAD_MAGNET_GLOBAL_MAX);
+
+                if ($globalCapped) {
                     error_log(
                         sprintf(
-                            '[NewsletterHandler] wp_mail failed for lead_magnet "%s" to %s',
+                            '[NewsletterHandler] global lead_magnet cap reached (%d/h) for "%s" (recipient hash %s)',
+                            self::LEAD_MAGNET_GLOBAL_MAX,
                             $leadMagnet['key'],
-                            $email
+                            $recipientHash
                         )
                     );
                 }
 
-                // Never include the file URL in the AJAX response.
+                if (!$alreadySent && !$recipientCapped && !$globalCapped) {
+                    $sent = wp_mail($email, $subject, $body);
+                    if ($sent) {
+                        set_transient($sentKey, 1, self::LEAD_MAGNET_SENT_TTL);
+                        $capState['count'] = (int) $capState['count'] + 1;
+                        set_transient($capKey, $capState, max(1, (int) $capState['expires'] - $now));
+                        $globalState['count'] = (int) $globalState['count'] + 1;
+                        set_transient($globalKey, $globalState, max(1, (int) $globalState['expires'] - $now));
+                    } else {
+                        error_log(
+                            sprintf(
+                                '[NewsletterHandler] wp_mail failed for lead_magnet "%s" (recipient hash %s)',
+                                $leadMagnet['key'],
+                                $recipientHash
+                            )
+                        );
+                    }
+                }
+
+                // Never include the file URL in the AJAX response; keep response identical when throttled.
                 wp_send_json_success($successMsg);
             }
         }

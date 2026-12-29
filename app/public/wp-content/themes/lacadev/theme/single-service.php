@@ -13,6 +13,39 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+
+$service_id = (int) get_the_ID();
+
+if (post_password_required($service_id)) {
+    $protected_bc = function_exists('laca_seo_get_breadcrumbs') ? trim((string) laca_seo_get_breadcrumbs()) : '';
+    ?>
+    <article class="single-service-template single-template ed-single-editorial ed-single-service--protected">
+        <header class="post-hero ed-post-hero">
+            <div class="ed-wrap">
+                <div class="ed-reading-col">
+                    <?php if ($protected_bc !== '') : ?>
+                        <div class="ed-post-hero__bc ed-meta">
+                            <?php echo wp_kses_post($protected_bc); ?>
+                        </div>
+                    <?php endif; ?>
+                    <h1 class="post-title ed-post-hero__title"><?php the_title(); ?></h1>
+                </div>
+            </div>
+        </header>
+
+        <div class="ed-wrap">
+            <div class="ed-single-layout ed-single-layout--centered">
+                <div class="post-content-wrapper ed-reading-col">
+                    <div class="post-body ed-prose">
+                        <?php echo get_the_password_form($service_id); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress core password form ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </article>
+    <?php
+    return;
+}
 ?>
 
 <article class="single-service-template single-template ed-single-editorial">
@@ -32,7 +65,6 @@ if (!defined('ABSPATH')) {
                 </div>
 
                 <?php
-                $service_id      = (int) get_the_ID();
                 $service_details = function_exists('laca_service_details') ? laca_service_details($service_id) : [];
                 $deliverables    = $service_details['deliverables'] ?? [];
                 $timeline        = (string) ($service_details['timeline'] ?? '');

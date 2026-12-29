@@ -234,12 +234,12 @@ add_filter('laca_seo/schema/validated_data', static function (array $data): arra
 }, 20);
 
 add_filter('laca_seo/schema/validated_data', static function (array $data): array {
-    if (!is_singular('service') || post_password_required() || isset($data['FAQPage'])) {
+    if (!is_singular('service') || isset($data['FAQPage'])) {
         return $data;
     }
 
     $post_id = (int) get_queried_object_id();
-    if ($post_id <= 0) {
+    if ($post_id <= 0 || post_password_required($post_id)) {
         return $data;
     }
 
