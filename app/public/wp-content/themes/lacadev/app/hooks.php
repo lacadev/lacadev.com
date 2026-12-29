@@ -111,6 +111,9 @@ add_action('init', function () {
     if (is_admin() && class_exists('\App\Settings\LacaAdmin\ReleaseChecklist')) {
         (new \App\Settings\LacaAdmin\ReleaseChecklist())->register();
     }
+    if (class_exists('\App\Features\ContentHealth\ContentHealthWidget')) {
+        (new \App\Features\ContentHealth\ContentHealthWidget())->register();
+    }
 });
 
 // Tra DNS (SPF/DMARC) chạy nền qua WP-Cron — request cron không phải is_admin() nên đăng ký riêng.

@@ -6,6 +6,9 @@ import {
 	useBlockEditContext,
 } from '@wordpress/block-editor';
 import { PanelBody, TextControl, SelectControl } from '@wordpress/components';
+import DisplayFontControl, {
+	getDisplayFontStyle,
+} from '../utils/display-font-control';
 import previewImage from './preview.png';
 
 export default function Edit( { attributes, setAttributes } ) {
@@ -13,6 +16,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	const {
 		title,
 		titleAccent,
+		titleFont = '',
 		description,
 		primaryText,
 		primaryUrl,
@@ -24,6 +28,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	const blockProps = useBlockProps( {
 		className: `ed-section block-cta-band block-cta-band--${ layout }`,
 	} );
+	const titleStyle = getDisplayFontStyle( titleFont );
 
 	if (
 		( __unstableIsPreviewMode ?? false ) ||
@@ -102,6 +107,14 @@ export default function Edit( { attributes, setAttributes } ) {
 							setAttributes( { secondaryUrl: val } )
 						}
 					/>
+					<DisplayFontControl
+						label={ __( 'Font tiêu đề', 'laca' ) }
+						value={ titleFont }
+						defaultLabel={ __( 'Mặc định', 'laca' ) }
+						onChange={ ( val ) =>
+							setAttributes( { titleFont: val } )
+						}
+					/>
 				</PanelBody>
 			</InspectorControls>
 
@@ -109,7 +122,10 @@ export default function Edit( { attributes, setAttributes } ) {
 				<div className="ed-wrap">
 					<div className="cta-band__inner">
 						<div className="cta-band__content">
-							<h2 className="cta-band__title">
+							<h2
+								className="cta-band__title"
+								style={ titleStyle }
+							>
 								<RichText
 									tagName="span"
 									value={ title }

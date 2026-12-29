@@ -53,9 +53,28 @@ $variant = isset($attributes['variant']) && in_array((string) $attributes['varia
 $surface = isset($attributes['surface']) && in_array((string) $attributes['surface'], ['default', 'alt', 'ink'], true)
     ? (string) $attributes['surface']
     : 'default';
-$eyebrow = isset($attributes['eyebrow']) ? trim((string) $attributes['eyebrow']) : '';
-$title   = isset($attributes['title']) ? trim((string) $attributes['title']) : '';
-$lead    = isset($attributes['lead']) ? trim((string) $attributes['lead']) : '';
+$eyebrow    = isset($attributes['eyebrow']) ? trim((string) $attributes['eyebrow']) : '';
+$title      = isset($attributes['title']) ? trim((string) $attributes['title']) : '';
+$title_font = isset($attributes['titleFont']) ? sanitize_key((string) $attributes['titleFont']) : '';
+$lead       = isset($attributes['lead']) ? trim((string) $attributes['lead']) : '';
+
+$font_stack  = ($title_font !== '' && function_exists('laca_display_font_stack')) ? laca_display_font_stack($title_font) : '';
+$font_weight = ($font_stack !== '' && function_exists('laca_display_font_weight')) ? laca_display_font_weight($title_font) : 0;
+$font_thin   = ($font_stack !== '' && function_exists('laca_display_font_is_thin')) ? laca_display_font_is_thin($title_font) : false;
+
+$fallback_css = ($font_stack !== '' && function_exists('laca_display_font_inline_fallback'))
+    ? laca_display_font_inline_fallback([$title_font])
+    : '';
+
+$title_classes = ['ed-h2', 'gear-list__title'];
+$title_style   = '';
+if ($font_stack !== '') {
+    $title_classes[] = 'has-laca-font';
+    if ($font_thin) {
+        $title_classes[] = 'has-laca-font--thin';
+    }
+    $title_style = sprintf(' style="--laca-font:%s;--laca-font-weight:%d;"', esc_attr($font_stack), $font_weight);
+}
 
 $classes = ['ed-section', 'block-gear-list', 'block-gear-list--' . $variant];
 if ($surface === 'alt') {
@@ -74,6 +93,7 @@ $anchor_attr = !empty($attributes['anchor'])
     ? ' id="' . esc_attr(sanitize_title((string) $attributes['anchor'])) . '"'
     : '';
 ?>
+<?php echo $fallback_css; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- whitelisted font-face style ?>
 <section<?php echo $anchor_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="<?php echo esc_attr(implode(' ', $classes)); ?>">
     <div class="ed-wrap">
         <?php if ($eyebrow !== '' || $title !== '' || $lead !== '') : ?>
@@ -82,7 +102,7 @@ $anchor_attr = !empty($attributes['anchor'])
                     <p class="ed-eyebrow gear-list__eyebrow"><?php echo esc_html($eyebrow); ?></p>
                 <?php endif; ?>
                 <?php if ($title !== '') : ?>
-                    <h2 class="ed-h2 gear-list__title"><?php echo esc_html($title); ?></h2>
+                    <h2 class="<?php echo esc_attr(implode(' ', $title_classes)); ?>"<?php echo $title_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html($title); ?></h2>
                 <?php endif; ?>
                 <?php if ($lead !== '') : ?>
                     <p class="ed-lead gear-list__lead"><?php echo esc_html($lead); ?></p>

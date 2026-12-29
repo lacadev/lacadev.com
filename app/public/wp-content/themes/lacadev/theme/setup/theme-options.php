@@ -102,6 +102,27 @@ $optionsPage = Container::make('theme_options', __('Laca Theme', 'laca'))
 			->set_attribute('placeholder', 'Project page description | Mô tả trang dự án'),
 	])
 
+	->add_tab(__('Quà tặng email', 'laca'), [
+		Field::make('html', 'lead_magnet_intro', '')
+			->set_html('<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;padding:14px 16px;margin:8px 0"><p style="margin:0 0 8px;font-weight:600;color:#0369a1">' . esc_html__('Quà tặng khi đăng ký nhận bài', 'laca') . '</p><p style="margin:0;font-size:13px;color:#374151">' . esc_html__('Khai báo các tệp PDF/ZIP làm quà tặng. Sau đó chọn mã quà tặng trong khối Đăng ký nhận tin (Newsletter); hệ thống sẽ tự gửi link tải qua email khi khách đăng ký.', 'laca') . '</p></div>'),
+		Field::make('complex', 'laca_lead_magnets', __('Danh sách quà tặng', 'laca'))
+			->set_layout('tabbed-vertical')
+			->set_collapsed(true)
+			->add_fields([
+				Field::make('text', 'key', __('Mã quà tặng (key)', 'laca'))
+					->set_required(true)
+					->set_attribute('pattern', '[a-z0-9-]+')
+					->set_help_text(__('Chỉ gồm chữ thường a–z, số 0–9 và dấu gạch ngang (-). Ví dụ: checklist-seo', 'laca')),
+				Field::make('text', 'title', __('Tên quà tặng', 'laca'))
+					->set_required(true),
+				Field::make('file', 'file', __('Tệp quà tặng (PDF / ZIP)', 'laca'))
+					->set_type(['application/pdf', 'application/zip'])
+					->set_value_type('id')
+					->set_required(true),
+			])
+			->set_header_template('<%- title ? (title + (key ? " (" + key + ")" : "")) : "' . esc_attr__('Quà tặng', 'laca') . '" %>'),
+	])
+
 	->add_tab(__('Scripts', 'laca'), [
 		Field::make('html', 'scripts_intro', '')
 			->set_html('<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;padding:14px 16px;margin:8px 0"><p style="margin:0 0 8px;font-weight:600;color:#0369a1">🔧 Scripts (Header/Footer)</p><p style="margin:0;font-size:13px;color:#374151">Dùng để chèn các mã theo dõi như Google Analytics, Facebook Pixel... Lưu ý: mã không hợp lệ ở đây có thể làm hỏng toàn bộ website, chỉ nên dán script từ nguồn đáng tin cậy.</p></div>'),

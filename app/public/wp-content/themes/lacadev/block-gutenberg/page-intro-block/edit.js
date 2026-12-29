@@ -14,6 +14,9 @@ import {
 	Button,
 } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
+import DisplayFontControl, {
+	getDisplayFontStyle,
+} from '../utils/display-font-control';
 import previewImage from './preview.png';
 
 function stripHtml( value ) {
@@ -29,6 +32,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		showBreadcrumb = true,
 		title,
 		titleItalic,
+		titleFont = '',
 		lead,
 		anchors = [],
 		tabs = [],
@@ -40,6 +44,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	const blockProps = useBlockProps( {
 		className: `ed-section block-page-intro block-page-intro--${ variant }`,
 	} );
+	const titleStyle = getDisplayFontStyle( titleFont );
 
 	const postTitle = useSelect(
 		( select ) =>
@@ -181,6 +186,14 @@ export default function Edit( { attributes, setAttributes } ) {
 						checked={ showBreadcrumb }
 						onChange={ ( val ) =>
 							setAttributes( { showBreadcrumb: val } )
+						}
+					/>
+					<DisplayFontControl
+						label={ __( 'Font tiêu đề', 'laca' ) }
+						value={ titleFont }
+						defaultLabel={ __( 'Mặc định', 'laca' ) }
+						onChange={ ( val ) =>
+							setAttributes( { titleFont: val } )
 						}
 					/>
 				</PanelBody>
@@ -541,7 +554,10 @@ export default function Edit( { attributes, setAttributes } ) {
 							{ ! isSubTermView &&
 								! hasActiveTab &&
 								resolvedTitle && (
-									<h1 className="page-intro__title">
+									<h1
+										className="page-intro__title"
+										style={ titleStyle }
+									>
 										<span className="page-intro__title-main">
 											{ resolvedTitle }
 										</span>
@@ -578,7 +594,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							</nav>
 						</>
 					) : (
-						<h1 className="page-intro__title">
+						<h1 className="page-intro__title" style={ titleStyle }>
 							<RichText
 								tagName="span"
 								className="page-intro__title-main"

@@ -31,6 +31,8 @@ function bindNewsletterForm( form ) {
 	}
 
 	const hpInput = form.querySelector( 'input[name="website"]' );
+	const leadMagnetInput = form.querySelector( 'input[name="lead_magnet"]' );
+	const langInput = form.querySelector( 'input[name="lang"]' );
 	const statusEl = form.querySelector( '.ed-nl-form__status' );
 
 	const originalBtnText = submitBtn.textContent.trim();
@@ -67,6 +69,12 @@ function bindNewsletterForm( form ) {
 		body.append( 'source', form.dataset.source || 'newsletter' );
 		body.append( 'page_url', window.location.href );
 		body.append( 'website', hpInput ? hpInput.value : '' );
+		if ( leadMagnetInput && leadMagnetInput.value ) {
+			body.append( 'lead_magnet', leadMagnetInput.value );
+		}
+		if ( langInput && langInput.value ) {
+			body.append( 'lang', langInput.value );
+		}
 
 		try {
 			const response = await window.fetch( ajaxUrl, {

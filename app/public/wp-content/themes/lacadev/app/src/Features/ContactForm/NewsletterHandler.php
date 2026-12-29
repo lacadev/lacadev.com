@@ -96,6 +96,20 @@ class NewsletterHandler
             ? esc_url_raw((string) wp_unslash($_POST['page_url']))
             : '';
 
+        // Strictly validate lead_magnet key against Theme Options (never accept URLs/IDs from client).
+        $rawLeadMagnet = isset($_POST['lead_magnet']) && is_scalar($_POST['lead_magnet'])
+            ? trim((string) wp_unslash($_POST['lead_magnet']))
+            : '';
+        $leadMagnet = ($rawLeadMagnet !== '' && function_exists('laca_find_lead_magnet'))
+            ? laca_find_lead_magnet($rawLeadMagnet)
+            : null;
+
+        // Whitelist target locale for email & response copy.
+        $rawLang = isset($_POST['lang']) && is_scalar($_POST['lang'])
+            ? trim((string) wp_unslash($_POST['lang']))
+            : '';
+        $targetLocale = $this->resolveWhitelistedLocale($rawLang);
+
         $saveFailed = false;
 
         try {
@@ -116,6 +130,9 @@ class NewsletterHandler
                         'source'   => $source,
                         'page_url' => $pageUrl,
                     ];
+                    if ($leadMagnet !== null) {
+                        $data['lead_magnet'] = $leadMagnet['key'];
+                    }
 
                     $submissionId = ContactFormTable::insertSubmission($formId, $data, $ip, $userAgent);
                     if ($submissionId <= 0) {
@@ -138,10 +155,89 @@ class NewsletterHandler
             );
         }
 
+        if ($leadMagnet !== null) {
+            $fileUrl = !empty($leadMagnet['file_id'])
+                ? (string) wp_get_attachment_url((int) $leadMagnet['file_id'])
+                : '';
+
+            if ($fileUrl !== '') {
+                $switched = false;
+                if (
+                    $targetLocale !== ''
+                    && $targetLocale !== determine_locale()
+                    && function_exists('switch_to_locale')
+                ) {
+                    $switched = (bool) switch_to_locale($targetLocale);
+                }
+
+                $siteName = wp_specialchars_decode((string) get_bloginfo('name'), ENT_QUOTES);
+                /* translators: 1: lead magnet title, 2: site name */
+                $subject = sprintf(__('Quà tặng của bạn: %1$s — %2$s', 'laca'), $leadMagnet['title'], $siteName);
+                $body    = implode("\n\n", [
+                    __('Chào bạn,', 'laca'),
+                    sprintf(
+                        /* translators: %s: lead magnet title */
+                        __('Cảm ơn bạn đã đăng ký nhận bài. Dưới đây là liên kết tải "%s":', 'laca'),
+                        $leadMagnet['title']
+                    ),
+                    esc_url_raw($fileUrl),
+                    sprintf(
+                        /* translators: %s: site name */
+                        __('Thân mến, %s', 'laca'),
+                        $siteName
+                    ),
+                ]);
+                $successMsg = __('Đã gửi link tải về email của bạn.', 'laca');
+
+                if ($switched && function_exists('restore_previous_locale')) {
+                    restore_previous_locale();
+                }
+
+                $sent = wp_mail($email, $subject, $body);
+                if (!$sent) {
+                    error_log(
+                        sprintf(
+                            '[NewsletterHandler] wp_mail failed for lead_magnet "%s" to %s',
+                            $leadMagnet['key'],
+                            $email
+                        )
+                    );
+                }
+
+                // Never include the file URL in the AJAX response.
+                wp_send_json_success($successMsg);
+            }
+        }
+
         // Same status and message for both new and already-subscribed emails (prevents email enumeration).
         wp_send_json_success(
             __('Đã ghi nhận email của bạn. Cảm ơn bạn đã đăng ký!', 'laca')
         );
+    }
+
+    /**
+     * Whitelist requested locale against active Polylang locales and core theme locales.
+     */
+    private function resolveWhitelistedLocale(string $rawLang): string
+    {
+        $allowed = ['vi', 'vi_VN', 'en_US'];
+        if (function_exists('pll_languages_list')) {
+            $pllLocales = pll_languages_list(['fields' => 'locale']);
+            if (is_array($pllLocales)) {
+                foreach ($pllLocales as $loc) {
+                    if (is_string($loc) && $loc !== '') {
+                        $allowed[] = $loc;
+                    }
+                }
+            }
+        }
+        $allowed = array_values(array_unique($allowed));
+
+        if ($rawLang !== '' && in_array($rawLang, $allowed, true)) {
+            return $rawLang;
+        }
+
+        return determine_locale();
     }
 
     /**

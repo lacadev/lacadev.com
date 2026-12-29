@@ -42,6 +42,12 @@ if (file_exists(APP_APP_HELPERS_DIR . 'journey.php')) {
 if (file_exists(APP_APP_HELPERS_DIR . 'case-study.php')) {
     require_once APP_APP_HELPERS_DIR . 'case-study.php';
 }
+if (file_exists(APP_APP_HELPERS_DIR . 'service.php')) {
+    require_once APP_APP_HELPERS_DIR . 'service.php';
+}
+if (file_exists(APP_APP_HELPERS_DIR . 'lead-magnet.php')) {
+    require_once APP_APP_HELPERS_DIR . 'lead-magnet.php';
+}
 if (file_exists(APP_APP_HELPERS_DIR . 'seo-schema.php')) {
     require_once APP_APP_HELPERS_DIR . 'seo-schema.php';
 }

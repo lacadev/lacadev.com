@@ -18,8 +18,27 @@ $title = !empty($attributes['title'])
     : __('Có dự án cần làm?', 'laca');
 
 $title_accent = isset($attributes['titleAccent']) ? trim((string) $attributes['titleAccent']) : '';
+$title_font   = isset($attributes['titleFont']) ? sanitize_key((string) $attributes['titleFont']) : '';
 $full_title   = $title_accent !== '' ? trim($title . ' ' . $title_accent) : $title;
 $description  = isset($attributes['description']) ? trim((string) $attributes['description']) : '';
+
+$font_stack  = ($title_font !== '' && function_exists('laca_display_font_stack')) ? laca_display_font_stack($title_font) : '';
+$font_weight = ($font_stack !== '' && function_exists('laca_display_font_weight')) ? laca_display_font_weight($title_font) : 0;
+$font_thin   = ($font_stack !== '' && function_exists('laca_display_font_is_thin')) ? laca_display_font_is_thin($title_font) : false;
+
+$fallback_css = ($font_stack !== '' && function_exists('laca_display_font_inline_fallback'))
+    ? laca_display_font_inline_fallback([$title_font])
+    : '';
+
+$title_classes = ['cta-band__title'];
+$title_style   = '';
+if ($font_stack !== '') {
+    $title_classes[] = 'has-laca-font';
+    if ($font_thin) {
+        $title_classes[] = 'has-laca-font--thin';
+    }
+    $title_style = sprintf(' style="--laca-font:%s;--laca-font-weight:%d;"', esc_attr($font_stack), $font_weight);
+}
 
 $primary_text = !empty($attributes['primaryText'])
     ? (string) $attributes['primaryText']
@@ -49,11 +68,12 @@ $anchor_attr = !empty($attributes['anchor'])
     : '';
 ?>
 
+<?php echo $fallback_css; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- whitelisted font-face style ?>
 <section<?php echo $anchor_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="<?php echo esc_attr(implode(' ', $classes)); ?>">
     <div class="ed-wrap">
         <div class="cta-band__inner">
             <div class="cta-band__content">
-                <h2 class="cta-band__title">
+                <h2 class="<?php echo esc_attr(implode(' ', $title_classes)); ?>"<?php echo $title_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
                     <?php echo esc_html($full_title); ?>
                 </h2>
                 <?php if ($description !== '') : ?>

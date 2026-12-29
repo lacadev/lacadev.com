@@ -24,6 +24,10 @@
 			"default": "",
 			"translatable": true
 		},
+		"titleFont": {
+			"type": "string",
+			"default": ""
+		},
 		"days": {
 			"type": "array",
 			"default": [],

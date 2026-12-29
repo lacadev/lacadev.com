@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import {
 	useBlockProps,
 	InspectorControls,
@@ -16,7 +16,23 @@ export default function Edit( { attributes, setAttributes } ) {
 		buttonText = '',
 		note = '',
 		surface = 'alt',
+		leadMagnet = '',
 	} = attributes;
+
+	const leadMagnets =
+		typeof window !== 'undefined' && Array.isArray( window.lacaLeadMagnets )
+			? window.lacaLeadMagnets
+			: [];
+	const selectedMagnet = leadMagnets.find(
+		( item ) => item && item.key === leadMagnet
+	);
+	const leadMagnetOptions = [
+		{ label: __( 'Không', 'laca' ), value: '' },
+		...leadMagnets.map( ( item ) => ( {
+			label: item.title || item.key,
+			value: item.key,
+		} ) ),
+	];
 
 	const blockProps = useBlockProps( {
 		className: `ed-section${
@@ -88,6 +104,18 @@ export default function Edit( { attributes, setAttributes } ) {
 						help={ __( 'Để trống sẽ ẩn ghi chú.', 'laca' ) }
 						onChange={ ( val ) => setAttributes( { note: val } ) }
 					/>
+					<SelectControl
+						label={ __( 'Quà tặng kèm', 'laca' ) }
+						value={ leadMagnet }
+						options={ leadMagnetOptions }
+						help={ __(
+							'Quản lý danh sách quà tặng trong Laca Theme → Quà tặng email.',
+							'laca'
+						) }
+						onChange={ ( val ) =>
+							setAttributes( { leadMagnet: val } )
+						}
+					/>
 				</PanelBody>
 			</InspectorControls>
 
@@ -142,6 +170,15 @@ export default function Edit( { attributes, setAttributes } ) {
 											__( 'Đăng ký', 'laca' ) }
 									</span>
 								</div>
+								{ selectedMagnet && (
+									<p className="ed-nl-form__gift ed-caption">
+										{ sprintf(
+											/* translators: %s: lead magnet title */
+											__( 'Nhận ngay: %s', 'laca' ),
+											selectedMagnet.title
+										) }
+									</p>
+								) }
 								{ note && (
 									<p className="ed-nl-form__note ed-caption">
 										{ note }

@@ -59,4 +59,13 @@ Container::make('term_meta', __('Cài đặt hiển thị chuyên mục', 'laca'
             ->set_attribute('min', '0')
             ->set_attribute('step', '1')
             ->set_help_text(__('Số nhỏ hiện trước trong hàng chip lọc (ví dụ xếp Bắc → Nam). Để trống sẽ xếp theo tên.', 'laca')),
+        Field::make('association', 'crb_default_service', __('Dịch vụ mặc định', 'laca'))
+            ->set_types(array(
+                array(
+                    'type'      => 'post',
+                    'post_type' => 'service',
+                ),
+            ))
+            ->set_max(1)
+            ->set_help_text(__('Bài trong chuyên mục này sẽ gợi ý dịch vụ này nếu bài chưa chọn riêng.', 'laca')),
     ));

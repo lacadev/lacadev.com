@@ -56,6 +56,25 @@ class Service extends \App\Abstracts\AbstractPostType
                 Field::make('textarea', 'service_highlights', __('Điểm nổi bật', 'laca'))
                     ->set_rows(4)
                     ->set_help_text(__('Mỗi dòng 1 ý, hiện tối đa 3 dòng.', 'laca')),
+                Field::make('textarea', 'service_deliverables', __('Bạn nhận được gì', 'laca'))
+                    ->set_rows(5)
+                    ->set_help_text(__('Mỗi dòng 1 mục. Hiện ở phần chi tiết trang Dịch vụ.', 'laca')),
+                Field::make('text', 'service_timeline', __('Thời gian thực hiện', 'laca'))
+                    ->set_attribute('placeholder', __('Ví dụ: 3–5 tuần', 'laca')),
+                Field::make('textarea', 'service_not_for', __('Dịch vụ này chưa hợp nếu…', 'laca'))
+                    ->set_rows(4)
+                    ->set_help_text(__('Mỗi dòng 1 mục. Giúp khách hàng tự sàng lọc trước khi liên hệ.', 'laca')),
+                Field::make('complex', 'service_faq', __('Câu hỏi thường gặp', 'laca'))
+                    ->set_layout('tabbed-vertical')
+                    ->set_collapsed(true)
+                    ->add_fields([
+                        Field::make('text', 'question', __('Câu hỏi', 'laca'))
+                            ->set_required(true),
+                        Field::make('textarea', 'answer', __('Câu trả lời', 'laca'))
+                            ->set_rows(3)
+                            ->set_required(true),
+                    ])
+                    ->set_header_template('<%- question || "' . esc_attr__('Câu hỏi', 'laca') . '" %>'),
             ]);
 
         Container::make('post_meta', __('Dự án tiêu biểu', 'laca'))

@@ -33,7 +33,26 @@ if (!empty($attributes['title'])) {
 $title = trim($title);
 
 $title_italic = isset($attributes['titleItalic']) ? trim((string) $attributes['titleItalic']) : '';
+$title_font   = isset($attributes['titleFont']) ? sanitize_key((string) $attributes['titleFont']) : '';
 $lead         = isset($attributes['lead']) ? trim((string) $attributes['lead']) : '';
+
+$font_stack  = ($title_font !== '' && function_exists('laca_display_font_stack')) ? laca_display_font_stack($title_font) : '';
+$font_weight = ($font_stack !== '' && function_exists('laca_display_font_weight')) ? laca_display_font_weight($title_font) : 0;
+$font_thin   = ($font_stack !== '' && function_exists('laca_display_font_is_thin')) ? laca_display_font_is_thin($title_font) : false;
+
+$fallback_css = ($font_stack !== '' && function_exists('laca_display_font_inline_fallback'))
+    ? laca_display_font_inline_fallback([$title_font])
+    : '';
+
+$title_classes = ['page-intro__title'];
+$title_style   = '';
+if ($font_stack !== '') {
+    $title_classes[] = 'has-laca-font';
+    if ($font_thin) {
+        $title_classes[] = 'has-laca-font--thin';
+    }
+    $title_style = sprintf(' style="--laca-font:%s;--laca-font-weight:%d;"', esc_attr($font_stack), $font_weight);
+}
 
 $anchors = !empty($attributes['anchors']) && is_array($attributes['anchors']) ? $attributes['anchors'] : [];
 $tabs    = !empty($attributes['tabs']) && is_array($attributes['tabs']) ? $attributes['tabs'] : [];
@@ -96,6 +115,7 @@ $anchor_attr = !empty($attributes['anchor'])
     : '';
 ?>
 
+<?php echo $fallback_css; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- whitelisted font-face style ?>
 <section<?php echo $anchor_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="<?php echo esc_attr(implode(' ', $classes)); ?>">
     <div class="ed-wrap">
         <?php if ($show_breadcrumb) :
@@ -117,7 +137,7 @@ $anchor_attr = !empty($attributes['anchor'])
                     ?>
                 </h1>
             <?php elseif (!$has_active_tab && $title !== '') : ?>
-                <h1 class="page-intro__title" tabindex="-1">
+                <h1 class="<?php echo esc_attr(implode(' ', $title_classes)); ?>"<?php echo $title_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> tabindex="-1">
                     <span class="page-intro__title-main"><?php echo esc_html($title); ?></span>
                 </h1>
             <?php endif; ?>
@@ -138,7 +158,7 @@ $anchor_attr = !empty($attributes['anchor'])
                 <?php endforeach; ?>
             </nav>
         <?php elseif ($title !== '') : ?>
-            <h1 class="page-intro__title" tabindex="-1">
+            <h1 class="<?php echo esc_attr(implode(' ', $title_classes)); ?>"<?php echo $title_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> tabindex="-1">
                 <span class="page-intro__title-main"><?php echo esc_html($title); ?></span>
                 <?php if ($title_italic !== '') : ?>
                     <em class="page-intro__title-italic"><?php echo esc_html($title_italic); ?></em>

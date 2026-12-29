@@ -74,20 +74,48 @@ foreach ($social_defs as $social_key => $social_label) {
     }
 }
 
-$privacy_policy_url = getOption('privacy_policy_url');
-if (!$privacy_policy_url) {
-    $privacy_policy_url = get_privacy_policy_url();
+$laca_footer_util_lang  = function_exists('pll_current_language') ? (string) pll_current_language() : 'vi';
+$laca_resolve_published = static function (string $vi_slug, string $en_slug) use ($laca_footer_util_lang): string {
+    $base = get_page_by_path($vi_slug);
+    if ($base instanceof \WP_Post && function_exists('pll_get_post')) {
+        $tr_id = (int) pll_get_post((int) $base->ID, $laca_footer_util_lang);
+        if ($tr_id > 0) {
+            $tr_post = get_post($tr_id);
+            if ($tr_post instanceof \WP_Post && $tr_post->post_status === 'publish') {
+                return (string) get_permalink($tr_id);
+            }
+            return '';
+        }
+    }
+    $p = get_page_by_path($laca_footer_util_lang === 'en' ? $en_slug : $vi_slug);
+    if (!$p instanceof \WP_Post) {
+        $p = $base;
+    }
+    return ($p instanceof \WP_Post && $p->post_status === 'publish')
+        ? (string) get_permalink((int) $p->ID)
+        : '';
+};
+
+$privacy_policy_url = trim((string) getOption('privacy_policy_url'));
+if ($privacy_policy_url === '') {
+    $privacy_policy_url = $laca_resolve_published('chinh-sach-bao-mat', 'privacy-policy');
+    if ($privacy_policy_url === '') {
+        $wp_privacy_id = (int) get_option('wp_page_for_privacy_policy');
+        if ($wp_privacy_id > 0) {
+            if (function_exists('pll_get_post')) {
+                $wp_privacy_id = (int) pll_get_post($wp_privacy_id, $laca_footer_util_lang);
+            }
+            $wp_privacy_post = $wp_privacy_id > 0 ? get_post($wp_privacy_id) : null;
+            if ($wp_privacy_post instanceof \WP_Post && $wp_privacy_post->post_status === 'publish') {
+                $privacy_policy_url = (string) get_permalink($wp_privacy_id);
+            }
+        }
+    }
 }
 
-$terms_of_use_url = getOption('terms_of_use_url');
-if (!$terms_of_use_url) {
-    $terms_page = get_page_by_path('terms-of-use');
-    if (!$terms_page) {
-        $terms_page = get_page_by_path('dieu-khoan-su-dung');
-    }
-    if ($terms_page instanceof WP_Post) {
-        $terms_of_use_url = get_permalink($terms_page->ID);
-    }
+$terms_of_use_url = trim((string) getOption('terms_of_use_url'));
+if ($terms_of_use_url === '') {
+    $terms_of_use_url = $laca_resolve_published('dieu-khoan-su-dung', 'terms-of-use');
 }
 
 $hide_footer_cta        = is_post_type_archive('service')
@@ -209,7 +237,6 @@ $hide_footer_newsletter = is_singular() && has_block('lacadev/newsletter-block',
             </div>
 
             <?php
-            $laca_footer_util_lang = function_exists('pll_current_language') ? (string) pll_current_language() : 'vi';
             $laca_resolve_util = static function (string $vi_slug, string $en_slug) use ($laca_footer_util_lang): string {
                 $base = get_page_by_path($vi_slug);
                 if ($base instanceof \WP_Post && function_exists('pll_get_post')) {

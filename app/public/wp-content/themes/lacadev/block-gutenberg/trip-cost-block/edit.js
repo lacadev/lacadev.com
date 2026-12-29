@@ -12,12 +12,22 @@ import {
 	RangeControl,
 	Button,
 } from '@wordpress/components';
+import DisplayFontControl, {
+	getDisplayFontStyle,
+} from '../utils/display-font-control';
 
 export default function Edit( { attributes, setAttributes } ) {
-	const { title = '', people = 2, year = '2026', items = [] } = attributes;
+	const {
+		title = '',
+		titleFont = '',
+		people = 2,
+		year = '2026',
+		items = [],
+	} = attributes;
 
 	const [ collapsed, setCollapsed ] = useState( {} );
 	const blockProps = useBlockProps( { className: 'block-trip-cost' } );
+	const titleStyle = getDisplayFontStyle( titleFont );
 
 	const groupOptions = [
 		{ label: __( 'Xăng', 'laca' ), value: 'fuel' },
@@ -70,6 +80,14 @@ export default function Edit( { attributes, setAttributes } ) {
 						label={ __( 'Năm chi phí', 'laca' ) }
 						value={ year }
 						onChange={ ( v ) => setAttributes( { year: v } ) }
+					/>
+					<DisplayFontControl
+						label={ __( 'Font tiêu đề', 'laca' ) }
+						value={ titleFont }
+						defaultLabel={ __( 'Mặc định', 'laca' ) }
+						onChange={ ( val ) =>
+							setAttributes( { titleFont: val } )
+						}
 					/>
 				</PanelBody>
 
@@ -166,6 +184,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				<RichText
 					tagName="h3"
 					className="ed-h3 trip-cost__title"
+					style={ titleStyle }
 					value={ title }
 					onChange={ ( v ) => setAttributes( { title: v } ) }
 					placeholder={ __( 'Chi phí thực tế chuyến đi', 'laca' ) }

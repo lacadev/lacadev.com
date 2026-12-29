@@ -27,6 +27,10 @@
 			"default": "",
 			"translatable": true
 		},
+		"titleFont": {
+			"type": "string",
+			"default": ""
+		},
 		"items": {
 			"type": "array",
 			"default": [],

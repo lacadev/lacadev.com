@@ -23,6 +23,10 @@
 			"default": "",
 			"translatable": true
 		},
+		"titleFont": {
+			"type": "string",
+			"default": ""
+		},
 		"people": {
 			"type": "number",
 			"default": 2

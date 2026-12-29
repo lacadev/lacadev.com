@@ -23,8 +23,12 @@ $button_text = !empty($attributes['buttonText'])
     ? (string) $attributes['buttonText']
     : __('Đăng ký', 'laca');
 
-$note    = isset($attributes['note']) ? trim((string) $attributes['note']) : '';
-$surface = isset($attributes['surface']) && $attributes['surface'] === 'default' ? 'default' : 'alt';
+$note        = isset($attributes['note']) ? trim((string) $attributes['note']) : '';
+$surface     = isset($attributes['surface']) && $attributes['surface'] === 'default' ? 'default' : 'alt';
+$magnet_raw  = isset($attributes['leadMagnet']) ? (string) $attributes['leadMagnet'] : '';
+$lead_magnet = ($magnet_raw !== '' && function_exists('laca_find_lead_magnet'))
+    ? laca_find_lead_magnet($magnet_raw)
+    : null;
 
 $classes = ['ed-section', 'block-newsletter'];
 if ($surface === 'alt') {
@@ -55,9 +59,11 @@ $anchor_attr = !empty($attributes['anchor'])
             <div class="newsletter-ed__form">
                 <?php
                 get_template_part('template-parts/newsletter-form', null, [
-                    'button_text' => $button_text,
-                    'note'        => $note,
-                    'source'      => 'newsletter',
+                    'button_text'       => $button_text,
+                    'note'              => $note,
+                    'source'            => 'newsletter',
+                    'lead_magnet'       => $lead_magnet ? $lead_magnet['key'] : '',
+                    'lead_magnet_title' => $lead_magnet ? $lead_magnet['title'] : '',
                 ]);
                 ?>
             </div>

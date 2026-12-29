@@ -12,6 +12,9 @@ import {
 	SelectControl,
 	Button,
 } from '@wordpress/components';
+import DisplayFontControl, {
+	getDisplayFontStyle,
+} from '../utils/display-font-control';
 
 function getSurfaceClass( surface ) {
 	if ( surface === 'alt' ) {
@@ -27,6 +30,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	const {
 		eyebrow = '',
 		title = '',
+		titleFont = '',
 		items = [],
 		surface = 'default',
 	} = attributes;
@@ -35,6 +39,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	const blockProps = useBlockProps( {
 		className: `ed-section${ getSurfaceClass( surface ) } block-now`,
 	} );
+	const titleStyle = getDisplayFontStyle( titleFont );
 
 	const updateItem = ( idx, field, val ) => {
 		setAttributes( {
@@ -63,6 +68,14 @@ export default function Edit( { attributes, setAttributes } ) {
 					title={ __( 'Các mục hiện tại', 'laca' ) }
 					initialOpen={ true }
 				>
+					<DisplayFontControl
+						label={ __( 'Font tiêu đề', 'laca' ) }
+						value={ titleFont }
+						defaultLabel={ __( 'Mặc định', 'laca' ) }
+						onChange={ ( val ) =>
+							setAttributes( { titleFont: val } )
+						}
+					/>
 					{ items.map( ( it, idx ) => {
 						const isOpen = ! collapsed[ idx ];
 						const prefix = sprintf(
@@ -185,6 +198,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						<RichText
 							tagName="h2"
 							className="ed-h2"
+							style={ titleStyle }
 							value={ title }
 							onChange={ ( v ) => setAttributes( { title: v } ) }
 							placeholder={ __(

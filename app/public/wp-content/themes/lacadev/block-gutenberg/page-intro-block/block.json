@@ -38,6 +38,10 @@
 			"default": "",
 			"translatable": true
 		},
+		"titleFont": {
+			"type": "string",
+			"default": ""
+		},
 		"lead": {
 			"type": "string",
 			"default": "",

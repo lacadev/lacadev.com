@@ -36,7 +36,12 @@ $source = !empty($args['source'])
     ? sanitize_key((string) $args['source'])
     : 'newsletter';
 
-$note = isset($args['note']) ? trim((string) $args['note']) : '';
+$note              = isset($args['note']) ? trim((string) $args['note']) : '';
+$lead_magnet       = isset($args['lead_magnet']) ? sanitize_key((string) $args['lead_magnet']) : '';
+$lead_magnet_title = isset($args['lead_magnet_title']) ? trim((string) $args['lead_magnet_title']) : '';
+$current_locale    = function_exists('pll_current_language')
+    ? (string) pll_current_language('locale')
+    : determine_locale();
 
 $input_id = wp_unique_id('ed-nl-email-');
 $hp_id    = wp_unique_id('ed-nl-hp-');
@@ -76,6 +81,20 @@ $hp_id    = wp_unique_id('ed-nl-hp-');
             <?php echo esc_html($button_text); ?>
         </button>
     </div>
+
+    <?php if ($current_locale !== '') : ?>
+        <input type="hidden" name="lang" value="<?php echo esc_attr($current_locale); ?>" />
+    <?php endif; ?>
+
+    <?php if ($lead_magnet !== '' && $lead_magnet_title !== '') : ?>
+        <input type="hidden" name="lead_magnet" value="<?php echo esc_attr($lead_magnet); ?>" />
+        <p class="ed-nl-form__gift ed-caption">
+            <?php
+            /* translators: %s: lead magnet title */
+            echo esc_html(sprintf(__('Nhận ngay: %s', 'laca'), $lead_magnet_title));
+            ?>
+        </p>
+    <?php endif; ?>
 
     <?php if ($note !== '') : ?>
         <p class="ed-nl-form__note ed-caption"><?php echo esc_html($note); ?></p>

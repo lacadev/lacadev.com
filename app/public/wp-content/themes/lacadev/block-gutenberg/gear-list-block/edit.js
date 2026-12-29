@@ -15,6 +15,9 @@ import {
 	SelectControl,
 	Button,
 } from '@wordpress/components';
+import DisplayFontControl, {
+	getDisplayFontStyle,
+} from '../utils/display-font-control';
 
 function getSurfaceClass( surface ) {
 	if ( surface === 'alt' ) {
@@ -30,6 +33,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	const {
 		eyebrow = '',
 		title = '',
+		titleFont = '',
 		lead = '',
 		variant = 'grid',
 		groups = [],
@@ -42,6 +46,7 @@ export default function Edit( { attributes, setAttributes } ) {
 			surface
 		) } block-gear-list block-gear-list--${ variant }`,
 	} );
+	const titleStyle = getDisplayFontStyle( titleFont );
 
 	const addGroup = () => {
 		setAttributes( {
@@ -160,6 +165,14 @@ export default function Edit( { attributes, setAttributes } ) {
 							},
 						] }
 						onChange={ ( v ) => setAttributes( { surface: v } ) }
+					/>
+					<DisplayFontControl
+						label={ __( 'Font tiêu đề', 'laca' ) }
+						value={ titleFont }
+						defaultLabel={ __( 'Mặc định', 'laca' ) }
+						onChange={ ( val ) =>
+							setAttributes( { titleFont: val } )
+						}
 					/>
 				</PanelBody>
 
@@ -391,6 +404,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						<RichText
 							tagName="h2"
 							className="ed-h2"
+							style={ titleStyle }
 							value={ title }
 							onChange={ ( v ) => setAttributes( { title: v } ) }
 							placeholder={ __( 'Thứ mình đang dùng', 'laca' ) }

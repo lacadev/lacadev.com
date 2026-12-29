@@ -232,3 +232,67 @@ add_filter('laca_seo/schema/validated_data', static function (array $data): arra
     $data['SoftwareSourceCode'] = $entity;
     return $data;
 }, 20);
+
+add_filter('laca_seo/schema/validated_data', static function (array $data): array {
+    if (!is_singular('service') || post_password_required() || isset($data['FAQPage'])) {
+        return $data;
+    }
+
+    $post_id = (int) get_queried_object_id();
+    if ($post_id <= 0) {
+        return $data;
+    }
+
+    $content = (string) get_post_field('post_content', $post_id);
+    if (
+        ($content !== '' && str_contains($content, 'lacadev/seo-faq-block'))
+        || (function_exists('has_block') && has_block('lacadev/seo-faq-block', $post_id))
+    ) {
+        return $data;
+    }
+
+    $details = function_exists('laca_service_details') ? laca_service_details($post_id) : [];
+    $faqs    = isset($details['faq']) && is_array($details['faq']) ? $details['faq'] : [];
+    if (count($faqs) < 2) {
+        return $data;
+    }
+
+    $main_entity = [];
+    foreach ($faqs as $item) {
+        $q = trim(wp_strip_all_tags((string) ($item['question'] ?? '')));
+        $a = trim(wp_strip_all_tags((string) ($item['answer'] ?? '')));
+        if ($q === '' || $a === '') {
+            continue;
+        }
+        $main_entity[] = [
+            '@type'          => 'Question',
+            'name'           => $q,
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text'  => $a,
+            ],
+        ];
+    }
+
+    if (count($main_entity) < 2) {
+        return $data;
+    }
+
+    $canonical = isset($data['WebPage']['url']) && is_string($data['WebPage']['url'])
+        ? $data['WebPage']['url']
+        : (string) get_permalink($post_id);
+
+    $faq_entity = [
+        '@type'      => 'FAQPage',
+        '@id'        => $canonical . '#faq',
+        'url'        => $canonical,
+        'mainEntity' => $main_entity,
+    ];
+
+    if (isset($data['WebPage']['@id'])) {
+        $faq_entity['mainEntityOfPage'] = ['@id' => $data['WebPage']['@id']];
+    }
+
+    $data['FAQPage'] = $faq_entity;
+    return $data;
+}, 20);

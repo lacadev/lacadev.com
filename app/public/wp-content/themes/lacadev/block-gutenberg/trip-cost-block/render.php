@@ -13,7 +13,26 @@ if (!defined('ABSPATH')) {
 $raw_items = !empty($attributes['items']) && is_array($attributes['items']) ? $attributes['items'] : [];
 $people    = max(1, (int) ($attributes['people'] ?? 1));
 $year      = isset($attributes['year']) ? trim((string) $attributes['year']) : '';
-$title     = !empty($attributes['title']) ? trim((string) $attributes['title']) : __('Chi phí thực tế', 'laca');
+$title      = !empty($attributes['title']) ? trim((string) $attributes['title']) : __('Chi phí thực tế', 'laca');
+$title_font = isset($attributes['titleFont']) ? sanitize_key((string) $attributes['titleFont']) : '';
+
+$font_stack  = ($title_font !== '' && function_exists('laca_display_font_stack')) ? laca_display_font_stack($title_font) : '';
+$font_weight = ($font_stack !== '' && function_exists('laca_display_font_weight')) ? laca_display_font_weight($title_font) : 0;
+$font_thin   = ($font_stack !== '' && function_exists('laca_display_font_is_thin')) ? laca_display_font_is_thin($title_font) : false;
+
+$fallback_css = ($font_stack !== '' && function_exists('laca_display_font_inline_fallback'))
+    ? laca_display_font_inline_fallback([$title_font])
+    : '';
+
+$title_classes = ['ed-h3', 'trip-cost__title'];
+$title_style   = '';
+if ($font_stack !== '') {
+    $title_classes[] = 'has-laca-font';
+    if ($font_thin) {
+        $title_classes[] = 'has-laca-font--thin';
+    }
+    $title_style = sprintf(' style="--laca-font:%s;--laca-font-weight:%d;"', esc_attr($font_stack), $font_weight);
+}
 
 $group_labels = [
     'fuel'   => __('Xăng', 'laca'),
@@ -75,9 +94,10 @@ $anchor_attr = !empty($attributes['anchor'])
     ? ' id="' . esc_attr(sanitize_title((string) $attributes['anchor'])) . '"'
     : '';
 ?>
+<?php echo $fallback_css; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- whitelisted font-face style ?>
 <section<?php echo $anchor_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="<?php echo esc_attr(implode(' ', $classes)); ?>" aria-label="<?php echo esc_attr($title); ?>">
     <div class="trip-cost__head">
-        <h3 class="ed-h3 trip-cost__title"><?php echo esc_html($title); ?></h3>
+        <h3 class="<?php echo esc_attr(implode(' ', $title_classes)); ?>"<?php echo $title_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html($title); ?></h3>
         <p class="ed-meta trip-cost__meta">
             <?php
             /* translators: %d: number of travelers */

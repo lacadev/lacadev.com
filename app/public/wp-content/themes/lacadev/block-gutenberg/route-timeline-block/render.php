@@ -12,8 +12,27 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$title    = !empty($attributes['title']) ? (string) $attributes['title'] : __('Lịch trình chi tiết', 'laca');
-$raw_days = !empty($attributes['days']) && is_array($attributes['days']) ? $attributes['days'] : [];
+$title      = !empty($attributes['title']) ? (string) $attributes['title'] : __('Lịch trình chi tiết', 'laca');
+$title_font = isset($attributes['titleFont']) ? sanitize_key((string) $attributes['titleFont']) : '';
+$raw_days   = !empty($attributes['days']) && is_array($attributes['days']) ? $attributes['days'] : [];
+
+$font_stack  = ($title_font !== '' && function_exists('laca_display_font_stack')) ? laca_display_font_stack($title_font) : '';
+$font_weight = ($font_stack !== '' && function_exists('laca_display_font_weight')) ? laca_display_font_weight($title_font) : 0;
+$font_thin   = ($font_stack !== '' && function_exists('laca_display_font_is_thin')) ? laca_display_font_is_thin($title_font) : false;
+
+$fallback_css = ($font_stack !== '' && function_exists('laca_display_font_inline_fallback'))
+    ? laca_display_font_inline_fallback([$title_font])
+    : '';
+
+$title_classes = ['route-tl__heading'];
+$title_style   = '';
+if ($font_stack !== '') {
+    $title_classes[] = 'has-laca-font';
+    if ($font_thin) {
+        $title_classes[] = 'has-laca-font--thin';
+    }
+    $title_style = sprintf(' style="--laca-font:%s;--laca-font-weight:%d;"', esc_attr($font_stack), $font_weight);
+}
 
 $days = [];
 foreach ($raw_days as $entry) {
@@ -54,8 +73,9 @@ $anchor_attr = !empty($attributes['anchor'])
     : '';
 ?>
 
+<?php echo $fallback_css; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- whitelisted font-face style ?>
 <section<?php echo $anchor_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="<?php echo esc_attr(implode(' ', $classes)); ?>">
-    <h2 class="route-tl__heading"><?php echo esc_html($title); ?></h2>
+    <h2 class="<?php echo esc_attr(implode(' ', $title_classes)); ?>"<?php echo $title_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html($title); ?></h2>
 
     <ol class="route-tl__list">
         <?php foreach ($days as $day) : ?>

@@ -13,6 +13,9 @@ import {
 	Button,
 	Notice,
 } from '@wordpress/components';
+import DisplayFontControl, {
+	getDisplayFontStyle,
+} from '../utils/display-font-control';
 import previewImage from './preview.png';
 
 function stripHtml( value ) {
@@ -23,12 +26,13 @@ function stripHtml( value ) {
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { __unstableIsPreviewMode } = useBlockEditContext();
-	const { title = '', days = [] } = attributes;
+	const { title = '', titleFont = '', days = [] } = attributes;
 	const [ openIndex, setOpenIndex ] = useState( 0 );
 
 	const blockProps = useBlockProps( {
 		className: 'block-route-timeline',
 	} );
+	const titleStyle = getDisplayFontStyle( titleFont );
 
 	if (
 		( __unstableIsPreviewMode ?? false ) ||
@@ -93,6 +97,14 @@ export default function Edit( { attributes, setAttributes } ) {
 					title={ __( 'Các ngày / chặng đường', 'laca' ) }
 					initialOpen={ true }
 				>
+					<DisplayFontControl
+						label={ __( 'Font tiêu đề', 'laca' ) }
+						value={ titleFont }
+						defaultLabel={ __( 'Mặc định', 'laca' ) }
+						onChange={ ( val ) =>
+							setAttributes( { titleFont: val } )
+						}
+					/>
 					{ days.map( ( day, index ) => {
 						const isOpen = openIndex === index;
 						const label = stripHtml( day.label || day.title );
@@ -225,6 +237,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				<RichText
 					tagName="h2"
 					className="route-tl__heading"
+					style={ titleStyle }
 					value={ title }
 					onChange={ ( val ) => setAttributes( { title: val } ) }
 					placeholder={ __( 'Lịch trình chi tiết', 'laca' ) }

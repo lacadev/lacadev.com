@@ -32,7 +32,66 @@ if (!defined('ABSPATH')) {
                 </div>
 
                 <?php
-                $service_id    = (int) get_the_ID();
+                $service_id      = (int) get_the_ID();
+                $service_details = function_exists('laca_service_details') ? laca_service_details($service_id) : [];
+                $deliverables    = $service_details['deliverables'] ?? [];
+                $timeline        = (string) ($service_details['timeline'] ?? '');
+                $not_for         = $service_details['not_for'] ?? [];
+                $service_faq     = $service_details['faq'] ?? [];
+                $has_left_scope  = !empty($deliverables) || $timeline !== '';
+                $has_right_scope = !empty($not_for);
+                if ($has_left_scope || $has_right_scope) :
+                    ?>
+                    <section class="ed-service-scope" aria-label="<?php esc_attr_e('Phạm vi dịch vụ', 'laca'); ?>">
+                        <div class="ed-service-scope__grid<?php echo ($has_left_scope && $has_right_scope) ? '' : ' ed-service-scope__grid--single'; ?>">
+                            <?php if ($has_left_scope) : ?>
+                                <div class="ed-service-scope__col ed-service-scope__col--deliverables">
+                                    <h2 class="ed-h2"><?php esc_html_e('Bạn nhận được', 'laca'); ?></h2>
+                                    <?php if (!empty($deliverables)) : ?>
+                                        <ul class="ed-service-deliverables">
+                                            <?php foreach ($deliverables as $item) : ?>
+                                                <li><?php echo esc_html($item); ?></li>
+                                            <?php endforeach; ?>
+                                        </ul>
+                                    <?php endif; ?>
+                                    <?php if ($timeline !== '') : ?>
+                                        <p class="ed-service-timeline">
+                                            <span class="ed-meta"><?php esc_html_e('Thời gian:', 'laca'); ?></span>
+                                            <span><?php echo esc_html($timeline); ?></span>
+                                        </p>
+                                    <?php endif; ?>
+                                </div>
+                            <?php endif; ?>
+
+                            <?php if ($has_right_scope) : ?>
+                                <div class="ed-service-scope__col ed-service-scope__col--not-for">
+                                    <h2 class="ed-h2"><?php esc_html_e('Chưa hợp nếu…', 'laca'); ?></h2>
+                                    <ul class="ed-service-not-for">
+                                        <?php foreach ($not_for as $item) : ?>
+                                            <li><?php echo esc_html($item); ?></li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                    </section>
+                <?php endif; ?>
+
+                <?php if (!empty($service_faq)) : ?>
+                    <section class="ed-service-faq" aria-label="<?php esc_attr_e('Câu hỏi thường gặp', 'laca'); ?>">
+                        <h2 class="ed-h2"><?php esc_html_e('Câu hỏi thường gặp', 'laca'); ?></h2>
+                        <div class="ed-faq">
+                            <?php foreach ($service_faq as $faq_item) : ?>
+                                <details class="ed-faq__item">
+                                    <summary class="ed-faq__question"><?php echo esc_html($faq_item['question']); ?></summary>
+                                    <div class="ed-faq__answer"><?php echo wp_kses_post(wpautop(esc_html($faq_item['answer']))); ?></div>
+                                </details>
+                            <?php endforeach; ?>
+                        </div>
+                    </section>
+                <?php endif; ?>
+
+                <?php
                 $service_slug  = (string) get_post_field('post_name', $service_id);
                 $service_cases = function_exists('laca_cs_for_service') ? laca_cs_for_service($service_id, 3) : [];
                 $cs_archive    = (string) get_post_type_archive_link('case_study');

@@ -45,6 +45,43 @@ $series_ctx = function_exists('laca_series_post_context') ? laca_series_post_con
                     <?php get_template_part('template-parts/post-series-next', null, ['series_ctx' => $series_ctx]); ?>
                 <?php endif; ?>
 
+                <?php
+                $is_craft = !$is_journey && function_exists('laca_ed_post_in_notebook') && laca_ed_post_in_notebook($post_id, 'craft');
+                if ($is_craft && function_exists('laca_post_service_cta')) :
+                    $cta_service = laca_post_service_cta($post_id);
+                    if ($cta_service instanceof \WP_Post) :
+                        $cta_svc_id    = (int) $cta_service->ID;
+                        $cta_svc_url   = (string) get_permalink($cta_svc_id);
+                        $cta_svc_title = (string) get_the_title($cta_svc_id);
+                        $cta_price     = trim((string) get_post_meta($cta_svc_id, '_service_price_from', true));
+                        if ($cta_price === '' && function_exists('carbon_get_post_meta')) {
+                            $cta_price = trim((string) carbon_get_post_meta($cta_svc_id, 'service_price_from'));
+                        }
+                        if ($cta_svc_url !== '' && $cta_svc_title !== '') :
+                            ?>
+                            <aside class="ed-post-service-cta" aria-label="<?php esc_attr_e('Dịch vụ liên quan', 'laca'); ?>">
+                                <a class="ed-post-service-cta__link" href="<?php echo esc_url($cta_svc_url); ?>">
+                                    <span class="ed-post-service-cta__body">
+                                        <span class="ed-eyebrow ed-post-service-cta__eyebrow"><?php esc_html_e('Cần làm việc này cho website của bạn?', 'laca'); ?></span>
+                                        <span class="ed-post-service-cta__main">
+                                            <strong class="ed-post-service-cta__title"><?php echo esc_html($cta_svc_title); ?></strong>
+                                            <?php if ($cta_price !== '') : ?>
+                                                <span class="ed-post-service-cta__price">
+                                                    <?php
+                                                    /* translators: %s: starting price of service */
+                                                    echo esc_html(sprintf(__('Giá từ %s', 'laca'), $cta_price));
+                                                    ?>
+                                                </span>
+                                            <?php endif; ?>
+                                        </span>
+                                    </span>
+                                    <span class="ed-post-service-cta__action" aria-hidden="true"><?php esc_html_e('Xem dịch vụ →', 'laca'); ?></span>
+                                </a>
+                            </aside>
+                        <?php endif; ?>
+                    <?php endif; ?>
+                <?php endif; ?>
+
                 <footer class="ed-post-end">
                     <?php get_template_part('template-parts/rating-box'); ?>
                     <?php get_template_part('template-parts/share_box'); ?>

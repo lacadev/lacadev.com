@@ -28,6 +28,10 @@
 			"default": "",
 			"translatable": true
 		},
+		"titleFont": {
+			"type": "string",
+			"default": ""
+		},
 		"description": {
 			"type": "string",
 			"default": "",
