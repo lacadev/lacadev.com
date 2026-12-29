@@ -1,5 +1,15 @@
 # Nhật ký thay đổi (Changelog)
 
+## [3.10.9] - 2026-12-29
+
+### Bảo mật
+- **`wp laca-sync pull` / `local-safe`**: import DB và search-replace URL chạy ở tiến trình con nên bộ đệm option của tiến trình chính bị cũ, khiến các bước tẩy của `LocalSafe` (hub/tracker, Discord, SMTP, R2…) có thể bỏ sót. Thêm `LocalSafe::flushOptionCaches()` gọi sau khi import, ở đầu `makeSafe()` và sau `replaceUrls()`.
+- **Xác minh tẩy Media Offload trực tiếp trong DB** (`verifyMediaOffloadScrubbed()`): còn khoá R2 hoặc Media Offload còn bật thì tẩy lại 1 lần, vẫn còn thì báo lỗi.
+- `pull` và `local-safe` dừng với lỗi khi một bước tẩy thất bại, không còn báo thành công.
+
+### Quốc tế hoá (i18n)
+- Thêm bản dịch `en_US` cho 2 thông báo lỗi mới.
+
 ## [3.10.8] - 2026-12-29
 
 ### Bảo mật
