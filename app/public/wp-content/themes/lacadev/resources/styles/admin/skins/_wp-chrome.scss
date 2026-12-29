@@ -30,9 +30,13 @@ body.wp-admin,
 }
 
 // ─── Sidebar (Trả về đúng cấu trúc & kích thước trước G2, màu tối đơn sắc) ───
+// WHY: WP core đặt #adminmenuwrap { width: 160px; float: left; box-sizing: content-box } và #wpcontent { margin-left: 160px }.
+// Nếu thêm border-right 1px mà không có box-sizing: border-box thì #adminmenuwrap rộng 161px, nhô 1px vào #wpcontent,
+// đẩy #wpbody-content (float: left; width: 100%) / #wpbody (inline-block; width: 100% của WooCommerce) rơi xuống ~1217px gây trang trắng.
 #adminmenuback,
 #adminmenuwrap,
 #adminmenu {
+  box-sizing: border-box;
   background: var(--laca-chrome-bg) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
 }

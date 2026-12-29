@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T08:58:01+00:00\n"
+"POT-Creation-Date: 2026-12-29T14:54:13+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -40,12 +40,47 @@ msgstr ""
 msgid "Quá nhiều requests. Vui lòng thử lại sau."
 msgstr ""
 
-#: app/helpers/ajax.php:431
+#: app/helpers/ajax.php:368
+msgid "Thiếu tham số bắt buộc."
+msgstr ""
+
+#: app/helpers/ajax.php:372
+#: app/helpers/ajax.php:410
+#: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:643
+msgid "Bạn không có quyền chỉnh sửa mục này."
+msgstr ""
+
+#: app/helpers/ajax.php:376
+msgid "Tệp được chọn không phải là ảnh hợp lệ."
+msgstr ""
+
+#: app/helpers/ajax.php:384
+msgid "Đã cập nhật ảnh đại diện."
+msgstr ""
+
+#: app/helpers/ajax.php:386
+#: theme/setup/assets.php:204
+msgid "Không thể cập nhật ảnh đại diện."
+msgstr ""
+
+#: app/helpers/ajax.php:406
+msgid "Thiếu mã bài viết."
+msgstr ""
+
+#: app/helpers/ajax.php:417
+msgid "Đã gỡ ảnh đại diện."
+msgstr ""
+
+#: app/helpers/ajax.php:419
+msgid "Không thể gỡ ảnh đại diện."
+msgstr ""
+
+#: app/helpers/ajax.php:437
 #, php-format
 msgid "Bạn đã gửi lời nhắn vào lúc %s. Bạn có muốn gửi thêm nội dung khác?"
 msgstr ""
 
-#: app/helpers/ajax.php:454
+#: app/helpers/ajax.php:460
 #: app/helpers/guestbook.php:711
 #: app/src/Features/ProjectManagement/FleetPage.php:152
 #: app/src/Settings/AdminSettings.php:1821
@@ -57,12 +92,12 @@ msgstr ""
 msgid "Website"
 msgstr ""
 
-#: app/helpers/ajax.php:455
+#: app/helpers/ajax.php:461
 #: theme/setup/theme-options.php:20
 msgid "Thương hiệu"
 msgstr ""
 
-#: app/helpers/ajax.php:456
+#: app/helpers/ajax.php:462
 #: app/src/Features/LacaSeo/Admin/ListScreens/PostList.php:124
 #: app/src/Features/LacaSeo/Admin/ListScreens/PostList.php:130
 #: app/src/Features/LacaSeo/Admin/ListScreens/TermList.php:36
@@ -71,7 +106,7 @@ msgstr ""
 msgid "SEO"
 msgstr ""
 
-#: app/helpers/ajax.php:457
+#: app/helpers/ajax.php:463
 #: app/src/Features/ContactForm/ContactFormAjaxHandler.php:165
 #: app/src/Features/ContactForm/ContactFormAjaxHandler.php:899
 #: app/src/Features/ContactForm/ContactFormAjaxHandler.php:918
@@ -88,19 +123,19 @@ msgstr ""
 msgid "Khác"
 msgstr ""
 
-#: app/helpers/ajax.php:460
+#: app/helpers/ajax.php:466
 msgid "Dưới 15 triệu"
 msgstr ""
 
-#: app/helpers/ajax.php:461
+#: app/helpers/ajax.php:467
 msgid "15–30 triệu"
 msgstr ""
 
-#: app/helpers/ajax.php:462
+#: app/helpers/ajax.php:468
 msgid "Trên 30 triệu"
 msgstr ""
 
-#: app/helpers/ajax.php:463
+#: app/helpers/ajax.php:469
 #: app/src/Features/ProjectManagement/FleetPage.php:130
 #: app/src/Features/ProjectManagement/FleetPage.php:690
 #: app/src/Features/ProjectManagement/FleetPage.php:725
@@ -108,61 +143,61 @@ msgid "Chưa rõ"
 msgstr ""
 
 #. translators: %s: selected service label
-#: app/helpers/ajax.php:472
+#: app/helpers/ajax.php:478
 #, php-format
 msgid "Dịch vụ: %s"
 msgstr ""
 
 #. translators: %s: selected budget range label
-#: app/helpers/ajax.php:476
+#: app/helpers/ajax.php:482
 #, php-format
 msgid "Ngân sách: %s"
 msgstr ""
 
 #. translators: %s: formatted time of previous contact submission
-#: app/helpers/ajax.php:505
+#: app/helpers/ajax.php:511
 #, php-format
 msgid "Mình vừa nhận tin nhắn của bạn lúc %s rồi. Nếu cần bổ sung gì thêm, bạn có thể đợi vài phút hoặc gửi tiếp ngay nhé."
 msgstr ""
 
-#: app/helpers/ajax.php:522
+#: app/helpers/ajax.php:528
 msgid "Token reCAPTCHA không được gửi. Vui lòng thử lại."
 msgstr ""
 
-#: app/helpers/ajax.php:541
+#: app/helpers/ajax.php:547
 msgid "Không thể kết nối với Google reCAPTCHA."
 msgstr ""
 
-#: app/helpers/ajax.php:583
+#: app/helpers/ajax.php:589
 msgid "Xác thực reCAPTCHA thất bại: "
 msgstr ""
 
-#: app/helpers/ajax.php:594
+#: app/helpers/ajax.php:600
 #, php-format
 msgid "Hệ thống nghi ngờ bạn là bot (Điểm: %s/%s)."
 msgstr ""
 
-#: app/helpers/ajax.php:614
+#: app/helpers/ajax.php:620
 msgid "Vui lòng điền đầy đủ các thông tin bắt buộc."
 msgstr ""
 
-#: app/helpers/ajax.php:620
+#: app/helpers/ajax.php:626
 msgid "Số điện thoại không hợp lệ."
 msgstr ""
 
-#: app/helpers/ajax.php:626
+#: app/helpers/ajax.php:632
 msgid "Địa chỉ email không hợp lệ."
 msgstr ""
 
-#: app/helpers/ajax.php:676
+#: app/helpers/ajax.php:682
 msgid "Lời nhắn đã được gửi thành công! Vui lòng kiểm tra email để xác nhận."
 msgstr ""
 
-#: app/helpers/ajax.php:682
+#: app/helpers/ajax.php:688
 msgid "Lời nhắn đã được gửi. Email xác nhận có thể bị lỗi, nhưng tôi sẽ phản hồi sớm!"
 msgstr ""
 
-#: app/helpers/ajax.php:687
+#: app/helpers/ajax.php:693
 msgid "Đã có lỗi xảy ra khi gửi email. Vui lòng thử lại sau hoặc liên hệ: 0776.41.00.43"
 msgstr ""
 
@@ -765,28 +800,59 @@ msgstr ""
 msgid "Đã đánh dấu xử lý"
 msgstr ""
 
-#: app/hooks.php:801
+#: app/hooks.php:712
+#: app/src/Features/LutGrading/LutSettingsPage.php:1192
+#: app/src/Features/ProjectManagement/ProjectAdminColumns.php:55
+#: app/src/Settings/LacaTools/Management/ListTableEnhancements.php:96
+#: block-gutenberg/profile-hero-block/build/index.js:1
+#: block-gutenberg/profile-hero-block/edit.js:270
+msgid "Ảnh"
+msgstr ""
+
+#: app/hooks.php:731
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:44
+#: app/src/PostTypes/case_study.php:331
+#: theme/setup/assets.php:200
+msgid "Ảnh đại diện"
+msgstr ""
+
+#: app/hooks.php:732
+#: theme/setup/assets.php:201
+msgid "Gỡ ảnh đại diện"
+msgstr ""
+
+#: app/hooks.php:744
+#: theme/setup/assets.php:202
+msgid "Chọn"
+msgstr ""
+
+#: app/hooks.php:745
+#: theme/setup/assets.php:203
+msgid "ảnh"
+msgstr ""
+
+#: app/hooks.php:805
 #: theme/template-parts/rating-box.php:23
 msgid "Bạn thấy dịch vụ này thế nào?"
 msgstr ""
 
-#: app/hooks.php:804
+#: app/hooks.php:808
 #: theme/template-parts/rating-box.php:25
 msgid "Bạn thấy giao diện này thế nào?"
 msgstr ""
 
-#: app/hooks.php:807
+#: app/hooks.php:811
 #: theme/template-parts/rating-box.php:27
 msgid "Bạn thấy bài này thế nào?"
 msgstr ""
 
 #. translators: 1: average score token {score}, 2: max score token {best}, 3: vote count token {count}
-#: app/hooks.php:812
+#: app/hooks.php:816
 #, php-format
 msgid "%1$s/%2$s · %3$s lượt"
 msgstr ""
 
-#: app/hooks.php:823
+#: app/hooks.php:827
 msgid "Nội dung chính"
 msgstr ""
 
@@ -2245,11 +2311,6 @@ msgstr ""
 
 #: app/src/Features/DiscordHub/Monitors/CommentMonitor.php:100
 msgid "IP gần nhất"
-msgstr ""
-
-#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:44
-#: app/src/PostTypes/case_study.php:331
-msgid "Ảnh đại diện"
 msgstr ""
 
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:45
@@ -4927,6 +4988,7 @@ msgid "Trang nội dung"
 msgstr ""
 
 #: app/src/Features/GoogleServices/views/partials/google-report.php:894
+#: app/src/Settings/LacaTools/Management/ListTableEnhancements.php:41
 msgid "Lượt xem"
 msgstr ""
 
@@ -5524,6 +5586,7 @@ msgstr ""
 #: app/src/Features/LacaSeo/Admin/Metabox/PostMetabox.php:656
 #: app/src/Features/LacaSeo/Admin/Metabox/TermMetabox.php:359
 #: app/src/Features/LacaSeo/Admin/Metabox/TermMetabox.php:403
+#: theme/setup/assets.php:197
 #: block-gutenberg/gear-list-block/build/index.js:2
 #: block-gutenberg/gear-list-block/edit.js:333
 msgid "Chọn ảnh"
@@ -7685,13 +7748,6 @@ msgstr ""
 
 #: app/src/Features/LutGrading/LutSettingsPage.php:1181
 msgid "Chưa có lớp phủ nào được tải lên. Hãy chọn tệp JPEG, PNG hoặc WebP ở khung bên cạnh (hoặc tải từ danh sách nguồn miễn phí bên dưới)."
-msgstr ""
-
-#: app/src/Features/LutGrading/LutSettingsPage.php:1192
-#: app/src/Features/ProjectManagement/ProjectAdminColumns.php:55
-#: block-gutenberg/profile-hero-block/build/index.js:1
-#: block-gutenberg/profile-hero-block/edit.js:270
-msgid "Ảnh"
 msgstr ""
 
 #: app/src/Features/LutGrading/LutSettingsPage.php:1193
@@ -16228,10 +16284,6 @@ msgstr ""
 msgid "Thiếu thông tin cập nhật."
 msgstr ""
 
-#: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:643
-msgid "Bạn không có quyền chỉnh sửa mục này."
-msgstr ""
-
 #: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:650
 msgid "Trường dữ liệu không hợp lệ."
 msgstr ""
@@ -20984,42 +21036,50 @@ msgstr ""
 msgid "Choose image"
 msgstr ""
 
-#: theme/setup/assets.php:377
+#: theme/setup/assets.php:198
+msgid "Dùng ảnh này"
+msgstr ""
+
+#: theme/setup/assets.php:199
+msgid "Đang cập nhật…"
+msgstr ""
+
+#: theme/setup/assets.php:388
 msgid "Ai đang ghé trạm?"
 msgstr ""
 
-#: theme/setup/assets.php:378
+#: theme/setup/assets.php:389
 msgid "Điền tên hoặc email vào đây nhé"
 msgstr ""
 
-#: theme/setup/assets.php:379
+#: theme/setup/assets.php:390
 msgid "Chìa khóa"
 msgstr ""
 
-#: theme/setup/assets.php:380
+#: theme/setup/assets.php:391
 msgid "Nhập chìa khóa mở cửa"
 msgstr ""
 
-#: theme/setup/assets.php:382
+#: theme/setup/assets.php:393
 msgid ""
 "Chào mừng về Trạm Laca!\n"
 "Cắm sạc, pha trà và bắt đầu nào!"
 msgstr ""
 
-#: theme/setup/assets.php:383
+#: theme/setup/assets.php:394
 msgid "Rớt chìa khoá?"
 msgstr ""
 
-#: theme/setup/assets.php:384
+#: theme/setup/assets.php:395
 msgid "← Rời khỏi Trạm"
 msgstr ""
 
-#: theme/setup/assets.php:385
+#: theme/setup/assets.php:396
 msgctxt "nút chọn tiếng Việt ở trang đăng nhập"
 msgid "Vie"
 msgstr ""
 
-#: theme/setup/assets.php:386
+#: theme/setup/assets.php:397
 msgctxt "nút chọn tiếng Anh ở trang đăng nhập"
 msgid "Eng"
 msgstr ""

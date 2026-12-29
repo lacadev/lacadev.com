@@ -8,6 +8,11 @@ body.edit-php {
   overflow-x: hidden !important;
   overflow-x: clip !important;
 
+  /* WHY: WooCommerce đặt #wpbody { display: inline-block; width: 100%; }. Cộng với overflow-x: clip và bảng rộng (~1800px) trên edit.php làm #wpbody bị đẩy xuống (~1217px) gây trắng màn hình đầu. */
+  #wpbody {
+    display: block !important;
+  }
+
   #wpbody-content,
   .wrap {
     min-width: 0 !important;

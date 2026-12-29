@@ -358,26 +358,32 @@ function updateCustomSortOrder() {
 add_action('wp_ajax_update_post_thumbnail_id', 'updatePostThumbnailId');
 
 function updatePostThumbnailId() {
-    if (!current_user_can('edit_posts')) {
-        wp_send_json_error(['message' => 'Unauthorized access.']);
-    }
-
     // Kiểm tra nonce để bảo vệ CSRF
     check_ajax_referer('update_post_thumbnail', 'nonce');
-    
-    // Kiểm tra các tham số post_id và attachment_id
-    if (empty($_POST['post_id']) || empty($_POST['attachment_id'])) {
-        wp_send_json_error(['message' => 'Missing parameters.']);
+
+    $postId       = isset($_POST['post_id']) ? absint(wp_unslash($_POST['post_id'])) : 0;
+    $attachmentId = isset($_POST['attachment_id']) ? absint(wp_unslash($_POST['attachment_id'])) : 0;
+
+    if (!$postId || !$attachmentId) {
+        wp_send_json_error(['message' => __('Thiếu tham số bắt buộc.', 'laca')], 400);
     }
 
-    $postId = absint(wp_unslash($_POST['post_id']));
-    $attachmentId = absint(wp_unslash($_POST['attachment_id']));
+    if (!current_user_can('edit_post', $postId)) {
+        wp_send_json_error(['message' => __('Bạn không có quyền chỉnh sửa mục này.', 'laca')], 403);
+    }
 
-    // Cập nhật _thumbnail_id bằng hàm update_post_meta
-    if (update_post_meta($postId, '_thumbnail_id', $attachmentId)) {
-        wp_send_json_success(['message' => 'Thumbnail updated.']);
+    if (!wp_attachment_is_image($attachmentId)) {
+        wp_send_json_error(['message' => __('Tệp được chọn không phải là ảnh hợp lệ.', 'laca')], 400);
+    }
+
+    $currentThumbId = (int) get_post_thumbnail_id($postId);
+    if ($currentThumbId === $attachmentId || set_post_thumbnail($postId, $attachmentId)) {
+        if (get_post_type($postId) === 'product' && function_exists('wc_delete_product_transients')) {
+            wc_delete_product_transients($postId);
+        }
+        wp_send_json_success(['message' => __('Đã cập nhật ảnh đại diện.', 'laca')]);
     } else {
-        wp_send_json_error(['message' => 'Failed to update thumbnail.']);
+        wp_send_json_error(['message' => __('Không thể cập nhật ảnh đại diện.', 'laca')], 500);
     }
 }
 
@@ -392,25 +398,25 @@ function updatePostThumbnailId() {
 add_action('wp_ajax_remove_post_thumbnail', 'removePostThumbnail');
 
 function removePostThumbnail() {
-    if (!current_user_can('edit_posts')) {
-        wp_send_json_error(['message' => 'Unauthorized access.']);
-    }
-
     // Kiểm tra nonce để bảo vệ CSRF
     check_ajax_referer('update_post_thumbnail', 'nonce');
-    
-    // Kiểm tra tham số post_id
-    if (empty($_POST['post_id'])) {
-        wp_send_json_error(['message' => 'Missing post ID.']);
+
+    $postId = isset($_POST['post_id']) ? absint(wp_unslash($_POST['post_id'])) : 0;
+    if (!$postId) {
+        wp_send_json_error(['message' => __('Thiếu mã bài viết.', 'laca')], 400);
     }
 
-    $postId = absint(wp_unslash($_POST['post_id']));
+    if (!current_user_can('edit_post', $postId)) {
+        wp_send_json_error(['message' => __('Bạn không có quyền chỉnh sửa mục này.', 'laca')], 403);
+    }
 
-    // Xóa thumbnail bằng hàm delete_post_thumbnail
-    if (delete_post_thumbnail($postId)) {
-        wp_send_json_success(['message' => 'Thumbnail removed.']);
+    if (!has_post_thumbnail($postId) || delete_post_thumbnail($postId)) {
+        if (get_post_type($postId) === 'product' && function_exists('wc_delete_product_transients')) {
+            wc_delete_product_transients($postId);
+        }
+        wp_send_json_success(['message' => __('Đã gỡ ảnh đại diện.', 'laca')]);
     } else {
-        wp_send_json_error(['message' => 'Failed to remove thumbnail.']);
+        wp_send_json_error(['message' => __('Không thể gỡ ảnh đại diện.', 'laca')], 500);
     }
 }
 

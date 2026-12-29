@@ -4651,7 +4651,7 @@ msgstr ""
 
 #: app/src/Features/GoogleServices/views/partials/google-report.php:894
 msgid "Lượt xem"
-msgstr ""
+msgstr "Views"
 
 #: app/src/Features/GoogleServices/views/partials/google-report.php:895
 msgid "Tương tác TB"
@@ -5275,7 +5275,7 @@ msgstr ""
 #: app/src/Features/LacaSeo/Admin/Metabox/TermMetabox.php:359
 #: app/src/Features/LacaSeo/Admin/Metabox/TermMetabox.php:403
 msgid "Chọn ảnh"
-msgstr ""
+msgstr "Select image"
 
 #: app/src/Features/LacaSeo/Admin/Metabox/PostMetabox.php:611
 #: app/src/Features/LacaSeo/Admin/Metabox/PostMetabox.php:657
@@ -14620,7 +14620,7 @@ msgstr ""
 
 #: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:643
 msgid "Bạn không có quyền chỉnh sửa mục này."
-msgstr ""
+msgstr "You do not have permission to edit this item."
 
 #: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:650
 msgid "Trường dữ liệu không hợp lệ."
@@ -26615,3 +26615,54 @@ msgstr "Could not save the processed overlay file on the server."
 #: app/src/Features/LutGrading/OverlayLibrary.php
 msgid "Lớp phủ tuỳ chỉnh"
 msgstr "Custom overlay"
+#: app/hooks.php
+#: theme/setup/assets.php
+msgid "Gỡ ảnh đại diện"
+msgstr "Remove thumbnail"
+
+#: app/hooks.php
+#: theme/setup/assets.php
+msgid "Chọn"
+msgstr "Choose"
+
+#: app/hooks.php
+#: theme/setup/assets.php
+msgid "ảnh"
+msgstr "image"
+
+#: theme/setup/assets.php
+msgid "Dùng ảnh này"
+msgstr "Use this image"
+
+#: theme/setup/assets.php
+msgid "Đang cập nhật…"
+msgstr "Updating…"
+
+#: app/helpers/ajax.php
+#: theme/setup/assets.php
+msgid "Không thể cập nhật ảnh đại diện."
+msgstr "Failed to update featured image."
+
+#: app/helpers/ajax.php
+msgid "Thiếu tham số bắt buộc."
+msgstr "Missing required parameters."
+
+#: app/helpers/ajax.php
+msgid "Tệp được chọn không phải là ảnh hợp lệ."
+msgstr "The selected file is not a valid image."
+
+#: app/helpers/ajax.php
+msgid "Đã cập nhật ảnh đại diện."
+msgstr "Featured image updated."
+
+#: app/helpers/ajax.php
+msgid "Thiếu mã bài viết."
+msgstr "Missing post ID."
+
+#: app/helpers/ajax.php
+msgid "Đã gỡ ảnh đại diện."
+msgstr "Featured image removed."
+
+#: app/helpers/ajax.php
+msgid "Không thể gỡ ảnh đại diện."
+msgstr "Failed to remove featured image."
