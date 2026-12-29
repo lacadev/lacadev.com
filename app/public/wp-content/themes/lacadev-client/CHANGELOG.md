@@ -1,5 +1,17 @@
 # Nhật ký thay đổi (Changelog)
 
+## [3.10.10] - 2026-12-29
+
+### Sửa lỗi
+- **Trang Products trắng khi mới vào** (`edit.php?post_type=product`): WooCommerce đặt `#wpbody` dạng `inline-block`, còn viền phải 1px của menu admin làm `#adminmenuwrap` rộng 161px nên khung nội dung bị đẩy xuống dưới menu. Thêm `box-sizing: border-box` cho menu admin và `#wpbody { display: block }` trên trang danh sách.
+- **Cột ảnh sản phẩm**: sản phẩm dùng chung cột ảnh đổi nhanh (bấm để đổi, × để gỡ) như bài viết/trang/CPT; bỏ cột `thumb` của WooCommerce và cột `lacadev_thumb` bị trùng.
+
+### Bảo mật
+- AJAX đổi/gỡ ảnh đại diện kiểm quyền `edit_post` theo từng bài (trước chỉ kiểm `edit_posts` chung), chỉ nhận tệp là ảnh, dùng `set_post_thumbnail()` và xoá transient sản phẩm WooCommerce sau khi đổi.
+
+### Quốc tế hoá (i18n)
+- Chuỗi của cột ảnh, script đổi ảnh và thông báo AJAX đi qua gettext; thêm bản dịch `en_US`.
+
 ## [3.10.9] - 2026-12-29
 
 ### Bảo mật
