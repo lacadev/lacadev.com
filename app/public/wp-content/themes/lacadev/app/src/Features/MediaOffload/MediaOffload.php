@@ -2,6 +2,8 @@
 
 namespace App\Features\MediaOffload;
 
+use App\Helpers\Crypto;
+
 if (!defined('ABSPATH')) {
     exit;
 }
@@ -16,6 +18,7 @@ if (!defined('ABSPATH')) {
 class MediaOffload
 {
     public const OPTION_KEY                   = 'laca_media_offload';
+    public const CREDENTIALS_OPTION_KEY       = 'laca_media_offload_secret_keys';
     public const USAGE_OPTION_KEY             = 'laca_media_offload_usage';
     public const ORPHANS_OPTION_KEY           = 'laca_media_offload_orphans';
     public const META_KEY                     = '_laca_offload';
@@ -27,34 +30,161 @@ class MediaOffload
     public const MAX_DIRECT_VIDEO_BYTES       = 52428800; // 50 MB
     public const URL_CACHE_TTL                = 604800;   // 7 days
 
+    /**
+     * Map constant names to option keys inside `laca_media_offload_secret_keys`.
+     *
+     * @var array<string, string>
+     */
+    private const CREDENTIAL_MAP = [
+        'LACA_R2_ACCOUNT_ID'        => 'account_id',
+        'LACA_R2_ACCESS_KEY_ID'     => 'access_key_id',
+        'LACA_R2_SECRET_ACCESS_KEY' => 'secret_access_key',
+        'LACA_R2_BUCKET'            => 'bucket',
+        'LACA_R2_PUBLIC_URL'        => 'public_url',
+    ];
+
     private static bool $booted = false;
 
     /**
-     * Required wp-config.php constant names (secrets NEVER stored in DB or printed).
+     * Required R2 credential constant names (constants take priority over encrypted admin option).
      *
      * @return array<int, string>
      */
     public static function requiredConstants(): array
     {
-        return [
-            'LACA_R2_ACCOUNT_ID',
-            'LACA_R2_ACCESS_KEY_ID',
-            'LACA_R2_SECRET_ACCESS_KEY',
-            'LACA_R2_BUCKET',
-            'LACA_R2_PUBLIC_URL',
-        ];
+        return array_keys(self::CREDENTIAL_MAP);
     }
 
     /**
-     * Read a wp-config.php constant safely without triggering PHPStan undefined-constant warnings.
+     * Read a wp-config.php / mu-plugin constant safely without triggering PHPStan warnings.
      */
-    private static function readConst(string $name): string
+    private static function readConstRaw(string $name): string
     {
         return defined($name) ? trim((string) constant($name)) : '';
     }
 
     /**
-     * List constant names not yet defined in wp-config.php.
+     * Read raw credential array stored in `laca_media_offload_secret_keys` (autoload = no).
+     *
+     * @return array<string, string>
+     */
+    private static function readStoredCredentials(): array
+    {
+        $saved = get_option(self::CREDENTIALS_OPTION_KEY, []);
+        if (!is_array($saved)) {
+            return [];
+        }
+        $out = [];
+        foreach (self::CREDENTIAL_MAP as $optKey) {
+            if (isset($saved[$optKey]) && is_scalar($saved[$optKey])) {
+                $out[$optKey] = trim((string) $saved[$optKey]);
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * Resolve a credential value: PHP constant first, encrypted/saved admin option second.
+     * Secret Access Key is decrypted via `Crypto::decryptTagged()`; null/failure is treated as missing.
+     */
+    private static function readCredential(string $name): string
+    {
+        $fromConst = self::readConstRaw($name);
+        if ($fromConst !== '') {
+            return $fromConst;
+        }
+
+        $optKey = self::CREDENTIAL_MAP[$name] ?? '';
+        if ($optKey === '') {
+            return '';
+        }
+
+        $stored = self::readStoredCredentials();
+        $raw    = $stored[$optKey] ?? '';
+        if ($raw === '') {
+            return '';
+        }
+
+        if ($name === 'LACA_R2_SECRET_ACCESS_KEY') {
+            $decrypted = Crypto::decryptTagged($raw);
+            return ($decrypted !== null && trim($decrypted) !== '') ? trim($decrypted) : '';
+        }
+
+        return $raw;
+    }
+
+    /**
+     * Return credential source for a given constant name: `'constant' | 'admin' | 'missing'`.
+     */
+    public static function credentialSource(string $name): string
+    {
+        if (self::readConstRaw($name) !== '') {
+            return 'constant';
+        }
+        if (self::readCredential($name) !== '') {
+            return 'admin';
+        }
+        return 'missing';
+    }
+
+    /**
+     * True when an admin-saved Secret Access Key exists in DB but failed AEAD decryption
+     * (e.g. AUTH_KEY / SECURE_AUTH_SALT / LACA_CRYPTO_KEY changed) and no constant overrides it.
+     */
+    public static function secretDecryptFailed(): bool
+    {
+        if (self::readConstRaw('LACA_R2_SECRET_ACCESS_KEY') !== '') {
+            return false;
+        }
+        $stored = self::readStoredCredentials();
+        $raw    = $stored['secret_access_key'] ?? '';
+        if ($raw === '') {
+            return false;
+        }
+        $decrypted = Crypto::decryptTagged($raw);
+        return $decrypted === null || trim($decrypted) === '';
+    }
+
+    /**
+     * Return ONLY the last 4 characters of a credential for masked admin placeholders.
+     */
+    public static function getCredentialLast4(string $name): string
+    {
+        $val = self::readCredential($name);
+        if ($val === '' || strlen($val) < 4) {
+            return '';
+        }
+        return substr($val, -4);
+    }
+
+    /**
+     * Return safe display value for non-secret fields (`ACCOUNT_ID`, `BUCKET`, `PUBLIC_URL`).
+     * Never returns `ACCESS_KEY_ID` or `SECRET_ACCESS_KEY`.
+     */
+    public static function getNonSecretCredential(string $name): string
+    {
+        if (!in_array($name, ['LACA_R2_ACCOUNT_ID', 'LACA_R2_BUCKET', 'LACA_R2_PUBLIC_URL'], true)) {
+            return '';
+        }
+        return self::readCredential($name);
+    }
+
+    /**
+     * Whether any value is currently saved in the admin credentials option.
+     */
+    public static function hasStoredAdminCredentials(): bool
+    {
+        foreach (self::readStoredCredentials() as $v) {
+            if ($v !== '') {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * List credential names not yet available from either constants or admin settings.
+     * Kept as `getMissingConstants()` for backward compatibility.
      *
      * @return array<int, string>
      */
@@ -62,7 +192,7 @@ class MediaOffload
     {
         $missing = [];
         foreach (self::requiredConstants() as $name) {
-            if (self::readConst($name) === '') {
+            if (self::readCredential($name) === '') {
                 $missing[] = $name;
             }
         }
@@ -70,7 +200,7 @@ class MediaOffload
     }
 
     /**
-     * Whether all 5 R2 constants are defined and LACA_R2_PUBLIC_URL is a valid HTTP(S) URL.
+     * Whether all 5 R2 credentials are available and LACA_R2_PUBLIC_URL is a valid HTTP(S) URL.
      */
     public static function hasCredentials(): bool
     {
@@ -83,7 +213,7 @@ class MediaOffload
 
     public static function getPublicUrl(): string
     {
-        $raw = rtrim(self::readConst('LACA_R2_PUBLIC_URL'), '/');
+        $raw = rtrim(self::readCredential('LACA_R2_PUBLIC_URL'), '/');
         if ($raw === '' || filter_var($raw, FILTER_VALIDATE_URL) === false) {
             return '';
         }
@@ -107,7 +237,7 @@ class MediaOffload
 
     public static function getBucket(): string
     {
-        return self::readConst('LACA_R2_BUCKET');
+        return self::readCredential('LACA_R2_BUCKET');
     }
 
     public static function getDefaultPrefix(): string
@@ -199,10 +329,10 @@ class MediaOffload
             return null;
         }
         return new R2Client(
-            self::readConst('LACA_R2_ACCOUNT_ID'),
-            self::readConst('LACA_R2_ACCESS_KEY_ID'),
-            self::readConst('LACA_R2_SECRET_ACCESS_KEY'),
-            self::readConst('LACA_R2_BUCKET')
+            self::readCredential('LACA_R2_ACCOUNT_ID'),
+            self::readCredential('LACA_R2_ACCESS_KEY_ID'),
+            self::readCredential('LACA_R2_SECRET_ACCESS_KEY'),
+            self::readCredential('LACA_R2_BUCKET')
         );
     }
 
@@ -1359,8 +1489,8 @@ class MediaOffload
                     /* translators: 1: number of attachments only on R2, 2: settings link open tag, 3: settings link close tag */
                     esc_html(
                         _n(
-                            '%1$d tệp chỉ còn trên R2 nhưng thiếu cấu hình R2 trong wp-config.php — ảnh đang bị vỡ. %2$sXem cài đặt & hướng dẫn%3$s.',
-                            '%1$d tệp chỉ còn trên R2 nhưng thiếu cấu hình R2 trong wp-config.php — ảnh đang bị vỡ. %2$sXem cài đặt & hướng dẫn%3$s.',
+                            '%1$d tệp chỉ còn trên R2 nhưng thiếu thông tin kết nối R2 — ảnh đang bị vỡ. %2$sNhập ở trang Media Offload hoặc khai báo hằng số%3$s.',
+                            '%1$d tệp chỉ còn trên R2 nhưng thiếu thông tin kết nối R2 — ảnh đang bị vỡ. %2$sNhập ở trang Media Offload hoặc khai báo hằng số%3$s.',
                             $onlyOnR2,
                             'laca'
                         )

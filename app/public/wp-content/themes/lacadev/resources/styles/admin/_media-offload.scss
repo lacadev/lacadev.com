@@ -1,0 +1,118 @@
+// -------------------------------------------------------------
+// Trang Media Offload — Cloudflare R2 & CDN (laca-media-offload)
+// -------------------------------------------------------------
+
+.laca-offload-wrap {
+  max-width: 1280px;
+
+  > .laca-card,
+  > .laca-r2-grid,
+  > details {
+    margin-top: var(--laca-space-5);
+  }
+}
+
+.laca-r2-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--laca-space-5);
+  align-items: start;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: 1fr;
+  }
+
+  > .laca-card {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .form-table {
+    margin-top: 0;
+  }
+
+  .form-table,
+  .form-table tbody,
+  .form-table tr,
+  .form-table th,
+  .form-table td {
+    display: block;
+    width: auto;
+  }
+
+  .form-table th {
+    padding: 0 0 var(--laca-space-1);
+  }
+
+  .form-table td {
+    padding: 0 0 var(--laca-space-4);
+  }
+
+  .form-table tr:last-child td {
+    padding-bottom: 0;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input[type="url"],
+  .regular-text {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+  }
+}
+
+.laca-r2-actions {
+  display: flex;
+  gap: var(--laca-space-3);
+  flex-wrap: wrap;
+  align-items: center;
+  margin: var(--laca-space-5) 0 0;
+}
+
+.laca-r2-guide {
+  &__summary {
+    cursor: pointer;
+    list-style: revert;
+    font-size: var(--laca-font-size-md);
+    font-weight: 600;
+  }
+
+  &__body {
+    overflow-wrap: anywhere;
+  }
+
+  &__steps {
+    padding-left: var(--laca-space-5);
+    line-height: 1.65;
+
+    li {
+      margin-bottom: var(--laca-space-3);
+    }
+  }
+
+  &__code-box {
+    margin-top: var(--laca-space-2);
+  }
+
+  &__pre {
+    background: var(--laca-bg-subtle);
+    border: 1px solid var(--laca-border);
+    padding: var(--laca-space-3);
+    overflow-x: auto;
+    font-size: var(--laca-font-size-xs);
+    margin: 0 0 var(--laca-space-2);
+  }
+
+  &__divider {
+    margin: var(--laca-space-5) 0;
+  }
+
+  &__alt-title {
+    margin-top: 0;
+  }
+
+  &__doc-note {
+    margin-bottom: 0;
+  }
+}

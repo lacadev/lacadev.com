@@ -201,6 +201,7 @@ class ConfigRegistry
      */
     public const NEVER_ALLOWED_EXACT = [
         'laca_discord_hub_webhooks', // webhook mã hoá bằng AUTH_KEY của site cũ
+        'laca_media_offload_secret_keys', // khoá Cloudflare R2 mã hoá theo site hiện tại
         'laca_site_config_backups',
         'laca_seo_backups',
         'laca_login_guard_locked_ips',

@@ -12961,7 +12961,7 @@ msgstr ""
 #: app/src/Settings/LacaAdmin/LacaDashboard.php:445
 #: app/src/Settings/LacaTools/Management/StorageHealth.php:485
 msgid "Tính lại"
-msgstr ""
+msgstr "Recalculate"
 
 #: app/src/Settings/LacaAdmin/LacaDashboard.php:460
 #: app/src/Settings/Security/SecurityManager.php:192 theme/comments.php:62
@@ -24144,8 +24144,8 @@ msgstr "Cannot enable Media Offload because LACA_R2_* constants are missing in w
 
 msgid "Không thể tắt Media Offload vì còn %d tệp đã xoá bản trên hosting. Hãy chạy \"Kéo file về hosting\" trước khi tắt."
 msgid_plural "Không thể tắt Media Offload vì còn %d tệp đã xoá bản trên hosting. Hãy chạy \"Kéo file về hosting\" trước khi tắt."
-msgstr[0] "Cannot disable Media Offload because %d file no longer has a local copy on hosting. Run \"Pull files to hosting\" first."
-msgstr[1] "Cannot disable Media Offload because %d files no longer have local copies on hosting. Run \"Pull files to hosting\" first."
+msgstr[0] "Cannot disable Media Offload while %d file(s) have their local copy deleted on hosting. Run \"Pull files to hosting\" before disabling."
+msgstr[1] "Cannot disable Media Offload while %d file(s) have their local copy deleted on hosting. Run \"Pull files to hosting\" before disabling."
 
 msgid "Đang kiểm tra kết nối (PUT → HEAD → DELETE)…"
 msgstr "Testing connection (PUT → HEAD → DELETE)…"
@@ -25303,3 +25303,304 @@ msgstr "Location: %s"
 
 msgid "Sổ lưu bút chỉ nhận lời nhắn qua form trên trang."
 msgstr "The guestbook only accepts notes via the on-page form."
+
+msgid "Đẩy ảnh lên Cloudflare R2 và phục vụ qua CDN để giảm dung lượng hosting và tăng tốc tải trang."
+msgstr "Offload images to Cloudflare R2 and serve via CDN to save hosting storage and speed up page loads."
+
+msgid "Khai báo thông tin bucket, khoá R2 và tên miền public trong wp-config.php, sau đó bật và kiểm tra kết nối tại trang này."
+msgstr "Define your bucket, R2 keys, and public domain in wp-config.php, then enable and test the connection on this page."
+
+#: app/src/Cli/LacaMediaCommand.php:89
+msgid "Media Offload chưa bật hoặc thiếu thông tin kết nối R2 (nhập ở trang Media Offload hoặc khai báo hằng số LACA_R2_*)."
+msgstr "Media Offload is not enabled or R2 connection credentials are missing (enter them on the Media Offload page or define LACA_R2_* constants)."
+
+#: app/src/Cli/LacaMediaCommand.php:224
+msgid "Thiếu thông tin kết nối R2 (nhập ở trang Media Offload hoặc khai báo hằng số LACA_R2_*)."
+msgstr "Missing R2 connection credentials (enter them on the Media Offload page or define LACA_R2_* constants)."
+
+#: app/src/Features/MediaOffload/MediaOffload.php:1491
+#, php-format
+msgid "%1$d tệp chỉ còn trên R2 nhưng thiếu thông tin kết nối R2 — ảnh đang bị vỡ. %2$sNhập ở trang Media Offload hoặc khai báo hằng số%3$s."
+msgid_plural "%1$d tệp chỉ còn trên R2 nhưng thiếu thông tin kết nối R2 — ảnh đang bị vỡ. %2$sNhập ở trang Media Offload hoặc khai báo hằng số%3$s."
+msgstr[0] "%1$d file(s) exist only on R2 but R2 connection credentials are missing — images are broken. %2$sEnter credentials on the Media Offload page or define constants%3$s."
+msgstr[1] "%1$d file(s) exist only on R2 but R2 connection credentials are missing — images are broken. %2$sEnter credentials on the Media Offload page or define constants%3$s."
+
+#: app/src/Features/MediaOffload/OffloadBatch.php:45
+msgid "Thiếu thông tin kết nối R2 — hãy nhập ở trang Media Offload hoặc khai báo hằng số."
+msgstr "Missing R2 connection credentials — enter them on the Media Offload page or define constants."
+
+#: app/src/Features/MediaOffload/OffloadBatch.php:72
+msgid "Hãy bật Media Offload và nhập đủ thông tin kết nối R2 trước khi đẩy file."
+msgstr "Please enable Media Offload and enter all R2 connection credentials before pushing files."
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:108
+msgid "Account ID không hợp lệ: cần đúng 32 ký tự thập lục phân chữ thường (a–f, 0–9)."
+msgstr "Invalid Account ID: must be exactly 32 lowercase hexadecimal characters (a–f, 0–9)."
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:122
+msgid "Access Key ID không hợp lệ: chỉ gồm 20–64 ký tự chữ và số."
+msgstr "Invalid Access Key ID: must be 20–64 alphanumeric characters."
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:134
+msgid "Secret Access Key không hợp lệ: chỉ gồm 32–128 ký tự chữ và số."
+msgstr "Invalid Secret Access Key: must be 32–128 alphanumeric characters."
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:138
+msgid "Không thể mã hoá Secret Access Key (kiểm tra AUTH_KEY hoặc LACA_CRYPTO_KEY trong wp-config.php)."
+msgstr "Unable to encrypt Secret Access Key (check AUTH_KEY or LACA_CRYPTO_KEY in wp-config.php)."
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:157
+msgid "Tên Bucket không hợp lệ: dài 3–63 ký tự, chỉ dùng chữ thường, số và dấu gạch ngang (-)."
+msgstr "Invalid Bucket name: must be 3–63 characters using lowercase letters, numbers, and hyphens (-)."
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:189
+msgid "Public URL không hợp lệ: bắt buộc bắt đầu bằng https://, chỉ chứa tên miền và không kèm đường dẫn hay tham số."
+msgstr "Invalid Public URL: must start with https://, contain only a domain name, and have no path or query string."
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:234
+msgid "Chưa thể bật Media Offload vì thiếu thông tin kết nối R2. Hãy nhập ở khối \"Kết nối Cloudflare R2\" phía trên hoặc khai báo hằng số."
+msgstr "Cannot enable Media Offload because R2 credentials are missing. Enter them in the \"Cloudflare R2 Connection\" section above or define constants."
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:367
+msgid "Đang dùng giá trị khai báo trong wp-config.php / mu-plugin"
+msgstr "Using value defined in wp-config.php / mu-plugin"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:409
+msgid "Đã sao chép"
+msgstr "Copied"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:431
+msgid "Không giải mã được Secret Access Key (có thể salt trong wp-config.php đã đổi). Hãy nhập lại."
+msgstr "Could not decrypt Secret Access Key (wp-config.php salts may have changed). Please enter it again."
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:440
+msgid "Một số ô thông tin kết nối R2 chưa hợp lệ nên chưa được lưu:"
+msgstr "Some R2 connection fields are invalid and were not saved:"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:455
+msgid "Đã xoá thông tin kết nối Cloudflare R2 đã lưu trong quản trị."
+msgstr "Cleared Cloudflare R2 connection credentials stored in admin."
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:456
+msgid "Đã lưu thông tin kết nối Cloudflare R2."
+msgstr "Saved Cloudflare R2 connection credentials."
+
+#. translators: %s: comma-separated list of missing R2 credential names
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:471
+#, php-format
+msgid "Thiếu thông tin kết nối R2: %s — nhập ở trang Media Offload hoặc khai báo hằng số."
+msgstr "Missing R2 connection credentials: %s — enter them on the Media Offload page or define constants."
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:482
+msgid "Kết nối Cloudflare R2"
+msgstr "Cloudflare R2 Connection"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:484
+msgid "Secret Access Key được mã hoá AEAD (libsodium) khi lưu và không bao giờ in lại. Hằng số khai báo trong wp-config.php / mu-plugin luôn được ưu tiên hơn."
+msgstr "Secret Access Key is AEAD-encrypted (libsodium) when saved and is never displayed again. Constants defined in wp-config.php / mu-plugin always take priority."
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:495
+msgid "Account ID"
+msgstr "Account ID"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:504
+msgid "32 ký tự hex (a–f, 0–9)"
+msgstr "32 hex characters (a–f, 0–9)"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:520
+msgid "Access Key ID"
+msgstr "Access Key ID"
+
+#. translators: %s: last 4 characters of Access Key ID
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:526
+#, php-format
+msgid "•••••••• (4 ký tự cuối: %s)"
+msgstr "•••••••• (last 4 chars: %s)"
+
+#. translators: %s: last 4 characters of saved Access Key ID
+#. translators: %s: last 4 characters of decrypted Secret Access Key
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:529
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:562
+#, php-format
+msgid "•••••••• (đã lưu, 4 ký tự cuối: %s)"
+msgstr "•••••••• (saved, last 4 chars: %s)"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:531
+msgid "20–64 ký tự chữ và số"
+msgstr "20–64 alphanumeric characters"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:547
+msgid "Để trống nếu muốn giữ nguyên Access Key ID đã lưu."
+msgstr "Leave empty to keep the saved Access Key ID."
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:554
+msgid "Secret Access Key"
+msgstr "Secret Access Key"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:564
+msgid "32–128 ký tự chữ và số"
+msgstr "32–128 alphanumeric characters"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:579
+msgid "Chỉ ghi: không bao giờ hiển thị lại sau khi lưu. Để trống khi lưu để giữ nguyên khoá hiện có."
+msgstr "Write-only: never shown again after saving. Leave empty when saving to keep the existing key."
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:586
+msgid "Bucket"
+msgstr "Bucket"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:595
+msgid "vd: ten-site-media"
+msgstr "e.g. my-site-media"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:611
+msgid "Public URL"
+msgstr "Public URL"
+
+#. translators: %s: suggested HTTPS media subdomain URL
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:635
+#, php-format
+msgid "Bắt buộc dùng https://, chỉ tên miền (không kèm đường dẫn hay dấu / cuối), vd: %s"
+msgstr "Must use https://, domain only (no path or trailing slash), e.g. %s"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:646
+msgid "Xoá khoá đã lưu"
+msgstr "Clear saved keys"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:650
+msgid "Xoá toàn bộ thông tin kết nối R2 đang lưu trong quản trị (không ảnh hưởng hằng số trong wp-config.php)"
+msgstr "Delete all R2 connection credentials stored in admin (does not affect constants in wp-config.php)"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:659
+msgid "Lưu thông tin kết nối"
+msgstr "Save connection credentials"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:674
+msgid "Hướng dẫn kết nối Cloudflare R2 từng bước"
+msgstr "Step-by-step Cloudflare R2 setup guide"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:679
+msgid "Tạo tài khoản Cloudflare"
+msgstr "Create a Cloudflare account"
+
+#. translators: %s: full Cloudflare sign-up URL link
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:683
+#, php-format
+msgid "Đăng ký tài khoản miễn phí tại: %s"
+msgstr "Sign up for a free account at: %s"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:689
+msgid "Đưa tên miền về Cloudflare"
+msgstr "Move your domain to Cloudflare"
+
+#. translators: %s: full Cloudflare add-site documentation URL link
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:693
+#, php-format
+msgid "Thêm tên miền của bạn vào Cloudflare và đổi nameserver theo hướng dẫn: %s"
+msgstr "Add your domain to Cloudflare and update nameservers following the guide: %s"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:699
+msgid "Bật dịch vụ R2"
+msgstr "Enable Cloudflare R2"
+
+#. translators: 1: full Cloudflare R2 overview URL link, 2: full Cloudflare R2 pricing URL link
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:703
+#, php-format
+msgid "Cloudflare có thể yêu cầu gắn thẻ thanh toán kể cả khi dùng hoàn toàn trong gói miễn phí (10 GB lưu trữ, 1 triệu Class A, 10 triệu Class B mỗi tháng, không phí băng thông). Mở %1$s · Bảng giá: %2$s"
+msgstr "Cloudflare may require a payment card even when staying within the free tier (10 GB storage, 1M Class A, 10M Class B requests/month, zero egress fees). Open %1$s · Pricing: %2$s"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:710
+msgid "Tạo bucket mới"
+msgstr "Create a new bucket"
+
+#. translators: %s: full Cloudflare create-bucket documentation URL link
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:714
+#, php-format
+msgid "Đặt tên chữ thường (vd ten-site-media), chọn vị trí Asia-Pacific và Storage Class Standard. Tài liệu: %s — sau đó sao chép tên bucket vào ô Bucket ở form trên."
+msgstr "Use a lowercase name (e.g. my-site-media), choose Asia-Pacific location and Standard storage class. Docs: %s — then paste the bucket name into the Bucket field above."
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:720
+msgid "Gắn tên miền con làm CDN"
+msgstr "Connect a custom subdomain as CDN"
+
+#. translators: 1: suggested subdomain like media.example.com, 2: full custom domains docs link, 3: full https URL like https://media.example.com
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:724
+#, php-format
+msgid "Mở bucket → Settings → Custom Domains → Connect Domain, nhập %1$s (hướng dẫn: %2$s). Sau khi trạng thái chuyển Active, nhập %3$s vào ô Public URL."
+msgstr "Open bucket → Settings → Custom Domains → Connect Domain, enter %1$s (docs: %2$s). Once Active, enter %3$s in the Public URL field."
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:732
+msgid "Lấy Account ID"
+msgstr "Find your Account ID"
+
+#. translators: %s: full Cloudflare R2 overview URL link
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:736
+#, php-format
+msgid "Mở trang R2 Overview (%s), nhìn cột phải mục \"Account details\" và sao chép chuỗi Account ID (32 ký tự) vào ô Account ID."
+msgstr "Open the R2 Overview page (%s), check \"Account details\" in the right sidebar, and copy the 32-character Account ID into the Account ID field."
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:742
+msgid "Tạo API Token cho R2"
+msgstr "Create an R2 API Token"
+
+#. translators: 1: full Cloudflare R2 API tokens dashboard link, 2: full R2 API tokens docs link
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:746
+#, php-format
+msgid "Mở %1$s → Create API Token → chọn quyền Object Read & Write, giới hạn đúng bucket vừa tạo, TTL Forever → sao chép Access Key ID và Secret Access Key (Secret chỉ hiện 1 lần). Tài liệu: %2$s"
+msgstr "Open %1$s → Create API Token → choose Object Read & Write, scope it to your bucket, set TTL Forever → copy Access Key ID and Secret Access Key (Secret is shown only once). Docs: %2$s"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:753
+msgid "Cấu hình CORS cho bucket"
+msgstr "Configure bucket CORS policy"
+
+#. translators: %s: full Cloudflare R2 CORS docs URL link
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:757
+#, php-format
+msgid "Để trình chỉnh sửa ảnh/video hoạt động ổn định, mở bucket → Settings → CORS Policy (%s) và dán đoạn JSON mẫu dưới đây:"
+msgstr "For reliable media editor playback/editing, open bucket → Settings → CORS Policy (%s) and paste the JSON policy below:"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:769
+msgid "(Nên làm) Tạo Cache Rule cho tên miền media"
+msgstr "(Recommended) Add a Cache Rule for the media domain"
+
+#. translators: %s: full Cloudflare Cache Rules docs URL link
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:773
+#, php-format
+msgid "Đặt thời gian cache dài cho tên miền media tại Cloudflare Edge: %s"
+msgstr "Set long edge caching for your media subdomain on Cloudflare Edge: %s"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:779
+msgid "Lưu, kiểm tra kết nối và đẩy ảnh cũ"
+msgstr "Save, test connection, and push existing media"
+
+#. translators: %s: guide markdown path
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:783
+#, php-format
+msgid "Dán 5 giá trị vào form trên → bấm \"Lưu thông tin kết nối\" → bấm \"Kiểm tra kết nối\" → bật Media Offload ở phần cài đặt bên dưới → đẩy ảnh cũ bằng nút \"Đẩy file cũ lên R2\" hoặc lệnh wp laca-media push (xem thêm %s)."
+msgstr "Paste all 5 values into the form above → click \"Save connection credentials\" → click \"Test connection\" → enable Media Offload below → push existing files via \"Push existing files to R2\" or wp laca-media push (see %s)."
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:792
+msgid "Cách khác (nâng cao): khai báo hằng số PHP"
+msgstr "Alternative (advanced): define PHP constants"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:794
+msgid "Bạn có thể khai báo 5 hằng số dưới đây trong tệp wp-config.php hoặc wp-content/mu-plugins/laca-r2.php. Hằng số luôn được ưu tiên hơn giá trị nhập trong quản trị. Tuyệt đối KHÔNG commit tệp chứa khoá lên Git."
+msgstr "You can define the 5 constants below in wp-config.php or wp-content/mu-plugins/laca-r2.php. Constants always override values saved in admin. NEVER commit files containing credentials to Git."
+
+#. translators: 1: current admin page full URL, 2: guide file path inside theme
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:806
+#, php-format
+msgid "Tài liệu đầy đủ: trang cài đặt %1$s · tệp hướng dẫn %2$s trong thư mục theme."
+msgstr "Full documentation: settings page %1$s · guide file %2$s inside the theme directory."
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:115
+msgid "Nhập 5 thông tin kết nối ngay tại trang Media Offload (hoặc khai báo hằng số trong wp-config.php / mu-plugin), rồi bấm \"Kiểm tra kết nối\" và bật Offload."
+msgstr "Enter the 5 connection values directly on the Media Offload page (or define constants in wp-config.php / mu-plugin), then click \"Test connection\" and enable Offload."
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:742
+msgid "Cài đặt Offload"
+msgstr "Offload settings"
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:744
+msgid "Bật/tắt, thư mục gốc, loại tệp và cách xử lý khi chạm hạn mức."
+msgstr "Turn on/off, root folder, file types and what happens at the quota limit."

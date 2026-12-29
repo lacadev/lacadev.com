@@ -39,6 +39,7 @@
 @use "laca-dashboard";
 @use "chatbot-report";
 @use "config-guide";
+@use "media-offload";
 
 html :where(.wp-block) {
   max-width: 95% !important;

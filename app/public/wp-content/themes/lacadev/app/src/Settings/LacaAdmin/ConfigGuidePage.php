@@ -108,6 +108,14 @@ class ConfigGuidePage
                         ],
                     ],
                     [
+                        'title' => __('Media Offload (Cloudflare R2)', 'laca'),
+                        'url'   => self::url('page=laca-media-offload'),
+                        'steps' => [
+                            __('Đẩy ảnh lên Cloudflare R2 và phục vụ qua CDN để giảm dung lượng hosting và tăng tốc tải trang.', 'laca'),
+                            __('Nhập 5 thông tin kết nối ngay tại trang Media Offload (hoặc khai báo hằng số trong wp-config.php / mu-plugin), rồi bấm "Kiểm tra kết nối" và bật Offload.', 'laca'),
+                        ],
+                    ],
+                    [
                         'title' => __('Giao diện admin cho khách', 'laca'),
                         'url'   => self::url('page=laca-management-settings'),
                         'steps' => [

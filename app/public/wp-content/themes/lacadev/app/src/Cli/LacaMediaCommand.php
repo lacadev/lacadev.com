@@ -34,22 +34,35 @@ class LacaMediaCommand
         $quotaBytes = MediaOffload::getQuotaBytes();
         $counts     = MediaOffload::getAttachmentCounts();
 
+        $accSrc    = MediaOffload::credentialSource('LACA_R2_ACCOUNT_ID');
+        $akSrc     = MediaOffload::credentialSource('LACA_R2_ACCESS_KEY_ID');
+        $skSrc     = MediaOffload::credentialSource('LACA_R2_SECRET_ACCESS_KEY');
+        $bucketSrc = MediaOffload::credentialSource('LACA_R2_BUCKET');
+        $pubSrc    = MediaOffload::credentialSource('LACA_R2_PUBLIC_URL');
+
+        $skValue = $skSrc !== 'missing'
+            ? '***'
+            : (MediaOffload::secretDecryptFailed() ? 'DECRYPT_FAILED' : '-');
+
         $rows = [
-            ['key' => 'credentials',    'value' => $hasCreds ? 'OK' : 'MISSING (' . implode(', ', $missing) . ')'],
-            ['key' => 'enabled',        'value' => $settings['enabled'] ? 'true' : 'false'],
-            ['key' => 'active',         'value' => MediaOffload::isActive() ? 'true' : 'false'],
-            ['key' => 'bucket',         'value' => $hasCreds ? MediaOffload::getBucket() : '-'],
-            ['key' => 'public_url',     'value' => $hasCreds ? MediaOffload::getPublicUrl() : '-'],
-            ['key' => 'prefix',         'value' => $settings['prefix']],
-            ['key' => 'delete_local',   'value' => $settings['delete_local'] ? 'true' : 'false'],
-            ['key' => 'quota_gb',       'value' => (string) $settings['quota_gb'] . ' GB (' . $settings['on_quota'] . ')'],
-            ['key' => 'usage',          'value' => size_format($usageBytes, 2) . ' / ' . size_format($quotaBytes, 2)],
-            ['key' => 'offloaded',      'value' => (string) $counts['offloaded']],
-            ['key' => 'local_only',     'value' => (string) $counts['local']],
-            ['key' => 'local_deleted',  'value' => (string) $counts['local_deleted']],
+            ['key' => 'credentials',       'value' => $hasCreds ? 'OK' : 'MISSING (' . implode(', ', $missing) . ')', 'source' => '-'],
+            ['key' => 'account_id',        'value' => $accSrc !== 'missing' ? MediaOffload::getNonSecretCredential('LACA_R2_ACCOUNT_ID') : '-', 'source' => $accSrc],
+            ['key' => 'access_key_id',     'value' => $akSrc !== 'missing' ? '***' . MediaOffload::getCredentialLast4('LACA_R2_ACCESS_KEY_ID') : '-', 'source' => $akSrc],
+            ['key' => 'secret_access_key', 'value' => $skValue, 'source' => $skSrc],
+            ['key' => 'bucket',            'value' => $bucketSrc !== 'missing' ? MediaOffload::getBucket() : '-', 'source' => $bucketSrc],
+            ['key' => 'public_url',        'value' => $pubSrc !== 'missing' ? MediaOffload::getPublicUrl() : '-', 'source' => $pubSrc],
+            ['key' => 'enabled',           'value' => $settings['enabled'] ? 'true' : 'false', 'source' => '-'],
+            ['key' => 'active',            'value' => MediaOffload::isActive() ? 'true' : 'false', 'source' => '-'],
+            ['key' => 'prefix',            'value' => $settings['prefix'], 'source' => '-'],
+            ['key' => 'delete_local',      'value' => $settings['delete_local'] ? 'true' : 'false', 'source' => '-'],
+            ['key' => 'quota_gb',          'value' => (string) $settings['quota_gb'] . ' GB (' . $settings['on_quota'] . ')', 'source' => '-'],
+            ['key' => 'usage',             'value' => size_format($usageBytes, 2) . ' / ' . size_format($quotaBytes, 2), 'source' => '-'],
+            ['key' => 'offloaded',         'value' => (string) $counts['offloaded'], 'source' => '-'],
+            ['key' => 'local_only',        'value' => (string) $counts['local'], 'source' => '-'],
+            ['key' => 'local_deleted',     'value' => (string) $counts['local_deleted'], 'source' => '-'],
         ];
 
-        self::formatTable($rows, ['key', 'value']);
+        self::formatTable($rows, ['key', 'value', 'source']);
     }
 
     /**
@@ -73,7 +86,7 @@ class LacaMediaCommand
     public function push(array $args = [], array $assocArgs = []): void
     {
         if (!MediaOffload::isActive()) {
-            self::cli('error', __('Media Offload chưa bật hoặc thiếu hằng số LACA_R2_* trong wp-config.php.', 'laca'));
+            self::cli('error', __('Media Offload chưa bật hoặc thiếu thông tin kết nối R2 (nhập ở trang Media Offload hoặc khai báo hằng số LACA_R2_*).', 'laca'));
             return;
         }
 
@@ -208,7 +221,7 @@ class LacaMediaCommand
     {
         $client = MediaOffload::createClient();
         if (!$client instanceof R2Client) {
-            self::cli('error', __('Thiếu hằng số LACA_R2_* trong wp-config.php.', 'laca'));
+            self::cli('error', __('Thiếu thông tin kết nối R2 (nhập ở trang Media Offload hoặc khai báo hằng số LACA_R2_*).', 'laca'));
             return;
         }
 

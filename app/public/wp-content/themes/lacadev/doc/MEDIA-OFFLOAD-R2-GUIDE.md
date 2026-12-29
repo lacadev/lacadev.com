@@ -66,9 +66,39 @@ Theme đã gửi sẵn header `Cache-Control: public, max-age=31536000, immutabl
 
 ---
 
-## 6. Thêm 5 hằng số vào `wp-config.php`
+## 6. Nhập thông tin kết nối Cloudflare R2
 
-Mở tệp `wp-config.php` trên máy chủ hosting và thêm 5 hằng số sau **phía trên** dòng `/* That's all, stop editing! Happy publishing. */`:
+Bạn có thể cấu hình 5 thông tin kết nối R2 theo **Cách A** (nhập trực tiếp trong trang admin, khuyên dùng cho mọi site) hoặc **Cách B** (khai báo hằng số trong `wp-config.php` / mu-plugin). **Hằng số luôn có độ ưu tiên cao hơn** giá trị nhập trong trang admin.
+
+### Cách A — Nhập trong trang admin (khuyên dùng)
+
+1. Mở trực tiếp trang **Media Offload** trong quản trị WordPress:
+   `https://<domain>/wp-admin/admin.php?page=laca-media-offload`
+   *(Menu: **Laca Admin → Media Offload**).*
+2. Trên trang này cũng có sẵn mục **Hướng dẫn kết nối Cloudflare R2 từng bước** kèm đầy đủ đường dẫn Cloudflare và mẫu JSON CORS khớp với tên miền hiện tại:
+   - Tạo tài khoản Cloudflare: <https://dash.cloudflare.com/sign-up>
+   - Đưa tên miền về Cloudflare: <https://developers.cloudflare.com/fundamentals/manage-domains/add-site/>
+   - Bật R2 & bảng giá: <https://dash.cloudflare.com/?to=/:account/r2/overview> · <https://developers.cloudflare.com/r2/pricing/>
+   - Tạo bucket: <https://developers.cloudflare.com/r2/buckets/create-buckets/>
+   - Gắn Custom Domain `media.<domain>`: <https://developers.cloudflare.com/r2/buckets/public-buckets/#custom-domains>
+   - Lấy Account ID tại R2 Overview: <https://dash.cloudflare.com/?to=/:account/r2/overview>
+   - Tạo API Token (Object Read & Write, giới hạn đúng bucket, TTL Forever): <https://dash.cloudflare.com/?to=/:account/r2/api-tokens> · <https://developers.cloudflare.com/r2/api/tokens/>
+   - Cấu hình CORS cho bucket: <https://developers.cloudflare.com/r2/buckets/cors/>
+   - Tạo Cache Rule cho tên miền `media.<domain>`: <https://developers.cloudflare.com/cache/how-to/cache-rules/>
+3. Dán 5 giá trị vào khối **Kết nối Cloudflare R2** ở đầu trang (`Account ID`, `Access Key ID`, `Secret Access Key`, `Bucket`, `Public URL`) rồi nhấn **Lưu thông tin kết nối**.
+4. Nhấn **Kiểm tra kết nối**, sau đó bật **Media Offload** ở phần cài đặt bên dưới và chạy **Đẩy file cũ lên R2** (hoặc `wp laca-media push`).
+
+> **Cơ chế mã hoá & bảo mật (chỉ ghi):**
+> - Dữ liệu được lưu vào option `laca_media_offload_secret_keys` (`autoload = no`). Riêng `Secret Access Key` được mã hoá AEAD bằng `App\Helpers\Crypto::encryptTagged()` (định dạng `laca:v2:...`, khoá lấy từ hằng số `LACA_CRYPTO_KEY` nếu có, hoặc dẫn xuất HKDF từ `AUTH_KEY` + `SECURE_AUTH_SALT` trong `wp-config.php`).
+> - Giao diện **chỉ ghi**: sau khi lưu, ô `Secret Access Key` luôn trống (không in thuộc tính `value`), chỉ hiển thị 4 ký tự cuối trong placeholder để đối chiếu. Để trống khi lưu lại sẽ giữ nguyên Secret hiện tại; dùng ô **Xoá khoá đã lưu** nếu muốn xoá toàn bộ option.
+> - Option này nằm trong danh sách cấm xuất/nhập tuyệt đối (`ConfigRegistry::NEVER_ALLOWED_EXACT`, `ConfigExportImport::SECRET_BLOCKLIST`) kể cả khi xuất kèm secret, và được ẩn giá trị (`***`) trong `ConfigChangeLog`.
+> - **Cảnh báo đổi salt:** Nếu đổi `AUTH_KEY` / `SECURE_AUTH_SALT` hoặc `LACA_CRYPTO_KEY` trong `wp-config.php` (hoặc chuyển sang site mới với bộ salt khác), hệ thống sẽ không giải mã được Secret đã lưu và hiện cảnh báo đỏ — chỉ cần nhập lại **Secret Access Key** rồi nhấn **Lưu thông tin kết nối**.
+
+### Cách B — `wp-config.php` hoặc mu-plugin (ưu tiên cao hơn)
+
+Phù hợp cho môi trường triển khai bằng CI/CD, hạ tầng quản lý secret theo file hoặc khi muốn khoá cấu hình không cho sửa từ giao diện admin.
+
+Thêm 5 hằng số sau vào tệp `wp-config.php` (**phía trên** dòng `/* That's all, stop editing! Happy publishing. */`) HOẶC tạo tệp `wp-content/mu-plugins/laca-r2.php`:
 
 ```php
 define('LACA_R2_ACCOUNT_ID', 'your_cloudflare_account_id');
@@ -78,9 +108,10 @@ define('LACA_R2_BUCKET', 'ten-bucket');
 define('LACA_R2_PUBLIC_URL', 'https://media.example.com'); // không có dấu / ở cuối
 ```
 
-> **Bảo mật:** Khóa bí mật chỉ nằm trong `wp-config.php` (không lưu vào database, không hiển thị trên giao diện admin, không nằm trong gói export cấu hình và **tuyệt đối không commit `wp-config.php` lên Git**).
->
-> **Cảnh báo quan trọng:** **Không xoá hoặc đổi 5 hằng số `LACA_R2_*` khi vẫn còn tệp đã xoá bản trên hosting (`local_deleted`)** — mọi ảnh chỉ còn nằm trên R2 sẽ bị vỡ ngay lập tức. Hãy chạy **Kéo file về hosting** (`wp laca-media pull`) trước khi gỡ hằng số.
+> **Bảo mật & ưu tiên:**
+> - **Tuyệt đối không commit** `wp-config.php` hoặc `wp-content/mu-plugins/laca-r2.php` chứa khoá thật lên Git.
+> - Hằng số nào được khai báo khác rỗng sẽ **tự động ghi đè** giá trị nhập trong admin (ô tương ứng trên trang cài đặt sẽ bị khoá và ghi rõ đang dùng hằng số).
+> - **Cảnh báo quan trọng:** **Không xoá hoặc đổi 5 hằng số `LACA_R2_*` (hoặc xoá khoá đã lưu) khi vẫn còn tệp đã xoá bản trên hosting (`local_deleted`)** — mọi ảnh chỉ còn nằm trên R2 sẽ bị vỡ ngay lập tức. Hãy chạy **Kéo file về hosting** (`wp laca-media pull`) trước khi gỡ thông tin kết nối.
 
 ---
 
@@ -153,7 +184,8 @@ Từ lúc này, mọi tệp mới upload vào Media (sau khi bộ tối ưu WebP
 
 | Triệu chứng | Nguyên nhân thường gặp | Cách xử lý |
 | --- | --- | --- |
-| Lỗi **HTTP 403 `SignatureDoesNotMatch`** khi test hoặc đẩy tệp | Sai `LACA_R2_ACCESS_KEY_ID` / `LACA_R2_SECRET_ACCESS_KEY`, sai `LACA_R2_ACCOUNT_ID`, hoặc đồng hồ hệ thống server lệch quá 15 phút | Kiểm tra lại 5 hằng số trong `wp-config.php` (không dư khoảng trắng); kiểm tra `date -u` trên server và bật đồng bộ NTP |
+| **Không giải mã được Secret** (thông báo đỏ trên trang Media Offload) | `AUTH_KEY` / `SECURE_AUTH_SALT` hoặc `LACA_CRYPTO_KEY` trong `wp-config.php` đã thay đổi (hoặc chuyển sang môi trường có salt khác) | Vào **Laca Admin → Media Offload**, nhập lại **Secret Access Key** rồi bấm **Lưu thông tin kết nối** (hoặc khai báo hằng số `LACA_R2_SECRET_ACCESS_KEY`) |
+| Lỗi **HTTP 403 `SignatureDoesNotMatch`** khi test hoặc đẩy tệp | Sai `Account ID` / `Access Key ID` / `Secret Access Key`, hoặc đồng hồ hệ thống server lệch quá 15 phút | Kiểm tra lại thông tin đã nhập trong trang Media Offload hoặc 5 hằng số trong `wp-config.php` (không dư khoảng trắng); kiểm tra `date -u` trên server và bật đồng bộ NTP |
 | Ảnh bị vỡ (404/ERR_NAME_NOT_RESOLVED) ngay sau khi bật | Custom domain `media.<domain>` chưa chuyển sang trạng thái **Active** trên Cloudflare, hoặc `LACA_R2_PUBLIC_URL` sai tên miền | Vào bucket R2 → **Settings → Custom Domains** chờ trạng thái **Active**; thử mở trực tiếp 1 URL ảnh trên trình duyệt |
 | Video từ `media.<domain>` bị chặn phát (lỗi Console CSP) | `Content-Security-Policy` thiếu domain CDN trong `media-src` | Xác nhận module đang bật (`SecurityHeaders` tự thêm origin của `LACA_R2_PUBLIC_URL` vào `media-src`) và xoá cache trang (LiteSpeed/Cloudflare) |
 | Upload mới không lên R2 nữa, vẫn lưu ở hosting | Dung lượng đã chạm ngưỡng `quota_gb` (mặc định 9,5 GB) với `on_quota = local`, hoặc video > 50 MB | Vào **Laca Admin → Media Offload** kiểm tra thanh dung lượng, nhấn **Tính lại**, hoặc nâng ngưỡng / đổi sang `continue` |
@@ -163,19 +195,22 @@ Từ lúc này, mọi tệp mới upload vào Media (sau khi bộ tối ưu WebP
 
 ## 14. Tham chiếu kỹ thuật (Hằng số, Option, WP-CLI)
 
-### Hằng số trong `wp-config.php`
+### Hằng số trong `wp-config.php` hoặc mu-plugin (ưu tiên cao hơn trang admin)
 | Hằng số | Bắt buộc | Mô tả |
 | --- | --- | --- |
-| `LACA_R2_ACCOUNT_ID` | Có | Cloudflare Account ID (dùng làm endpoint `https://{ACCOUNT_ID}.r2.cloudflarestorage.com`) |
-| `LACA_R2_ACCESS_KEY_ID` | Có | R2 API Access Key ID |
-| `LACA_R2_SECRET_ACCESS_KEY` | Có | R2 API Secret Access Key (chỉ đọc từ hằng số, không lưu DB) |
-| `LACA_R2_BUCKET` | Có | Tên bucket R2 |
-| `LACA_R2_PUBLIC_URL` | Có | URL custom domain công khai gắn vào bucket (ví dụ `https://media.example.com`) |
+| `LACA_R2_ACCOUNT_ID` | Có* | Cloudflare Account ID (dùng làm endpoint `https://{ACCOUNT_ID}.r2.cloudflarestorage.com`) |
+| `LACA_R2_ACCESS_KEY_ID` | Có* | R2 API Access Key ID |
+| `LACA_R2_SECRET_ACCESS_KEY` | Có* | R2 API Secret Access Key (ưu tiên hằng số; nếu không khai báo sẽ giải mã từ option `laca_media_offload_secret_keys`) |
+| `LACA_R2_BUCKET` | Có* | Tên bucket R2 |
+| `LACA_R2_PUBLIC_URL` | Có* | URL custom domain công khai gắn vào bucket (ví dụ `https://media.example.com`) |
+
+*\* Bắt buộc phải có giá trị từ hằng số **hoặc** đã nhập trong trang **Laca Admin → Media Offload**.*
 
 ### Option & Post Meta
 | Khoá | Loại | Mô tả |
 | --- | --- | --- |
 | `laca_media_offload` | `wp_options` | Cài đặt không nhạy cảm (`enabled`, `prefix`, `types`, `delete_local`, `quota_gb`, `on_quota`) |
+| `laca_media_offload_secret_keys` | `wp_options` | Thông tin kết nối R2 nhập từ admin (`autoload = no`; `secret_access_key` mã hoá `laca:v2:...` bằng `App\Helpers\Crypto`, bị chặn tuyệt đối khỏi export/import) |
 | `laca_media_offload_usage` | `wp_options` | Tổng số byte đã đẩy lên R2 (cập nhật cộng/trừ, có nút Tính lại) |
 | `laca_media_offload_orphans` | `wp_options` | Hàng đợi key xoá thất bại trên R2 để cron `laca_media_offload_cleanup_orphans` thử lại mỗi ngày |
 | `_laca_offload` | `wp_postmeta` | Trạng thái lưu trữ của từng attachment (`provider`, `bucket`, `prefix`, `files`, `local_deleted`, `at`) |

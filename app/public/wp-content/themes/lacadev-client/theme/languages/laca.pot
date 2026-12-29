@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-27T13:31:50+00:00\n"
+"POT-Creation-Date: 2026-12-29T06:20:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -438,38 +438,38 @@ msgstr ""
 msgid "Di trú Crypto v2 hoàn tất."
 msgstr ""
 
-#: app/src/Cli/LacaMediaCommand.php:76
-msgid "Media Offload chưa bật hoặc thiếu hằng số LACA_R2_* trong wp-config.php."
+#: app/src/Cli/LacaMediaCommand.php:89
+msgid "Media Offload chưa bật hoặc thiếu thông tin kết nối R2 (nhập ở trang Media Offload hoặc khai báo hằng số LACA_R2_*)."
 msgstr ""
 
-#: app/src/Cli/LacaMediaCommand.php:105
+#: app/src/Cli/LacaMediaCommand.php:118
 msgid "Đã chạm ngưỡng hạn mức dung lượng, dừng đẩy thêm tệp."
 msgstr ""
 
 #. translators: 1: processed count, 2: uploaded count, 3: skipped count, 4: failed count
-#: app/src/Cli/LacaMediaCommand.php:117
+#: app/src/Cli/LacaMediaCommand.php:130
 #, php-format
 msgid "Hoàn tất push: đã xử lý %1$d (đẩy lên: %2$d, bỏ qua: %3$d, lỗi: %4$d)."
 msgstr ""
 
 #. translators: 1: processed count, 2: succeeded count, 3: restored files, 4: failed count
-#: app/src/Cli/LacaMediaCommand.php:180
+#: app/src/Cli/LacaMediaCommand.php:193
 #, php-format
 msgid "Hoàn tất pull: đã xử lý %1$d (thành công: %2$d, tải lại: %3$d tệp, lỗi: %4$d)."
 msgstr ""
 
-#: app/src/Cli/LacaMediaCommand.php:211
-msgid "Thiếu hằng số LACA_R2_* trong wp-config.php."
+#: app/src/Cli/LacaMediaCommand.php:224
+msgid "Thiếu thông tin kết nối R2 (nhập ở trang Media Offload hoặc khai báo hằng số LACA_R2_*)."
 msgstr ""
 
 #. translators: 1: missing count, 2: valid files count, 3: checked attachments count
-#: app/src/Cli/LacaMediaCommand.php:273
+#: app/src/Cli/LacaMediaCommand.php:286
 #, php-format
 msgid "Phát hiện %1$d tệp thiếu hoặc lệch kích thước (hợp lệ: %2$d tệp, đã kiểm: %3$d attachment)."
 msgstr ""
 
 #. translators: 1: valid files count, 2: checked attachments count
-#: app/src/Cli/LacaMediaCommand.php:286
+#: app/src/Cli/LacaMediaCommand.php:299
 #, php-format
 msgid "Xác minh sạch: %1$d tệp trên %2$d attachment đều hợp lệ trên R2."
 msgstr ""
@@ -1014,8 +1014,8 @@ msgstr ""
 #: app/src/Databases/ContactFormTable.php:157
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:354
 #: app/src/Features/FrontendChatbot/ChatbotLead.php:112
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:175
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:282
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:183
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:283
 #: theme/page_templates/template-contact.php:167
 msgid "Nội dung"
 msgstr ""
@@ -1211,6 +1211,7 @@ msgstr ""
 #: app/src/Features/LacaSeo/Modules/SetupWizard/SetupWizard.php:104
 #: app/src/Features/LacaSeo/Schema/Pro/UrlParser.php:21
 #: app/src/Features/MediaOffload/OffloadBatch.php:30
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:66
 #: app/src/Features/Shop/Shipping/Admin/ShippingMetaBox.php:720
 #: app/src/Features/Shop/Support/ShopGuide.php:981
 #: app/src/Features/Shop/Support/ShopHealthAjax.php:54
@@ -1288,9 +1289,9 @@ msgstr ""
 #: app/src/Features/ContactForm/ContactFormManager.php:116
 #: app/src/Features/DiscordHub/AdminPage.php:258
 #: app/src/Features/LacaSeo/Admin/AdminPage.php:161
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:138
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:327
 #: app/src/Features/PostAudio/PostAudioManager.php:156
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:366
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:374
 #: app/src/Settings/LacaAdmin/LacaDashboard.php:88
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:48
 #: app/src/Settings/LacaTools/Management/SystemInfoPage.php:78
@@ -1356,8 +1357,8 @@ msgstr ""
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:691
 #: app/src/Features/PostAudio/PostAudioManager.php:463
 #: app/src/Settings/LacaTools/Management/ConfigChangeLog.php:139
-#: app/src/Settings/LacaTools/Management/ConfigExportImport.php:50
-#: app/src/Settings/LacaTools/Management/ConfigExportImport.php:106
+#: app/src/Settings/LacaTools/Management/ConfigExportImport.php:51
+#: app/src/Settings/LacaTools/Management/ConfigExportImport.php:107
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:764
 #: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:73
 #: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:481
@@ -2203,8 +2204,8 @@ msgstr ""
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:36
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:37
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:93
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:179
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:305
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:187
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:307
 msgid "Custom Post Types"
 msgstr ""
 
@@ -3858,6 +3859,8 @@ msgstr ""
 
 #: app/src/Features/GoogleServices/GuideContent.php:376
 #: app/src/Features/GoogleServices/GuideContent.php:384
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:410
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:1011
 #: app/src/Features/Shop/Payment/BankTransfer.php:313
 #: app/src/Settings/LacaTools/Management/SystemInfoPage.php:564
 #: app/src/Settings/LacaTools/Management/SystemInfoPage.php:570
@@ -4584,23 +4587,23 @@ msgid "Thiết lập"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Admin/AdminPage.php:181
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:284
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:292
 msgid "Cài đặt chung"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Admin/AdminPage.php:182
 #: app/src/Features/LacaSeo/Modules/AdminBar/AdminBarMenu.php:48
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:273
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:281
 msgid "Tiêu đề & Meta"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Admin/AdminPage.php:183
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:294
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:302
 msgid "Sitemap"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Admin/AdminPage.php:187
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:303
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:311
 msgid "Công cụ"
 msgstr ""
 
@@ -4826,8 +4829,8 @@ msgstr ""
 
 #: app/src/Features/LacaSeo/Admin/Metabox/PostMetabox.php:244
 #: app/src/Features/LacaSeo/Admin/Metabox/TermMetabox.php:156
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:238
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:285
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:246
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:286
 msgid "Nâng cao"
 msgstr ""
 
@@ -6015,7 +6018,7 @@ msgid "Danh mục %1$s – %2$s"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/AdminBar/AdminBarMenu.php:32
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:269
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:277
 #: app/src/Settings/LacaAdmin/LacaDashboard.php:502
 #: app/src/Settings/LacaAdmin/UiKitPage.php:289
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:177
@@ -6467,12 +6470,12 @@ msgid "Locations Sitemap %1$s %2$s"
 msgstr ""
 
 #. translators: %s: site name
-#: app/src/Features/MediaOffload/MediaOffload.php:1290
+#: app/src/Features/MediaOffload/MediaOffload.php:1460
 #, php-format
 msgid "[%s] Media Offload R2 đã chạm ngưỡng hạn mức"
 msgstr ""
 
-#: app/src/Features/MediaOffload/MediaOffload.php:1293
+#: app/src/Features/MediaOffload/MediaOffload.php:1463
 #, php-format
 msgid ""
 "Dung lượng Media Offload trên Cloudflare R2 hiện là %1$s GB / ngưỡng %2$s GB.\n"
@@ -6482,25 +6485,25 @@ msgid ""
 "Xem cài đặt: %3$s"
 msgstr ""
 
-#: app/src/Features/MediaOffload/MediaOffload.php:1321
+#: app/src/Features/MediaOffload/MediaOffload.php:1491
 #, php-format
-msgid "%1$d tệp chỉ còn trên R2 nhưng thiếu cấu hình R2 trong wp-config.php — ảnh đang bị vỡ. %2$sXem cài đặt & hướng dẫn%3$s."
-msgid_plural "%1$d tệp chỉ còn trên R2 nhưng thiếu cấu hình R2 trong wp-config.php — ảnh đang bị vỡ. %2$sXem cài đặt & hướng dẫn%3$s."
+msgid "%1$d tệp chỉ còn trên R2 nhưng thiếu thông tin kết nối R2 — ảnh đang bị vỡ. %2$sNhập ở trang Media Offload hoặc khai báo hằng số%3$s."
+msgid_plural "%1$d tệp chỉ còn trên R2 nhưng thiếu thông tin kết nối R2 — ảnh đang bị vỡ. %2$sNhập ở trang Media Offload hoặc khai báo hằng số%3$s."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: used GB, 2: quota GB, 3: link open tag, 4: link close tag
-#: app/src/Features/MediaOffload/MediaOffload.php:1342
+#: app/src/Features/MediaOffload/MediaOffload.php:1512
 #, php-format
 msgid "Media Offload R2 đã chạm ngưỡng hạn mức (%1$s GB / %2$s GB). File mới đang được lưu trên hosting để tránh phát sinh phí. %3$sMở cài đặt Media Offload%4$s."
 msgstr ""
 
-#: app/src/Features/MediaOffload/MediaOffload.php:1355
+#: app/src/Features/MediaOffload/MediaOffload.php:1525
 msgid "Video lớn hơn 50MB không tự động đẩy lên R2 (nên đăng YouTube và nhúng youtube-nocookie). File vẫn được lưu an toàn trên hosting."
 msgstr ""
 
 #: app/src/Features/MediaOffload/OffloadBatch.php:45
-msgid "Chưa cấu hình đủ 5 hằng số LACA_R2_* trong wp-config.php."
+msgid "Thiếu thông tin kết nối R2 — hãy nhập ở trang Media Offload hoặc khai báo hằng số."
 msgstr ""
 
 #. translators: 1: step name (PUT/HEAD/DELETE), 2: HTTP status code or error
@@ -6514,233 +6517,369 @@ msgid "Kết nối thành công (PUT → HEAD → DELETE tệp thử hợp lệ)
 msgstr ""
 
 #: app/src/Features/MediaOffload/OffloadBatch.php:72
-msgid "Hãy bật Media Offload và cấu hình đủ hằng số trước khi đẩy file."
+msgid "Hãy bật Media Offload và nhập đủ thông tin kết nối R2 trước khi đẩy file."
 msgstr ""
 
 #: app/src/Features/MediaOffload/OffloadBatch.php:115
 msgid "Đã tính lại dung lượng sử dụng."
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:30
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:38
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:111
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:300
 msgid "Media Offload (Cloudflare R2)"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:31
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:39
 msgid "Media Offload"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:71
-msgid "Chưa thể bật Media Offload vì thiếu hằng số LACA_R2_* trong wp-config.php."
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:67
+msgid "Không có quyền"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:108
+msgid "Account ID không hợp lệ: cần đúng 32 ký tự thập lục phân chữ thường (a–f, 0–9)."
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:122
+msgid "Access Key ID không hợp lệ: chỉ gồm 20–64 ký tự chữ và số."
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:134
+msgid "Secret Access Key không hợp lệ: chỉ gồm 32–128 ký tự chữ và số."
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:138
+msgid "Không thể mã hoá Secret Access Key (kiểm tra AUTH_KEY hoặc LACA_CRYPTO_KEY trong wp-config.php)."
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:157
+msgid "Tên Bucket không hợp lệ: dài 3–63 ký tự, chỉ dùng chữ thường, số và dấu gạch ngang (-)."
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:189
+msgid "Public URL không hợp lệ: bắt buộc bắt đầu bằng https://, chỉ chứa tên miền và không kèm đường dẫn hay tham số."
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:234
+msgid "Chưa thể bật Media Offload vì thiếu thông tin kết nối R2. Hãy nhập ở khối \"Kết nối Cloudflare R2\" phía trên hoặc khai báo hằng số."
 msgstr ""
 
 #. translators: %d: number of attachments without local copy on hosting
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:86
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:249
 #, php-format
 msgid "Không thể tắt Media Offload vì còn %d tệp đã xoá bản trên hosting. Hãy chạy \"Kéo file về hosting\" trước khi tắt."
 msgid_plural "Không thể tắt Media Offload vì còn %d tệp đã xoá bản trên hosting. Hãy chạy \"Kéo file về hosting\" trước khi tắt."
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:155
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:367
+msgid "Đang dùng giá trị khai báo trong wp-config.php / mu-plugin"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:399
 msgid "Đang kiểm tra kết nối (PUT → HEAD → DELETE)…"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:156
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:400
 msgid "Đang tính lại dung lượng…"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:157
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:401
 msgid "Đang đẩy file cũ lên R2…"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:158
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:402
 msgid "Đang kéo file về hosting…"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:159
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:403
 msgid "Đang dừng sau lô hiện tại…"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:160
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:404
 msgid "Đã dừng."
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:161
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:405
 msgid "Đã chạm hạn mức dung lượng, dừng đẩy thêm file mới."
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:162
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:406
 msgid "Hoàn tất đẩy file cũ lên R2."
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:163
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:407
 msgid "Hoàn tất kéo file về hosting."
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:164
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:408
 msgid "Lỗi kết nối khi gửi yêu cầu AJAX."
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:165
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:409
+#: app/src/Features/Shop/Payment/BankTransfer.php:314
+#: app/src/Features/Shop/Shipping/Front/OrderTracking.php:130
+msgid "Đã sao chép"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:411
 msgid "Kéo file về hosting sẽ tải lại các bản đã xoá, xác minh đủ kích thước rồi xoá bản trên R2 và gỡ meta offload. Tiếp tục?"
 msgstr ""
 
 #. translators: 1: processed count, 2: succeeded count, 3: skipped count, 4: failed count
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:167
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:413
 #, php-format
 msgid "Đã xử lý: %1$d (thành công: %2$d, bỏ qua: %3$d, lỗi: %4$d)"
 msgstr ""
 
 #. translators: 1: processed count, 2: succeeded count, 3: restored files, 4: failed count
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:169
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:415
 #, php-format
 msgid "Đã xử lý: %1$d (thành công: %2$d, tải lại: %3$d tệp, lỗi: %4$d)"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:174
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:420
 msgid "Media Offload — Cloudflare R2 & CDN"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:176
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:422
 msgid "Tự động đẩy ảnh/video lên Cloudflare R2 và phục vụ qua domain CDN. Mỗi tệp tự ghi nhận vị trí lưu trong meta _laca_offload nên bật/tắt hoặc đầy hạn mức không làm hỏng ảnh cũ."
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:184
-msgid "Chưa cấu hình:"
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:431
+msgid "Không giải mã được Secret Access Key (có thể salt trong wp-config.php đã đổi). Hãy nhập lại."
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:185
-msgid "Thiếu hằng số kết nối R2 trong tệp wp-config.php. Khóa bí mật chỉ khai báo bằng hằng số PHP, không lưu trong cơ sở dữ liệu."
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:440
+msgid "Một số ô thông tin kết nối R2 chưa hợp lệ nên chưa được lưu:"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:188
-msgid "Các hằng số còn thiếu:"
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:455
+msgid "Đã xoá thông tin kết nối Cloudflare R2 đã lưu trong quản trị."
 msgstr ""
 
-#. translators: %s: guide file path
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:195
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:456
+msgid "Đã lưu thông tin kết nối Cloudflare R2."
+msgstr ""
+
+#. translators: %s: comma-separated list of missing R2 credential names
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:471
 #, php-format
-msgid "Xem hướng dẫn cài đặt từng bước tại tệp %s trong thư mục theme."
+msgid "Thiếu thông tin kết nối R2: %s — nhập ở trang Media Offload hoặc khai báo hằng số."
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:203
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:483
 msgid "Trạng thái kết nối & Dung lượng"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:207
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:489
 msgid "Trạng thái module"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:210
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:492
 msgid "Đang bật (hoạt động)"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:212
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:494
 msgid "Đang tắt (dùng URL hosting)"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:217
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:499
 msgid "Bucket R2"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:221
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:503
 msgid "Domain CDN công khai"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:225
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:507
 msgid "Dung lượng đã dùng / Hạn mức"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:235
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:517
 #: app/src/Settings/LacaAdmin/LacaDashboard.php:445
 #: app/src/Settings/LacaTools/Management/StorageHealth.php:485
 msgid "Tính lại"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:241
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:523
 msgid "Lưu ý: Cloudflare R2 không tự chặn ở mức miễn phí 10GB (vượt mức tính $0,015/GB/tháng). Ngưỡng mặc định 9,5GB giúp tự chuyển về hosting trước khi phát sinh phí."
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:246
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:528
 msgid "Số lượng tệp Media"
 msgstr ""
 
 #. translators: 1: offloaded count, 2: local count, 3: local-deleted count
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:251
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:533
 #, php-format
 msgid "Đang ở R2: %1$d · Đang ở hosting: %2$d · Đã xoá bản hosting: %3$d"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:263
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:550
+msgid "Kết nối Cloudflare R2"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:552
+msgid "Secret Access Key được mã hoá AEAD (libsodium) khi lưu và không bao giờ in lại. Hằng số khai báo trong wp-config.php / mu-plugin luôn được ưu tiên hơn."
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:563
+msgid "Account ID"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:572
+msgid "32 ký tự hex (a–f, 0–9)"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:588
+msgid "Access Key ID"
+msgstr ""
+
+#. translators: %s: last 4 characters of Access Key ID
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:594
+#, php-format
+msgid "•••••••• (4 ký tự cuối: %s)"
+msgstr ""
+
+#. translators: %s: last 4 characters of saved Access Key ID
+#. translators: %s: last 4 characters of decrypted Secret Access Key
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:597
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:630
+#, php-format
+msgid "•••••••• (đã lưu, 4 ký tự cuối: %s)"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:599
+msgid "20–64 ký tự chữ và số"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:615
+msgid "Để trống nếu muốn giữ nguyên Access Key ID đã lưu."
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:622
+msgid "Secret Access Key"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:632
+msgid "32–128 ký tự chữ và số"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:647
+msgid "Chỉ ghi: không bao giờ hiển thị lại sau khi lưu. Để trống khi lưu để giữ nguyên khoá hiện có."
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:654
+msgid "Bucket"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:663
+msgid "vd: ten-site-media"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:679
+msgid "Public URL"
+msgstr ""
+
+#. translators: %s: suggested HTTPS media subdomain URL
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:703
+#, php-format
+msgid "Bắt buộc dùng https://, chỉ tên miền (không kèm đường dẫn hay dấu / cuối), vd: %s"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:714
+msgid "Xoá khoá đã lưu"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:718
+msgid "Xoá toàn bộ thông tin kết nối R2 đang lưu trong quản trị (không ảnh hưởng hằng số trong wp-config.php)"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:727
+msgid "Lưu thông tin kết nối"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:731
 #: app/src/Features/PostAudio/PostAudioManager.php:280
 msgid "Kiểm tra kết nối"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:275
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:742
+msgid "Cài đặt Offload"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:744
+msgid "Bật/tắt, thư mục gốc, loại tệp và cách xử lý khi chạm hạn mức."
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:753
 msgid "Bật Media Offload"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:284
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:762
 msgid "Đẩy tệp mới lên Cloudflare R2 và phục vụ qua CDN"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:288
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:766
 msgid "Đang có tệp đã xoá bản trên hosting — cần chạy \"Kéo file về hosting\" trước khi tắt module."
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:296
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:774
 msgid "Thư mục gốc trong bucket (prefix)"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:306
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:784
 msgid "Mặc định theo tên miền site để nhiều website có thể dùng chung một bucket R2 mà không ghi đè tệp của nhau."
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:312
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:790
 msgid "Loại tệp đẩy lên R2"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:321
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:799
 msgid "Ảnh (WebP, JPG, PNG, GIF và SVG đã qua SvgUploadGuard)"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:329
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:807
 msgid "Video ngắn (MP4, WebM ≤ 50MB; video lớn hơn nên dùng YouTube)"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:337
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:815
 msgid "Tài liệu (PDF)"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:344
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:822
 msgid "Xoá bản trên hosting"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:352
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:830
 msgid "Xoá tệp trên hosting sau khi HEAD xác minh đúng kích thước trên R2"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:355
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:833
 msgid "Khuyên chỉ bật sau khi đã kiểm tra kết nối, chạy wp laca-media verify và có bản sao lưu."
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:362
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:840
 msgid "Ngưỡng hạn mức (GB)"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:379
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:857
 msgid "Khi chạm hạn mức"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:388
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:866
 msgid "Lưu tệp mới ở hosting (mặc định, tránh phát sinh phí R2)"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:396
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:874
 msgid "Tiếp tục đẩy lên R2 (chấp nhận trả phí phần vượt 10GB)"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:403
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:882
 #: app/src/Features/PostAudio/PostAudioManager.php:332
 #: app/src/Settings/Security/SecurityManager.php:156
 #: app/src/Settings/Security/SecurityManager.php:448
@@ -6748,24 +6887,142 @@ msgstr ""
 msgid "Lưu cài đặt"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:408
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:892
 msgid "Đồng bộ theo lô (20 tệp / lượt)"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:410
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:894
 msgid "Với thư viện lớn, nên dùng WP-CLI: wp laca-media status | push | pull | verify."
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:414
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:900
 msgid "Đẩy file cũ lên R2"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:417
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:903
 msgid "Kéo file về hosting & xoá bản trên R2"
 msgstr ""
 
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:420
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:906
 msgid "Dừng"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:921
+msgid "Hướng dẫn kết nối Cloudflare R2 từng bước"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:926
+msgid "Tạo tài khoản Cloudflare"
+msgstr ""
+
+#. translators: %s: full Cloudflare sign-up URL link
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:930
+#, php-format
+msgid "Đăng ký tài khoản miễn phí tại: %s"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:936
+msgid "Đưa tên miền về Cloudflare"
+msgstr ""
+
+#. translators: %s: full Cloudflare add-site documentation URL link
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:940
+#, php-format
+msgid "Thêm tên miền của bạn vào Cloudflare và đổi nameserver theo hướng dẫn: %s"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:946
+msgid "Bật dịch vụ R2"
+msgstr ""
+
+#. translators: 1: full Cloudflare R2 overview URL link, 2: full Cloudflare R2 pricing URL link
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:950
+#, php-format
+msgid "Cloudflare có thể yêu cầu gắn thẻ thanh toán kể cả khi dùng hoàn toàn trong gói miễn phí (10 GB lưu trữ, 1 triệu Class A, 10 triệu Class B mỗi tháng, không phí băng thông). Mở %1$s · Bảng giá: %2$s"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:957
+msgid "Tạo bucket mới"
+msgstr ""
+
+#. translators: %s: full Cloudflare create-bucket documentation URL link
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:961
+#, php-format
+msgid "Đặt tên chữ thường (vd ten-site-media), chọn vị trí Asia-Pacific và Storage Class Standard. Tài liệu: %s — sau đó sao chép tên bucket vào ô Bucket ở form trên."
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:967
+msgid "Gắn tên miền con làm CDN"
+msgstr ""
+
+#. translators: 1: suggested subdomain like media.example.com, 2: full custom domains docs link, 3: full https URL like https://media.example.com
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:971
+#, php-format
+msgid "Mở bucket → Settings → Custom Domains → Connect Domain, nhập %1$s (hướng dẫn: %2$s). Sau khi trạng thái chuyển Active, nhập %3$s vào ô Public URL."
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:979
+msgid "Lấy Account ID"
+msgstr ""
+
+#. translators: %s: full Cloudflare R2 overview URL link
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:983
+#, php-format
+msgid "Mở trang R2 Overview (%s), nhìn cột phải mục \"Account details\" và sao chép chuỗi Account ID (32 ký tự) vào ô Account ID."
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:989
+msgid "Tạo API Token cho R2"
+msgstr ""
+
+#. translators: 1: full Cloudflare R2 API tokens dashboard link, 2: full R2 API tokens docs link
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:993
+#, php-format
+msgid "Mở %1$s → Create API Token → chọn quyền Object Read & Write, giới hạn đúng bucket vừa tạo, TTL Forever → sao chép Access Key ID và Secret Access Key (Secret chỉ hiện 1 lần). Tài liệu: %2$s"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:1000
+msgid "Cấu hình CORS cho bucket"
+msgstr ""
+
+#. translators: %s: full Cloudflare R2 CORS docs URL link
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:1004
+#, php-format
+msgid "Để trình chỉnh sửa ảnh/video hoạt động ổn định, mở bucket → Settings → CORS Policy (%s) và dán đoạn JSON mẫu dưới đây:"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:1016
+msgid "(Nên làm) Tạo Cache Rule cho tên miền media"
+msgstr ""
+
+#. translators: %s: full Cloudflare Cache Rules docs URL link
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:1020
+#, php-format
+msgid "Đặt thời gian cache dài cho tên miền media tại Cloudflare Edge: %s"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:1026
+msgid "Lưu, kiểm tra kết nối và đẩy ảnh cũ"
+msgstr ""
+
+#. translators: %s: guide markdown path
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:1030
+#, php-format
+msgid "Dán 5 giá trị vào form trên → bấm \"Lưu thông tin kết nối\" → bấm \"Kiểm tra kết nối\" → bật Media Offload ở phần cài đặt bên dưới → đẩy ảnh cũ bằng nút \"Đẩy file cũ lên R2\" hoặc lệnh wp laca-media push (xem thêm %s)."
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:1039
+msgid "Cách khác (nâng cao): khai báo hằng số PHP"
+msgstr ""
+
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:1041
+msgid "Bạn có thể khai báo 5 hằng số dưới đây trong tệp wp-config.php hoặc wp-content/mu-plugins/laca-r2.php. Hằng số luôn được ưu tiên hơn giá trị nhập trong quản trị. Tuyệt đối KHÔNG commit tệp chứa khoá lên Git."
+msgstr ""
+
+#. translators: 1: current admin page full URL, 2: guide file path inside theme
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:1053
+#, php-format
+msgid "Tài liệu đầy đủ: trang cài đặt %1$s · tệp hướng dẫn %2$s trong thư mục theme."
 msgstr ""
 
 #: app/src/Features/Performance/CacheCompat.php:209
@@ -6839,7 +7096,7 @@ msgstr ""
 #: app/src/Features/PostAudio/PostAudioManager.php:576
 #: app/src/Features/PostAudio/PostAudioManager.php:1079
 #: app/src/Features/PostAudio/PostAudioManager.php:1097
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:312
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:314
 msgid "Nghe bài viết"
 msgstr ""
 
@@ -7444,11 +7701,6 @@ msgstr ""
 #: app/src/Features/Shop/Shipping/ShipmentService.php:268
 #: app/src/Features/Shop/Shipping/ShipmentService.php:337
 msgid "Không tìm thấy đơn hàng."
-msgstr ""
-
-#: app/src/Features/Shop/Payment/BankTransfer.php:314
-#: app/src/Features/Shop/Shipping/Front/OrderTracking.php:130
-msgid "Đã sao chép"
 msgstr ""
 
 #: app/src/Features/Shop/Payment/BankTransfer.php:323
@@ -8365,8 +8617,8 @@ msgid "Tra cứu trên trang hãng"
 msgstr ""
 
 #: app/src/Features/Shop/Shipping/Front/OrderTracking.php:150
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:389
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:416
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:397
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:424
 msgid "(mở tab mới)"
 msgstr ""
 
@@ -9602,7 +9854,7 @@ msgstr ""
 #: app/src/Features/Shop/Support/ShopHealth.php:124
 #: app/src/Settings/AdminSettings.php:1771
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:79
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:280
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:281
 msgid "Website"
 msgstr ""
 
@@ -11521,7 +11773,7 @@ msgid "Xem tất cả dự án"
 msgstr ""
 
 #: app/src/Settings/AdminSettings.php:924
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:206
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:207
 msgid "Laca Admin"
 msgstr ""
 
@@ -11558,7 +11810,7 @@ msgid "Email SMTP"
 msgstr ""
 
 #: app/src/Settings/AdminSettings.php:973
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:298
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:299
 msgid "Email (SMTP)"
 msgstr ""
 
@@ -11596,7 +11848,7 @@ msgstr ""
 
 #: app/src/Settings/AdminSettings.php:997
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:93
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:297
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:298
 msgid "Trang đăng nhập"
 msgstr ""
 
@@ -11992,8 +12244,8 @@ msgstr ""
 
 #: app/src/Settings/AdminSettings.php:1401
 #: app/src/Settings/AdminSettings.php:1404
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:210
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:308
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:218
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:310
 msgid "AI & API Key"
 msgstr ""
 
@@ -12419,8 +12671,8 @@ msgstr ""
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:26
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:36
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:37
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:372
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:295
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:380
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:296
 msgid "Hướng dẫn cấu hình"
 msgstr ""
 
@@ -12517,7 +12769,7 @@ msgid "Cấu hình nền tảng: bảo trì, đăng nhập, gửi email, khu qu�
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:83
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:296
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:297
 msgid "Bảo trì & Khu quản trị"
 msgstr ""
 
@@ -12565,432 +12817,440 @@ msgstr ""
 msgid "Tên miền nên có bản ghi SPF và DMARC (nhờ nhà cung cấp email/hosting) để mail không vào spam."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:111
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:299
-msgid "Giao diện admin cho khách"
-msgstr ""
-
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:114
-msgid "Tab \"Nội dung HD Sử dụng\": viết hướng dẫn riêng cho khách của site này (hiện trong menu HD Sử dụng), điền số Zalo / email / website hỗ trợ."
+msgid "Đẩy ảnh lên Cloudflare R2 và phục vụ qua CDN để giảm dung lượng hosting và tăng tốc tải trang."
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:115
-msgid "Tab \"Vai trò Khách hàng\": gán vai trò Khách hàng cho tài khoản của khách — sửa được nội dung và SEO nhưng ẩn Plugin, Giao diện, Người dùng, Cài đặt và Laca Admin."
+msgid "Nhập 5 thông tin kết nối ngay tại trang Media Offload (hoặc khai báo hằng số trong wp-config.php / mu-plugin), rồi bấm \"Kiểm tra kết nối\" và bật Offload."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:116
-msgid "Tab \"Dashboard Widget\": chọn loại nội dung và số bài hiện trên Bảng tin."
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:119
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:301
+msgid "Giao diện admin cho khách"
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:122
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:281
-msgid "Bảo mật & tài khoản"
+msgid "Tab \"Nội dung HD Sử dụng\": viết hướng dẫn riêng cho khách của site này (hiện trong menu HD Sử dụng), điền số Zalo / email / website hỗ trợ."
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:123
-msgid "Làm đủ nhóm này trước khi site chạy thật."
+msgid "Tab \"Vai trò Khách hàng\": gán vai trò Khách hàng cho tài khoản của khách — sửa được nội dung và SEO nhưng ẩn Plugin, Giao diện, Người dùng, Cài đặt và Laca Admin."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:126
-msgid "Tường lửa & Gia cố → tab Đăng nhập"
-msgstr ""
-
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:129
-msgid "Bật \"URL đăng nhập tùy chỉnh\", đặt slug khó đoán và LƯU LẠI ở nơi an toàn. Đường dẫn cũ sẽ trả 404."
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:124
+msgid "Tab \"Dashboard Widget\": chọn loại nội dung và số bài hiện trên Bảng tin."
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:130
-msgid "\"Giới hạn đăng nhập sai\": giữ mặc định 5 lần / 15 phút, khoá 30 phút; bấm \"Thêm IP của tôi\" để không tự khoá mình."
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:282
+msgid "Bảo mật & tài khoản"
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:131
-msgid "\"Honeypot form đăng nhập\": giữ bật."
+msgid "Làm đủ nhóm này trước khi site chạy thật."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:132
-msgid "\"Bắt buộc xác thực 2 bước theo vai trò\": chọn Administrator (sau khi đã bật 2FA toàn site)."
-msgstr ""
-
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:133
-msgid "\"Cảnh báo khi admin đăng nhập từ IP mới\": giữ bật (gửi qua Discord)."
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:134
+msgid "Tường lửa & Gia cố → tab Đăng nhập"
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:137
-msgid "Tường lửa & Gia cố → tab Gia cố"
+msgid "Bật \"URL đăng nhập tùy chỉnh\", đặt slug khó đoán và LƯU LẠI ở nơi an toàn. Đường dẫn cũ sẽ trả 404."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:138
+msgid "\"Giới hạn đăng nhập sai\": giữ mặc định 5 lần / 15 phút, khoá 30 phút; bấm \"Thêm IP của tôi\" để không tự khoá mình."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:139
+msgid "\"Honeypot form đăng nhập\": giữ bật."
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:140
-msgid "Bật \"Tắt hoàn toàn XML-RPC\", \"Tắt WP-Embed\", \"Tắt Header X-Pingback\", \"Loại bỏ thành phần thừa\"."
+msgid "\"Bắt buộc xác thực 2 bước theo vai trò\": chọn Administrator (sau khi đã bật 2FA toàn site)."
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:141
-msgid "\"Tắt REST API đối với khách vãng lai\": chỉ bật khi đã thử lại form liên hệ, giỏ hàng/thanh toán và mọi tính năng dùng AJAX."
+msgid "\"Cảnh báo khi admin đăng nhập từ IP mới\": giữ bật (gửi qua Discord)."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:142
-msgid "HTTP Security Headers: giữ mặc định (tất cả bật). HSTS chỉ gửi khi site đã chạy HTTPS."
-msgstr ""
-
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:143
-msgid "Tab \"Kiểm tra bảo mật\": bấm \"Chạy kiểm tra\" và xử lý các mục chưa đạt."
-msgstr ""
-
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:144
-msgid "Tab \"Giám sát file\": \"Tạo baseline\" sau lần deploy cuối; mỗi tháng \"So sánh với baseline\"."
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:145
+msgid "Tường lửa & Gia cố → tab Gia cố"
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:148
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:301
+msgid "Bật \"Tắt hoàn toàn XML-RPC\", \"Tắt WP-Embed\", \"Tắt Header X-Pingback\", \"Loại bỏ thành phần thừa\"."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:149
+msgid "\"Tắt REST API đối với khách vãng lai\": chỉ bật khi đã thử lại form liên hệ, giỏ hàng/thanh toán và mọi tính năng dùng AJAX."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:150
+msgid "HTTP Security Headers: giữ mặc định (tất cả bật). HSTS chỉ gửi khi site đã chạy HTTPS."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:151
+msgid "Tab \"Kiểm tra bảo mật\": bấm \"Chạy kiểm tra\" và xử lý các mục chưa đạt."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:152
+msgid "Tab \"Giám sát file\": \"Tạo baseline\" sau lần deploy cuối; mỗi tháng \"So sánh với baseline\"."
+msgstr ""
+
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:156
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:303
 #: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:42
 #: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:43
 #: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:146
 msgid "Giám sát truy cập"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:151
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:159
 msgid "Tab \"Tường lửa request\": để chế độ \"Chỉ ghi cảnh báo\" 1–2 tuần, xem không chặn nhầm khách thật rồi mới chuyển \"Chặn bằng HTTP 403\"."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:152
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:160
 msgid "Tab \"Cài đặt\": thêm IP văn phòng vào \"Danh sách IP tin cậy\"; bật \"ghi nhận lượt truy cập công khai\" nếu muốn xem thống kê IP."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:153
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:161
 msgid "Tab \"IP đã chặn\": chặn IP / dải IP tấn công nhiều lần."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:157
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:302
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:165
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:304
 #: app/src/Settings/Security/SecurityManager.php:90
 #: app/src/Settings/Security/SecurityManager.php:91
 #: app/src/Settings/Security/SecurityManager.php:125
 msgid "Xác thực 2 bước (2FA)"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:160
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:168
 msgid "Bật \"2FA toàn site\", rồi mỗi admin vào Hồ sơ của mình để quét mã QR bằng ứng dụng xác thực."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:161
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:169
 msgid "Bảng bên dưới cho biết tài khoản nào chưa bật — nhắc họ bật trước khi bắt buộc theo vai trò."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:165
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:173
 msgid "Super User & Nhật ký đăng nhập"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:168
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:176
 msgid "Super User bị ẩn khỏi danh sách người dùng và không bị giới hạn — chỉ cấp cho kỹ thuật viên."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:169
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:177
 msgid "Nhật ký đăng nhập liệt kê các lần đăng nhập sai; xem khi nghi bị dò mật khẩu."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:176
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:184
 msgid "Loại nội dung riêng và form liên hệ."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:182
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:190
 msgid "Tạo loại nội dung riêng (dự án, dịch vụ…) không cần code. Đổi slug sau khi đã có bài sẽ làm đổi đường dẫn — cần tạo chuyển hướng 301."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:186
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:306
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:194
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:308
 #: app/src/Settings/LacaAdmin/LacaDashboard.php:496
 msgid "Form liên hệ"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:189
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:197
 msgid "Tạo form, kiểm tra email nhận; bật reCAPTCHA cho form (Dịch vụ Google) để chặn spam."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:190
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:198
 msgid "Lead còn được gửi về kênh Discord \"Leads\" nếu đã kết nối."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:196
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:283
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:204
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:284
 msgid "Kết nối"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:197
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:205
 msgid "Google, AI, thông báo và LacaDev."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:200
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:307
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:208
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:309
 msgid "Dịch vụ Google"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:203
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:211
 msgid "reCAPTCHA: tạo khoá v3 tại google.com/recaptcha, dán \"Site Key\" và \"Secret Key\"; giữ bật cho Đăng nhập, Đăng ký, Bình luận, Form liên hệ; \"Điểm tối thiểu\" 0.5."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:204
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:212
 msgid "Google Analytics & GTM: nhập Client ID / Secret (OAuth), chọn property GA4 và điền Measurement ID hoặc GTM Container ID; giữ bật \"Ẩn danh địa chỉ IP\" và \"Bỏ qua người dùng đăng nhập\"."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:205
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:213
 msgid "Google Search Console: chọn đúng property của site để xem báo cáo ngay trong admin."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:206
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:214
 msgid "Đăng nhập Google: chỉ bật khi đã có Client ID / Secret; dùng đúng \"Redirect URI\" hiển thị sẵn."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:213
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:221
 msgid "Key ở đây dùng chung cho dịch nội dung, AI chat trong admin, dịch email form liên hệ và chatbot ngoài trang."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:214
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:222
 msgid "Nhập ít nhất 1 key miễn phí (Gemini, Kira AI, Groq hoặc OpenRouter); nhập thêm key khác làm dự phòng — lỗi hoặc hết quota thì tự chuyển nhà cung cấp."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:215
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:223
 msgid "\"Bộ xử lý ưu tiên\": chọn nhà cung cấp thử đầu tiên. Kira AI để trống \"Kira Model\" thì chỉ dùng model miễn phí, không trừ tiền ví."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:216
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:224
 msgid "Sau khi lưu, vào Exit Popup & Chatbot → Chatbot bấm \"Kiểm tra kết nối AI\" để chắc key hoạt động."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:220
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:309
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:228
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:311
 msgid "Thông báo (Zalo, Discord…)"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:223
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:231
 msgid "Discord Hub (tab bên cạnh, chỉ Super User mở được): dán webhook cho các kênh Leads (form liên hệ), Audit (thay đổi nội dung), Security (cảnh báo bảo mật), Updates; bấm \"Gửi thử\"."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:224
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:232
 msgid "Giữ bật \"Quét file code mỗi 15 phút\" — cần kênh Security để nhận cảnh báo file bị sửa."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:225
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:233
 msgid "Tab Zalo OA / Email / Telegram / Slack: chỉ bật kênh thật sự có người đọc; \"Định tuyến thông báo\" quyết định sự kiện nào gửi kênh nào."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:229
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:310
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:237
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:312
 msgid "Kết nối LacaDev"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:232
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:240
 msgid "Đồng bộ block và Site Tracker với hệ thống LacaDev — thường do kỹ thuật viên cấu hình, khách không cần sửa."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:239
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:247
 msgid "Hiệu năng, thông tin máy chủ, sao chép cấu hình sang site khác."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:242
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:313
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:250
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:315
 msgid "Hiệu năng & Dọn dẹp"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:245
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:253
 msgid "An toàn nên bật: \"Tắt Emoji của WordPress\", \"Tải ảnh chậm\" cho ảnh đại diện và ảnh trong bài, \"Số bản sửa (revision) giữ lại\" = 5, \"Kiểm soát Heartbeat\" = Chậm (60 giây)."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:246
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:254
 msgid "\"Bỏ jQuery Migrate\": bật rồi thử lại menu, slider, form — tắt lại nếu có lỗi JavaScript."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:247
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:255
 msgid "Không bật trùng tính năng mà LiteSpeed Cache đã làm (xoá chú thích HTML, nén CSS/JS, tối ưu ảnh) — bật 2 nơi dễ gây lỗi hiển thị."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:248
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:256
 msgid "Tab \"Dọn dẹp Database\": bật \"Dọn tự động\" hằng tuần, giữ lại 5 revision mới nhất mỗi bài."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:252
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:314
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:260
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:316
 #: app/src/Settings/LacaAdmin/UiKitPage.php:235
 msgid "Thông tin hệ thống"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:255
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:263
 msgid "Xem phiên bản PHP (nên từ 8.1), giới hạn bộ nhớ và các extension còn thiếu (fileinfo, sodium, intl…)."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:259
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:315
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:267
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:317
 msgid "Xuất / nhập cấu hình"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:262
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:270
 msgid "Xuất cấu hình từ site đã chuẩn rồi nhập vào site mới để không phải cấu hình lại từ đầu."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:263
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:271
 msgid "Chỉ chọn \"Kèm mật khẩu và khoá API\" khi tải về máy cá nhân an toàn — file chứa mật khẩu dạng rõ."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:270
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:278
 msgid "Làm theo thứ tự trong menu Laca SEO: Thiết lập → Công cụ → Sao lưu."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:276
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:284
 msgid "Tab Trang chủ: viết \"Mô tả tóm tắt SEO Trang chủ\" (khoảng 150–160 ký tự) và kiểm tra tiêu đề."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:277
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:285
 msgid "Tab Toàn site: tải \"Ảnh đại diện mặc định khi chia sẻ\" (1200×630px) — dùng khi bài không có ảnh."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:278
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:286
 msgid "Tab Local SEO: điền tên doanh nghiệp, logo, email, điện thoại, địa chỉ (để Google hiển thị thông tin doanh nghiệp)."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:279
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:287
 msgid "Tab Mạng xã hội: Fanpage và các trang mạng xã hội khác (sameAs)."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:280
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:288
 msgid "Giữ mặc định noindex cho lưu trữ theo ngày, kết quả tìm kiếm nội bộ, trang tác giả và thẻ (tag)."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:287
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:295
 msgid "Xác minh Google / Bing: dán mã meta của Search Console và Bing Webmaster (bỏ qua nếu đã xác minh bằng DNS)."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:288
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:296
 msgid "Hình ảnh: bật tự thêm ALT cho ảnh thiếu nếu nội dung cũ chưa có alt."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:289
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:297
 msgid "Breadcrumbs: bật nếu giao diện có hiển thị đường dẫn breadcrumb."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:290
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:298
 msgid "Đường dẫn: giữ bật \"Chuyển hướng trang đính kèm\". robots.txt: để trống để dùng mặc định."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:297
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:305
 msgid "Sitemap nằm ở /sitemap_index.xml — gửi đường dẫn này trong Google Search Console."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:298
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:306
 msgid "Bật thêm danh mục cần lên Google (vd danh mục sản phẩm); mặc định chỉ có danh mục bài viết."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:299
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:307
 msgid "Nếu trang tác giả đang noindex, tắt \"Bao gồm trang tác giả trong Sitemap\" để không mâu thuẫn."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:306
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:314
 msgid "Chuyển hướng và Theo dõi 404 tắt sẵn — bật module ở Bảng điều khiển Laca SEO khi cần."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:307
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:315
 msgid "Trong Chuyển hướng → \"Cài đặt\": bật \"Tự động tạo chuyển hướng khi đổi slug\", giữ mã 301."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:308
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:316
 msgid "Mỗi tuần xem Theo dõi lỗi 404 và tạo chuyển hướng 301 cho đường dẫn cũ còn được truy cập."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:309
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:317
 msgid "Báo Google/Bing index ngay: tạo IndexNow API Key; bài và trang mới sẽ tự được gửi."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:313
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:321
 msgid "Sao lưu & Hướng dẫn tối ưu SEO"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:316
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:324
 msgid "Làm cho tới khi checklist trong \"Hướng dẫn tối ưu SEO\" đạt hết."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:317
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:325
 msgid "Xuất bản sao lưu SEO trước khi đổi cấu hình lớn; nhập từ Rank Math khi chuyển site cũ sang."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:332
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:340
 #: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:155
 msgid "Hằng tuần"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:334
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:342
 msgid "Nhật ký Email: mail form liên hệ vẫn \"Đã gửi\"."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:335
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:343
 msgid "Laca SEO → Theo dõi lỗi 404: tạo chuyển hướng cho link hỏng."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:336
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:344
 msgid "Giám sát truy cập: xem IP lạ, chặn nếu tấn công nhiều lần."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:340
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:348
 msgid "Hằng tháng"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:342
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:350
 msgid "Bảo mật → \"Chạy kiểm tra\", \"So sánh với baseline\", \"Quét mã độc\"."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:343
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:351
 msgid "Cập nhật WordPress, plugin; không để bản cập nhật chờ quá 30 ngày."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:344
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:352
 msgid "Xuất cấu hình (Nâng cao → Xuất / nhập cấu hình) để có bản sao lưu cài đặt."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:356
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:364
 msgid "Bị khoá, không đăng nhập được"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:356
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:364
 msgid "Thêm dòng define('LACA_SECURITY_BYPASS', true); vào wp-config.php, đăng nhập, mở khoá IP rồi xoá dòng đó. Quên đường dẫn đăng nhập riêng: xoá option laca_login_slug trong database."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:357
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:365
 msgid "Mail form liên hệ không tới"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:357
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:365
 msgid "Xem Nhật ký Email: báo lỗi thì kiểm tra lại SMTP; \"Đã gửi\" mà khách không nhận thì kiểm tra thư rác và bản ghi SPF/DMARC của tên miền."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:358
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:366
 msgid "Footer / thông tin liên hệ bị trống"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:358
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:366
 msgid "Mở Laca Theme, bấm Lưu một lần, rồi LiteSpeed Cache → Purge All."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:359
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:367
 msgid "Hosting báo mã độc và tự xoá file của theme"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:359
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:367
 msgid "Không tải bản theme trên hosting về dùng lại; báo kỹ thuật viên để khôi phục từ git và thêm file vào danh sách bỏ qua của trình quét."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:373
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:381
 msgid "Cách cấu hình Laca Admin và Laca SEO để website chạy ổn định, an toàn và chuẩn SEO. Áp dụng cho mọi site dùng theme Laca — làm theo thứ tự từ trên xuống."
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:379
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:387
 msgid "Bắt đầu nhanh: các bước khi dựng site mới"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:414
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:422
 msgid "Mở trang cài đặt"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:427
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:435
 msgid "Bảo trì định kỳ"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:445
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:453
 msgid "Xử lý sự cố thường gặp"
 msgstr ""
 
@@ -13542,42 +13802,42 @@ msgstr ""
 msgid "Xem trên Dashboard"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:209
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:210
 msgid "Menu Laca Admin"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:279
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:280
 msgid "Bắt đầu"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:284
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:285
 msgid "Marketing"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:294
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:295
 msgid "Tổng quan & Checklist"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:300
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:302
 msgid "Tường lửa & Gia cố"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:303
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:305
 #: app/src/Settings/Security/SecurityManager.php:99
 #: app/src/Settings/Security/SecurityManager.php:100
 #: app/src/Settings/Security/SecurityManager.php:134
 msgid "Super User"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:304
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:306
 msgid "Nhật ký đăng nhập"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:311
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:313
 msgid "Exit Popup & Chatbot"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:316
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:318
 msgid "Nguồn khối giao diện"
 msgstr ""
 
@@ -14317,18 +14577,18 @@ msgstr ""
 msgid "Đã xoá nhật ký thay đổi cấu hình."
 msgstr ""
 
-#: app/src/Settings/LacaTools/Management/ConfigExportImport.php:114
+#: app/src/Settings/LacaTools/Management/ConfigExportImport.php:115
 msgid "Dữ liệu JSON không hợp lệ."
 msgstr ""
 
 #. translators: %d: number of options
-#: app/src/Settings/LacaTools/Management/ConfigExportImport.php:203
+#: app/src/Settings/LacaTools/Management/ConfigExportImport.php:204
 #, php-format
 msgid "Import %d options"
 msgstr ""
 
 #. translators: 1: applied count, 2: skipped count
-#: app/src/Settings/LacaTools/Management/ConfigExportImport.php:210
+#: app/src/Settings/LacaTools/Management/ConfigExportImport.php:211
 #, php-format
 msgid "Đã áp dụng %1$d option, bỏ qua %2$d."
 msgstr ""
@@ -18652,97 +18912,123 @@ msgstr ""
 msgid "✨ Dịch ngay"
 msgstr ""
 
+#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:36
 msgid "Cài đặt FAQ"
 msgstr ""
 
+#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:38
 msgid "Thẻ tiêu đề câu hỏi"
 msgstr ""
 
+#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:51
+#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:28
 msgid "Kiểu danh sách"
 msgstr ""
 
+#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:54
 msgid "Không có (Mặc định)"
 msgstr ""
 
+#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:55
+#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:32
 msgid "Số thứ tự (OL)"
 msgstr ""
 
+#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:56
+#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:31
 msgid "Dấu chấm (UL)"
 msgstr ""
 
+#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:69
 msgid "Tiêu đề FAQ…"
 msgstr ""
 
+#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:79
 msgid "Nhập câu hỏi…"
 msgstr ""
 
+#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:86
 msgid "Nhập câu trả lời…"
 msgstr ""
 
+#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:94
 msgid "Xóa câu hỏi"
 msgstr ""
 
+#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:99
 msgid "+ Thêm câu hỏi"
 msgstr ""
 
+#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:36
 msgid "Cài đặt HowTo"
 msgstr ""
 
+#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:38
 msgid "Tổng thời gian (ISO 8601, vd PT30M)"
 msgstr ""
 
+#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:51
 msgid "Tiêu đề hướng dẫn (How To)…"
 msgstr ""
 
+#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:58
 msgid "Mô tả tổng quan…"
 msgstr ""
 
+#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:69
 msgid "Tiêu đề bước…"
 msgstr ""
 
+#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:76
 msgid "Nội dung chi tiết bước…"
 msgstr ""
 
+#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:84
 msgid "Xóa bước"
 msgstr ""
 
+#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:89
 msgid "+ Thêm bước"
 msgstr ""
 
+#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:12
 msgid "Cài đặt Mục lục (TOC)"
 msgstr ""
 
+#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:14
 msgid "Thẻ tiêu đề"
 msgstr ""
 
+#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:45
 msgid "Tiêu đề mục lục…"
 msgstr ""
 
+#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:49
 msgid "Mục lục sẽ tự động quét danh sách heading trong bài viết ngoài frontend."
 msgstr ""

@@ -42,7 +42,7 @@ class OffloadBatch
         $client = MediaOffload::createClient();
         if (!$client instanceof R2Client) {
             wp_send_json_error([
-                'message' => __('Chưa cấu hình đủ 5 hằng số LACA_R2_* trong wp-config.php.', 'laca'),
+                'message' => __('Thiếu thông tin kết nối R2 — hãy nhập ở trang Media Offload hoặc khai báo hằng số.', 'laca'),
             ], 400);
         }
 
@@ -69,7 +69,7 @@ class OffloadBatch
 
         if (!MediaOffload::isActive()) {
             wp_send_json_error([
-                'message' => __('Hãy bật Media Offload và cấu hình đủ hằng số trước khi đẩy file.', 'laca'),
+                'message' => __('Hãy bật Media Offload và nhập đủ thông tin kết nối R2 trước khi đẩy file.', 'laca'),
             ], 400);
         }
 

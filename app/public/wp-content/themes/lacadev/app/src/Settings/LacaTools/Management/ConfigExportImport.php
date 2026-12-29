@@ -33,6 +33,7 @@ class ConfigExportImport
         '_discord_bot_token',
         '_discord_webhook_url',
         'laca_2fa_secret',
+        'laca_media_offload_secret_keys',
     ];
 
     public function register(): void
