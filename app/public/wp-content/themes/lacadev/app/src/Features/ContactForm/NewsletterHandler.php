@@ -19,8 +19,9 @@ if (!defined('ABSPATH')) {
  */
 class NewsletterHandler
 {
-    public const FORM_OPTION_KEY = 'laca_newsletter_form_id';
-    public const NONCE_ACTION    = 'laca_newsletter_subscribe';
+    public const FORM_OPTION_KEY          = 'laca_newsletter_form_id';
+    public const NONCE_ACTION             = 'laca_newsletter_subscribe';
+    public const DEFERRED_SEND_HOOK       = 'laca_lead_magnet_deferred_send';
     private const FORM_NAME               = 'Newsletter';
     private const RATE_LIMIT_MAX          = 5;
     private const RATE_LIMIT_TTL          = HOUR_IN_SECONDS;
@@ -29,11 +30,16 @@ class NewsletterHandler
     private const LEAD_MAGNET_CAP_TTL     = DAY_IN_SECONDS;
     private const LEAD_MAGNET_GLOBAL_MAX  = 50;
     private const LEAD_MAGNET_GLOBAL_TTL  = HOUR_IN_SECONDS;
+    private const QUEUE_COUNT_OPTION      = 'laca_lm_queue_count';
+    private const QUEUE_MAX               = 200;
+    private const QUEUE_TTL               = 2 * HOUR_IN_SECONDS;
+    private const DEFERRED_MAX_ATTEMPTS   = 3;
 
     public function init(): void
     {
         add_action('wp_ajax_laca_newsletter_subscribe', [$this, 'handleSubscribe']);
         add_action('wp_ajax_nopriv_laca_newsletter_subscribe', [$this, 'handleSubscribe']);
+        add_action(self::DEFERRED_SEND_HOOK, [$this, 'handleDeferredSend'], 10, 4);
     }
 
     public function handleSubscribe(): void
@@ -166,38 +172,7 @@ class NewsletterHandler
                 : '';
 
             if ($fileUrl !== '') {
-                $switched = false;
-                if (
-                    $targetLocale !== ''
-                    && $targetLocale !== determine_locale()
-                    && function_exists('switch_to_locale')
-                ) {
-                    $switched = (bool) switch_to_locale($targetLocale);
-                }
-
-                $siteName = wp_specialchars_decode((string) get_bloginfo('name'), ENT_QUOTES);
-                /* translators: 1: lead magnet title, 2: site name */
-                $subject = sprintf(__('Quà tặng của bạn: %1$s — %2$s', 'laca'), $leadMagnet['title'], $siteName);
-                $body    = implode("\n\n", [
-                    __('Chào bạn,', 'laca'),
-                    sprintf(
-                        /* translators: %s: lead magnet title */
-                        __('Cảm ơn bạn đã đăng ký nhận bài. Dưới đây là liên kết tải "%s":', 'laca'),
-                        $leadMagnet['title']
-                    ),
-                    esc_url_raw($fileUrl),
-                    sprintf(
-                        /* translators: %s: site name */
-                        __('Thân mến, %s', 'laca'),
-                        $siteName
-                    ),
-                ]);
-                $successMsg = __('Đã gửi link tải về email của bạn.', 'laca');
-
-                if ($switched && function_exists('restore_previous_locale')) {
-                    restore_previous_locale();
-                }
-
+                $successMsg    = $this->getLocalizedLeadMagnetSuccessMessage($targetLocale);
                 $recipientHash = substr(wp_hash($email), 0, 12);
                 $emailNorm     = strtolower($email);
                 $sentKey       = 'laca_lm_sent_' . md5($emailNorm . '|' . $leadMagnet['key']);
@@ -224,25 +199,11 @@ class NewsletterHandler
                 }
                 $globalCapped = ((int) $globalState['count'] >= self::LEAD_MAGNET_GLOBAL_MAX);
 
-                if ($globalCapped) {
-                    error_log(
-                        sprintf(
-                            '[NewsletterHandler] global lead_magnet cap reached (%d/h) for "%s" (recipient hash %s)',
-                            self::LEAD_MAGNET_GLOBAL_MAX,
-                            $leadMagnet['key'],
-                            $recipientHash
-                        )
-                    );
-                }
-
                 if (!$alreadySent && !$recipientCapped && !$globalCapped) {
-                    $sent = wp_mail($email, $subject, $body);
+                    $mail = $this->buildLeadMagnetMail($leadMagnet, $fileUrl, $targetLocale);
+                    $sent = wp_mail($email, $mail['subject'], $mail['body']);
                     if ($sent) {
-                        set_transient($sentKey, 1, self::LEAD_MAGNET_SENT_TTL);
-                        $capState['count'] = (int) $capState['count'] + 1;
-                        set_transient($capKey, $capState, max(1, (int) $capState['expires'] - $now));
-                        $globalState['count'] = (int) $globalState['count'] + 1;
-                        set_transient($globalKey, $globalState, max(1, (int) $globalState['expires'] - $now));
+                        $this->markLeadMagnetSent($email, $leadMagnet['key']);
                     } else {
                         error_log(
                             sprintf(
@@ -252,9 +213,17 @@ class NewsletterHandler
                             )
                         );
                     }
+                } elseif ($globalCapped && !$alreadySent && !$recipientCapped) {
+                    $this->enqueueDeferredSend(
+                        $email,
+                        $leadMagnet['key'],
+                        $targetLocale,
+                        1,
+                        (int) $globalState['expires']
+                    );
                 }
 
-                // Never include the file URL in the AJAX response; keep response identical when throttled.
+                // Never include the file URL in the AJAX response; keep response identical when throttled/queued.
                 wp_send_json_success($successMsg);
             }
         }
@@ -266,9 +235,295 @@ class NewsletterHandler
     }
 
     /**
-     * Whitelist requested locale against active Polylang locales and core theme locales.
+     * WP-Cron worker for deferred lead magnet delivery when the hourly global cap was reached.
+     *
+     * @param mixed $email   Recipient email address.
+     * @param mixed $key     Lead magnet key.
+     * @param mixed $locale  Whitelisted locale slug.
+     * @param mixed $attempt Delivery attempt number (1..3).
      */
-    private function resolveWhitelistedLocale(string $rawLang): string
+    public function handleDeferredSend($email, $key, $locale, $attempt): void
+    {
+        $queueCount = max(0, (int) get_option(self::QUEUE_COUNT_OPTION, 0));
+        update_option(self::QUEUE_COUNT_OPTION, max(0, $queueCount - 1), false);
+
+        $emailStr  = is_scalar($email) ? strtolower(sanitize_email(trim((string) $email))) : '';
+        $keyStr    = is_scalar($key) ? trim((string) $key) : '';
+        $localeStr = is_scalar($locale) ? trim((string) $locale) : '';
+        $attemptNo = is_numeric($attempt) ? absint($attempt) : 0;
+
+        $recipientHash = substr(wp_hash($emailStr !== '' ? $emailStr : 'invalid'), 0, 12);
+        $queuedKey     = ($emailStr !== '' && $keyStr !== '')
+            ? 'laca_lm_queued_' . md5($emailStr . '|' . $keyStr)
+            : '';
+        $requeued      = false;
+
+        try {
+            if (
+                $emailStr === ''
+                || !is_email($emailStr)
+                || $keyStr === ''
+                || !function_exists('laca_find_lead_magnet')
+                || $localeStr === ''
+                || !in_array($localeStr, $this->getAllowedLocales(), true)
+                || $attemptNo < 1
+                || $attemptNo > self::DEFERRED_MAX_ATTEMPTS
+            ) {
+                error_log(
+                    sprintf(
+                        '[NewsletterHandler] deferred send dropped: invalid args (recipient hash %s)',
+                        $recipientHash
+                    )
+                );
+                return;
+            }
+
+            $leadMagnet = laca_find_lead_magnet($keyStr);
+            if ($leadMagnet === null) {
+                error_log(
+                    sprintf(
+                        '[NewsletterHandler] deferred send dropped: unknown lead_magnet (recipient hash %s)',
+                        $recipientHash
+                    )
+                );
+                return;
+            }
+
+            $fileUrl = !empty($leadMagnet['file_id'])
+                ? (string) wp_get_attachment_url((int) $leadMagnet['file_id'])
+                : '';
+            if ($fileUrl === '') {
+                return;
+            }
+
+            $now     = time();
+            $sentKey = 'laca_lm_sent_' . md5($emailStr . '|' . $leadMagnet['key']);
+            if (get_transient($sentKey) !== false) {
+                return;
+            }
+
+            $capKey   = 'laca_lm_cap_' . md5($emailStr);
+            $capState = get_transient($capKey);
+            if (
+                is_array($capState)
+                && !empty($capState['expires'])
+                && (int) $capState['expires'] > $now
+                && (int) ($capState['count'] ?? 0) >= self::LEAD_MAGNET_CAP_MAX
+            ) {
+                return;
+            }
+
+            $globalState = get_transient('laca_lm_global');
+            if (!is_array($globalState) || empty($globalState['expires']) || (int) $globalState['expires'] <= $now) {
+                $globalState = [
+                    'count'   => 0,
+                    'expires' => $now + self::LEAD_MAGNET_GLOBAL_TTL,
+                ];
+            }
+
+            if ((int) $globalState['count'] >= self::LEAD_MAGNET_GLOBAL_MAX) {
+                if ($attemptNo < self::DEFERRED_MAX_ATTEMPTS) {
+                    if ($queuedKey !== '') {
+                        delete_transient($queuedKey);
+                    }
+                    $requeued = $this->enqueueDeferredSend(
+                        $emailStr,
+                        $leadMagnet['key'],
+                        $localeStr,
+                        $attemptNo + 1,
+                        (int) $globalState['expires']
+                    );
+                } else {
+                    error_log(
+                        sprintf(
+                            '[NewsletterHandler] deferred send dropped after %d attempts: global cap still full for "%s" (recipient hash %s)',
+                            $attemptNo,
+                            $leadMagnet['key'],
+                            $recipientHash
+                        )
+                    );
+                }
+                return;
+            }
+
+            $mail = $this->buildLeadMagnetMail($leadMagnet, $fileUrl, $localeStr);
+            $sent = wp_mail($emailStr, $mail['subject'], $mail['body']);
+            if ($sent) {
+                $this->markLeadMagnetSent($emailStr, $leadMagnet['key']);
+            } else {
+                error_log(
+                    sprintf(
+                        '[NewsletterHandler] deferred wp_mail failed for lead_magnet "%s" (recipient hash %s)',
+                        $leadMagnet['key'],
+                        $recipientHash
+                    )
+                );
+            }
+        } finally {
+            if (!$requeued && $queuedKey !== '') {
+                delete_transient($queuedKey);
+            }
+        }
+    }
+
+    /**
+     * Build localized subject and plain-text body for a lead magnet email.
+     *
+     * @param array{key: string, title: string, file_id: int} $leadMagnet Validated lead magnet.
+     * @param string                                          $fileUrl    Attachment download URL.
+     * @param string                                          $locale     Whitelisted locale slug.
+     * @return array{subject: string, body: string}
+     */
+    private function buildLeadMagnetMail(array $leadMagnet, string $fileUrl, string $locale): array
+    {
+        $switched = false;
+        if (
+            $locale !== ''
+            && $locale !== determine_locale()
+            && function_exists('switch_to_locale')
+        ) {
+            $switched = (bool) switch_to_locale($locale);
+        }
+
+        $siteName = wp_specialchars_decode((string) get_bloginfo('name'), ENT_QUOTES);
+        /* translators: 1: lead magnet title, 2: site name */
+        $subject = sprintf(__('Quà tặng của bạn: %1$s — %2$s', 'laca'), $leadMagnet['title'], $siteName);
+        $body    = implode("\n\n", [
+            __('Chào bạn,', 'laca'),
+            sprintf(
+                /* translators: %s: lead magnet title */
+                __('Cảm ơn bạn đã đăng ký nhận bài. Dưới đây là liên kết tải "%s":', 'laca'),
+                $leadMagnet['title']
+            ),
+            esc_url_raw($fileUrl),
+            sprintf(
+                /* translators: %s: site name */
+                __('Thân mến, %s', 'laca'),
+                $siteName
+            ),
+        ]);
+
+        if ($switched && function_exists('restore_previous_locale')) {
+            restore_previous_locale();
+        }
+
+        return [
+            'subject' => $subject,
+            'body'    => $body,
+        ];
+    }
+
+    /**
+     * Return localized AJAX success copy for lead magnet delivery.
+     */
+    private function getLocalizedLeadMagnetSuccessMessage(string $locale): string
+    {
+        $switched = false;
+        if (
+            $locale !== ''
+            && $locale !== determine_locale()
+            && function_exists('switch_to_locale')
+        ) {
+            $switched = (bool) switch_to_locale($locale);
+        }
+
+        $msg = __('Đã gửi link tải về email của bạn.', 'laca');
+
+        if ($switched && function_exists('restore_previous_locale')) {
+            restore_previous_locale();
+        }
+
+        return $msg;
+    }
+
+    /**
+     * Record successful lead magnet delivery across recipient cooldown, 24h cap, and hourly global cap.
+     */
+    private function markLeadMagnetSent(string $email, string $key): void
+    {
+        $now       = time();
+        $emailNorm = strtolower($email);
+        $sentKey   = 'laca_lm_sent_' . md5($emailNorm . '|' . $key);
+        $capKey    = 'laca_lm_cap_' . md5($emailNorm);
+        $globalKey = 'laca_lm_global';
+
+        set_transient($sentKey, 1, self::LEAD_MAGNET_SENT_TTL);
+
+        $capState = get_transient($capKey);
+        if (!is_array($capState) || empty($capState['expires']) || (int) $capState['expires'] <= $now) {
+            $capState = [
+                'count'   => 0,
+                'expires' => $now + self::LEAD_MAGNET_CAP_TTL,
+            ];
+        }
+        $capState['count'] = (int) $capState['count'] + 1;
+        set_transient($capKey, $capState, max(1, (int) $capState['expires'] - $now));
+
+        $globalState = get_transient($globalKey);
+        if (!is_array($globalState) || empty($globalState['expires']) || (int) $globalState['expires'] <= $now) {
+            $globalState = [
+                'count'   => 0,
+                'expires' => $now + self::LEAD_MAGNET_GLOBAL_TTL,
+            ];
+        }
+        $globalState['count'] = (int) $globalState['count'] + 1;
+        set_transient($globalKey, $globalState, max(1, (int) $globalState['expires'] - $now));
+    }
+
+    /**
+     * Schedule a single deferred delivery event when the global hourly cap is full.
+     */
+    private function enqueueDeferredSend(
+        string $email,
+        string $key,
+        string $locale,
+        int $attempt,
+        int $globalExpires
+    ): bool {
+        $emailNorm     = strtolower($email);
+        $recipientHash = substr(wp_hash($emailNorm), 0, 12);
+        $queuedKey     = 'laca_lm_queued_' . md5($emailNorm . '|' . $key);
+
+        if (get_transient($queuedKey) !== false) {
+            return false;
+        }
+
+        $queueCount = max(0, (int) get_option(self::QUEUE_COUNT_OPTION, 0));
+        if ($queueCount >= self::QUEUE_MAX) {
+            error_log(
+                sprintf(
+                    '[NewsletterHandler] lead_magnet queue full (%d/%d) for "%s" (recipient hash %s)',
+                    $queueCount,
+                    self::QUEUE_MAX,
+                    $key,
+                    $recipientHash
+                )
+            );
+            return false;
+        }
+
+        $scheduleAt = max(time(), $globalExpires) + wp_rand(30, 300);
+        $scheduled  = wp_schedule_single_event(
+            $scheduleAt,
+            self::DEFERRED_SEND_HOOK,
+            [$emailNorm, $key, $locale, $attempt]
+        );
+
+        if ($scheduled === false) {
+            return false;
+        }
+
+        set_transient($queuedKey, 1, self::QUEUE_TTL);
+        update_option(self::QUEUE_COUNT_OPTION, $queueCount + 1, false);
+        return true;
+    }
+
+    /**
+     * Return whitelisted locale strings supported by this site.
+     *
+     * @return string[]
+     */
+    private function getAllowedLocales(): array
     {
         $allowed = ['vi', 'vi_VN', 'en_US'];
         if (function_exists('pll_languages_list')) {
@@ -281,8 +536,15 @@ class NewsletterHandler
                 }
             }
         }
-        $allowed = array_values(array_unique($allowed));
+        return array_values(array_unique($allowed));
+    }
 
+    /**
+     * Whitelist requested locale against active Polylang locales and core theme locales.
+     */
+    private function resolveWhitelistedLocale(string $rawLang): string
+    {
+        $allowed = $this->getAllowedLocales();
         if ($rawLang !== '' && in_array($rawLang, $allowed, true)) {
             return $rawLang;
         }
