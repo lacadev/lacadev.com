@@ -20,6 +20,13 @@ class LutLibrary
     public const MAX_LUT_SIZE   = 65;
 
     /**
+     * Static cache of built-in LUT canonical SHA-1 hashes (`hash => name`).
+     *
+     * @var array<string, string>|null
+     */
+    private static ?array $builtinHashMap = null;
+
+    /**
      * Built-in 3D LUT presets bundled in resources/luts/*.cube (size 33).
      *
      * @return array<int, array{id: string, name: string, file: string, size: int, source: string, url: string, path: string}>
@@ -84,7 +91,7 @@ class LutLibrary
      */
     public static function getUploadStorage(): array
     {
-        $upload = wp_upload_dir();
+        $upload  = wp_upload_dir();
         $baseDir = rtrim((string) ($upload['basedir'] ?? ''), '/\\');
         $baseUrl = rtrim((string) ($upload['baseurl'] ?? ''), '/');
 
@@ -113,8 +120,9 @@ class LutLibrary
 
     /**
      * Admin-uploaded LUT list from option `laca_lut_library`.
+     * Lazily backfills missing `hash` values for legacy entries and persists once.
      *
-     * @return array<int, array{id: string, name: string, file: string, size: int, source: string, url: string, path: string, created_by: int, created_at: int}>
+     * @return array<int, array{id: string, name: string, file: string, original_name: string, hash: string, size: int, source: string, url: string, path: string, created_by: int, created_at: int}>
      */
     public static function getUploaded(): array
     {
@@ -123,16 +131,23 @@ class LutLibrary
             return [];
         }
 
-        $storage = self::getUploadStorage();
-        $out     = [];
-        foreach ($raw as $item) {
+        $storage    = self::getUploadStorage();
+        $out        = [];
+        $needsSave  = false;
+        $updatedRaw = $raw;
+
+        foreach ($raw as $idx => $item) {
             if (!is_array($item)) {
                 continue;
             }
-            $id   = isset($item['id']) && is_scalar($item['id']) ? sanitize_key((string) $item['id']) : '';
-            $name = isset($item['name']) && is_scalar($item['name']) ? sanitize_text_field((string) $item['name']) : '';
-            $file = isset($item['file']) && is_scalar($item['file']) ? basename((string) $item['file']) : '';
-            $size = isset($item['size']) ? (int) $item['size'] : 0;
+            $id       = isset($item['id']) && is_scalar($item['id']) ? sanitize_key((string) $item['id']) : '';
+            $name     = isset($item['name']) && is_scalar($item['name']) ? sanitize_text_field((string) $item['name']) : '';
+            $file     = isset($item['file']) && is_scalar($item['file']) ? basename((string) $item['file']) : '';
+            $origName = isset($item['original_name']) && is_scalar($item['original_name'])
+                ? mb_substr(trim(sanitize_text_field(basename((string) $item['original_name']))), 0, 120)
+                : '';
+            $hash     = isset($item['hash']) && is_scalar($item['hash']) ? strtolower(trim((string) $item['hash'])) : '';
+            $size     = isset($item['size']) ? (int) $item['size'] : 0;
 
             if ($id === '' || $name === '' || $file === '' || !str_ends_with(strtolower($file), '.cube')) {
                 continue;
@@ -142,17 +157,36 @@ class LutLibrary
                 continue;
             }
 
+            // Lazy hash backfill for entries saved before deduplication existed
+            if ($hash === '' || preg_match('/^[a-f0-9]{40}$/', $hash) !== 1) {
+                $content = @file_get_contents($path);
+                if (is_string($content)) {
+                    $parsed = self::parseCube($content);
+                    if (!is_wp_error($parsed)) {
+                        $hash = self::computeCanonicalHash($parsed);
+                        $updatedRaw[$idx]['hash'] = $hash;
+                        $needsSave = true;
+                    }
+                }
+            }
+
             $out[] = [
-                'id'         => $id,
-                'name'       => $name,
-                'file'       => $file,
-                'size'       => $size,
-                'source'     => 'upload',
-                'url'        => $storage['url'] . '/' . rawurlencode($file),
-                'path'       => $path,
-                'created_by' => isset($item['created_by']) ? (int) $item['created_by'] : 0,
-                'created_at' => isset($item['created_at']) ? (int) $item['created_at'] : 0,
+                'id'            => $id,
+                'name'          => $name,
+                'file'          => $file,
+                'original_name' => $origName,
+                'hash'          => $hash,
+                'size'          => $size,
+                'source'        => 'upload',
+                'url'           => $storage['url'] . '/' . rawurlencode($file),
+                'path'          => $path,
+                'created_by'    => isset($item['created_by']) ? (int) $item['created_by'] : 0,
+                'created_at'    => isset($item['created_at']) ? (int) $item['created_at'] : 0,
             ];
+        }
+
+        if ($needsSave) {
+            update_option(self::OPTION_KEY, array_values($updatedRaw), false);
         }
 
         return $out;
@@ -362,34 +396,28 @@ class LutLibrary
     }
 
     /**
-     * Serialize validated parsed LUT back into a clean normalized .cube file.
+     * Build canonical data body (size + domain + float rows only, excluding comments and TITLE)
+     * so identical LUTs with different titles/comments produce the same hash.
      *
      * @param array{title: string, size: int, domain_min: array{0: float, 1: float, 2: float}, domain_max: array{0: float, 1: float, 2: float}, entries: array<int, array{0: float, 1: float, 2: float}>} $parsed
      */
-    public static function serializeCube(array $parsed, string $displayName = ''): string
+    public static function serializeCanonicalData(array $parsed): string
     {
-        $title = $displayName !== '' ? $displayName : $parsed['title'];
-        $title = str_replace(['"', "\r", "\n"], '', sanitize_text_field($title));
-
         $lines = [
-            '# Normalized by LacaDev LutLibrary',
+            'LUT_3D_SIZE ' . $parsed['size'],
+            sprintf(
+                'DOMAIN_MIN %.6F %.6F %.6F',
+                $parsed['domain_min'][0],
+                $parsed['domain_min'][1],
+                $parsed['domain_min'][2]
+            ),
+            sprintf(
+                'DOMAIN_MAX %.6F %.6F %.6F',
+                $parsed['domain_max'][0],
+                $parsed['domain_max'][1],
+                $parsed['domain_max'][2]
+            ),
         ];
-        if ($title !== '') {
-            $lines[] = 'TITLE "' . $title . '"';
-        }
-        $lines[] = 'LUT_3D_SIZE ' . $parsed['size'];
-        $lines[] = sprintf(
-            'DOMAIN_MIN %.6F %.6F %.6F',
-            $parsed['domain_min'][0],
-            $parsed['domain_min'][1],
-            $parsed['domain_min'][2]
-        );
-        $lines[] = sprintf(
-            'DOMAIN_MAX %.6F %.6F %.6F',
-            $parsed['domain_max'][0],
-            $parsed['domain_max'][1],
-            $parsed['domain_max'][2]
-        );
 
         foreach ($parsed['entries'] as $rgb) {
             $lines[] = sprintf('%.6F %.6F %.6F', $rgb[0], $rgb[1], $rgb[2]);
@@ -399,9 +427,87 @@ class LutLibrary
     }
 
     /**
-     * Parse, normalize, persist an admin-uploaded .cube file and record it in option `laca_lut_library`.
+     * Compute SHA-1 hash over canonical LUT data (ignoring TITLE and comments).
      *
-     * @return array{id: string, name: string, file: string, size: int, created_by: int, created_at: int}|WP_Error
+     * @param array{title: string, size: int, domain_min: array{0: float, 1: float, 2: float}, domain_max: array{0: float, 1: float, 2: float}, entries: array<int, array{0: float, 1: float, 2: float}>} $parsed
+     */
+    public static function computeCanonicalHash(array $parsed): string
+    {
+        return sha1(self::serializeCanonicalData($parsed));
+    }
+
+    /**
+     * Lazily compute & cache canonical hashes for the 5 built-in theme LUTs.
+     *
+     * @return array<string, string> hash => built-in display name
+     */
+    private static function getBuiltinHashMap(): array
+    {
+        if (self::$builtinHashMap !== null) {
+            return self::$builtinHashMap;
+        }
+
+        $map = [];
+        foreach (self::getBuiltins() as $lut) {
+            $raw = @file_get_contents($lut['path']);
+            if (!is_string($raw)) {
+                continue;
+            }
+            $parsed = self::parseCube($raw);
+            if (!is_wp_error($parsed)) {
+                $map[self::computeCanonicalHash($parsed)] = $lut['name'];
+            }
+        }
+
+        self::$builtinHashMap = $map;
+        return $map;
+    }
+
+    /**
+     * Find an existing LUT (built-in or uploaded) matching the given canonical hash.
+     */
+    public static function findDuplicateNameByHash(string $hash): ?string
+    {
+        if ($hash === '') {
+            return null;
+        }
+
+        $builtinMap = self::getBuiltinHashMap();
+        if (isset($builtinMap[$hash])) {
+            return $builtinMap[$hash];
+        }
+
+        foreach (self::getUploaded() as $item) {
+            if ($item['hash'] !== '' && hash_equals($item['hash'], $hash)) {
+                return $item['name'];
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Serialize validated parsed LUT back into a clean normalized .cube file.
+     *
+     * @param array{title: string, size: int, domain_min: array{0: float, 1: float, 2: float}, domain_max: array{0: float, 1: float, 2: float}, entries: array<int, array{0: float, 1: float, 2: float}>} $parsed
+     */
+    public static function serializeCube(array $parsed, string $displayName = ''): string
+    {
+        $title = $displayName !== '' ? $displayName : $parsed['title'];
+        $title = str_replace(['"', "\r", "\n"], '', sanitize_text_field($title));
+
+        $header = ['# Normalized by LacaDev LutLibrary'];
+        if ($title !== '') {
+            $header[] = 'TITLE "' . $title . '"';
+        }
+
+        return implode("\n", $header) . "\n" . self::serializeCanonicalData($parsed);
+    }
+
+    /**
+     * Parse, deduplicate, normalize, persist an admin-uploaded .cube file and record it in `laca_lut_library`.
+     *
+     * @return array{id: string, name: string, file: string, original_name: string, hash: string, size: int, created_by: int, created_at: int}|WP_Error
      */
     public static function saveUploadedLut(string $displayName, string $rawContent, string $originalFilename, int $userId)
     {
@@ -410,9 +516,24 @@ class LutLibrary
             return $parsed;
         }
 
-        $cleanName = mb_substr(trim(sanitize_text_field($displayName)), 0, 80);
+        $hash         = self::computeCanonicalHash($parsed);
+        $existingName = self::findDuplicateNameByHash($hash);
+        if ($existingName !== null) {
+            return new WP_Error(
+                'lut_duplicate',
+                sprintf(
+                    /* translators: %s: name of existing LUT in library */
+                    __('Trùng dữ liệu với LUT "%s" đã có.', 'laca'),
+                    $existingName
+                ),
+                ['existing_name' => $existingName]
+            );
+        }
+
+        $cleanOrigFile = mb_substr(trim(sanitize_text_field(basename($originalFilename))), 0, 120);
+        $cleanName     = mb_substr(trim(sanitize_text_field($displayName)), 0, 80);
         if ($cleanName === '') {
-            $cleanName = $parsed['title'] !== '' ? $parsed['title'] : sanitize_text_field(pathinfo($originalFilename, PATHINFO_FILENAME));
+            $cleanName = $parsed['title'] !== '' ? $parsed['title'] : sanitize_text_field((string) pathinfo($cleanOrigFile, PATHINFO_FILENAME));
         }
         if ($cleanName === '') {
             $cleanName = __('LUT tuỳ chỉnh', 'laca');
@@ -422,7 +543,7 @@ class LutLibrary
             return new WP_Error('lut_dir_error', __('Không tạo được thư mục lưu LUT trong uploads.', 'laca'));
         }
 
-        $baseSlug = sanitize_file_name(pathinfo($originalFilename, PATHINFO_FILENAME));
+        $baseSlug = remove_accents((string) pathinfo($cleanOrigFile, PATHINFO_FILENAME));
         $baseSlug = trim((string) preg_replace('/[^a-zA-Z0-9_-]/', '-', $baseSlug), '-');
         if ($baseSlug === '') {
             $baseSlug = 'lut';
@@ -430,7 +551,7 @@ class LutLibrary
         $baseSlug = substr(strtolower($baseSlug), 0, 48);
 
         $suffix   = strtolower(wp_generate_password(8, false, false));
-        $filename = sanitize_file_name($baseSlug . '-' . $suffix . '.cube');
+        $filename = $baseSlug . '-' . $suffix . '.cube';
         $storage  = self::getUploadStorage();
         $destPath = $storage['dir'] . '/' . $filename;
 
@@ -441,12 +562,14 @@ class LutLibrary
         @chmod($destPath, 0644);
 
         $entry = [
-            'id'         => 'u_' . strtolower(wp_generate_password(10, false, false)),
-            'name'       => $cleanName,
-            'file'       => $filename,
-            'size'       => $parsed['size'],
-            'created_by' => $userId,
-            'created_at' => time(),
+            'id'            => 'u_' . strtolower(wp_generate_password(10, false, false)),
+            'name'          => $cleanName,
+            'file'          => $filename,
+            'original_name' => $cleanOrigFile,
+            'hash'          => $hash,
+            'size'          => $parsed['size'],
+            'created_by'    => $userId,
+            'created_at'    => time(),
         ];
 
         $list = get_option(self::OPTION_KEY, []);

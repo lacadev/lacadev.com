@@ -1,22 +1,19 @@
 /**
- * Accessible LUT color grading modal (preview canvas, split slider, `\` hold-for-original,
- * lazy thumbnail LUT grid, intensity 0-100%, 2-step overwrite confirmation, REST upload).
+ * Accessible LUT + Procedural Film Grain + Overlay Texture modal.
+ * Pipeline: Original -> LUT (intensity) -> Procedural Grain -> Overlay Texture (blend + opacity).
  */
 
 import { parseCubeText } from './cube-parser';
 import { LutRenderEngine } from './webgl-engine';
 
 const parsedLutCache = new Map();
-let cachedLutList = null;
+const loadedOverlayCache = new Map();
 
 function getConfig() {
 	return window.lacaLutGrading || {};
 }
 
 async function fetchLutList() {
-	if ( Array.isArray( cachedLutList ) ) {
-		return cachedLutList;
-	}
 	const cfg = getConfig();
 	const res = await fetch( `${ cfg.restBase }/luts`, {
 		credentials: 'same-origin',
@@ -26,8 +23,20 @@ async function fetchLutList() {
 		throw new Error( 'FETCH_LUTS_FAILED' );
 	}
 	const data = await res.json();
-	cachedLutList = Array.isArray( data ) ? data : [];
-	return cachedLutList;
+	return Array.isArray( data ) ? data : [];
+}
+
+async function fetchOverlayList() {
+	const cfg = getConfig();
+	const res = await fetch( `${ cfg.restBase }/overlays`, {
+		credentials: 'same-origin',
+		headers: { 'X-WP-Nonce': cfg.nonce || '' },
+	} );
+	if ( ! res.ok ) {
+		throw new Error( 'FETCH_OVERLAYS_FAILED' );
+	}
+	const data = await res.json();
+	return Array.isArray( data ) ? data : [];
 }
 
 async function loadParsedLut( lutItem ) {
@@ -47,12 +56,11 @@ async function loadParsedLut( lutItem ) {
 	return parsed;
 }
 
-function loadImageWithCors( url ) {
+function loadImageWithCors( url, bustCache = true ) {
 	return new Promise( ( resolve, reject ) => {
 		const img = new window.Image();
 		img.crossOrigin = 'anonymous';
 		img.onload = () => {
-			// Probe canvas pixel readability to detect CORS taint immediately
 			try {
 				const probe = document.createElement( 'canvas' );
 				probe.width = 2;
@@ -72,10 +80,25 @@ function loadImageWithCors( url ) {
 			err.code = 'IMAGE_LOAD_ERROR';
 			reject( err );
 		};
-		// Add cache-buster for loading the freshest version without breaking existing query params
-		const sep = url.includes( '?' ) ? '&' : '?';
-		img.src = `${ url }${ sep }_lut_cb=${ Date.now() }`;
+		if ( bustCache ) {
+			const sep = url.includes( '?' ) ? '&' : '?';
+			img.src = `${ url }${ sep }_lut_cb=${ Date.now() }`;
+		} else {
+			img.src = url;
+		}
 	} );
+}
+
+async function loadOverlayImage( overlayItem ) {
+	if ( ! overlayItem || ! overlayItem.url ) {
+		return null;
+	}
+	if ( loadedOverlayCache.has( overlayItem.url ) ) {
+		return loadedOverlayCache.get( overlayItem.url );
+	}
+	const img = await loadImageWithCors( overlayItem.url, false );
+	loadedOverlayCache.set( overlayItem.url, img );
+	return img;
 }
 
 function getFocusableElements( container ) {
@@ -112,12 +135,33 @@ function el( tag, attrs = {}, children = [] ) {
 export function openLutModal( { id, url, mime, title, onApplied } ) {
 	const cfg = getConfig();
 	const i18n = cfg.i18n || {};
+	const blendModes = i18n.blendModes || {
+		screen: 'Screen',
+		multiply: 'Multiply',
+		overlay: 'Overlay',
+		soft_light: 'Soft light',
+		lighten: 'Lighten',
+		darken: 'Darken',
+	};
 	const ownerDoc = document.body.ownerDocument;
 	const openerEl = ownerDoc.activeElement;
 
 	let activeLutItem = null;
 	let activeParsedLut = null;
 	let intensity = 1.0;
+
+	let grainAmount = 0.0;
+	let grainSize = 1.5;
+	let grainSeed = 1;
+
+	let activeOverlayItem = null;
+	let activeOverlayImg = null;
+	let overlayBlend = 'screen';
+	let overlayOpacity = 0.7;
+	let overlayFlipH = false;
+	let overlayFlipV = false;
+	let overlayRotate = 0;
+
 	let split = 0.0;
 	let holdingOriginal = false;
 	let isBusy = false;
@@ -206,11 +250,11 @@ export function openLutModal( { id, url, mime, title, onApplied } ) {
 		stageError,
 	] );
 
-	// Right sidebar
+	// --- Sidebar Section 1: LUT ---
 	const lutGrid = el( 'div', {
 		className: 'laca-lut-modal__grid',
 		role: 'listbox',
-		'aria-label': i18n.dialogLabel || 'LUT',
+		'aria-label': i18n.lutSection || 'LUT',
 	} );
 
 	const intensityVal = el( 'span', {
@@ -225,17 +269,212 @@ export function openLutModal( { id, url, mime, title, onApplied } ) {
 		max: '100',
 		value: '100',
 	} );
-	const intensityWrap = el( 'div', { className: 'laca-lut-modal__control' }, [
-		el( 'div', { className: 'laca-lut-modal__control-head' }, [
-			el( 'label', {
-				for: 'laca-lut-intensity',
-				text: i18n.intensityLabel || 'Intensity',
-			} ),
-			intensityVal,
+	const lutSection = el( 'div', { className: 'laca-lut-modal__section' }, [
+		el( 'h3', {
+			className: 'laca-lut-modal__section-title',
+			text: i18n.lutSection || 'LUT',
+		} ),
+		lutGrid,
+		el( 'div', { className: 'laca-lut-modal__control' }, [
+			el( 'div', { className: 'laca-lut-modal__control-head' }, [
+				el( 'label', {
+					for: 'laca-lut-intensity',
+					text: i18n.intensityLabel || 'Intensity',
+				} ),
+				intensityVal,
+			] ),
+			intensityInput,
 		] ),
-		intensityInput,
 	] );
 
+	// --- Sidebar Section 2: Procedural Film Grain ---
+	const grainAmountVal = el( 'span', {
+		className: 'laca-lut-modal__intensity-val',
+		text: '0%',
+	} );
+	const grainAmountInput = el( 'input', {
+		type: 'range',
+		id: 'laca-lut-grain-amount',
+		className: 'laca-lut-modal__intensity-range',
+		min: '0',
+		max: '100',
+		value: '0',
+	} );
+	const grainSizeVal = el( 'span', {
+		className: 'laca-lut-modal__intensity-val',
+		text: '1.5px',
+	} );
+	const grainSizeInput = el( 'input', {
+		type: 'range',
+		id: 'laca-lut-grain-size',
+		className: 'laca-lut-modal__intensity-range',
+		min: '1',
+		max: '4',
+		step: '0.5',
+		value: '1.5',
+	} );
+	const grainReseedBtn = el( 'button', {
+		type: 'button',
+		className: 'button button-small laca-lut-modal__reseed',
+		text: i18n.grainReseed || 'Reseed',
+	} );
+
+	const grainSection = el(
+		'div',
+		{ className: 'laca-lut-modal__section', 'data-section': 'grain' },
+		[
+			el( 'div', { className: 'laca-lut-modal__section-head' }, [
+				el( 'h3', {
+					className: 'laca-lut-modal__section-title',
+					text: i18n.grainSection || 'Film grain',
+				} ),
+				grainReseedBtn,
+			] ),
+			el( 'div', { className: 'laca-lut-modal__control' }, [
+				el( 'div', { className: 'laca-lut-modal__control-head' }, [
+					el( 'label', {
+						for: 'laca-lut-grain-amount',
+						text: i18n.grainAmountLabel || 'Grain',
+					} ),
+					grainAmountVal,
+				] ),
+				grainAmountInput,
+			] ),
+			el( 'div', { className: 'laca-lut-modal__control' }, [
+				el( 'div', { className: 'laca-lut-modal__control-head' }, [
+					el( 'label', {
+						for: 'laca-lut-grain-size',
+						text: i18n.grainSizeLabel || 'Grain size',
+					} ),
+					grainSizeVal,
+				] ),
+				grainSizeInput,
+			] ),
+		]
+	);
+
+	// --- Sidebar Section 3: Overlay Texture ---
+	const overlayGrid = el( 'div', {
+		className: 'laca-lut-modal__grid laca-lut-modal__grid--overlays',
+		role: 'listbox',
+		'aria-label': i18n.overlaySection || 'Overlay texture',
+	} );
+	const overlayEmptyNote = el( 'p', {
+		className: 'laca-lut-modal__hint',
+		text: i18n.overlayEmptyHint || '',
+		hidden: '',
+	} );
+
+	const overlayBlendSelect = el( 'select', {
+		id: 'laca-lut-overlay-blend',
+		className: 'laca-lut-modal__select',
+	} );
+	Object.entries( blendModes ).forEach( ( [ key, label ] ) => {
+		overlayBlendSelect.appendChild(
+			el( 'option', { value: key, text: label } )
+		);
+	} );
+	overlayBlendSelect.value = 'screen';
+
+	const overlayOpacityVal = el( 'span', {
+		className: 'laca-lut-modal__intensity-val',
+		text: '70%',
+	} );
+	const overlayOpacityInput = el( 'input', {
+		type: 'range',
+		id: 'laca-lut-overlay-opacity',
+		className: 'laca-lut-modal__intensity-range',
+		min: '0',
+		max: '100',
+		value: '70',
+	} );
+
+	const flipHBtn = el( 'button', {
+		type: 'button',
+		className: 'button button-small laca-lut-modal__toggle-btn',
+		'aria-pressed': 'false',
+		'data-action': 'flip-h',
+		text: i18n.overlayFlipH || 'Flip H',
+	} );
+	const flipVBtn = el( 'button', {
+		type: 'button',
+		className: 'button button-small laca-lut-modal__toggle-btn',
+		'aria-pressed': 'false',
+		'data-action': 'flip-v',
+		text: i18n.overlayFlipV || 'Flip V',
+	} );
+
+	const rotateBtns = [ 0, 90, 180, 270 ].map( ( deg ) =>
+		el( 'button', {
+			type: 'button',
+			className: `button button-small laca-lut-modal__rot-btn${
+				deg === 0 ? ' is-active' : ''
+			}`,
+			'aria-pressed': deg === 0 ? 'true' : 'false',
+			'data-rotate': String( deg ),
+			text: `${ deg }°`,
+		} )
+	);
+
+	const overlayControls = el(
+		'div',
+		{ className: 'laca-lut-modal__overlay-controls' },
+		[
+			el( 'div', { className: 'laca-lut-modal__control' }, [
+				el( 'div', { className: 'laca-lut-modal__control-head' }, [
+					el( 'label', {
+						for: 'laca-lut-overlay-blend',
+						text: i18n.overlayBlendLabel || 'Blend mode',
+					} ),
+				] ),
+				overlayBlendSelect,
+			] ),
+			el( 'div', { className: 'laca-lut-modal__control' }, [
+				el( 'div', { className: 'laca-lut-modal__control-head' }, [
+					el( 'label', {
+						for: 'laca-lut-overlay-opacity',
+						text: i18n.overlayOpacityLabel || 'Opacity',
+					} ),
+					overlayOpacityVal,
+				] ),
+				overlayOpacityInput,
+			] ),
+			el( 'div', { className: 'laca-lut-modal__transform-row' }, [
+				flipHBtn,
+				flipVBtn,
+			] ),
+			el( 'div', { className: 'laca-lut-modal__control' }, [
+				el( 'div', { className: 'laca-lut-modal__control-head' }, [
+					el( 'span', {
+						text: i18n.overlayRotateLabel || 'Rotate',
+					} ),
+				] ),
+				el( 'div', { className: 'laca-lut-modal__rotate-row' }, [
+					...rotateBtns,
+				] ),
+			] ),
+			el( 'p', {
+				className: 'laca-lut-modal__hint',
+				text: i18n.overlayHint || '',
+			} ),
+		]
+	);
+
+	const overlaySection = el(
+		'div',
+		{ className: 'laca-lut-modal__section', 'data-section': 'overlay' },
+		[
+			el( 'h3', {
+				className: 'laca-lut-modal__section-title',
+				text: i18n.overlaySection || 'Overlay texture',
+			} ),
+			overlayGrid,
+			overlayEmptyNote,
+			overlayControls,
+		]
+	);
+
+	// Footer controls
 	const overwriteNote = el( 'p', {
 		className: 'laca-lut-modal__warning',
 		text: i18n.overwriteNotice || '',
@@ -246,6 +485,11 @@ export function openLutModal( { id, url, mime, title, onApplied } ) {
 		className: 'button button-primary laca-lut-modal__apply',
 		disabled: '',
 		text: i18n.applyButton || 'Apply',
+	} );
+	const resetBtn = el( 'button', {
+		type: 'button',
+		className: 'button button-secondary laca-lut-modal__reset',
+		text: i18n.resetButton || 'Reset',
 	} );
 	const cancelBtn = el( 'button', {
 		type: 'button',
@@ -264,6 +508,7 @@ export function openLutModal( { id, url, mime, title, onApplied } ) {
 
 	const actions = el( 'div', { className: 'laca-lut-modal__actions' }, [
 		applyBtn,
+		resetBtn,
 		cancelBtn,
 		manageLink,
 	] );
@@ -297,8 +542,9 @@ export function openLutModal( { id, url, mime, title, onApplied } ) {
 	);
 
 	const sidebar = el( 'div', { className: 'laca-lut-modal__sidebar' }, [
-		lutGrid,
-		intensityWrap,
+		lutSection,
+		grainSection,
+		overlaySection,
 		overwriteNote,
 		confirmBox,
 		actions,
@@ -313,6 +559,27 @@ export function openLutModal( { id, url, mime, title, onApplied } ) {
 	document.body.appendChild( backdrop );
 
 	const engine = new LutRenderEngine( canvas );
+
+	function getCurrentEffects() {
+		return {
+			grainAmount,
+			grainSize,
+			grainSeed,
+			overlayImage: activeOverlayImg,
+			overlayBlend,
+			overlayOpacity,
+			overlayFlipH,
+			overlayFlipV,
+			overlayRotate,
+		};
+	}
+
+	function hasAnyEffect() {
+		const hasLut = Boolean( activeParsedLut && intensity > 0 );
+		const hasGrain = grainAmount > 0;
+		const hasOv = Boolean( activeOverlayImg && overlayOpacity > 0 );
+		return hasLut || hasGrain || hasOv;
+	}
 
 	function setError( message, includeCorsLink = false ) {
 		stageError.textContent = '';
@@ -342,7 +609,7 @@ export function openLutModal( { id, url, mime, title, onApplied } ) {
 	function updateSplitVisual() {
 		const activeSplit = holdingOriginal ? 1.0 : split;
 		const pct = Math.round( activeSplit * 100 );
-		const showSplit = Boolean( activeParsedLut ) && pct > 0 && pct < 100;
+		const showSplit = hasAnyEffect() && pct > 0 && pct < 100;
 		splitLine.hidden = ! showSplit;
 		beforeBadge.hidden = ! showSplit && ! holdingOriginal;
 		afterBadge.hidden = ! showSplit;
@@ -351,21 +618,45 @@ export function openLutModal( { id, url, mime, title, onApplied } ) {
 		}
 	}
 
+	function updateApplyButtonState() {
+		const pendingLut = Boolean( activeLutItem && ! activeParsedLut );
+		const pendingOv = Boolean( activeOverlayItem && ! activeOverlayImg );
+		applyBtn.disabled =
+			isBusy || pendingLut || pendingOv || ! hasAnyEffect();
+	}
+
 	async function redraw() {
 		if ( isClosed ) {
 			return;
 		}
 		const effectiveSplit = holdingOriginal ? 1.0 : split;
 		updateSplitVisual();
+		updateApplyButtonState();
 		await engine.renderPreview(
 			activeParsedLut,
 			intensity,
-			effectiveSplit
+			effectiveSplit,
+			getCurrentEffects()
 		);
 	}
 
-	function updateApplyButtonState() {
-		applyBtn.disabled = isBusy || ! activeLutItem || ! activeParsedLut;
+	function setControlsDisabled( disabled ) {
+		applyBtn.disabled = disabled;
+		resetBtn.disabled = disabled;
+		cancelBtn.disabled = disabled;
+		closeBtn.disabled = disabled;
+		intensityInput.disabled = disabled;
+		grainAmountInput.disabled = disabled;
+		grainSizeInput.disabled = disabled;
+		grainReseedBtn.disabled = disabled;
+		overlayBlendSelect.disabled = disabled;
+		overlayOpacityInput.disabled = disabled;
+		flipHBtn.disabled = disabled;
+		flipVBtn.disabled = disabled;
+		rotateBtns.forEach( ( b ) => {
+			b.disabled = disabled;
+		} );
+		splitInput.disabled = disabled;
 	}
 
 	function closeModal() {
@@ -451,9 +742,232 @@ export function openLutModal( { id, url, mime, title, onApplied } ) {
 		redraw();
 	} );
 
+	grainAmountInput.addEventListener( 'input', () => {
+		const val = Number( grainAmountInput.value );
+		grainAmountVal.textContent = `${ val }%`;
+		grainAmount = val / 100;
+		redraw();
+	} );
+
+	grainSizeInput.addEventListener( 'input', () => {
+		const val = Number( grainSizeInput.value );
+		grainSizeVal.textContent = `${ val }px`;
+		grainSize = val;
+		redraw();
+	} );
+
+	grainReseedBtn.addEventListener( 'click', () => {
+		grainSeed = Math.floor( Math.random() * 9999 ) + 1;
+		redraw();
+	} );
+
+	overlayBlendSelect.addEventListener( 'change', () => {
+		overlayBlend = overlayBlendSelect.value;
+		redraw();
+	} );
+
+	overlayOpacityInput.addEventListener( 'input', () => {
+		const val = Number( overlayOpacityInput.value );
+		overlayOpacityVal.textContent = `${ val }%`;
+		overlayOpacity = val / 100;
+		redraw();
+	} );
+
+	flipHBtn.addEventListener( 'click', () => {
+		overlayFlipH = ! overlayFlipH;
+		flipHBtn.setAttribute(
+			'aria-pressed',
+			overlayFlipH ? 'true' : 'false'
+		);
+		flipHBtn.classList.toggle( 'is-active', overlayFlipH );
+		redraw();
+	} );
+
+	flipVBtn.addEventListener( 'click', () => {
+		overlayFlipV = ! overlayFlipV;
+		flipVBtn.setAttribute(
+			'aria-pressed',
+			overlayFlipV ? 'true' : 'false'
+		);
+		flipVBtn.classList.toggle( 'is-active', overlayFlipV );
+		redraw();
+	} );
+
+	rotateBtns.forEach( ( btn ) => {
+		btn.addEventListener( 'click', () => {
+			overlayRotate = Number( btn.getAttribute( 'data-rotate' ) || '0' );
+			rotateBtns.forEach( ( b ) => {
+				const active = b === btn;
+				b.classList.toggle( 'is-active', active );
+				b.setAttribute( 'aria-pressed', active ? 'true' : 'false' );
+			} );
+			redraw();
+		} );
+	} );
+
+	function selectLutTile( tileBtn, lutItem ) {
+		lutGrid.querySelectorAll( '.laca-lut-tile' ).forEach( ( btn ) => {
+			const selected = btn === tileBtn;
+			btn.classList.toggle( 'is-selected', selected );
+			btn.setAttribute( 'aria-selected', selected ? 'true' : 'false' );
+		} );
+
+		confirmBox.hidden = true;
+		setError( '' );
+
+		if ( ! lutItem ) {
+			activeLutItem = null;
+			activeParsedLut = null;
+			redraw();
+			return;
+		}
+
+		activeLutItem = lutItem;
+		activeParsedLut = null;
+		updateApplyButtonState();
+		setStatus( i18n.renderingLut || '' );
+		loadParsedLut( lutItem )
+			.then( ( parsed ) => {
+				if ( isClosed || activeLutItem !== lutItem ) {
+					return;
+				}
+				activeParsedLut = parsed;
+				setStatus( engine.usingCpu ? i18n.fallbackCpuNote || '' : '' );
+				redraw();
+			} )
+			.catch( () => {
+				if ( isClosed ) {
+					return;
+				}
+				activeParsedLut = null;
+				setStatus( '' );
+				setError( i18n.loadLutFileError || 'Failed to parse LUT' );
+				updateApplyButtonState();
+			} );
+	}
+
+	function selectOverlayTile( tileBtn, overlayItem ) {
+		overlayGrid.querySelectorAll( '.laca-lut-tile' ).forEach( ( btn ) => {
+			const selected = btn === tileBtn;
+			btn.classList.toggle( 'is-selected', selected );
+			btn.setAttribute( 'aria-selected', selected ? 'true' : 'false' );
+		} );
+
+		confirmBox.hidden = true;
+		setError( '' );
+
+		if ( ! overlayItem ) {
+			activeOverlayItem = null;
+			activeOverlayImg = null;
+			redraw();
+			return;
+		}
+
+		activeOverlayItem = overlayItem;
+		activeOverlayImg = null;
+		if (
+			overlayItem.blend_default &&
+			Object.prototype.hasOwnProperty.call(
+				blendModes,
+				overlayItem.blend_default
+			)
+		) {
+			overlayBlend = overlayItem.blend_default;
+			overlayBlendSelect.value = overlayBlend;
+		}
+		updateApplyButtonState();
+		setStatus( i18n.loadingOverlay || '' );
+
+		loadOverlayImage( overlayItem )
+			.then( ( ovImg ) => {
+				if ( isClosed || activeOverlayItem !== overlayItem ) {
+					return;
+				}
+				activeOverlayImg = ovImg;
+				setStatus( engine.usingCpu ? i18n.fallbackCpuNote || '' : '' );
+				redraw();
+			} )
+			.catch( ( err ) => {
+				if ( isClosed ) {
+					return;
+				}
+				activeOverlayImg = null;
+				setStatus( '' );
+				if ( err && err.code === 'CORS_TAINTED' ) {
+					setError( i18n.corsError || 'CORS error', true );
+				} else {
+					setError(
+						i18n.loadOverlayImgErr || 'Failed to load overlay'
+					);
+				}
+				updateApplyButtonState();
+			} );
+	}
+
+	resetBtn.addEventListener( 'click', () => {
+		if ( isBusy ) {
+			return;
+		}
+		confirmBox.hidden = true;
+		setError( '' );
+
+		// Reset LUT
+		const noneLutBtn = lutGrid.querySelector( '[data-lut-id=""]' );
+		if ( noneLutBtn ) {
+			selectLutTile( noneLutBtn, null );
+		} else {
+			activeLutItem = null;
+			activeParsedLut = null;
+		}
+		intensity = 1.0;
+		intensityInput.value = '100';
+		intensityVal.textContent = '100%';
+
+		// Reset Grain
+		grainAmount = 0.0;
+		grainAmountInput.value = '0';
+		grainAmountVal.textContent = '0%';
+		grainSize = 1.5;
+		grainSizeInput.value = '1.5';
+		grainSizeVal.textContent = '1.5px';
+		grainSeed = 1;
+
+		// Reset Overlay
+		const noneOvBtn = overlayGrid.querySelector( '[data-overlay-id=""]' );
+		if ( noneOvBtn ) {
+			selectOverlayTile( noneOvBtn, null );
+		} else {
+			activeOverlayItem = null;
+			activeOverlayImg = null;
+		}
+		overlayBlend = 'screen';
+		overlayBlendSelect.value = 'screen';
+		overlayOpacity = 0.7;
+		overlayOpacityInput.value = '70';
+		overlayOpacityVal.textContent = '70%';
+		overlayFlipH = false;
+		overlayFlipV = false;
+		flipHBtn.setAttribute( 'aria-pressed', 'false' );
+		flipHBtn.classList.remove( 'is-active' );
+		flipVBtn.setAttribute( 'aria-pressed', 'false' );
+		flipVBtn.classList.remove( 'is-active' );
+		overlayRotate = 0;
+		rotateBtns.forEach( ( b ) => {
+			const isZero = b.getAttribute( 'data-rotate' ) === '0';
+			b.classList.toggle( 'is-active', isZero );
+			b.setAttribute( 'aria-pressed', isZero ? 'true' : 'false' );
+		} );
+
+		// Reset split
+		split = 0.0;
+		splitInput.value = '0';
+
+		redraw();
+	} );
+
 	applyBtn.addEventListener( 'click', () => {
-		if ( ! activeLutItem || ! activeParsedLut || isBusy ) {
-			setError( i18n.selectLutFirst || '' );
+		if ( ! hasAnyEffect() || isBusy ) {
+			setError( i18n.selectEffectFirst || '' );
 			return;
 		}
 		setError( '' );
@@ -467,16 +981,12 @@ export function openLutModal( { id, url, mime, title, onApplied } ) {
 	} );
 
 	confirmProceedBtn.addEventListener( 'click', async () => {
-		if ( isBusy || ! activeLutItem || ! activeParsedLut ) {
+		if ( isBusy || ! hasAnyEffect() ) {
 			return;
 		}
 		isBusy = true;
 		confirmBox.hidden = true;
-		applyBtn.disabled = true;
-		cancelBtn.disabled = true;
-		closeBtn.disabled = true;
-		intensityInput.disabled = true;
-		splitInput.disabled = true;
+		setControlsDisabled( true );
 		setError( '' );
 		setStatus( i18n.applying || 'Applying…' );
 
@@ -484,7 +994,8 @@ export function openLutModal( { id, url, mime, title, onApplied } ) {
 			const blob = await engine.exportFullSizeBlob(
 				activeParsedLut,
 				intensity,
-				mime
+				mime,
+				getCurrentEffects()
 			);
 			const extMap = {
 				'image/png': 'png',
@@ -494,8 +1005,23 @@ export function openLutModal( { id, url, mime, title, onApplied } ) {
 			const ext = extMap[ mime ] || 'jpg';
 			const fd = new FormData();
 			fd.append( 'file', blob, `lut-graded.${ ext }` );
-			fd.append( 'lut_id', activeLutItem.id );
-			fd.append( 'intensity', String( Math.round( intensity * 100 ) ) );
+			fd.append( 'lut_id', activeLutItem ? activeLutItem.id : 'none' );
+			fd.append(
+				'intensity',
+				String( activeLutItem ? Math.round( intensity * 100 ) : 0 )
+			);
+			fd.append(
+				'overlay_id',
+				activeOverlayItem ? activeOverlayItem.id : ''
+			);
+			fd.append( 'overlay_blend', activeOverlayItem ? overlayBlend : '' );
+			fd.append(
+				'overlay_opacity',
+				String(
+					activeOverlayItem ? Math.round( overlayOpacity * 100 ) : 0
+				)
+			);
+			fd.append( 'grain', String( Math.round( grainAmount * 100 ) ) );
 
 			const res = await fetch( `${ cfg.restBase }/media/${ id }/lut`, {
 				method: 'POST',
@@ -518,10 +1044,7 @@ export function openLutModal( { id, url, mime, title, onApplied } ) {
 			closeModal();
 		} catch ( err ) {
 			isBusy = false;
-			cancelBtn.disabled = false;
-			closeBtn.disabled = false;
-			intensityInput.disabled = false;
-			splitInput.disabled = false;
+			setControlsDisabled( false );
 			updateApplyButtonState();
 			setStatus( '' );
 			if ( err && err.code === 'MAX_TEXTURE_SIZE' ) {
@@ -534,48 +1057,7 @@ export function openLutModal( { id, url, mime, title, onApplied } ) {
 		}
 	} );
 
-	function selectTile( tileBtn, lutItem ) {
-		lutGrid.querySelectorAll( '.laca-lut-tile' ).forEach( ( btn ) => {
-			const selected = btn === tileBtn;
-			btn.classList.toggle( 'is-selected', selected );
-			btn.setAttribute( 'aria-selected', selected ? 'true' : 'false' );
-		} );
-
-		confirmBox.hidden = true;
-		setError( '' );
-
-		if ( ! lutItem ) {
-			activeLutItem = null;
-			activeParsedLut = null;
-			updateApplyButtonState();
-			redraw();
-			return;
-		}
-
-		activeLutItem = lutItem;
-		setStatus( i18n.renderingLut || '' );
-		loadParsedLut( lutItem )
-			.then( ( parsed ) => {
-				if ( isClosed || activeLutItem !== lutItem ) {
-					return;
-				}
-				activeParsedLut = parsed;
-				setStatus( engine.usingCpu ? i18n.fallbackCpuNote || '' : '' );
-				updateApplyButtonState();
-				redraw();
-			} )
-			.catch( () => {
-				if ( isClosed ) {
-					return;
-				}
-				activeParsedLut = null;
-				setStatus( '' );
-				setError( i18n.loadLutFileError || 'Failed to parse LUT' );
-				updateApplyButtonState();
-			} );
-	}
-
-	function createTile( lutItem, isNone ) {
+	function createLutTile( lutItem, isNone ) {
 		const thumbImg = el( 'img', {
 			className: 'laca-lut-tile__img',
 			alt: '',
@@ -601,17 +1083,60 @@ export function openLutModal( { id, url, mime, title, onApplied } ) {
 			]
 		);
 		btn.addEventListener( 'click', () =>
-			selectTile( btn, isNone ? null : lutItem )
+			selectLutTile( btn, isNone ? null : lutItem )
 		);
 		return { btn, thumbImg, lutItem, isNone, rendered: false };
 	}
 
-	// Initialization sequence: load image + LUT list in parallel
+	function createOverlayTile( ovItem, isNone ) {
+		const thumbBox = isNone
+			? el(
+					'span',
+					{
+						className:
+							'laca-lut-tile__thumb laca-lut-tile__thumb--none',
+					},
+					[ '∅' ]
+			  )
+			: el( 'span', { className: 'laca-lut-tile__thumb' }, [
+					el( 'img', {
+						className: 'laca-lut-tile__img',
+						src: ovItem.thumb_url || ovItem.url,
+						alt: '',
+						loading: 'lazy',
+					} ),
+			  ] );
+		const label = el( 'span', {
+			className: 'laca-lut-tile__name',
+			text: isNone ? i18n.nonePreset || 'None' : ovItem.name,
+		} );
+		const btn = el(
+			'button',
+			{
+				type: 'button',
+				className: `laca-lut-tile${ isNone ? ' is-selected' : '' }`,
+				role: 'option',
+				'aria-selected': isNone ? 'true' : 'false',
+				'data-overlay-id': isNone ? '' : ovItem.id,
+			},
+			[ thumbBox, label ]
+		);
+		btn.addEventListener( 'click', () =>
+			selectOverlayTile( btn, isNone ? null : ovItem )
+		);
+		return btn;
+	}
+
+	// Initialization sequence: load image + LUT list + overlay list in parallel
 	closeBtn.focus();
 	setStatus( i18n.loadingImage || '' );
 
-	Promise.all( [ loadImageWithCors( url ), fetchLutList() ] )
-		.then( async ( [ img, luts ] ) => {
+	Promise.all( [
+		loadImageWithCors( url ),
+		fetchLutList(),
+		fetchOverlayList().catch( () => [] ),
+	] )
+		.then( async ( [ img, luts, overlays ] ) => {
 			if ( isClosed ) {
 				return;
 			}
@@ -619,20 +1144,29 @@ export function openLutModal( { id, url, mime, title, onApplied } ) {
 			await redraw();
 			setStatus( engine.usingCpu ? i18n.fallbackCpuNote || '' : '' );
 
+			// Populate Overlay grid
+			overlayGrid.appendChild( createOverlayTile( null, true ) );
+			if ( overlays.length === 0 ) {
+				overlayEmptyNote.hidden = false;
+			} else {
+				overlays.forEach( ( ov ) =>
+					overlayGrid.appendChild( createOverlayTile( ov, false ) )
+				);
+			}
+
+			// Populate LUT grid
 			const tiles = [
-				createTile( null, true ),
-				...luts.map( ( item ) => createTile( item, false ) ),
+				createLutTile( null, true ),
+				...luts.map( ( item ) => createLutTile( item, false ) ),
 			];
 			tiles.forEach( ( t ) => lutGrid.appendChild( t.btn ) );
 
-			// Render "None" thumbnail immediately
 			const baseThumbUrl = await engine.renderThumbnailDataUrl( null );
 			if ( ! isClosed && baseThumbUrl ) {
 				tiles[ 0 ].thumbImg.src = baseThumbUrl;
 				tiles[ 0 ].rendered = true;
 			}
 
-			// Lazy render LUT thumbnails as they enter the scroll viewport
 			const queue = [];
 			let draining = false;
 
@@ -658,7 +1192,6 @@ export function openLutModal( { id, url, mime, title, onApplied } ) {
 							tile.thumbImg.src = dataUrl;
 						}
 					} catch {
-						// Keep placeholder thumbnail silently; error surfaces if user clicks tile
 						if ( baseThumbUrl ) {
 							tile.thumbImg.src = baseThumbUrl;
 						}

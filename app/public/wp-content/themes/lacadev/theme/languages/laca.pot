@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T08:01:49+00:00\n"
+"POT-Creation-Date: 2026-12-29T08:58:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -76,6 +76,7 @@ msgstr ""
 #: app/src/Features/ContactForm/ContactFormAjaxHandler.php:899
 #: app/src/Features/ContactForm/ContactFormAjaxHandler.php:918
 #: app/src/Features/LacaSeo/Admin/views/general.php:24
+#: app/src/Features/LutGrading/OverlayLibrary.php:59
 #: app/src/Features/ProjectManagement/Views/meta-box-col2.php:30
 #: app/src/Features/ProjectManagement/Views/meta-box-col2.php:94
 #: app/src/Settings/LacaTools/ClientRequestHandler.php:161
@@ -1621,7 +1622,7 @@ msgstr ""
 #: app/src/Features/ContactForm/ContactFormManager.php:116
 #: app/src/Features/DiscordHub/AdminPage.php:258
 #: app/src/Features/LacaSeo/Admin/AdminPage.php:149
-#: app/src/Features/LutGrading/LutSettingsPage.php:163
+#: app/src/Features/LutGrading/LutSettingsPage.php:917
 #: app/src/Features/MediaOffload/OffloadSettingsPage.php:327
 #: app/src/Features/PostAudio/PostAudioManager.php:156
 #: app/src/Features/ProjectManagement/FleetPage.php:20
@@ -1836,7 +1837,7 @@ msgstr ""
 #: app/src/Features/DiscordHub/Monitors/UserMonitor.php:224
 #: app/src/Features/FrontendChatbot/ChatbotLead.php:113
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:996
-#: app/src/Features/LutGrading/LutSettingsPage.php:205
+#: app/src/Features/LutGrading/LutSettingsPage.php:1033
 msgid "Nguồn"
 msgstr ""
 
@@ -2027,8 +2028,14 @@ msgstr ""
 #: app/src/Features/LacaSeo/Admin/SaveHandler.php:135
 #: app/src/Features/LacaSeo/Modules/SetupWizard/SetupWizard.php:104
 #: app/src/Features/LacaSeo/Schema/Pro/UrlParser.php:21
-#: app/src/Features/LutGrading/LutSettingsPage.php:46
-#: app/src/Features/LutGrading/LutSettingsPage.php:121
+#: app/src/Features/LutGrading/LutSettingsPage.php:383
+#: app/src/Features/LutGrading/LutSettingsPage.php:420
+#: app/src/Features/LutGrading/LutSettingsPage.php:455
+#: app/src/Features/LutGrading/LutSettingsPage.php:495
+#: app/src/Features/LutGrading/LutSettingsPage.php:542
+#: app/src/Features/LutGrading/LutSettingsPage.php:577
+#: app/src/Features/LutGrading/LutSettingsPage.php:621
+#: app/src/Features/LutGrading/LutSettingsPage.php:678
 #: app/src/Features/MediaOffload/OffloadBatch.php:30
 #: app/src/Features/MediaOffload/OffloadSettingsPage.php:66
 #: app/src/Features/SePay/AdminPage.php:38
@@ -2709,7 +2716,7 @@ msgid "🔑 Thay đổi vai trò người dùng"
 msgstr ""
 
 #: app/src/Features/DiscordHub/Monitors/UserMonitor.php:213
-#: app/src/Features/LutGrading/LutGrading.php:140
+#: app/src/Features/LutGrading/LutGrading.php:162
 #: app/src/PostTypes/case_study.php:308
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:632
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:655
@@ -2727,7 +2734,7 @@ msgid "Trước"
 msgstr ""
 
 #: app/src/Features/DiscordHub/Monitors/UserMonitor.php:214
-#: app/src/Features/LutGrading/LutGrading.php:141
+#: app/src/Features/LutGrading/LutGrading.php:163
 #: app/src/PostTypes/case_study.php:311
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:634
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:657
@@ -2802,7 +2809,9 @@ msgid "Xoá post type và file template?"
 msgstr ""
 
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:185
-#: app/src/Features/LutGrading/LutSettingsPage.php:238
+#: app/src/Features/LutGrading/LutSettingsPage.php:843
+#: app/src/Features/LutGrading/LutSettingsPage.php:1080
+#: app/src/Features/LutGrading/LutSettingsPage.php:1257
 #: theme/setup/woocommerce.php:616
 #: block-gutenberg/testimonial-block/build/index.js:1
 #: block-gutenberg/testimonial-block/edit.js:396
@@ -2819,7 +2828,7 @@ msgstr ""
 
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:204
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:634
-#: app/src/Features/LutGrading/LutGrading.php:147
+#: app/src/Features/LutGrading/LutGrading.php:169
 msgid "Huỷ"
 msgstr ""
 
@@ -5130,6 +5139,7 @@ msgid "URL Sitemap"
 msgstr ""
 
 #: app/src/Features/GoogleServices/views/search-console.php:219
+#: app/src/Features/LutGrading/LutSettingsPage.php:1194
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:635
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:678
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:1048
@@ -6979,12 +6989,12 @@ msgid "Locations Sitemap %1$s %2$s"
 msgstr ""
 
 #: app/src/Features/LutGrading/LutGrading.php:134
-#: app/src/Features/LutGrading/LutGrading.php:198
+#: app/src/Features/LutGrading/LutGrading.php:223
 msgid "Chỉnh màu (LUT)"
 msgstr ""
 
 #: app/src/Features/LutGrading/LutGrading.php:135
-msgid "Chỉnh màu ảnh bằng LUT"
+msgid "Chỉnh màu ảnh (LUT & lớp phủ)"
 msgstr ""
 
 #: app/src/Features/LutGrading/LutGrading.php:137
@@ -6995,330 +7005,535 @@ msgid "Không"
 msgstr ""
 
 #: app/src/Features/LutGrading/LutGrading.php:138
-msgid "Cường độ"
+msgid "Bộ lọc màu (LUT)"
 msgstr ""
 
 #: app/src/Features/LutGrading/LutGrading.php:139
-msgid "Kéo thanh chia để so sánh · Giữ phím \\ để xem ảnh gốc"
+msgid "Cường độ"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:140
+msgid "Hạt phim tự sinh"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:141
+#: app/src/Features/LutGrading/OverlayLibrary.php:56
+msgid "Hạt phim"
 msgstr ""
 
 #: app/src/Features/LutGrading/LutGrading.php:142
-msgid "Ảnh sẽ bị ghi đè, không hoàn tác được."
+msgid "Cỡ hạt"
 msgstr ""
 
 #: app/src/Features/LutGrading/LutGrading.php:143
-msgid "Áp dụng & ghi đè"
+msgid "Đổi mẫu hạt"
 msgstr ""
 
 #: app/src/Features/LutGrading/LutGrading.php:144
-msgid "Xác nhận ghi đè ảnh gốc?"
+msgid "Lớp phủ texture"
 msgstr ""
 
 #: app/src/Features/LutGrading/LutGrading.php:145
-msgid "Ảnh gốc và các cỡ ảnh thu nhỏ sẽ được ghi đè bằng bản đã chỉnh màu và không thể khôi phục."
+msgid "Chế độ hoà trộn"
 msgstr ""
 
 #: app/src/Features/LutGrading/LutGrading.php:146
-msgid "Đồng ý ghi đè"
+msgid "Độ mờ"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:147
+msgid "Lật ngang"
 msgstr ""
 
 #: app/src/Features/LutGrading/LutGrading.php:148
-msgid "Đang tải danh sách LUT…"
+msgid "Lật dọc"
 msgstr ""
 
 #: app/src/Features/LutGrading/LutGrading.php:149
+msgid "Xoay"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:150
+msgid "Lớp phủ nền đen (lọt sáng, bụi trắng trên nền đen) nên chọn chế độ Screen."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:151
+msgid "Chưa có lớp phủ nào trong thư viện. Tải thêm tại trang Thư viện LUT & lớp phủ."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:152
+msgid "Đặt lại"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:154
+#: app/src/Features/LutGrading/OverlayLibrary.php:71
+msgid "Screen (sáng — nền đen)"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:155
+#: app/src/Features/LutGrading/OverlayLibrary.php:72
+msgid "Multiply (tối — nền trắng)"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:156
+#: app/src/Features/LutGrading/OverlayLibrary.php:73
+msgid "Overlay"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:157
+#: app/src/Features/LutGrading/OverlayLibrary.php:74
+msgid "Soft light"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:158
+#: app/src/Features/LutGrading/OverlayLibrary.php:75
+msgid "Lighten"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:159
+#: app/src/Features/LutGrading/OverlayLibrary.php:76
+msgid "Darken"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:161
+msgid "Kéo thanh chia để so sánh · Giữ phím \\ để xem ảnh gốc"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:164
+msgid "Ảnh sẽ bị ghi đè, không hoàn tác được."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:165
+msgid "Áp dụng & ghi đè"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:166
+msgid "Xác nhận ghi đè ảnh gốc?"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:167
+msgid "Ảnh gốc và các cỡ ảnh thu nhỏ sẽ được ghi đè bằng bản đã chỉnh màu và không thể khôi phục."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:168
+msgid "Đồng ý ghi đè"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:170
+msgid "Đang tải danh sách LUT…"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:171
 #: theme/setup/assets.php:109
 msgid "Đang tải ảnh…"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutGrading.php:150
+#: app/src/Features/LutGrading/LutGrading.php:172
+msgid "Đang tải lớp phủ…"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:173
 msgid "Đang áp LUT…"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutGrading.php:151
+#: app/src/Features/LutGrading/LutGrading.php:174
 msgid "Đang xuất và ghi đè ảnh…"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutGrading.php:152
-msgid "Hãy chọn một LUT trước khi áp dụng."
+#: app/src/Features/LutGrading/LutGrading.php:175
+msgid "Hãy chọn LUT, bật hạt phim hoặc chọn lớp phủ trước khi áp dụng."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutGrading.php:153
+#: app/src/Features/LutGrading/LutGrading.php:176
 msgid "Không tải được danh sách LUT."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutGrading.php:154
+#: app/src/Features/LutGrading/LutGrading.php:177
+msgid "Không tải được danh sách lớp phủ."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:178
+msgid "Không tải được ảnh lớp phủ đã chọn."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:179
 msgid "Không tải hoặc đọc được tệp LUT (.cube)."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutGrading.php:155
+#: app/src/Features/LutGrading/LutGrading.php:180
 msgid "Không tải được ảnh để xem trước."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutGrading.php:156
+#: app/src/Features/LutGrading/LutGrading.php:181
 msgid "Trình duyệt chặn đọc pixel do thiếu cấu hình CORS trên domain ảnh. Hãy cấu hình CORS Policy cho bucket R2 theo hướng dẫn tại trang Media Offload."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutGrading.php:157
+#: app/src/Features/LutGrading/LutGrading.php:182
 msgid "Mở trang Media Offload"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutGrading.php:158
+#: app/src/Features/LutGrading/LutGrading.php:183
 msgid "Ảnh vượt quá giới hạn kích thước texture của GPU trên máy này."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutGrading.php:159
+#: app/src/Features/LutGrading/LutGrading.php:184
 msgid "Ghi đè ảnh thất bại. Vui lòng thử lại."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutGrading.php:160
-msgid "Quản lý thư viện LUT"
+#: app/src/Features/LutGrading/LutGrading.php:185
+msgid "Quản lý thư viện LUT & lớp phủ"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutGrading.php:161
+#: app/src/Features/LutGrading/LutGrading.php:186
 msgid "Đang xử lý bằng CPU (trình duyệt không bật WebGL2)."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutLibrary.php:35
+#: app/src/Features/LutGrading/LutLibrary.php:42
 msgid "Ấm phim"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutLibrary.php:40
+#: app/src/Features/LutGrading/LutLibrary.php:47
 msgid "Lạnh trong"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutLibrary.php:45
+#: app/src/Features/LutGrading/LutLibrary.php:52
 msgid "Teal & Orange"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutLibrary.php:50
+#: app/src/Features/LutGrading/LutLibrary.php:57
 msgid "Phai màu"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutLibrary.php:55
+#: app/src/Features/LutGrading/LutLibrary.php:62
 msgid "Đen trắng tương phản"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutLibrary.php:218
+#: app/src/Features/LutGrading/LutLibrary.php:252
 msgid "Tệp LUT trống."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutLibrary.php:221
+#: app/src/Features/LutGrading/LutLibrary.php:255
 msgid "Tệp LUT vượt quá giới hạn 6 MB."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutLibrary.php:224
+#: app/src/Features/LutGrading/LutLibrary.php:258
 msgid "Tệp LUT không hợp lệ (chứa dữ liệu nhị phân)."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutLibrary.php:245
+#: app/src/Features/LutGrading/LutLibrary.php:279
 msgid "Không thể đọc nội dung tệp LUT."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutLibrary.php:255
+#: app/src/Features/LutGrading/LutLibrary.php:289
 msgid "Chỉ hỗ trợ LUT 3D (không hỗ trợ LUT_1D_SIZE)."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutLibrary.php:264
+#: app/src/Features/LutGrading/LutLibrary.php:298
 msgid "Dòng TITLE trong tệp LUT chứa ký tự không hợp lệ."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutLibrary.php:272
+#: app/src/Features/LutGrading/LutLibrary.php:306
 msgid "Tệp LUT khai báo LUT_3D_SIZE nhiều hơn 1 lần."
 msgstr ""
 
 #. translators: 1: minimum LUT size, 2: maximum LUT size
-#: app/src/Features/LutGrading/LutLibrary.php:280
+#: app/src/Features/LutGrading/LutLibrary.php:314
 #, php-format
 msgid "Kích thước LUT_3D_SIZE phải nằm trong khoảng %1$d–%2$d."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutLibrary.php:293
+#: app/src/Features/LutGrading/LutLibrary.php:327
 msgid "Giá trị DOMAIN_MIN không hợp lệ."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutLibrary.php:302
+#: app/src/Features/LutGrading/LutLibrary.php:336
 msgid "Giá trị DOMAIN_MAX không hợp lệ."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutLibrary.php:313
+#: app/src/Features/LutGrading/LutLibrary.php:347
 msgid "Dữ liệu LUT chứa số không hợp lệ."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutLibrary.php:317
+#: app/src/Features/LutGrading/LutLibrary.php:351
 msgid "Số dòng dữ liệu trong tệp LUT vượt quá kích thước n³."
 msgstr ""
 
 #. translators: %d: 1-based line number in .cube file
-#: app/src/Features/LutGrading/LutLibrary.php:326
+#: app/src/Features/LutGrading/LutLibrary.php:360
 #, php-format
 msgid "Tệp LUT chứa dòng không hợp lệ tại dòng %d."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutLibrary.php:333
+#: app/src/Features/LutGrading/LutLibrary.php:367
 msgid "Tệp LUT thiếu khai báo LUT_3D_SIZE hợp lệ."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutLibrary.php:338
+#: app/src/Features/LutGrading/LutLibrary.php:372
 msgid "DOMAIN_MAX phải lớn hơn DOMAIN_MIN."
 msgstr ""
 
 #. translators: 1: actual row count, 2: expected row count
-#: app/src/Features/LutGrading/LutLibrary.php:348
+#: app/src/Features/LutGrading/LutLibrary.php:382
 #, php-format
 msgid "Số dòng dữ liệu LUT không khớp (%1$d / %2$d)."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutLibrary.php:418
+#. translators: %s: name of existing LUT in library
+#: app/src/Features/LutGrading/LutLibrary.php:526
+#, php-format
+msgid "Trùng dữ liệu với LUT \"%s\" đã có."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:539
 msgid "LUT tuỳ chỉnh"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutLibrary.php:422
+#: app/src/Features/LutGrading/LutLibrary.php:543
 msgid "Không tạo được thư mục lưu LUT trong uploads."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutLibrary.php:439
+#: app/src/Features/LutGrading/LutLibrary.php:560
 msgid "Không ghi được tệp LUT lên máy chủ."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutRestController.php:92
+#: app/src/Features/LutGrading/LutRestController.php:129
 msgid "Thiếu tệp ảnh kết quả gửi lên."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutRestController.php:101
-#: app/src/Features/LutGrading/LutRestController.php:142
+#: app/src/Features/LutGrading/LutRestController.php:138
+#: app/src/Features/LutGrading/LutRestController.php:227
 msgid "Tệp ảnh tải lên không hợp lệ."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutRestController.php:105
-#: app/src/Features/LutGrading/LutRestController.php:147
+#: app/src/Features/LutGrading/LutRestController.php:142
+#: app/src/Features/LutGrading/LutRestController.php:232
 msgid "Ảnh kết quả vượt quá giới hạn 25 MB."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutRestController.php:124
+#: app/src/Features/LutGrading/LutRestController.php:178
 msgid "Tệp đính kèm không tồn tại hoặc không phải ảnh."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutRestController.php:129
+#: app/src/Features/LutGrading/LutRestController.php:183
 msgid "Chỉ hỗ trợ chỉnh màu LUT cho ảnh JPEG, PNG và WebP."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutRestController.php:134
+#: app/src/Features/LutGrading/LutRestController.php:190
 msgid "LUT được chọn không tồn tại trong thư viện."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutRestController.php:138
+#: app/src/Features/LutGrading/LutRestController.php:195
 msgid "Cường độ LUT phải từ 0 đến 100."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutRestController.php:153
-msgid "Tệp gửi lên không phải ảnh hợp lệ."
+#: app/src/Features/LutGrading/LutRestController.php:202
+msgid "Lớp phủ được chọn không tồn tại trong thư viện."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutRestController.php:168
-msgid "Định dạng ảnh gửi lên không khớp với định dạng gốc của tệp đính kèm."
-msgstr ""
-
-#: app/src/Features/LutGrading/LutRestController.php:175
-msgid "Không xác định được đường dẫn tệp ảnh gốc."
-msgstr ""
-
-#: app/src/Features/LutGrading/LutRestController.php:197
-msgid "Kích thước ảnh gửi lên không khớp với kích thước của ảnh gốc đang dùng."
+#: app/src/Features/LutGrading/LutRestController.php:207
+msgid "Chế độ hoà trộn lớp phủ không hợp lệ."
 msgstr ""
 
 #: app/src/Features/LutGrading/LutRestController.php:211
-msgid "Ảnh này đang nằm trên Cloudflare R2 nhưng Media Offload đang tắt hoặc thiếu khoá kết nối. Hãy bật lại Media Offload (hoặc kéo ảnh về hosting) rồi chỉnh màu."
+msgid "Độ mờ lớp phủ phải từ 0 đến 100."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:215
+msgid "Cường độ hạt phim phải từ 0 đến 100."
 msgstr ""
 
 #: app/src/Features/LutGrading/LutRestController.php:223
+msgid "Chưa chọn hiệu ứng nào."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:238
+msgid "Tệp gửi lên không phải ảnh hợp lệ."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:253
+msgid "Định dạng ảnh gửi lên không khớp với định dạng gốc của tệp đính kèm."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:260
+msgid "Không xác định được đường dẫn tệp ảnh gốc."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:282
+msgid "Kích thước ảnh gửi lên không khớp với kích thước của ảnh gốc đang dùng."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:296
+msgid "Ảnh này đang nằm trên Cloudflare R2 nhưng Media Offload đang tắt hoặc thiếu khoá kết nối. Hãy bật lại Media Offload (hoặc kéo ảnh về hosting) rồi chỉnh màu."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:308
 msgid "Ảnh này đang được xử lý chỉnh màu ở một yêu cầu khác. Vui lòng thử lại sau ít giây."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutRestController.php:236
+#: app/src/Features/LutGrading/LutRestController.php:321
 msgid "Không tạo được thư mục chứa ảnh trên máy chủ."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutRestController.php:242
+#: app/src/Features/LutGrading/LutRestController.php:327
 msgid "Không thể ghi tệp ảnh tạm trên máy chủ."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutRestController.php:248
+#: app/src/Features/LutGrading/LutRestController.php:333
 msgid "Không thể ghi đè tệp ảnh gốc trên máy chủ."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutRestController.php:332
+#: app/src/Features/LutGrading/LutRestController.php:421
 msgid "Ảnh trên máy chủ đã được ghi đè, nhưng đồng bộ lại lên Cloudflare R2 thất bại. Hãy kiểm tra kết nối R2 hoặc đẩy lại tệp."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:31
-#: app/src/Features/LutGrading/LutSettingsPage.php:32
+#: app/src/Features/LutGrading/LutSettingsPage.php:52
+#: app/src/Features/LutGrading/LutSettingsPage.php:53
+#: app/src/Features/LutGrading/LutSettingsPage.php:940
 #: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:311
-msgid "Thư viện LUT"
+msgid "Thư viện LUT & lớp phủ"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:47
-#: app/src/Features/LutGrading/LutSettingsPage.php:122
+#: app/src/Features/LutGrading/LutSettingsPage.php:129
+#: app/src/Features/LutGrading/LutSettingsPage.php:252
+msgid "Giới hạn số lượng"
+msgstr ""
+
+#. translators: 1: max files per batch, 2: number of skipped excess files
+#: app/src/Features/LutGrading/LutSettingsPage.php:132
+#: app/src/Features/LutGrading/LutSettingsPage.php:255
+#, php-format
+msgid "Tối đa %1$d tệp mỗi lần tải — đã bỏ qua %2$d tệp vượt giới hạn."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:152
+#: app/src/Features/LutGrading/LutSettingsPage.php:273
+msgid "Tải tệp lên thất bại (lỗi máy chủ hoặc vượt giới hạn dung lượng PHP)."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:160
+#: app/src/Features/LutGrading/LutSettingsPage.php:281
+#: app/src/Features/LutGrading/OverlayLibrary.php:342
+msgid "Tệp tải lên không hợp lệ."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:168
+msgid "Chỉ chấp nhận tệp có đuôi .cube."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:180
+msgid "Tệp LUT phải nhỏ hơn hoặc bằng 6 MB."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:188
+msgid "Vượt quá tổng dung lượng tối đa 60 MB cho một lần tải — tệp này không được xử lý."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:198
+msgid "Không đọc được nội dung tệp LUT."
+msgstr ""
+
+#. translators: 1: added count, 2: duplicate count, 3: error count
+#: app/src/Features/LutGrading/LutSettingsPage.php:327
+#, php-format
+msgid "Đã thêm %1$d · Trùng %2$d · Lỗi %3$d"
+msgstr ""
+
+#. translators: %s: formatted PHP post_max_size limit
+#: app/src/Features/LutGrading/LutSettingsPage.php:365
+#, php-format
+msgid "Tổng dung lượng gửi lên vượt giới hạn post_max_size của máy chủ (%s). Hãy chia thành nhiều đợt nhỏ hơn."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:384
+#: app/src/Features/LutGrading/LutSettingsPage.php:421
+#: app/src/Features/LutGrading/LutSettingsPage.php:456
+#: app/src/Features/LutGrading/LutSettingsPage.php:496
+#: app/src/Features/LutGrading/LutSettingsPage.php:543
+#: app/src/Features/LutGrading/LutSettingsPage.php:578
+#: app/src/Features/LutGrading/LutSettingsPage.php:622
+#: app/src/Features/LutGrading/LutSettingsPage.php:679
 #: app/src/Features/MediaOffload/OffloadSettingsPage.php:67
 #: app/src/Settings/LacaTools/BlockCatalogHub.php:38
 msgid "Không có quyền"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:62
-msgid "Vui lòng chọn tệp .cube để tải lên."
+#: app/src/Features/LutGrading/LutSettingsPage.php:402
+msgid "Vui lòng chọn ít nhất một tệp .cube để tải lên."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:74
-msgid "Tải tệp LUT lên thất bại. Vui lòng thử lại."
-msgstr ""
-
-#: app/src/Features/LutGrading/LutSettingsPage.php:80
-msgid "Tệp LUT phải nhỏ hơn hoặc bằng 6 MB."
-msgstr ""
-
-#: app/src/Features/LutGrading/LutSettingsPage.php:87
-msgid "Không đọc được nội dung tệp LUT vừa tải lên."
-msgstr ""
-
-#. translators: %s: uploaded LUT display name
-#: app/src/Features/LutGrading/LutSettingsPage.php:102
-#, php-format
-msgid "Đã thêm LUT \"%s\" vào thư viện."
-msgstr ""
-
-#: app/src/Features/LutGrading/LutSettingsPage.php:141
+#: app/src/Features/LutGrading/LutSettingsPage.php:438
 msgid "Đã xoá LUT khỏi thư viện."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:142
+#: app/src/Features/LutGrading/LutSettingsPage.php:439
 msgid "Không tìm thấy LUT cần xoá."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:177
-msgid "Thư viện LUT (.cube)"
+#: app/src/Features/LutGrading/LutSettingsPage.php:477
+msgid "Vui lòng chọn ít nhất một tệp ảnh lớp phủ (JPEG/PNG/WebP)."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:179
-msgid "Quản lý các tệp LUT 3D (.cube) dùng để chỉnh màu ảnh trực tiếp trong Thư viện Media và khung chọn ảnh của trình soạn thảo."
+#: app/src/Features/LutGrading/LutSettingsPage.php:525
+msgid "Đã cập nhật cấu hình thư viện lớp phủ."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:194
-msgid "Danh sách LUT hiện có"
+#: app/src/Features/LutGrading/LutSettingsPage.php:526
+msgid "Không có thay đổi lớp phủ nào được lưu."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:196
-msgid "Mở bất kỳ ảnh JPEG, PNG hoặc WebP nào trong Thư viện Media rồi bấm \"Chỉnh màu (LUT)\" để xem trước và áp màu."
+#: app/src/Features/LutGrading/LutSettingsPage.php:560
+msgid "Đã xoá lớp phủ khỏi thư viện."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:203
-msgid "Tên LUT"
+#: app/src/Features/LutGrading/LutSettingsPage.php:561
+msgid "Không tìm thấy lớp phủ cần xoá."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:204
-msgid "Kích thước lưới"
+#: app/src/Features/LutGrading/LutSettingsPage.php:604
+msgid "Đã lưu danh sách nguồn lớp phủ và ghi chú."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:206
+#: app/src/Features/LutGrading/LutSettingsPage.php:605
+msgid "Đã lưu danh sách nguồn LUT và ghi chú."
+msgstr ""
+
+#. translators: %s: newly added source name
+#: app/src/Features/LutGrading/LutSettingsPage.php:659
+#, php-format
+msgid "Đã thêm nguồn \"%s\"."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:700
+msgid "Đã xoá nguồn tự thêm."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:701
+msgid "Không tìm thấy nguồn cần xoá."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:753
+#: app/src/Features/LutGrading/LutSettingsPage.php:796
+msgid "Đã tải"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:754
+msgid "Nguồn & đường dẫn"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:755
+msgid "Mô tả & giấy phép"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:756
+#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1418
+#: block-gutenberg/workspace-facts-block/build/index.js:1
+#: block-gutenberg/workspace-facts-block/edit.js:97
+msgid "Ghi chú"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:757
+#: app/src/Features/LutGrading/LutSettingsPage.php:1034
+#: app/src/Features/LutGrading/LutSettingsPage.php:1196
 #: app/src/Settings/LacaAdmin/UiKitPage.php:276
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:369
 #: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:240
@@ -7328,58 +7543,446 @@ msgstr ""
 msgid "Thao tác"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:226
+#. translators: %s: source name
+#: app/src/Features/LutGrading/LutSettingsPage.php:784
+#, php-format
+msgid "Đánh dấu đã tải từ %s"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:799
+msgid "Không hợp ảnh thường"
+msgstr ""
+
+#. translators: 1: formatted date, 2: user display name
+#: app/src/Features/LutGrading/LutSettingsPage.php:827
+#, php-format
+msgid "Cập nhật: %1$s bởi %2$s"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:829
+msgid "Quản trị viên"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:857
+msgid "Lưu danh sách nguồn"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:883
+msgid "Thêm nguồn tự nhập"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:886
+msgid "Tên nguồn"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:896
+msgid "Đường dẫn (URL)"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:905
+msgid "Thêm nguồn"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:942
+msgid "Quản lý các tệp LUT 3D (.cube) và lớp phủ texture (hạt phim, bụi/xước, lọt sáng) dùng trong cửa sổ Chỉnh màu của Thư viện Media."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:966
+msgid "Xem chi tiết kết quả tải lên"
+msgstr ""
+
+#. translators: %s: added item name
+#: app/src/Features/LutGrading/LutSettingsPage.php:974
+#, php-format
+msgid "Đã thêm: %s"
+msgstr ""
+
+#. translators: 1: uploaded filename, 2: existing item name
+#: app/src/Features/LutGrading/LutSettingsPage.php:987
+#, php-format
+msgid "Bỏ qua vì trùng (%1$s → đã có \"%2$s\")"
+msgstr ""
+
+#. translators: 1: uploaded filename, 2: error reason
+#: app/src/Features/LutGrading/LutSettingsPage.php:1001
+#, php-format
+msgid "Lỗi (%1$s): %2$s"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1021
+msgid "Danh sách LUT hiện có"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1023
+msgid "Mở bất kỳ ảnh JPEG, PNG hoặc WebP nào trong Thư viện Media rồi bấm \"Chỉnh màu (LUT)\" để xem trước và áp màu."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1031
+msgid "Tên LUT"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1032
+msgid "Kích thước lưới"
+msgstr ""
+
+#. translators: %s: original uploaded filename
+#: app/src/Features/LutGrading/LutSettingsPage.php:1057
+#: app/src/Features/LutGrading/LutSettingsPage.php:1225
+#, php-format
+msgid "Tệp gốc: %s"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1069
 msgid "Tải lên"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:227
+#: app/src/Features/LutGrading/LutSettingsPage.php:1070
 msgid "Có sẵn (theme)"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:254
+#: app/src/Features/LutGrading/LutSettingsPage.php:1097
 msgid "Tải lên tệp LUT (.cube)"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:256
-msgid "Chỉ hỗ trợ định dạng Adobe .cube 3D (kích thước lưới 2–65, dung lượng tối đa 6 MB). Tệp được kiểm tra và chuẩn hoá lại trước khi lưu."
+#: app/src/Features/LutGrading/LutSettingsPage.php:1099
+msgid "Hỗ trợ chọn nhiều tệp Adobe .cube 3D cùng lúc (lưới 2–65, mỗi tệp ≤ 6 MB). Tệp trùng dữ liệu sẽ tự động bỏ qua."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:267
+#: app/src/Features/LutGrading/LutSettingsPage.php:1111
+#: app/src/Features/LutGrading/LutSettingsPage.php:1305
 msgid "Tên hiển thị"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:276
+#: app/src/Features/LutGrading/LutSettingsPage.php:1120
 msgid "vd: Hoàng hôn Đà Lạt"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:279
-msgid "Để trống sẽ tự lấy dòng TITLE trong tệp hoặc tên tệp."
+#: app/src/Features/LutGrading/LutSettingsPage.php:1123
+msgid "Chỉ áp dụng khi chọn đúng 1 tệp; khi chọn nhiều tệp sẽ tự lấy dòng TITLE trong tệp hoặc tên tệp."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:285
-msgid "Tệp .cube"
+#: app/src/Features/LutGrading/LutSettingsPage.php:1129
+msgid "Chọn một hoặc nhiều tệp .cube"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:301
+#. translators: 1: max files per batch, 2: max upload size per file, 3: PHP max_file_uploads, 4: PHP post_max_size
+#: app/src/Features/LutGrading/LutSettingsPage.php:1145
+#, php-format
+msgid "Tối đa %1$d tệp/lần (tổng ≤ 60 MB). Giới hạn máy chủ hiện tại: mỗi tệp %2$s · max_file_uploads = %3$d · post_max_size = %4$s."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1161
 msgid "Tải lên LUT"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:311
-msgid "Lưu ý khi chọn & sử dụng LUT"
+#: app/src/Features/LutGrading/LutSettingsPage.php:1173
+msgid "Thư viện lớp phủ (Overlay texture)"
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:316
+#: app/src/Features/LutGrading/LutSettingsPage.php:1175
+msgid "Hạt phim tự sinh có sẵn trực tiếp trong cửa sổ chỉnh màu. Tải thêm ảnh texture (hạt, bụi/xước, lọt sáng) vào đây để dùng khi chỉnh ảnh."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1181
+msgid "Chưa có lớp phủ nào được tải lên. Hãy chọn tệp JPEG, PNG hoặc WebP ở khung bên cạnh (hoặc tải từ danh sách nguồn miễn phí bên dưới)."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1192
+#: app/src/Features/ProjectManagement/ProjectAdminColumns.php:55
+#: block-gutenberg/profile-hero-block/build/index.js:1
+#: block-gutenberg/profile-hero-block/edit.js:270
+msgid "Ảnh"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1193
+msgid "Tên & kích thước"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1195
+msgid "Hoà trộn mặc định"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1268
+msgid "Lưu thay đổi lớp phủ"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1291
+msgid "Tải lên lớp phủ (JPEG / PNG / WebP)"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1293
+msgid "Hỗ trợ tải nhiều ảnh lớp phủ cùng lúc (256–8000 px, mỗi tệp ≤ 15 MB). Ảnh được xử lý lại (≤ 4000 px) và tạo ảnh thu nhỏ tự động."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1314
+msgid "vd: Light Leak 35mm Ấm"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1317
+msgid "Chỉ áp dụng khi chọn đúng 1 tệp; khi chọn nhiều tệp sẽ tự lấy theo tên tệp."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1323
+msgid "Loại lớp phủ"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1327
+msgid "Tự nhận theo tên tệp"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1333
+msgid "Tự nhận: tên chứa leak/light → Lọt sáng; dust/scratch → Bụi/xước; grain/noise → Hạt phim."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1339
+msgid "Chọn một hoặc nhiều ảnh lớp phủ"
+msgstr ""
+
+#. translators: 1: max files per batch, 2: max upload size per file, 3: PHP max_file_uploads, 4: PHP post_max_size
+#: app/src/Features/LutGrading/LutSettingsPage.php:1355
+#, php-format
+msgid "Tối đa %1$d tệp/lần (mỗi tệp ≤ 15 MB). Giới hạn máy chủ hiện tại: mỗi tệp %2$s · max_file_uploads = %3$d · post_max_size = %4$s."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1371
+msgid "Tải lên lớp phủ"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1384
+msgid "Nguồn LUT miễn phí"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1385
+msgid "Theo dõi các nguồn LUT đã tải về và ghi chú gói/màu bạn đã lấy để tránh tải trùng."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1386
+msgid "vd: đã tải gói Cinematic, Moody"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1387
+msgid "Giấy phép ghi theo mô tả của nguồn, hãy tự kiểm tra trên trang trước khi dùng."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1388
+msgid "vd: FreshLUTs"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1398
+msgid "Nguồn lớp phủ miễn phí"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1399
+msgid "Theo dõi các bộ texture hạt phim, bụi/xước và lọt sáng đã tải về cùng ghi chú sử dụng."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1400
+msgid "vd: đã tải 30 Film Dust, chọn 5 tệp sạch nhất"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1401
+msgid "Giấy phép theo mô tả của nguồn, tự kiểm tra trước khi dùng; nhiều gói chỉ cho dùng, không cho phát hành lại."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1402
+msgid "vd: TextureLabs"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1410
+msgid "Lưu ý khi chọn & sử dụng LUT & lớp phủ"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1415
 msgid "Chỉ dùng LUT dành cho ảnh thường (Rec.709 / sRGB). Không dùng LUT dành cho footage log/flat (S-Log, C-Log, V-Log…) vì sẽ làm ảnh cháy sáng hoặc bệt tương phản."
 msgstr ""
 
-#: app/src/Features/LutGrading/LutSettingsPage.php:319
+#: app/src/Features/LutGrading/LutSettingsPage.php:1418
+msgid "Với lớp phủ nền đen (lọt sáng, bụi trắng trên nền đen), dùng chế độ hoà trộn Screen; với bụi/vết xước tối trên nền trắng, dùng Multiply."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:1421
 msgid "Tự kiểm tra giấy phép trước khi tải về: giấy phép CC0 dùng thoải mái, CC BY cần ghi công tác giả, còn các gói \"free\" thương mại thường cấm đóng gói/phát hành lại."
 msgstr ""
 
-#. translators: 1-4: full URL links to external LUT resources
-#: app/src/Features/LutGrading/LutSettingsPage.php:325
+#: app/src/Features/LutGrading/LutSources.php:42
+msgid "LUT cho ảnh (portrait, film, wedding, night…), có xem trước trên ảnh."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:43
+#: app/src/Features/LutGrading/LutSources.php:152
+msgid "Miễn phí tải về (xem điều khoản từng gói trên trang)."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:51
+msgid "10 gói × 10 LUT (Color & Mood, Cinematic, Portrait, Moody, B&W…)."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:52
+msgid "Thường cấm phát hành lại."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:60
+msgid "37+ LUT, có xem trước trên ảnh."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:61
+msgid "Dùng thương mại được."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:69
+msgid "16 LUT cinematic (Warm Film, Teal & Orange, Golden Hour…)."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:70
+#: app/src/Features/LutGrading/LutSources.php:88
+msgid "CC0."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:78
+msgid "Cộng đồng chia sẻ (cinematic, film, portrait, travel)."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:79
+msgid "CC BY 4.0 (ghi công)."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:87
+msgid "Wedding, cinematic, commercial."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:96
+msgid "LUT cho footage log/flat — không hợp ảnh thường."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:97
+msgid "Chỉ dùng cho video log/flat (cảnh báo)."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:106
+msgid "Hạt phim + bụi (film grain & dust textures từ cộng đồng thiết kế)."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:107
+msgid "Kiểm tra giấy phép từng tác giả trên trang dự án."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:115
+msgid "Hạt phim + bụi (bộ sưu tập texture miễn phí, có gói 20 Free Film Grain Textures)."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:116
+msgid "Nhiều gói chỉ cho dùng, không cho phát hành lại."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:124
+msgid "30 texture bụi + xước film nền đen (dùng chế độ Screen)."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:125
+msgid "Miễn phí cho dự án cá nhân & thương mại (không phát hành lại)."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:133
+msgid "Lọt sáng (light leak) scan từ phim 35mm."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:134
+msgid "Kiểm tra điều khoản từng gói trên FilterGrade."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:142
+msgid "22 lớp phủ lọt sáng (light leak) độ phân giải cao."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:143
+msgid "Tự kiểm tra điều khoản sử dụng trên trang nguồn."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:151
+msgid "Hạt phim + bụi + hiệu ứng VHS miễn phí."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:286
+msgid "Nguồn do quản trị viên tự thêm."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:287
+msgid "Tự kiểm tra giấy phép trên trang nguồn."
+msgstr ""
+
+#. translators: %d: maximum number of custom sources per group
+#: app/src/Features/LutGrading/LutSources.php:393
 #, php-format
-msgid "Một số nguồn tham khảo LUT miễn phí: %1$s · %2$s · %3$s · %4$s"
+msgid "Đã đạt giới hạn tối đa %d nguồn tự thêm."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:401
+msgid "Vui lòng nhập tên nguồn."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSources.php:406
+msgid "URL nguồn không hợp lệ (chỉ chấp nhận http:// hoặc https://)."
+msgstr ""
+
+#: app/src/Features/LutGrading/OverlayLibrary.php:57
+msgid "Bụi / xước"
+msgstr ""
+
+#: app/src/Features/LutGrading/OverlayLibrary.php:58
+msgid "Lọt sáng (Light leak)"
+msgstr ""
+
+#: app/src/Features/LutGrading/OverlayLibrary.php:347
+msgid "Tệp lớp phủ phải nhỏ hơn hoặc bằng 15 MB."
+msgstr ""
+
+#: app/src/Features/LutGrading/OverlayLibrary.php:353
+msgid "Chỉ chấp nhận tệp ảnh JPEG, PNG hoặc WebP."
+msgstr ""
+
+#: app/src/Features/LutGrading/OverlayLibrary.php:366
+msgid "Tệp không phải ảnh hợp lệ (JPEG/PNG/WebP)."
+msgstr ""
+
+#: app/src/Features/LutGrading/OverlayLibrary.php:371
+msgid "Định dạng ảnh thực tế không khớp với đuôi tệp hoặc không được hỗ trợ."
+msgstr ""
+
+#. translators: 1: min edge pixels, 2: max edge pixels
+#: app/src/Features/LutGrading/OverlayLibrary.php:384
+#, php-format
+msgid "Kích thước ảnh lớp phủ phải từ %1$dpx đến %2$dpx mỗi cạnh."
+msgstr ""
+
+#: app/src/Features/LutGrading/OverlayLibrary.php:394
+msgid "Không đọc được mã kiểm tra tệp ảnh."
+msgstr ""
+
+#. translators: %s: name of existing overlay in library
+#: app/src/Features/LutGrading/OverlayLibrary.php:402
+#: app/src/Features/LutGrading/OverlayLibrary.php:470
+#, php-format
+msgid "Trùng dữ liệu với lớp phủ \"%s\" đã có."
+msgstr ""
+
+#: app/src/Features/LutGrading/OverlayLibrary.php:410
+msgid "Không tạo được thư mục lưu lớp phủ trong uploads."
+msgstr ""
+
+#: app/src/Features/LutGrading/OverlayLibrary.php:419
+msgid "Không thể mở và xử lý lại tệp ảnh lớp phủ."
+msgstr ""
+
+#: app/src/Features/LutGrading/OverlayLibrary.php:425
+msgid "Không thể thu nhỏ ảnh lớp phủ về giới hạn 4000px."
+msgstr ""
+
+#: app/src/Features/LutGrading/OverlayLibrary.php:451
+msgid "Không thể lưu tệp lớp phủ đã xử lý lên máy chủ."
+msgstr ""
+
+#: app/src/Features/LutGrading/OverlayLibrary.php:509
+msgid "Lớp phủ tuỳ chỉnh"
 msgstr ""
 
 #. translators: %s: site name
@@ -9151,12 +9754,6 @@ msgstr ""
 
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:1170
 msgid "Client"
-msgstr ""
-
-#: app/src/Features/ProjectManagement/ProjectAdminColumns.php:55
-#: block-gutenberg/profile-hero-block/build/index.js:1
-#: block-gutenberg/profile-hero-block/edit.js:270
-msgid "Ảnh"
 msgstr ""
 
 #: app/src/Features/ProjectManagement/ProjectAdminColumns.php:56
@@ -18074,12 +18671,6 @@ msgstr ""
 
 #: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1417
 msgid "Người thêm"
-msgstr ""
-
-#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1418
-#: block-gutenberg/workspace-facts-block/build/index.js:1
-#: block-gutenberg/workspace-facts-block/edit.js:97
-msgid "Ghi chú"
 msgstr ""
 
 #: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1419

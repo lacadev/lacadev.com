@@ -12,7 +12,8 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * REST endpoints for listing LUT presets and overwriting an attachment with its LUT-graded image.
+ * REST endpoints for listing LUT presets, overlay textures, and overwriting an attachment
+ * with its graded image (LUT + procedural film grain + overlay texture).
  */
 class LutRestController
 {
@@ -38,6 +39,18 @@ class LutRestController
             [
                 'methods'             => 'GET',
                 'callback'            => [$this, 'getLuts'],
+                'permission_callback' => static function (): bool {
+                    return current_user_can('upload_files');
+                },
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/overlays',
+            [
+                'methods'             => 'GET',
+                'callback'            => [$this, 'getOverlays'],
                 'permission_callback' => static function (): bool {
                     return current_user_can('upload_files');
                 },
@@ -76,6 +89,14 @@ class LutRestController
     }
 
     /**
+     * GET laca/v1/overlays
+     */
+    public function getOverlays(): WP_REST_Response
+    {
+        return new WP_REST_Response(OverlayLibrary::getPublicList(), 200);
+    }
+
+    /**
      * POST laca/v1/media/(?P<id>\d+)/lut
      *
      * @return WP_REST_Response|WP_Error
@@ -83,9 +104,25 @@ class LutRestController
     public function applyLut(WP_REST_Request $request)
     {
         $id           = (int) $request->get_param('id');
-        $lutId        = sanitize_text_field((string) $request->get_param('lut_id'));
+        $rawLutId     = $request->get_param('lut_id');
+        $lutId        = is_scalar($rawLutId) ? sanitize_text_field((string) $rawLutId) : 'none';
+        if ($lutId === '') {
+            $lutId = 'none';
+        }
         $rawIntensity = $request->get_param('intensity');
         $intensity    = is_numeric($rawIntensity) ? (int) round((float) $rawIntensity) : 100;
+
+        $rawOverlayId = $request->get_param('overlay_id');
+        $overlayId    = is_scalar($rawOverlayId) ? sanitize_key((string) $rawOverlayId) : '';
+
+        $rawBlend     = $request->get_param('overlay_blend');
+        $overlayBlend = is_scalar($rawBlend) ? sanitize_key((string) $rawBlend) : '';
+
+        $rawOpacity     = $request->get_param('overlay_opacity');
+        $overlayOpacity = is_numeric($rawOpacity) ? (int) round((float) $rawOpacity) : ($overlayId !== '' ? 70 : 0);
+
+        $rawGrain = $request->get_param('grain');
+        $grain    = is_numeric($rawGrain) ? (int) round((float) $rawGrain) : 0;
 
         $files = $request->get_file_params();
         if (empty($files['file']) || !is_array($files['file'])) {
@@ -107,18 +144,35 @@ class LutRestController
 
         $clientName = isset($upload['name']) && is_string($upload['name']) ? basename($upload['name']) : '';
 
-        return $this->applyGradedFile($id, $tmpPath, $clientName, $lutId, $intensity);
+        return $this->applyGradedFile(
+            $id,
+            $tmpPath,
+            $clientName,
+            $lutId,
+            $intensity,
+            $overlayId,
+            $overlayBlend,
+            $overlayOpacity,
+            $grain
+        );
     }
 
     /**
      * Validate and overwrite an attachment with a graded image file on disk.
-     * Separated from `applyLut()` after `is_uploaded_file()` verification so CLI tests can exercise
-     * the exact overwrite + subsize + MediaOffload flow with `pre_http_request` mocks.
      *
      * @return WP_REST_Response|WP_Error
      */
-    public function applyGradedFile(int $id, string $tmpPath, string $clientName, string $lutId, int $intensity)
-    {
+    private function applyGradedFile(
+        int $id,
+        string $tmpPath,
+        string $clientName,
+        string $lutId,
+        int $intensity,
+        string $overlayId = '',
+        string $overlayBlend = '',
+        int $overlayOpacity = 0,
+        int $grain = 0
+    ) {
         $post = get_post($id);
         if (!$post instanceof \WP_Post || $post->post_type !== 'attachment' || !wp_attachment_is_image($id)) {
             return new WP_Error('lut_not_image', __('Tệp đính kèm không tồn tại hoặc không phải ảnh.', 'laca'), ['status' => 404]);
@@ -129,13 +183,44 @@ class LutRestController
             return new WP_Error('lut_unsupported_mime', __('Chỉ hỗ trợ chỉnh màu LUT cho ảnh JPEG, PNG và WebP.', 'laca'), ['status' => 400]);
         }
 
-        $lut = LutLibrary::findById($lutId);
-        if ($lut === null) {
-            return new WP_Error('lut_not_found', __('LUT được chọn không tồn tại trong thư viện.', 'laca'), ['status' => 400]);
+        $lut = null;
+        if ($lutId !== '' && $lutId !== 'none') {
+            $lut = LutLibrary::findById($lutId);
+            if ($lut === null) {
+                return new WP_Error('lut_not_found', __('LUT được chọn không tồn tại trong thư viện.', 'laca'), ['status' => 400]);
+            }
         }
 
         if ($intensity < 0 || $intensity > 100) {
             return new WP_Error('lut_invalid_intensity', __('Cường độ LUT phải từ 0 đến 100.', 'laca'), ['status' => 400]);
+        }
+
+        $overlay = null;
+        if ($overlayId !== '') {
+            $overlay = OverlayLibrary::findById($overlayId);
+            if ($overlay === null) {
+                return new WP_Error('overlay_not_found', __('Lớp phủ được chọn không tồn tại trong thư viện.', 'laca'), ['status' => 400]);
+            }
+        }
+
+        if ($overlayBlend !== '' && !in_array($overlayBlend, OverlayLibrary::ALLOWED_BLENDS, true)) {
+            return new WP_Error('overlay_invalid_blend', __('Chế độ hoà trộn lớp phủ không hợp lệ.', 'laca'), ['status' => 400]);
+        }
+
+        if ($overlayOpacity < 0 || $overlayOpacity > 100) {
+            return new WP_Error('overlay_invalid_opacity', __('Độ mờ lớp phủ phải từ 0 đến 100.', 'laca'), ['status' => 400]);
+        }
+
+        if ($grain < 0 || $grain > 100) {
+            return new WP_Error('lut_invalid_grain', __('Cường độ hạt phim phải từ 0 đến 100.', 'laca'), ['status' => 400]);
+        }
+
+        $hasLutEffect     = ($lut !== null && $intensity > 0);
+        $hasOverlayEffect = ($overlay !== null && $overlayOpacity > 0);
+        $hasGrainEffect   = ($grain > 0);
+
+        if (!$hasLutEffect && !$hasOverlayEffect && !$hasGrainEffect) {
+            return new WP_Error('lut_no_effect', __('Chưa chọn hiệu ứng nào.', 'laca'), ['status' => 400]);
         }
 
         if (!is_file($tmpPath) || !is_readable($tmpPath)) {
@@ -285,9 +370,6 @@ class LutRestController
                 require_once ABSPATH . 'wp-admin/includes/image.php';
             }
 
-            // WHY: Dùng wp_create_image_subsizes() thay cho wp_generate_attachment_metadata() để tạo lại
-            // đúng các cỡ ảnh và image_meta mà KHÔNG kích hoạt filter wp_generate_attachment_metadata
-            // (tránh đổi ảnh JPEG/PNG cũ sang WebP làm vỡ URL bài viết, tránh lưu lại q100 và tránh MediaOffload đẩy sớm).
             add_filter('big_image_size_threshold', $disableBigThreshold, 999);
             try {
                 $newMeta = wp_create_image_subsizes($attachedFile, $id);
@@ -297,8 +379,6 @@ class LutRestController
 
             if (is_array($newMeta) && $newMeta !== []) {
                 unset($newMeta['original_image']);
-                // WHY: Cập nhật trực tiếp _wp_attachment_metadata thay vì wp_update_attachment_metadata()
-                // để không kích hoạt MediaOffload::onUpdateMetadata() đẩy lên R2 thêm một lượt trước lời gọi bên dưới.
                 update_post_meta($id, '_wp_attachment_metadata', $newMeta);
             } else {
                 $newMeta = wp_get_attachment_metadata($id);
@@ -309,12 +389,21 @@ class LutRestController
             if (!is_array($history)) {
                 $history = [];
             }
+            $effectiveBlend = $overlay !== null
+                ? ($overlayBlend !== '' ? $overlayBlend : (string) $overlay['blend_default'])
+                : '';
+
             array_unshift($history, [
-                'lut_id'    => (string) $lut['id'],
-                'name'      => (string) $lut['name'],
-                'intensity' => $intensity,
-                'user_id'   => get_current_user_id(),
-                'time'      => time(),
+                'lut_id'          => $lut !== null ? (string) $lut['id'] : 'none',
+                'name'            => $lut !== null ? (string) $lut['name'] : '',
+                'intensity'       => $lut !== null ? $intensity : 0,
+                'overlay_id'      => $overlay !== null ? (string) $overlay['id'] : '',
+                'overlay_name'    => $overlay !== null ? (string) $overlay['name'] : '',
+                'overlay_blend'   => $effectiveBlend,
+                'overlay_opacity' => $overlay !== null ? $overlayOpacity : 0,
+                'grain'           => $grain,
+                'user_id'         => get_current_user_id(),
+                'time'            => time(),
             ]);
             update_post_meta($id, LutGrading::META_HISTORY, array_slice($history, 0, 10));
 

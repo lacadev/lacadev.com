@@ -25990,3 +25990,628 @@ msgstr "Free LUT reference sources: %1$s · %2$s · %3$s · %4$s"
 #: app/src/Features/LutGrading/LutRestController.php:211
 msgid "Ảnh này đang nằm trên Cloudflare R2 nhưng Media Offload đang tắt hoặc thiếu khoá kết nối. Hãy bật lại Media Offload (hoặc kéo ảnh về hosting) rồi chỉnh màu."
 msgstr "This image is stored on Cloudflare R2, but Media Offload is disabled or missing credentials. Re-enable Media Offload (or pull the image back to hosting) before grading."
+
+#: app/src/Features/LutGrading/LutLibrary.php
+#, php-format
+msgid "Trùng dữ liệu với LUT \"%s\" đã có."
+msgstr "Duplicate data matching existing LUT \"%s\"."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Giới hạn số lượng"
+msgstr "File count limit"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+#, php-format
+msgid "Tối đa %1$d tệp mỗi lần tải — đã bỏ qua %2$d tệp vượt giới hạn."
+msgstr "Maximum %1$d files per upload — skipped %2$d excess files."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Tải tệp lên thất bại (lỗi máy chủ hoặc vượt giới hạn dung lượng PHP)."
+msgstr "File upload failed (server error or exceeded PHP size limit)."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Tệp tải lên không hợp lệ."
+msgstr "Invalid uploaded file."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Chỉ chấp nhận tệp có đuôi .cube."
+msgstr "Only .cube files are accepted."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Vượt quá tổng dung lượng tối đa 60 MB cho một lần tải — tệp này không được xử lý."
+msgstr "Exceeded the 60 MB total limit per upload — this file was not processed."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Không đọc được nội dung tệp LUT."
+msgstr "Could not read LUT file content."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+#, php-format
+msgid "Tổng dung lượng gửi lên vượt giới hạn post_max_size của máy chủ (%s). Hãy chia thành nhiều đợt nhỏ hơn."
+msgstr "Total upload size exceeded the server post_max_size limit (%s). Please split into smaller batches."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Vui lòng chọn ít nhất một tệp .cube để tải lên."
+msgstr "Please select at least one .cube file to upload."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+#, php-format
+msgid "Đã thêm %1$d · Trùng %2$d · Lỗi %3$d"
+msgstr "Added %1$d · Duplicates %2$d · Errors %3$d"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Đã lưu danh sách nguồn LUT và ghi chú."
+msgstr "Saved LUT sources list and notes."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+#, php-format
+msgid "Đã thêm nguồn LUT \"%s\"."
+msgstr "Added LUT source \"%s\"."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Đã xoá nguồn LUT tự thêm."
+msgstr "Deleted custom LUT source."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Không tìm thấy nguồn LUT cần xoá."
+msgstr "Could not find the LUT source to delete."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Xem chi tiết kết quả tải lên"
+msgstr "View upload result details"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+#, php-format
+msgid "Đã thêm: %s"
+msgstr "Added: %s"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+#, php-format
+msgid "Bỏ qua vì trùng (%1$s → đã có \"%2$s\")"
+msgstr "Skipped duplicate (%1$s → already exists as \"%2$s\")"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+#, php-format
+msgid "Lỗi (%1$s): %2$s"
+msgstr "Error (%1$s): %2$s"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+#, php-format
+msgid "Tệp gốc: %s"
+msgstr "Original file: %s"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Hỗ trợ chọn nhiều tệp Adobe .cube 3D cùng lúc (lưới 2–65, mỗi tệp ≤ 6 MB). Tệp trùng dữ liệu sẽ tự động bỏ qua."
+msgstr "Supports selecting multiple Adobe 3D .cube files at once (grid 2–65, up to 6 MB each). Files with duplicate data are skipped automatically."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Chỉ áp dụng khi chọn đúng 1 tệp; khi chọn nhiều tệp sẽ tự lấy dòng TITLE trong tệp hoặc tên tệp."
+msgstr "Applies only when selecting a single file; when uploading multiple files, names are taken from the file's TITLE line or filename."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Chọn một hoặc nhiều tệp .cube"
+msgstr "Select one or more .cube files"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+#, php-format
+msgid "Tối đa %1$d tệp/lần (tổng ≤ 60 MB). Giới hạn máy chủ hiện tại: mỗi tệp %2$s · max_file_uploads = %3$d · post_max_size = %4$s."
+msgstr "Up to %1$d files/batch (total ≤ 60 MB). Current server limits: %2$s per file · max_file_uploads = %3$d · post_max_size = %4$s."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Nguồn LUT miễn phí"
+msgstr "Free LUT sources"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Theo dõi các nguồn LUT đã tải về và ghi chú gói/màu bạn đã lấy để tránh tải trùng."
+msgstr "Track LUT sources you have downloaded and note which packs/looks you grabbed to avoid duplicates."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Đã tải"
+msgstr "Downloaded"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Nguồn & đường dẫn"
+msgstr "Source & URL"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Mô tả & giấy phép"
+msgstr "Description & license"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+#, php-format
+msgid "Đánh dấu đã tải từ %s"
+msgstr "Mark as downloaded from %s"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Không hợp ảnh thường"
+msgstr "Not for standard photos"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "vd: đã tải gói Cinematic, Moody"
+msgstr "e.g. downloaded Cinematic, Moody packs"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+#, php-format
+msgid "Cập nhật: %1$s bởi %2$s"
+msgstr "Updated: %1$s by %2$s"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Quản trị viên"
+msgstr "Administrator"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Lưu danh sách nguồn"
+msgstr "Save sources list"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Giấy phép ghi theo mô tả của nguồn, hãy tự kiểm tra trên trang trước khi dùng."
+msgstr "Licenses are listed according to each source's description; please verify on the source page before use."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Thêm nguồn tự nhập"
+msgstr "Add custom source"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Tên nguồn"
+msgstr "Source name"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "vd: FreshLUTs"
+msgstr "e.g. FreshLUTs"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Đường dẫn (URL)"
+msgstr "URL"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Thêm nguồn"
+msgstr "Add source"
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "LUT cho ảnh (portrait, film, wedding, night…), có xem trước trên ảnh."
+msgstr "LUTs for photos (portrait, film, wedding, night…), with image preview."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "Miễn phí tải về (xem điều khoản từng gói trên trang)."
+msgstr "Free download (check individual pack terms on the page)."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "10 gói × 10 LUT (Color & Mood, Cinematic, Portrait, Moody, B&W…)."
+msgstr "10 packs × 10 LUTs (Color & Mood, Cinematic, Portrait, Moody, B&W…)."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "Thường cấm phát hành lại."
+msgstr "Typically prohibits redistribution."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "37+ LUT, có xem trước trên ảnh."
+msgstr "37+ LUTs, with image preview."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "Dùng thương mại được."
+msgstr "Commercial use allowed."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "16 LUT cinematic (Warm Film, Teal & Orange, Golden Hour…)."
+msgstr "16 cinematic LUTs (Warm Film, Teal & Orange, Golden Hour…)."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "CC0."
+msgstr "CC0."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "Cộng đồng chia sẻ (cinematic, film, portrait, travel)."
+msgstr "Community-shared LUTs (cinematic, film, portrait, travel)."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "CC BY 4.0 (ghi công)."
+msgstr "CC BY 4.0 (attribution required)."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "Wedding, cinematic, commercial."
+msgstr "Wedding, cinematic, commercial."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "LUT cho footage log/flat — không hợp ảnh thường."
+msgstr "LUTs for log/flat footage — not suitable for standard photos."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "Chỉ dùng cho video log/flat (cảnh báo)."
+msgstr "For log/flat video only (warning)."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "Nguồn do quản trị viên tự thêm."
+msgstr "Custom source added by administrator."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "Tự kiểm tra giấy phép trên trang nguồn."
+msgstr "Verify license on the source page."
+
+#: app/src/Features/LutGrading/LutSources.php
+#, php-format
+msgid "Đã đạt giới hạn tối đa %d nguồn tự thêm."
+msgstr "Reached the maximum limit of %d custom sources."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "Vui lòng nhập tên nguồn LUT."
+msgstr "Please enter a LUT source name."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "URL nguồn không hợp lệ (chỉ chấp nhận http:// hoặc https://)."
+msgstr "Invalid source URL (only http:// or https:// is allowed)."
+
+#: app/src/Features/LutGrading/LutGrading.php
+msgid "Chỉnh màu ảnh (LUT & lớp phủ)"
+msgstr "Color Grading (LUT & Overlay)"
+
+#: app/src/Features/LutGrading/LutGrading.php
+msgid "Bộ lọc màu (LUT)"
+msgstr "Color LUT"
+
+#: app/src/Features/LutGrading/LutGrading.php
+msgid "Hạt phim tự sinh"
+msgstr "Procedural film grain"
+
+#: app/src/Features/LutGrading/LutGrading.php
+#: app/src/Features/LutGrading/OverlayLibrary.php
+msgid "Hạt phim"
+msgstr "Film grain"
+
+#: app/src/Features/LutGrading/LutGrading.php
+msgid "Cỡ hạt"
+msgstr "Grain size"
+
+#: app/src/Features/LutGrading/LutGrading.php
+msgid "Đổi mẫu hạt"
+msgstr "Reseed grain"
+
+#: app/src/Features/LutGrading/LutGrading.php
+msgid "Lớp phủ texture"
+msgstr "Overlay texture"
+
+#: app/src/Features/LutGrading/LutGrading.php
+msgid "Chế độ hoà trộn"
+msgstr "Blend mode"
+
+#: app/src/Features/LutGrading/LutGrading.php
+msgid "Độ mờ"
+msgstr "Opacity"
+
+#: app/src/Features/LutGrading/LutGrading.php
+msgid "Lật ngang"
+msgstr "Flip horizontal"
+
+#: app/src/Features/LutGrading/LutGrading.php
+msgid "Lật dọc"
+msgstr "Flip vertical"
+
+#: app/src/Features/LutGrading/LutGrading.php
+msgid "Xoay"
+msgstr "Rotate"
+
+#: app/src/Features/LutGrading/LutGrading.php
+msgid "Lớp phủ nền đen (lọt sáng, bụi trắng trên nền đen) nên chọn chế độ Screen."
+msgstr "Black-background overlays (light leaks, white dust on black) work best with Screen blend mode."
+
+#: app/src/Features/LutGrading/LutGrading.php
+msgid "Chưa có lớp phủ nào trong thư viện. Tải thêm tại trang Thư viện LUT & lớp phủ."
+msgstr "No overlays in the library yet. Upload textures on the LUT & Overlay Library page."
+
+#: app/src/Features/LutGrading/LutGrading.php
+msgid "Đặt lại"
+msgstr "Reset"
+
+#: app/src/Features/LutGrading/LutGrading.php
+#: app/src/Features/LutGrading/OverlayLibrary.php
+msgid "Screen (sáng — nền đen)"
+msgstr "Screen (bright — black bg)"
+
+#: app/src/Features/LutGrading/LutGrading.php
+#: app/src/Features/LutGrading/OverlayLibrary.php
+msgid "Multiply (tối — nền trắng)"
+msgstr "Multiply (dark — white bg)"
+
+#: app/src/Features/LutGrading/LutGrading.php
+#: app/src/Features/LutGrading/OverlayLibrary.php
+msgid "Overlay"
+msgstr "Overlay"
+
+#: app/src/Features/LutGrading/LutGrading.php
+#: app/src/Features/LutGrading/OverlayLibrary.php
+msgid "Soft light"
+msgstr "Soft light"
+
+#: app/src/Features/LutGrading/LutGrading.php
+#: app/src/Features/LutGrading/OverlayLibrary.php
+msgid "Lighten"
+msgstr "Lighten"
+
+#: app/src/Features/LutGrading/LutGrading.php
+#: app/src/Features/LutGrading/OverlayLibrary.php
+msgid "Darken"
+msgstr "Darken"
+
+#: app/src/Features/LutGrading/LutGrading.php
+msgid "Đang tải lớp phủ…"
+msgstr "Loading overlay…"
+
+#: app/src/Features/LutGrading/LutGrading.php
+msgid "Hãy chọn LUT, bật hạt phim hoặc chọn lớp phủ trước khi áp dụng."
+msgstr "Please select a LUT, enable film grain, or pick an overlay before applying."
+
+#: app/src/Features/LutGrading/LutGrading.php
+msgid "Không tải được danh sách lớp phủ."
+msgstr "Could not load the overlay list."
+
+#: app/src/Features/LutGrading/LutGrading.php
+msgid "Không tải được ảnh lớp phủ đã chọn."
+msgstr "Could not load the selected overlay image."
+
+#: app/src/Features/LutGrading/LutGrading.php
+msgid "Quản lý thư viện LUT & lớp phủ"
+msgstr "Manage LUT & Overlay Library"
+
+#: app/src/Features/LutGrading/LutRestController.php
+msgid "Lớp phủ được chọn không tồn tại trong thư viện."
+msgstr "The selected overlay does not exist in the library."
+
+#: app/src/Features/LutGrading/LutRestController.php
+msgid "Chế độ hoà trộn lớp phủ không hợp lệ."
+msgstr "Invalid overlay blend mode."
+
+#: app/src/Features/LutGrading/LutRestController.php
+msgid "Độ mờ lớp phủ phải từ 0 đến 100."
+msgstr "Overlay opacity must be between 0 and 100."
+
+#: app/src/Features/LutGrading/LutRestController.php
+msgid "Cường độ hạt phim phải từ 0 đến 100."
+msgstr "Film grain amount must be between 0 and 100."
+
+#: app/src/Features/LutGrading/LutRestController.php
+msgid "Chưa chọn hiệu ứng nào."
+msgstr "No effect selected."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php
+msgid "Thư viện LUT & lớp phủ"
+msgstr "LUT & Overlay Library"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Vui lòng chọn ít nhất một tệp ảnh lớp phủ (JPEG/PNG/WebP)."
+msgstr "Please select at least one overlay image file (JPEG/PNG/WebP)."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Đã cập nhật cấu hình thư viện lớp phủ."
+msgstr "Updated overlay library settings."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Không có thay đổi lớp phủ nào được lưu."
+msgstr "No overlay changes were saved."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Đã xoá lớp phủ khỏi thư viện."
+msgstr "Deleted overlay from the library."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Không tìm thấy lớp phủ cần xoá."
+msgstr "Could not find the overlay to delete."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Đã lưu danh sách nguồn lớp phủ và ghi chú."
+msgstr "Saved overlay sources list and notes."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+#, php-format
+msgid "Đã thêm nguồn \"%s\"."
+msgstr "Added source \"%s\"."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Đã xoá nguồn tự thêm."
+msgstr "Deleted custom source."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Không tìm thấy nguồn cần xoá."
+msgstr "Could not find the source to delete."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Quản lý các tệp LUT 3D (.cube) và lớp phủ texture (hạt phim, bụi/xước, lọt sáng) dùng trong cửa sổ Chỉnh màu của Thư viện Media."
+msgstr "Manage 3D LUT (.cube) files and overlay textures (film grain, dust/scratches, light leaks) used in the Media Library grading modal."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Thư viện lớp phủ (Overlay texture)"
+msgstr "Overlay Library (Textures)"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Hạt phim tự sinh có sẵn trực tiếp trong cửa sổ chỉnh màu. Tải thêm ảnh texture (hạt, bụi/xước, lọt sáng) vào đây để dùng khi chỉnh ảnh."
+msgstr "Procedural film grain is built directly into the grading modal. Upload additional texture images (grain, dust/scratches, light leaks) here."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Chưa có lớp phủ nào được tải lên. Hãy chọn tệp JPEG, PNG hoặc WebP ở khung bên cạnh (hoặc tải từ danh sách nguồn miễn phí bên dưới)."
+msgstr "No overlays uploaded yet. Choose JPEG, PNG, or WebP files on the right (or download from the free sources list below)."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Tên & kích thước"
+msgstr "Name & dimensions"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Hoà trộn mặc định"
+msgstr "Default blend"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Lưu thay đổi lớp phủ"
+msgstr "Save overlay changes"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Tải lên lớp phủ (JPEG / PNG / WebP)"
+msgstr "Upload Overlays (JPEG / PNG / WebP)"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Hỗ trợ tải nhiều ảnh lớp phủ cùng lúc (256–8000 px, mỗi tệp ≤ 15 MB). Ảnh được xử lý lại (≤ 4000 px) và tạo ảnh thu nhỏ tự động."
+msgstr "Supports uploading multiple overlay images at once (256–8000 px, up to 15 MB each). Images are re-encoded (≤ 4000 px) and thumbnailed automatically."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "vd: Light Leak 35mm Ấm"
+msgstr "e.g. Warm 35mm Light Leak"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Chỉ áp dụng khi chọn đúng 1 tệp; khi chọn nhiều tệp sẽ tự lấy theo tên tệp."
+msgstr "Applies only when selecting a single file; when uploading multiple files, names are taken from filenames."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Loại lớp phủ"
+msgstr "Overlay category"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Tự nhận theo tên tệp"
+msgstr "Auto-detect from filename"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Tự nhận: tên chứa leak/light → Lọt sáng; dust/scratch → Bụi/xước; grain/noise → Hạt phim."
+msgstr "Auto-detect: filename with leak/light → Light leak; dust/scratch → Dust/scratches; grain/noise → Film grain."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Chọn một hoặc nhiều ảnh lớp phủ"
+msgstr "Select one or more overlay images"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+#, php-format
+msgid "Tối đa %1$d tệp/lần (mỗi tệp ≤ 15 MB). Giới hạn máy chủ hiện tại: mỗi tệp %2$s · max_file_uploads = %3$d · post_max_size = %4$s."
+msgstr "Up to %1$d files/batch (≤ 15 MB each). Current server limits: %2$s per file · max_file_uploads = %3$d · post_max_size = %4$s."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Tải lên lớp phủ"
+msgstr "Upload Overlays"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Nguồn lớp phủ miễn phí"
+msgstr "Free Overlay Sources"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Theo dõi các bộ texture hạt phim, bụi/xước và lọt sáng đã tải về cùng ghi chú sử dụng."
+msgstr "Track film grain, dust/scratches, and light leak texture packs you have downloaded along with notes."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "vd: đã tải 30 Film Dust, chọn 5 tệp sạch nhất"
+msgstr "e.g. downloaded 30 Film Dust, kept 5 cleanest files"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Giấy phép theo mô tả của nguồn, tự kiểm tra trước khi dùng; nhiều gói chỉ cho dùng, không cho phát hành lại."
+msgstr "Licenses follow each source's description — verify before use; many packs allow usage only and forbid redistribution."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "vd: TextureLabs"
+msgstr "e.g. TextureLabs"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Lưu ý khi chọn & sử dụng LUT & lớp phủ"
+msgstr "Notes on choosing & using LUTs & Overlays"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php
+msgid "Với lớp phủ nền đen (lọt sáng, bụi trắng trên nền đen), dùng chế độ hoà trộn Screen; với bụi/vết xước tối trên nền trắng, dùng Multiply."
+msgstr "For black-background overlays (light leaks, white dust on black), use Screen blend mode; for dark dust/scratches on white, use Multiply."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "Hạt phim + bụi (film grain & dust textures từ cộng đồng thiết kế)."
+msgstr "Film grain + dust (film grain & dust textures from the design community)."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "Kiểm tra giấy phép từng tác giả trên trang dự án."
+msgstr "Check each author's license on the project page."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "Hạt phim + bụi (bộ sưu tập texture miễn phí, có gói 20 Free Film Grain Textures)."
+msgstr "Film grain + dust (free texture collection, including 20 Free Film Grain Textures)."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "Nhiều gói chỉ cho dùng, không cho phát hành lại."
+msgstr "Many packs allow usage only and forbid redistribution."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "30 texture bụi + xước film nền đen (dùng chế độ Screen)."
+msgstr "30 black-background film dust & scratch textures (use Screen blend mode)."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "Miễn phí cho dự án cá nhân & thương mại (không phát hành lại)."
+msgstr "Free for personal & commercial projects (no redistribution)."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "Lọt sáng (light leak) scan từ phim 35mm."
+msgstr "Light leaks scanned from real 35mm film."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "Kiểm tra điều khoản từng gói trên FilterGrade."
+msgstr "Check individual pack terms on FilterGrade."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "22 lớp phủ lọt sáng (light leak) độ phân giải cao."
+msgstr "22 high-resolution light leak overlays."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "Tự kiểm tra điều khoản sử dụng trên trang nguồn."
+msgstr "Verify usage terms on the source page."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "Hạt phim + bụi + hiệu ứng VHS miễn phí."
+msgstr "Free film grain + dust + VHS overlays."
+
+#: app/src/Features/LutGrading/LutSources.php
+msgid "Vui lòng nhập tên nguồn."
+msgstr "Please enter a source name."
+
+#: app/src/Features/LutGrading/OverlayLibrary.php
+msgid "Bụi / xước"
+msgstr "Dust / Scratches"
+
+#: app/src/Features/LutGrading/OverlayLibrary.php
+msgid "Lọt sáng (Light leak)"
+msgstr "Light leak"
+
+#: app/src/Features/LutGrading/OverlayLibrary.php
+msgid "Tệp lớp phủ phải nhỏ hơn hoặc bằng 15 MB."
+msgstr "Overlay file must be 15 MB or smaller."
+
+#: app/src/Features/LutGrading/OverlayLibrary.php
+msgid "Chỉ chấp nhận tệp ảnh JPEG, PNG hoặc WebP."
+msgstr "Only JPEG, PNG, or WebP image files are accepted."
+
+#: app/src/Features/LutGrading/OverlayLibrary.php
+msgid "Tệp không phải ảnh hợp lệ (JPEG/PNG/WebP)."
+msgstr "File is not a valid image (JPEG/PNG/WebP)."
+
+#: app/src/Features/LutGrading/OverlayLibrary.php
+msgid "Định dạng ảnh thực tế không khớp với đuôi tệp hoặc không được hỗ trợ."
+msgstr "Actual image format does not match the file extension or is unsupported."
+
+#: app/src/Features/LutGrading/OverlayLibrary.php
+#, php-format
+msgid "Kích thước ảnh lớp phủ phải từ %1$dpx đến %2$dpx mỗi cạnh."
+msgstr "Overlay image dimensions must be between %1$dpx and %2$dpx per edge."
+
+#: app/src/Features/LutGrading/OverlayLibrary.php
+msgid "Không đọc được mã kiểm tra tệp ảnh."
+msgstr "Could not compute checksum for the image file."
+
+#: app/src/Features/LutGrading/OverlayLibrary.php
+#, php-format
+msgid "Trùng dữ liệu với lớp phủ \"%s\" đã có."
+msgstr "Duplicate data matching existing overlay \"%s\"."
+
+#: app/src/Features/LutGrading/OverlayLibrary.php
+msgid "Không tạo được thư mục lưu lớp phủ trong uploads."
+msgstr "Could not create the overlay storage directory in uploads."
+
+#: app/src/Features/LutGrading/OverlayLibrary.php
+msgid "Không thể mở và xử lý lại tệp ảnh lớp phủ."
+msgstr "Could not open and re-process the overlay image file."
+
+#: app/src/Features/LutGrading/OverlayLibrary.php
+msgid "Không thể thu nhỏ ảnh lớp phủ về giới hạn 4000px."
+msgstr "Could not resize the overlay image within the 4000px limit."
+
+#: app/src/Features/LutGrading/OverlayLibrary.php
+msgid "Không thể lưu tệp lớp phủ đã xử lý lên máy chủ."
+msgstr "Could not save the processed overlay file on the server."
+
+#: app/src/Features/LutGrading/OverlayLibrary.php
+msgid "Lớp phủ tuỳ chỉnh"
+msgstr "Custom overlay"
