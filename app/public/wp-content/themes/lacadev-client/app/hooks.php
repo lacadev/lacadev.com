@@ -640,7 +640,7 @@ add_action('init', function () {
  */
 function app_add_featured_image_column($cols) {
     if (is_array($cols)) {
-        $cols = insertArrayAtPosition($cols, ['featured_image' => 'Image'], 1);
+        $cols = insertArrayAtPosition($cols, ['featured_image' => __('Ảnh', 'laca')], 1);
     }
     return $cols;
 }
@@ -651,27 +651,31 @@ function app_render_featured_image_column($column, $postId) {
     if ($column !== 'featured_image') {
         return;
     }
-    
-    $nonce = wp_create_nonce('update_post_thumbnail');
-    $nonce_attr = esc_attr($nonce);
+
+    $nonce        = wp_create_nonce('update_post_thumbnail');
+    $nonce_attr   = esc_attr($nonce);
     $post_id_attr = absint($postId);
-    
+
     $thumbnailUrl = get_the_post_thumbnail_url($postId, 'thumbnail');
-    
+
     if ($thumbnailUrl) {
+        $alt_attr    = esc_attr__('Ảnh đại diện', 'laca');
+        $remove_attr = esc_attr__('Gỡ ảnh đại diện', 'laca');
         echo "<div class='thumbnail-wrap'>";
         echo "<a href='javascript:void(0)' data-trigger-change-thumbnail-id data-post-id='{$post_id_attr}' data-nonce='{$nonce_attr}'>";
-        echo "<img src='" . esc_url($thumbnailUrl) . "' class='thumbnail-preview' alt='Thumbnail'/>";
+        echo "<img src='" . esc_url($thumbnailUrl) . "' class='thumbnail-preview' alt='{$alt_attr}'/>";
         echo "</a>";
-        echo "<a class='remove-thumbnail' href='javascript:void(0)' data-trigger-remove-thumbnail data-post-id='{$post_id_attr}' data-nonce='{$nonce_attr}' title='Remove thumbnail'>
+        echo "<a class='remove-thumbnail' href='javascript:void(0)' data-trigger-remove-thumbnail data-post-id='{$post_id_attr}' data-nonce='{$nonce_attr}' title='{$remove_attr}'>
                 <svg viewBox='0 0 12 12'>
                     <path d='M10 2L2 10M2 2L10 10' stroke='#ffffff' stroke-width='2' stroke-linecap='round'/>
                 </svg>
             </a>";
         echo "</div>";
     } else {
+        $choose_label = esc_html__('Chọn', 'laca');
+        $image_label  = esc_html__('ảnh', 'laca');
         echo "<a href='javascript:void(0)' data-trigger-change-thumbnail-id data-post-id='{$post_id_attr}' data-nonce='{$nonce_attr}'>";
-        echo "<div class='no-image-text'><span>Choose</span><span>image</span></div>";
+        echo "<div class='no-image-text'><span>{$choose_label}</span><span>{$image_label}</span></div>";
         echo "</a>";
     }
 }

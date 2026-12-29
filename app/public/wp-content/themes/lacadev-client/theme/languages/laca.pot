@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the La Cà Dev - Client theme.
 msgid ""
 msgstr ""
-"Project-Id-Version: La Cà Dev - Client 3.10.8\n"
+"Project-Id-Version: La Cà Dev - Client 3.10.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/lacadev-client\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T07:13:26+00:00\n"
+"POT-Creation-Date: 2026-12-29T15:48:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -43,54 +43,89 @@ msgstr ""
 msgid "Quá nhiều requests. Vui lòng thử lại sau."
 msgstr ""
 
-#: app/helpers/ajax.php:431
+#: app/helpers/ajax.php:368
+msgid "Thiếu tham số bắt buộc."
+msgstr ""
+
+#: app/helpers/ajax.php:372
+#: app/helpers/ajax.php:410
+#: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:643
+msgid "Bạn không có quyền chỉnh sửa mục này."
+msgstr ""
+
+#: app/helpers/ajax.php:376
+msgid "Tệp được chọn không phải là ảnh hợp lệ."
+msgstr ""
+
+#: app/helpers/ajax.php:384
+msgid "Đã cập nhật ảnh đại diện."
+msgstr ""
+
+#: app/helpers/ajax.php:386
+#: theme/setup/assets.php:196
+msgid "Không thể cập nhật ảnh đại diện."
+msgstr ""
+
+#: app/helpers/ajax.php:406
+msgid "Thiếu mã bài viết."
+msgstr ""
+
+#: app/helpers/ajax.php:417
+msgid "Đã gỡ ảnh đại diện."
+msgstr ""
+
+#: app/helpers/ajax.php:419
+msgid "Không thể gỡ ảnh đại diện."
+msgstr ""
+
+#: app/helpers/ajax.php:437
 #, php-format
 msgid "Bạn đã gửi lời nhắn vào lúc %s. Bạn có muốn gửi thêm nội dung khác?"
 msgstr ""
 
-#: app/helpers/ajax.php:459
+#: app/helpers/ajax.php:465
 #, php-format
 msgid "Bạn vừa gửi tin nhắn vào lúc %s. Đợi một chút rồi gửi tiếp nhé!"
 msgstr ""
 
-#: app/helpers/ajax.php:476
+#: app/helpers/ajax.php:482
 msgid "Token reCAPTCHA không được gửi. Vui lòng thử lại."
 msgstr ""
 
-#: app/helpers/ajax.php:495
+#: app/helpers/ajax.php:501
 msgid "Không thể kết nối với Google reCAPTCHA."
 msgstr ""
 
-#: app/helpers/ajax.php:537
+#: app/helpers/ajax.php:543
 msgid "Xác thực reCAPTCHA thất bại: "
 msgstr ""
 
-#: app/helpers/ajax.php:548
+#: app/helpers/ajax.php:554
 #, php-format
 msgid "Hệ thống nghi ngờ bạn là bot (Điểm: %s/%s)."
 msgstr ""
 
-#: app/helpers/ajax.php:566
+#: app/helpers/ajax.php:572
 msgid "Vui lòng điền đầy đủ các thông tin bắt buộc."
 msgstr ""
 
-#: app/helpers/ajax.php:572
+#: app/helpers/ajax.php:578
 msgid "Số điện thoại không hợp lệ."
 msgstr ""
 
-#: app/helpers/ajax.php:578
+#: app/helpers/ajax.php:584
 msgid "Địa chỉ email không hợp lệ."
 msgstr ""
 
-#: app/helpers/ajax.php:626
+#: app/helpers/ajax.php:632
 msgid "Lời nhắn đã được gửi thành công! Vui lòng kiểm tra email để xác nhận."
 msgstr ""
 
-#: app/helpers/ajax.php:632
+#: app/helpers/ajax.php:638
 msgid "Lời nhắn đã được gửi. Email xác nhận có thể bị lỗi, nhưng tôi sẽ phản hồi sớm!"
 msgstr ""
 
-#: app/helpers/ajax.php:637
+#: app/helpers/ajax.php:643
 msgid "Đã có lỗi xảy ra khi gửi email. Vui lòng thử lại sau hoặc liên hệ: 0776.41.00.43"
 msgstr ""
 
@@ -252,6 +287,32 @@ msgstr ""
 
 #: app/hooks.php:378
 msgid "Đã đánh dấu xử lý"
+msgstr ""
+
+#: app/hooks.php:643
+#: app/src/Settings/LacaTools/Management/ListTableEnhancements.php:96
+msgid "Ảnh"
+msgstr ""
+
+#: app/hooks.php:662
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:44
+#: theme/setup/assets.php:192
+msgid "Ảnh đại diện"
+msgstr ""
+
+#: app/hooks.php:663
+#: theme/setup/assets.php:193
+msgid "Gỡ ảnh đại diện"
+msgstr ""
+
+#: app/hooks.php:675
+#: theme/setup/assets.php:194
+msgid "Chọn"
+msgstr ""
+
+#: app/hooks.php:676
+#: theme/setup/assets.php:195
+msgid "ảnh"
 msgstr ""
 
 #: app/src/Abstracts/AbstractPostType.php:271
@@ -1019,7 +1080,7 @@ msgstr ""
 #: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:28
 #: app/src/Settings/AdminSettings.php:1770
 #: theme/page_templates/template-contact.php:52
-#: theme/setup/assets.php:367
+#: theme/setup/assets.php:378
 msgid "Email"
 msgstr ""
 
@@ -1162,6 +1223,7 @@ msgid "Chọn ảnh đính kèm minh hoạ lỗi"
 msgstr ""
 
 #: app/src/Features/ClientSupport/ClientSupportManager.php:191
+#: theme/setup/assets.php:190
 msgid "Dùng ảnh này"
 msgstr ""
 
@@ -1659,10 +1721,6 @@ msgstr ""
 
 #: app/src/Features/DiscordHub/Monitors/CommentMonitor.php:100
 msgid "IP gần nhất"
-msgstr ""
-
-#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:44
-msgid "Ảnh đại diện"
 msgstr ""
 
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:45
@@ -4342,6 +4400,7 @@ msgid "Trang nội dung"
 msgstr ""
 
 #: app/src/Features/GoogleServices/views/partials/google-report.php:894
+#: app/src/Settings/LacaTools/Management/ListTableEnhancements.php:41
 msgid "Lượt xem"
 msgstr ""
 
@@ -5044,6 +5103,7 @@ msgstr ""
 #: app/src/Features/LacaSeo/Admin/Metabox/PostMetabox.php:655
 #: app/src/Features/LacaSeo/Admin/Metabox/TermMetabox.php:358
 #: app/src/Features/LacaSeo/Admin/Metabox/TermMetabox.php:402
+#: theme/setup/assets.php:189
 msgid "Chọn ảnh"
 msgstr ""
 
@@ -15560,10 +15620,6 @@ msgstr ""
 msgid "Thiếu thông tin cập nhật."
 msgstr ""
 
-#: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:643
-msgid "Bạn không có quyền chỉnh sửa mục này."
-msgstr ""
-
 #: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:650
 msgid "Trường dữ liệu không hợp lệ."
 msgstr ""
@@ -16607,7 +16663,7 @@ msgid "User ẩn"
 msgstr ""
 
 #: app/src/Settings/Security/SecurityManager.php:187
-#: theme/setup/assets.php:370
+#: theme/setup/assets.php:381
 msgid "Đăng nhập"
 msgstr ""
 
@@ -18512,58 +18568,62 @@ msgstr ""
 msgid "Choose image"
 msgstr ""
 
-#: theme/setup/assets.php:361
-msgid "Ai đang ghé trạm?"
-msgstr ""
-
-#: theme/setup/assets.php:362
-msgid "Điền tên hoặc email vào đây nhé"
-msgstr ""
-
-#: theme/setup/assets.php:363
-msgid "Chìa khóa"
-msgstr ""
-
-#: theme/setup/assets.php:364
-msgid "Nhập chìa khóa mở cửa"
-msgstr ""
-
-#: theme/setup/assets.php:365
-msgid "Tên đăng nhập"
-msgstr ""
-
-#: theme/setup/assets.php:366
-msgid "Ví dụ: nguyenvana"
-msgstr ""
-
-#: theme/setup/assets.php:368
-msgid "email@vidu.com"
-msgstr ""
-
-#: theme/setup/assets.php:369
-msgid "Tên đăng nhập hoặc email"
+#: theme/setup/assets.php:191
+msgid "Đang cập nhật…"
 msgstr ""
 
 #: theme/setup/assets.php:372
+msgid "Ai đang ghé trạm?"
+msgstr ""
+
+#: theme/setup/assets.php:373
+msgid "Điền tên hoặc email vào đây nhé"
+msgstr ""
+
+#: theme/setup/assets.php:374
+msgid "Chìa khóa"
+msgstr ""
+
+#: theme/setup/assets.php:375
+msgid "Nhập chìa khóa mở cửa"
+msgstr ""
+
+#: theme/setup/assets.php:376
+msgid "Tên đăng nhập"
+msgstr ""
+
+#: theme/setup/assets.php:377
+msgid "Ví dụ: nguyenvana"
+msgstr ""
+
+#: theme/setup/assets.php:379
+msgid "email@vidu.com"
+msgstr ""
+
+#: theme/setup/assets.php:380
+msgid "Tên đăng nhập hoặc email"
+msgstr ""
+
+#: theme/setup/assets.php:383
 msgid ""
 "Chào mừng về Trạm Laca!\n"
 "Cắm sạc, pha trà và bắt đầu nào!"
 msgstr ""
 
-#: theme/setup/assets.php:373
+#: theme/setup/assets.php:384
 msgid "Rớt chìa khoá?"
 msgstr ""
 
-#: theme/setup/assets.php:374
+#: theme/setup/assets.php:385
 msgid "← Rời khỏi Trạm"
 msgstr ""
 
-#: theme/setup/assets.php:375
+#: theme/setup/assets.php:386
 msgctxt "nút chọn tiếng Việt ở trang đăng nhập"
 msgid "Vie"
 msgstr ""
 
-#: theme/setup/assets.php:376
+#: theme/setup/assets.php:387
 msgctxt "nút chọn tiếng Anh ở trang đăng nhập"
 msgid "Eng"
 msgstr ""

@@ -455,7 +455,7 @@ msgstr ""
 
 #: app/src/Features/ClientSupport/ClientSupportManager.php:191
 msgid "Dùng ảnh này"
-msgstr ""
+msgstr "Use this image"
 
 #: app/src/Features/ClientSupport/ClientSupportManager.php:220
 msgid "Đang gửi yêu cầu..."
@@ -2227,7 +2227,7 @@ msgstr ""
 
 #: app/src/Features/GoogleServices/views/partials/google-report.php:894
 msgid "Lượt xem"
-msgstr ""
+msgstr "Views"
 
 #: app/src/Features/GoogleServices/views/partials/google-report.php:895
 msgid "Tương tác TB"
@@ -2823,7 +2823,7 @@ msgstr ""
 #: app/src/Features/LacaSeo/Admin/Metabox/TermMetabox.php:358
 #: app/src/Features/LacaSeo/Admin/Metabox/TermMetabox.php:402
 msgid "Chọn ảnh"
-msgstr ""
+msgstr "Select image"
 
 #: app/src/Features/LacaSeo/Admin/Metabox/PostMetabox.php:610
 #: app/src/Features/LacaSeo/Admin/Metabox/PostMetabox.php:656
@@ -6394,7 +6394,7 @@ msgstr ""
 
 #: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:643
 msgid "Bạn không có quyền chỉnh sửa mục này."
-msgstr ""
+msgstr "You do not have permission to edit this item."
 
 #: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:650
 msgid "Trường dữ liệu không hợp lệ."
@@ -19074,3 +19074,39 @@ msgstr "Could not remove the Cloudflare R2 access keys from the local database. 
 #: app/src/Cli/LacaSyncCommand.php:457
 msgid "Chế độ an toàn local chưa hoàn tất — xem cảnh báo ở trên."
 msgstr "Local safe mode did not complete cleanly — see the warnings above."
+
+msgid "Ảnh"
+msgstr "Image"
+
+msgid "Gỡ ảnh đại diện"
+msgstr "Remove thumbnail"
+
+msgid "Chọn"
+msgstr "Choose"
+
+msgid "ảnh"
+msgstr "image"
+
+msgid "Đang cập nhật…"
+msgstr "Updating…"
+
+msgid "Không thể cập nhật ảnh đại diện."
+msgstr "Failed to update featured image."
+
+msgid "Thiếu tham số bắt buộc."
+msgstr "Missing required parameters."
+
+msgid "Tệp được chọn không phải là ảnh hợp lệ."
+msgstr "The selected file is not a valid image."
+
+msgid "Đã cập nhật ảnh đại diện."
+msgstr "Featured image updated."
+
+msgid "Thiếu mã bài viết."
+msgstr "Missing post ID."
+
+msgid "Đã gỡ ảnh đại diện."
+msgstr "Featured image removed."
+
+msgid "Không thể gỡ ảnh đại diện."
+msgstr "Failed to remove featured image."

@@ -185,6 +185,17 @@ function app_action_admin_enqueue_assets()
         'setFeaturedImage' => __('Set featured image', 'laca'),
     ]);
 
+    wp_localize_script('theme-admin-js-bundle', 'lacaThumbI18n', [
+        'selectImage'     => __('Chọn ảnh', 'laca'),
+        'useImage'        => __('Dùng ảnh này', 'laca'),
+        'updating'        => __('Đang cập nhật…', 'laca'),
+        'thumbnailAlt'    => __('Ảnh đại diện', 'laca'),
+        'removeThumbnail' => __('Gỡ ảnh đại diện', 'laca'),
+        'choose'          => __('Chọn', 'laca'),
+        'image'           => __('ảnh', 'laca'),
+        'failedUpdate'    => __('Không thể cập nhật ảnh đại diện.', 'laca'),
+    ]);
+
     /**
      * Localize project chart data — chỉ inject trên trang Dashboard (index.php).
      * Dữ liệu được đọc từ custom post type 'project' nếu đã đăng ký.

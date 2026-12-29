@@ -37,10 +37,8 @@ class ListTableEnhancements
                 $pos = 1;
                 if (isset($columns['featured_image'])) {
                     $pos = array_search('featured_image', array_keys($columns)) + 1;
-                } elseif (isset($columns['lacadev_thumb'])) {
-                    $pos = array_search('lacadev_thumb', array_keys($columns)) + 1;
                 }
-                return insertArrayAtPosition($columns, ['laca_views' => 'Lượt xem'], $pos);
+                return insertArrayAtPosition($columns, ['laca_views' => __('Lượt xem', 'laca')], $pos);
             }, 10000);
 
             add_filter("manage_edit-{$post_type}_sortable_columns", function ($sortable) {
@@ -72,7 +70,7 @@ class ListTableEnhancements
     }
 
     /**
-     * Enriches WooCommerce product list with thumbnail and ID columns.
+     * Enriches WooCommerce product list with ID column and shared quick-edit featured image column.
      */
     public function enrichProductList(): void
     {
@@ -81,10 +79,24 @@ class ListTableEnhancements
         }
 
         add_filter('manage_edit-product_columns', function ($columns) {
+            // Bỏ cột ảnh gốc của WooCommerce để dùng chung 1 cột ảnh đổi nhanh `featured_image`.
+            unset($columns['thumb']);
+
+            // WHY: addViewsColumn() chạy ở manage_product_posts_columns (trước manage_edit-product_columns),
+            // nên nếu laca_views đã chèn sẵn ở đầu thì tách ra để đặt ngay sau featured_image.
+            $views_label = null;
+            if (isset($columns['laca_views'])) {
+                $views_label = $columns['laca_views'];
+                unset($columns['laca_views']);
+            }
+
             $new_columns = [];
             foreach ($columns as $key => $value) {
                 if ($key === 'name') {
-                    $new_columns['lacadev_thumb'] = 'Ảnh';
+                    $new_columns['featured_image'] = __('Ảnh', 'laca');
+                    if ($views_label !== null) {
+                        $new_columns['laca_views'] = $views_label;
+                    }
                 }
                 $new_columns[$key] = $value;
                 if ($key === 'cb') {
@@ -98,10 +110,11 @@ class ListTableEnhancements
             if ($column === 'lacadev_id') {
                 echo '<span style="color: #999; font-family: monospace;">#' . esc_html($post_id) . '</span>';
             }
-            if ($column === 'lacadev_thumb') {
-                echo get_the_post_thumbnail($post_id, [40, 40], ['style' => 'border-radius: 4px; border: 1px solid #ddd;']);
-            }
         }, 10, 2);
+
+        if (function_exists('app_render_featured_image_column')) {
+            add_action('manage_product_posts_custom_column', 'app_render_featured_image_column', 10, 2);
+        }
     }
 
     /**

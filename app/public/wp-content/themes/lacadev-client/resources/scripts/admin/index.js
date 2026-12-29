@@ -52,13 +52,27 @@ document.addEventListener( 'DOMContentLoaded', function () {
 } );
 
 // ===== Vanilla JS - No jQuery dependency =====
+const getThumbI18n = () =>
+	typeof window.lacaThumbI18n === 'object' && window.lacaThumbI18n
+		? window.lacaThumbI18n
+		: {};
+
+const escapeHtmlAttr = ( val ) =>
+	String( val ?? '' )
+		.replace( /&/g, '&amp;' )
+		.replace( /</g, '&lt;' )
+		.replace( />/g, '&gt;' )
+		.replace( /"/g, '&quot;' )
+		.replace( /'/g, '&#39;' );
+
 const scripts = {
 	frame: null,
 	init() {
+		const thumbI18n = getThumbI18n();
 		this.frame = wp.media( {
-			title: 'Select image',
+			title: thumbI18n.selectImage || '',
 			button: {
-				text: 'Use this image',
+				text: thumbI18n.useImage || '',
 			},
 			multiple: false,
 		} );
@@ -68,12 +82,13 @@ const scripts = {
 		if ( ! form ) {
 			return;
 		}
+		const thumbI18n = getThumbI18n();
 
 		form.insertAdjacentHTML(
 			'beforeend',
 			`
       <div class="gm-loader" style="position:absolute;z-index:99999999;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;background-color:rgba(192,192,192,0.51);color:#000000">
-        Updating
+        ${ escapeHtmlAttr( thumbI18n.updating || '' ) }
       </div>
     `
 		);
@@ -93,13 +108,14 @@ document.addEventListener( 'click', function ( e ) {
 		return;
 	}
 
+	const thumbI18n = getThumbI18n();
 	const postId = trigger.dataset.postId;
 	const thisButton = trigger;
 
 	const frame = wp.media( {
-		title: 'Select image',
+		title: thumbI18n.selectImage || '',
 		button: {
-			text: 'Use this image',
+			text: thumbI18n.useImage || '',
 		},
 		multiple: false,
 	} );
@@ -142,12 +158,23 @@ document.addEventListener( 'click', function ( e ) {
 							( typeof ajaxurl_params !== 'undefined'
 								? ajaxurl_params.nonce
 								: '' );
+						const altText = escapeHtmlAttr(
+							thumbI18n.thumbnailAlt || ''
+						);
+						const removeTitle = escapeHtmlAttr(
+							thumbI18n.removeThumbnail || ''
+						);
+						const safePostId = escapeHtmlAttr( postId );
+						const safeNonce = escapeHtmlAttr( preservedNonce );
+						const safeImgUrl = escapeHtmlAttr(
+							originalImageUrl || ''
+						);
 						tdCell.innerHTML = `
               <div class='thumbnail-wrap'>
-                <a href='javascript:void(0)' data-trigger-change-thumbnail-id data-post-id='${ postId }' data-nonce='${ preservedNonce }'>
-                  <img src='${ originalImageUrl }' class='thumbnail-preview' alt='Thumbnail'/>
+                <a href='javascript:void(0)' data-trigger-change-thumbnail-id data-post-id='${ safePostId }' data-nonce='${ safeNonce }'>
+                  <img src='${ safeImgUrl }' class='thumbnail-preview' alt='${ altText }'/>
                 </a>
-                <a class='remove-thumbnail' href='javascript:void(0)' data-trigger-remove-thumbnail data-post-id='${ postId }' data-nonce='${ preservedNonce }' title='Remove thumbnail'>
+                <a class='remove-thumbnail' href='javascript:void(0)' data-trigger-remove-thumbnail data-post-id='${ safePostId }' data-nonce='${ safeNonce }' title='${ removeTitle }'>
 									<svg viewBox='0 0 12 12'>
                     <path d='M10 2L2 10M2 2L10 10' stroke='#ffffff' stroke-width='2' stroke-linecap='round'/>
                 	</svg>
@@ -156,13 +183,13 @@ document.addEventListener( 'click', function ( e ) {
             `;
 					}
 				} else {
-					alert( data.data?.message || 'Failed to update image.' );
+					alert( data.data?.message || thumbI18n.failedUpdate || '' );
 				}
 				scripts.enableTheGrid();
 			} )
 			.catch( ( error ) => {
 				console.error( 'Error:', error );
-				alert( 'Failed to update image.' );
+				alert( thumbI18n.failedUpdate || '' );
 				scripts.enableTheGrid();
 			} );
 	} );
@@ -177,6 +204,7 @@ document.addEventListener( 'click', function ( e ) {
 		return;
 	}
 
+	const thumbI18n = getThumbI18n();
 	const postId = removeBtn.dataset.postId;
 
 	// Use SweetAlert2 for confirmation
@@ -222,7 +250,15 @@ document.addEventListener( 'click', function ( e ) {
 							: '' );
 					const container = removeBtn.closest( 'td' );
 					if ( container ) {
-						container.innerHTML = `<a href='javascript:void(0)' data-trigger-change-thumbnail-id data-post-id='${ postId }' data-nonce='${ preservedNonce }'><div class='no-image-text'><span>Choose</span><span>image</span></div></a>`;
+						const safePostId = escapeHtmlAttr( postId );
+						const safeNonce = escapeHtmlAttr( preservedNonce );
+						const chooseText = escapeHtmlAttr(
+							thumbI18n.choose || ''
+						);
+						const imageText = escapeHtmlAttr(
+							thumbI18n.image || ''
+						);
+						container.innerHTML = `<a href='javascript:void(0)' data-trigger-change-thumbnail-id data-post-id='${ safePostId }' data-nonce='${ safeNonce }'><div class='no-image-text'><span>${ chooseText }</span><span>${ imageText }</span></div></a>`;
 					}
 
 					// Show success message
