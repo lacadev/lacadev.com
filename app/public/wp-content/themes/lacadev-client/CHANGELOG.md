@@ -1,5 +1,16 @@
 # Nhật ký thay đổi (Changelog)
 
+## [3.10.8] - 2026-12-29
+
+### Bảo mật
+- **Kéo DB production về local (`LocalSafe::makeSafe()`)**: thêm bước `neutralizeMediaOffload()` — xoá Access Key ID và Secret Access Key của Cloudflare R2, tắt Media Offload và tuỳ chọn xoá bản trên hosting, xoá hàng đợi `laca_media_offload_orphans` và huỷ cron `laca_media_offload_cleanup_orphans`, để bản local không ghi/xoá được tệp trên bucket production. Giữ Account ID, Bucket, Public URL để ảnh đã offload vẫn hiển thị.
+
+### Sửa lỗi
+- **Trang Media Offload**: nút "Dừng" và thanh tiến độ của Đồng bộ theo lô không còn hiện sẵn khi chưa chạy (`.laca-offload-wrap [hidden]`).
+
+### Quốc tế hoá (i18n)
+- Thêm bản dịch `en_US` cho thông báo bước tẩy Media Offload.
+
 ## [3.10.7] - 2026-12-29
 
 ### Tính năng mới
