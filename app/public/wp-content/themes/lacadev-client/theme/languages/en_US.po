@@ -19061,3 +19061,7 @@ msgstr "Offload settings"
 #: app/src/Features/MediaOffload/OffloadSettingsPage.php:744
 msgid "Bật/tắt, thư mục gốc, loại tệp và cách xử lý khi chạm hạn mức."
 msgstr "Turn on/off, root folder, file types and what happens at the quota limit."
+
+#: app/src/Cli/Sync/LocalSafe.php:62
+msgid "Đã xoá khoá truy cập Cloudflare R2, tắt Media Offload và huỷ hàng đợi xoá tệp trên R2."
+msgstr "Removed the Cloudflare R2 access keys, turned off Media Offload and cleared the R2 deletion queue."

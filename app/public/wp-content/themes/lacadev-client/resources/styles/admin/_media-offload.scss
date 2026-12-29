@@ -5,6 +5,10 @@
 .laca-offload-wrap {
   max-width: 1280px;
 
+  [hidden] {
+    display: none !important;
+  }
+
   > .laca-card,
   > .laca-r2-grid,
   > details {

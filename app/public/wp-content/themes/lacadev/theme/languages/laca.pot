@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T06:20:32+00:00\n"
+"POT-Creation-Date: 2026-12-29T06:46:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -1317,17 +1317,21 @@ msgstr ""
 msgid "Đã kiểm tra cấu hình gửi email (SMTP)."
 msgstr ""
 
-#: app/src/Cli/Sync/LocalSafe.php:67
+#: app/src/Cli/Sync/LocalSafe.php:66
+msgid "Đã xoá khoá truy cập Cloudflare R2, tắt Media Offload và huỷ hàng đợi xoá tệp trên R2."
+msgstr ""
+
+#: app/src/Cli/Sync/LocalSafe.php:71
 #, php-format
 msgid "Đã tạm tắt các plugin production: %s"
 msgstr ""
 
-#: app/src/Cli/Sync/LocalSafe.php:72
+#: app/src/Cli/Sync/LocalSafe.php:76
 msgid "Đã xóa transient, flush rewrite rules và làm mới bộ đệm ThemeOptionsCache."
 msgstr ""
 
 #. translators: 1: users count, 2: contacts count, 3: email logs count, 4: SePay transactions count
-#: app/src/Cli/Sync/LocalSafe.php:82
+#: app/src/Cli/Sync/LocalSafe.php:86
 #, php-format
 msgid "Đã ẩn danh dữ liệu: %1$d người dùng, %2$d đơn liên hệ, %3$d email log, %4$d giao dịch SePay."
 msgstr ""

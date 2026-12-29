@@ -57,6 +57,10 @@ class LocalSafe
         self::neutralizeSmtp();
         $steps[] = __('Đã kiểm tra cấu hình gửi email (SMTP).', 'laca');
 
+        // 4b. Tẩy khoá truy cập Cloudflare R2, tắt Media Offload và huỷ hàng đợi xoá trên R2
+        self::neutralizeMediaOffload();
+        $steps[] = __('Đã xoá khoá truy cập Cloudflare R2, tắt Media Offload và huỷ hàng đợi xoá tệp trên R2.', 'laca');
+
         // 5. Tắt các plugin chỉ dành riêng cho production
         $deactivated = self::deactivateProductionPlugins();
         if (!empty($deactivated)) {
@@ -195,6 +199,44 @@ class LocalSafe
         if (get_option('_use_smtp') === 'yes') {
             update_option('_use_smtp', 'no');
         }
+    }
+
+    /**
+     * Tẩy khoá truy cập Cloudflare R2, tắt Media Offload và huỷ hàng đợi xoá tệp trên R2.
+     *
+     * WHY: DB production kéo về local có thể chứa khoá R2 mã hoá; nếu local trùng salt / LACA_CRYPTO_KEY
+     * thì site local sẽ đẩy/xoá tệp thật trên bucket production. Giữ lại account_id, bucket, public_url
+     * (không bí mật) để ảnh đã offload vẫn hiển thị qua CDN mà không vỡ trên local.
+     * Hằng số LACA_R2_* khai báo trong wp-config.php local không bị đụng — chủ site tự chịu trách nhiệm.
+     */
+    public static function neutralizeMediaOffload(): void
+    {
+        // MediaOffload::CREDENTIALS_OPTION_KEY
+        $creds = get_option('laca_media_offload_secret_keys', null);
+        if (is_array($creds)) {
+            unset($creds['access_key_id'], $creds['secret_access_key']);
+            if ($creds === []) {
+                delete_option('laca_media_offload_secret_keys');
+            } else {
+                update_option('laca_media_offload_secret_keys', $creds, false);
+            }
+        }
+
+        // MediaOffload::OPTION_KEY
+        $settings = get_option('laca_media_offload', null);
+        if (is_array($settings)) {
+            $settings['enabled'] = false;
+            if (array_key_exists('delete_local', $settings)) {
+                $settings['delete_local'] = false;
+            }
+            update_option('laca_media_offload', $settings);
+        }
+
+        // MediaOffload::ORPHAN_OPTION_KEY
+        delete_option('laca_media_offload_orphans');
+
+        // MediaOffload::ORPHAN_CRON_HOOK
+        wp_clear_scheduled_hook('laca_media_offload_cleanup_orphans');
     }
 
     /**
