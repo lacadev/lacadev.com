@@ -1,5 +1,19 @@
 # Nhật ký thay đổi (Changelog)
 
+## [3.10.7] - 2026-12-29
+
+### Tính năng mới
+- **Media Offload — nhập khoá Cloudflare R2 ngay trong admin** (`Laca Admin → Website → Media Offload (Cloudflare R2)`): 5 ô Account ID, Access Key ID, Secret Access Key, Bucket, Public URL. Secret được mã hoá (`App\Helpers\Crypto`, tiền tố `laca:v2:`), chỉ ghi (không in lại, chỉ hiện 4 ký tự cuối); hằng số `LACA_R2_*` trong `wp-config.php`/mu-plugin vẫn được ưu tiên.
+- **Hướng dẫn 10 bước trên trang**: link Cloudflare đầy đủ, gợi ý domain `media.<tên miền>`, đoạn CORS JSON theo `home_url()` có nút sao chép, cách khai báo hằng số nâng cao.
+- **Bố cục trang mới**: Trạng thái → 2 cột (Kết nối R2 | Cài đặt Offload) → Đồng bộ theo lô → Hướng dẫn.
+- `wp laca-media status` hiện nguồn của từng thông tin kết nối (`constant | admin | missing`).
+
+### Bảo mật
+- Option `laca_media_offload_secret_keys` không bao giờ được xuất (Xuất / nhập cấu hình) hay ghi vào nhật ký thay đổi cấu hình; form lưu kiểm nonce + `manage_options` và kiểm định dạng từng ô.
+
+### Tài liệu & i18n
+- Cập nhật `doc/MEDIA-OFFLOAD-R2-GUIDE.md` (Cách A — admin, Cách B — hằng số) và Hướng dẫn cấu hình; thêm bản dịch `en_US`.
+
 ## [3.10.6] - 2026-12-26
 
 ### Sửa lỗi
