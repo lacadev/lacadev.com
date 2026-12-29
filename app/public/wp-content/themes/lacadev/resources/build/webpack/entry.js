@@ -21,4 +21,9 @@ module.exports = {
     utils.srcScriptsPath('admin/laca-seo/editor.js'),
     utils.srcStylesPath('admin/laca-seo/editor.scss'),
   ],
+  // LUT Grading Admin Bundle
+  'lut-grading': [
+    utils.srcScriptsPath('admin/lut-grading/index.js'),
+    utils.srcStylesPath('admin/lut-grading.scss'),
+  ],
 };

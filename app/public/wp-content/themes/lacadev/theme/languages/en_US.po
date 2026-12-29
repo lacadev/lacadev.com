@@ -2353,7 +2353,7 @@ msgstr ""
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:204
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:634
 msgid "Huỷ"
-msgstr ""
+msgstr "Cancel"
 
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:215
 msgid "Định danh"
@@ -14859,7 +14859,7 @@ msgstr ""
 
 #: app/src/Settings/LacaTools/Management/SystemInfoPage.php:180
 msgid "Không"
-msgstr ""
+msgstr "None"
 
 #: app/src/Settings/LacaTools/Management/SystemInfoPage.php:238
 msgid "Web server"
@@ -25617,3 +25617,376 @@ msgstr "Could not remove the Cloudflare R2 access keys from the local database. 
 #: app/src/Cli/LacaSyncCommand.php:457
 msgid "Chế độ an toàn local chưa hoàn tất — xem cảnh báo ở trên."
 msgstr "Local safe mode did not complete cleanly — see the warnings above."
+
+#: app/src/Features/LutGrading/LutGrading.php:134
+#: app/src/Features/LutGrading/LutGrading.php:198
+msgid "Chỉnh màu (LUT)"
+msgstr "Color grade (LUT)"
+
+#: app/src/Features/LutGrading/LutGrading.php:135
+msgid "Chỉnh màu ảnh bằng LUT"
+msgstr "Color grade image with LUT"
+
+#: app/src/Features/LutGrading/LutGrading.php:138
+msgid "Cường độ"
+msgstr "Intensity"
+
+#: app/src/Features/LutGrading/LutGrading.php:139
+msgid "Kéo thanh chia để so sánh · Giữ phím \\ để xem ảnh gốc"
+msgstr "Drag the split bar to compare · Hold \ key to view original"
+
+#: app/src/Features/LutGrading/LutGrading.php:142
+msgid "Ảnh sẽ bị ghi đè, không hoàn tác được."
+msgstr "The image will be overwritten and cannot be undone."
+
+#: app/src/Features/LutGrading/LutGrading.php:143
+msgid "Áp dụng & ghi đè"
+msgstr "Apply & overwrite"
+
+#: app/src/Features/LutGrading/LutGrading.php:144
+msgid "Xác nhận ghi đè ảnh gốc?"
+msgstr "Confirm overwriting the original image?"
+
+#: app/src/Features/LutGrading/LutGrading.php:145
+msgid "Ảnh gốc và các cỡ ảnh thu nhỏ sẽ được ghi đè bằng bản đã chỉnh màu và không thể khôi phục."
+msgstr "The original image and all generated thumbnails will be overwritten with the graded image and cannot be restored."
+
+#: app/src/Features/LutGrading/LutGrading.php:146
+msgid "Đồng ý ghi đè"
+msgstr "Confirm overwrite"
+
+#: app/src/Features/LutGrading/LutGrading.php:148
+msgid "Đang tải danh sách LUT…"
+msgstr "Loading LUT library…"
+
+#: app/src/Features/LutGrading/LutGrading.php:150
+msgid "Đang áp LUT…"
+msgstr "Applying LUT…"
+
+#: app/src/Features/LutGrading/LutGrading.php:151
+msgid "Đang xuất và ghi đè ảnh…"
+msgstr "Exporting and overwriting image…"
+
+#: app/src/Features/LutGrading/LutGrading.php:152
+msgid "Hãy chọn một LUT trước khi áp dụng."
+msgstr "Please select a LUT before applying."
+
+#: app/src/Features/LutGrading/LutGrading.php:153
+msgid "Không tải được danh sách LUT."
+msgstr "Failed to load the LUT list."
+
+#: app/src/Features/LutGrading/LutGrading.php:154
+msgid "Không tải hoặc đọc được tệp LUT (.cube)."
+msgstr "Failed to load or parse the LUT (.cube) file."
+
+#: app/src/Features/LutGrading/LutGrading.php:155
+msgid "Không tải được ảnh để xem trước."
+msgstr "Failed to load the image for preview."
+
+#: app/src/Features/LutGrading/LutGrading.php:156
+msgid "Trình duyệt chặn đọc pixel do thiếu cấu hình CORS trên domain ảnh. Hãy cấu hình CORS Policy cho bucket R2 theo hướng dẫn tại trang Media Offload."
+msgstr "The browser blocked pixel access due to missing CORS headers on the image domain. Configure the R2 bucket CORS policy following the guide on the Media Offload page."
+
+#: app/src/Features/LutGrading/LutGrading.php:157
+msgid "Mở trang Media Offload"
+msgstr "Open Media Offload page"
+
+#: app/src/Features/LutGrading/LutGrading.php:158
+msgid "Ảnh vượt quá giới hạn kích thước texture của GPU trên máy này."
+msgstr "The image exceeds this device's GPU maximum texture size."
+
+#: app/src/Features/LutGrading/LutGrading.php:159
+msgid "Ghi đè ảnh thất bại. Vui lòng thử lại."
+msgstr "Failed to overwrite image. Please try again."
+
+#: app/src/Features/LutGrading/LutGrading.php:160
+msgid "Quản lý thư viện LUT"
+msgstr "Manage LUT library"
+
+#: app/src/Features/LutGrading/LutGrading.php:161
+msgid "Đang xử lý bằng CPU (trình duyệt không bật WebGL2)."
+msgstr "Processing on CPU (WebGL2 is unavailable in this browser)."
+
+#: app/src/Features/LutGrading/LutLibrary.php:35
+msgid "Ấm phim"
+msgstr "Warm Film"
+
+#: app/src/Features/LutGrading/LutLibrary.php:40
+msgid "Lạnh trong"
+msgstr "Cool Clean"
+
+#: app/src/Features/LutGrading/LutLibrary.php:45
+msgid "Teal & Orange"
+msgstr "Teal & Orange"
+
+#: app/src/Features/LutGrading/LutLibrary.php:50
+msgid "Phai màu"
+msgstr "Faded Matte"
+
+#: app/src/Features/LutGrading/LutLibrary.php:55
+msgid "Đen trắng tương phản"
+msgstr "B&W Contrast"
+
+#: app/src/Features/LutGrading/LutLibrary.php:218
+msgid "Tệp LUT trống."
+msgstr "The LUT file is empty."
+
+#: app/src/Features/LutGrading/LutLibrary.php:221
+msgid "Tệp LUT vượt quá giới hạn 6 MB."
+msgstr "The LUT file exceeds the 6 MB limit."
+
+#: app/src/Features/LutGrading/LutLibrary.php:224
+msgid "Tệp LUT không hợp lệ (chứa dữ liệu nhị phân)."
+msgstr "Invalid LUT file (contains binary data)."
+
+#: app/src/Features/LutGrading/LutLibrary.php:245
+msgid "Không thể đọc nội dung tệp LUT."
+msgstr "Unable to read the LUT file content."
+
+#: app/src/Features/LutGrading/LutLibrary.php:255
+msgid "Chỉ hỗ trợ LUT 3D (không hỗ trợ LUT_1D_SIZE)."
+msgstr "Only 3D LUTs are supported (LUT_1D_SIZE is not supported)."
+
+#: app/src/Features/LutGrading/LutLibrary.php:264
+msgid "Dòng TITLE trong tệp LUT chứa ký tự không hợp lệ."
+msgstr "The TITLE line in the LUT file contains invalid characters."
+
+#: app/src/Features/LutGrading/LutLibrary.php:272
+msgid "Tệp LUT khai báo LUT_3D_SIZE nhiều hơn 1 lần."
+msgstr "The LUT file declares LUT_3D_SIZE more than once."
+
+#. translators: 1: minimum LUT size, 2: maximum LUT size
+#: app/src/Features/LutGrading/LutLibrary.php:280
+#, php-format
+msgid "Kích thước LUT_3D_SIZE phải nằm trong khoảng %1$d–%2$d."
+msgstr "LUT_3D_SIZE must be between %1$d and %2$d."
+
+#: app/src/Features/LutGrading/LutLibrary.php:293
+msgid "Giá trị DOMAIN_MIN không hợp lệ."
+msgstr "Invalid DOMAIN_MIN value."
+
+#: app/src/Features/LutGrading/LutLibrary.php:302
+msgid "Giá trị DOMAIN_MAX không hợp lệ."
+msgstr "Invalid DOMAIN_MAX value."
+
+#: app/src/Features/LutGrading/LutLibrary.php:313
+msgid "Dữ liệu LUT chứa số không hợp lệ."
+msgstr "LUT data contains an invalid number."
+
+#: app/src/Features/LutGrading/LutLibrary.php:317
+msgid "Số dòng dữ liệu trong tệp LUT vượt quá kích thước n³."
+msgstr "The number of data rows in the LUT file exceeds n³."
+
+#. translators: %d: 1-based line number in .cube file
+#: app/src/Features/LutGrading/LutLibrary.php:326
+#, php-format
+msgid "Tệp LUT chứa dòng không hợp lệ tại dòng %d."
+msgstr "The LUT file contains an invalid line at line %d."
+
+#: app/src/Features/LutGrading/LutLibrary.php:333
+msgid "Tệp LUT thiếu khai báo LUT_3D_SIZE hợp lệ."
+msgstr "The LUT file is missing a valid LUT_3D_SIZE declaration."
+
+#: app/src/Features/LutGrading/LutLibrary.php:338
+msgid "DOMAIN_MAX phải lớn hơn DOMAIN_MIN."
+msgstr "DOMAIN_MAX must be greater than DOMAIN_MIN."
+
+#. translators: 1: actual row count, 2: expected row count
+#: app/src/Features/LutGrading/LutLibrary.php:348
+#, php-format
+msgid "Số dòng dữ liệu LUT không khớp (%1$d / %2$d)."
+msgstr "LUT data row count mismatch (%1$d / %2$d)."
+
+#: app/src/Features/LutGrading/LutLibrary.php:418
+msgid "LUT tuỳ chỉnh"
+msgstr "Custom LUT"
+
+#: app/src/Features/LutGrading/LutLibrary.php:422
+msgid "Không tạo được thư mục lưu LUT trong uploads."
+msgstr "Could not create the LUT storage directory in uploads."
+
+#: app/src/Features/LutGrading/LutLibrary.php:439
+msgid "Không ghi được tệp LUT lên máy chủ."
+msgstr "Could not write the LUT file to the server."
+
+#: app/src/Features/LutGrading/LutRestController.php:88
+msgid "Tệp đính kèm không tồn tại hoặc không phải ảnh."
+msgstr "Attachment does not exist or is not an image."
+
+#: app/src/Features/LutGrading/LutRestController.php:93
+msgid "Chỉ hỗ trợ chỉnh màu LUT cho ảnh JPEG, PNG và WebP."
+msgstr "LUT grading is only supported for JPEG, PNG, and WebP images."
+
+#: app/src/Features/LutGrading/LutRestController.php:99
+msgid "LUT được chọn không tồn tại trong thư viện."
+msgstr "The selected LUT does not exist in the library."
+
+#: app/src/Features/LutGrading/LutRestController.php:105
+msgid "Cường độ LUT phải từ 0 đến 100."
+msgstr "LUT intensity must be between 0 and 100."
+
+#: app/src/Features/LutGrading/LutRestController.php:110
+msgid "Thiếu tệp ảnh kết quả gửi lên."
+msgstr "Missing graded image file in request."
+
+#: app/src/Features/LutGrading/LutRestController.php:119
+msgid "Tệp ảnh tải lên không hợp lệ."
+msgstr "Uploaded image file is invalid."
+
+#: app/src/Features/LutGrading/LutRestController.php:123
+msgid "Ảnh kết quả vượt quá giới hạn 25 MB."
+msgstr "The resulting image exceeds the 25 MB limit."
+
+#: app/src/Features/LutGrading/LutRestController.php:129
+msgid "Tệp gửi lên không phải ảnh hợp lệ."
+msgstr "The uploaded file is not a valid image."
+
+#: app/src/Features/LutGrading/LutRestController.php:144
+msgid "Định dạng ảnh gửi lên không khớp với định dạng gốc của tệp đính kèm."
+msgstr "The uploaded image format does not match the attachment's original format."
+
+#: app/src/Features/LutGrading/LutRestController.php:151
+msgid "Không xác định được đường dẫn tệp ảnh gốc."
+msgstr "Could not determine the original image file path."
+
+#: app/src/Features/LutGrading/LutRestController.php:173
+msgid "Kích thước ảnh gửi lên không khớp với kích thước của ảnh gốc đang dùng."
+msgstr "The uploaded image dimensions do not match the active original image dimensions."
+
+#: app/src/Features/LutGrading/LutRestController.php:183
+msgid "Ảnh này đang được xử lý chỉnh màu ở một yêu cầu khác. Vui lòng thử lại sau ít giây."
+msgstr "This image is currently being color graded by another request. Please try again in a few seconds."
+
+#: app/src/Features/LutGrading/LutRestController.php:196
+msgid "Không tạo được thư mục chứa ảnh trên máy chủ."
+msgstr "Could not create the image directory on the server."
+
+#: app/src/Features/LutGrading/LutRestController.php:202
+msgid "Không thể ghi tệp ảnh tạm trên máy chủ."
+msgstr "Could not write the temporary image file on the server."
+
+#: app/src/Features/LutGrading/LutRestController.php:208
+msgid "Không thể ghi đè tệp ảnh gốc trên máy chủ."
+msgstr "Could not overwrite the original image file on the server."
+
+#: app/src/Features/LutGrading/LutRestController.php:290
+msgid "Ảnh trên máy chủ đã được ghi đè, nhưng đồng bộ lại lên Cloudflare R2 thất bại. Hãy kiểm tra kết nối R2 hoặc đẩy lại tệp."
+msgstr "The image on hosting was overwritten, but re-syncing to Cloudflare R2 failed. Check the R2 connection or push the file again."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:31
+#: app/src/Features/LutGrading/LutSettingsPage.php:32
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:311
+msgid "Thư viện LUT"
+msgstr "LUT Library"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:62
+msgid "Vui lòng chọn tệp .cube để tải lên."
+msgstr "Please choose a .cube file to upload."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:74
+msgid "Tải tệp LUT lên thất bại. Vui lòng thử lại."
+msgstr "Failed to upload the LUT file. Please try again."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:80
+msgid "Tệp LUT phải nhỏ hơn hoặc bằng 6 MB."
+msgstr "The LUT file must be 6 MB or smaller."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:87
+msgid "Không đọc được nội dung tệp LUT vừa tải lên."
+msgstr "Could not read the uploaded LUT file."
+
+#. translators: %s: uploaded LUT display name
+#: app/src/Features/LutGrading/LutSettingsPage.php:102
+#, php-format
+msgid "Đã thêm LUT \"%s\" vào thư viện."
+msgstr "Added LUT \"%s\" to the library."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:141
+msgid "Đã xoá LUT khỏi thư viện."
+msgstr "Deleted LUT from the library."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:142
+msgid "Không tìm thấy LUT cần xoá."
+msgstr "Could not find the LUT to delete."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:177
+msgid "Thư viện LUT (.cube)"
+msgstr "LUT Library (.cube)"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:179
+msgid "Quản lý các tệp LUT 3D (.cube) dùng để chỉnh màu ảnh trực tiếp trong Thư viện Media và khung chọn ảnh của trình soạn thảo."
+msgstr "Manage 3D LUT (.cube) files used to color grade images directly inside the Media Library and editor media modals."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:194
+msgid "Danh sách LUT hiện có"
+msgstr "Available LUTs"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:196
+msgid "Mở bất kỳ ảnh JPEG, PNG hoặc WebP nào trong Thư viện Media rồi bấm \"Chỉnh màu (LUT)\" để xem trước và áp màu."
+msgstr "Open any JPEG, PNG, or WebP image in the Media Library and click \"Color grade (LUT)\" to preview and apply grading."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:203
+msgid "Tên LUT"
+msgstr "LUT name"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:204
+msgid "Kích thước lưới"
+msgstr "Grid size"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:226
+msgid "Tải lên"
+msgstr "Uploaded"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:227
+msgid "Có sẵn (theme)"
+msgstr "Built-in (theme)"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:254
+msgid "Tải lên tệp LUT (.cube)"
+msgstr "Upload LUT file (.cube)"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:256
+msgid "Chỉ hỗ trợ định dạng Adobe .cube 3D (kích thước lưới 2–65, dung lượng tối đa 6 MB). Tệp được kiểm tra và chuẩn hoá lại trước khi lưu."
+msgstr "Only Adobe 3D .cube files are supported (grid size 2–65, max 6 MB). Files are validated and normalized before saving."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:267
+msgid "Tên hiển thị"
+msgstr "Display name"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:276
+msgid "vd: Hoàng hôn Đà Lạt"
+msgstr "e.g. Da Lat Sunset"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:279
+msgid "Để trống sẽ tự lấy dòng TITLE trong tệp hoặc tên tệp."
+msgstr "Leave blank to use the file's TITLE line or filename."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:285
+msgid "Tệp .cube"
+msgstr ".cube file"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:301
+msgid "Tải lên LUT"
+msgstr "Upload LUT"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:311
+msgid "Lưu ý khi chọn & sử dụng LUT"
+msgstr "Notes on choosing & using LUTs"
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:316
+msgid "Chỉ dùng LUT dành cho ảnh thường (Rec.709 / sRGB). Không dùng LUT dành cho footage log/flat (S-Log, C-Log, V-Log…) vì sẽ làm ảnh cháy sáng hoặc bệt tương phản."
+msgstr "Use LUTs meant for standard images (Rec.709 / sRGB). Avoid LUTs designed for log/flat footage (S-Log, C-Log, V-Log…) as they will clip highlights or crush contrast."
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:319
+msgid "Tự kiểm tra giấy phép trước khi tải về: giấy phép CC0 dùng thoải mái, CC BY cần ghi công tác giả, còn các gói \"free\" thương mại thường cấm đóng gói/phát hành lại."
+msgstr "Always check licenses before downloading: CC0 is free to use, CC BY requires attribution, and commercial \"free\" packs often forbid redistribution."
+
+#. translators: 1-4: full URL links to external LUT resources
+#: app/src/Features/LutGrading/LutSettingsPage.php:325
+#, php-format
+msgid "Một số nguồn tham khảo LUT miễn phí: %1$s · %2$s · %3$s · %4$s"
+msgstr "Free LUT reference sources: %1$s · %2$s · %3$s · %4$s"
+
+#: app/src/Features/LutGrading/LutRestController.php:211
+msgid "Ảnh này đang nằm trên Cloudflare R2 nhưng Media Offload đang tắt hoặc thiếu khoá kết nối. Hãy bật lại Media Offload (hoặc kéo ảnh về hosting) rồi chỉnh màu."
+msgstr "This image is stored on Cloudflare R2, but Media Offload is disabled or missing credentials. Re-enable Media Offload (or pull the image back to hosting) before grading."

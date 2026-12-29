@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T07:13:20+00:00\n"
+"POT-Creation-Date: 2026-12-29T08:01:49+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -50,7 +50,7 @@ msgstr ""
 #: app/src/Features/ProjectManagement/FleetPage.php:152
 #: app/src/Settings/AdminSettings.php:1821
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:79
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:282
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:283
 #: theme/page_templates/template-guestbook.php:88
 #: theme/single-case_study.php:216
 #: theme/template-parts/newsletter-form.php:77
@@ -219,7 +219,7 @@ msgstr ""
 #: app/src/Features/ProjectManagement/Views/meta-box-col2.php:91
 #: app/src/Features/SePay/AdminPage.php:481
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:183
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:284
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:285
 #: block-gutenberg/journey-map-block/build/index.js:1
 #: block-gutenberg/journey-map-block/edit.js:49
 #: block-gutenberg/now-block/build/index.js:2
@@ -764,28 +764,28 @@ msgstr ""
 msgid "Đã đánh dấu xử lý"
 msgstr ""
 
-#: app/hooks.php:793
+#: app/hooks.php:801
 #: theme/template-parts/rating-box.php:23
 msgid "Bạn thấy dịch vụ này thế nào?"
 msgstr ""
 
-#: app/hooks.php:796
+#: app/hooks.php:804
 #: theme/template-parts/rating-box.php:25
 msgid "Bạn thấy giao diện này thế nào?"
 msgstr ""
 
-#: app/hooks.php:799
+#: app/hooks.php:807
 #: theme/template-parts/rating-box.php:27
 msgid "Bạn thấy bài này thế nào?"
 msgstr ""
 
 #. translators: 1: average score token {score}, 2: max score token {best}, 3: vote count token {count}
-#: app/hooks.php:804
+#: app/hooks.php:812
 #, php-format
 msgid "%1$s/%2$s · %3$s lượt"
 msgstr ""
 
-#: app/hooks.php:815
+#: app/hooks.php:823
 msgid "Nội dung chính"
 msgstr ""
 
@@ -1621,6 +1621,7 @@ msgstr ""
 #: app/src/Features/ContactForm/ContactFormManager.php:116
 #: app/src/Features/DiscordHub/AdminPage.php:258
 #: app/src/Features/LacaSeo/Admin/AdminPage.php:149
+#: app/src/Features/LutGrading/LutSettingsPage.php:163
 #: app/src/Features/MediaOffload/OffloadSettingsPage.php:327
 #: app/src/Features/PostAudio/PostAudioManager.php:156
 #: app/src/Features/ProjectManagement/FleetPage.php:20
@@ -1835,6 +1836,7 @@ msgstr ""
 #: app/src/Features/DiscordHub/Monitors/UserMonitor.php:224
 #: app/src/Features/FrontendChatbot/ChatbotLead.php:113
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:996
+#: app/src/Features/LutGrading/LutSettingsPage.php:205
 msgid "Nguồn"
 msgstr ""
 
@@ -2025,6 +2027,8 @@ msgstr ""
 #: app/src/Features/LacaSeo/Admin/SaveHandler.php:135
 #: app/src/Features/LacaSeo/Modules/SetupWizard/SetupWizard.php:104
 #: app/src/Features/LacaSeo/Schema/Pro/UrlParser.php:21
+#: app/src/Features/LutGrading/LutSettingsPage.php:46
+#: app/src/Features/LutGrading/LutSettingsPage.php:121
 #: app/src/Features/MediaOffload/OffloadBatch.php:30
 #: app/src/Features/MediaOffload/OffloadSettingsPage.php:66
 #: app/src/Features/SePay/AdminPage.php:38
@@ -2705,6 +2709,7 @@ msgid "🔑 Thay đổi vai trò người dùng"
 msgstr ""
 
 #: app/src/Features/DiscordHub/Monitors/UserMonitor.php:213
+#: app/src/Features/LutGrading/LutGrading.php:140
 #: app/src/PostTypes/case_study.php:308
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:632
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:655
@@ -2722,6 +2727,7 @@ msgid "Trước"
 msgstr ""
 
 #: app/src/Features/DiscordHub/Monitors/UserMonitor.php:214
+#: app/src/Features/LutGrading/LutGrading.php:141
 #: app/src/PostTypes/case_study.php:311
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:634
 #: app/src/Settings/LacaTools/Management/DashboardWidgets.php:657
@@ -2759,7 +2765,7 @@ msgstr ""
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:37
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:96
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:187
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:308
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:309
 msgid "Custom Post Types"
 msgstr ""
 
@@ -2796,6 +2802,7 @@ msgid "Xoá post type và file template?"
 msgstr ""
 
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:185
+#: app/src/Features/LutGrading/LutSettingsPage.php:238
 #: theme/setup/woocommerce.php:616
 #: block-gutenberg/testimonial-block/build/index.js:1
 #: block-gutenberg/testimonial-block/edit.js:396
@@ -2812,6 +2819,7 @@ msgstr ""
 
 #: app/src/Features/DynamicCPT/DynamicCptAdminPage.php:204
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:634
+#: app/src/Features/LutGrading/LutGrading.php:147
 msgid "Huỷ"
 msgstr ""
 
@@ -3395,6 +3403,7 @@ msgstr ""
 
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:620
 #: app/src/Features/GoogleServices/views/partials/google-report.php:954
+#: app/src/Features/LutGrading/LutGrading.php:136
 #: theme/comments.php:37
 #: theme/setup/assets.php:104
 msgid "Đóng"
@@ -5304,7 +5313,7 @@ msgstr ""
 #: app/src/Features/LacaSeo/Admin/Metabox/PostMetabox.php:245
 #: app/src/Features/LacaSeo/Admin/Metabox/TermMetabox.php:157
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:246
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:287
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:288
 msgid "Nâng cao"
 msgstr ""
 
@@ -6969,6 +6978,410 @@ msgstr ""
 msgid "Locations Sitemap %1$s %2$s"
 msgstr ""
 
+#: app/src/Features/LutGrading/LutGrading.php:134
+#: app/src/Features/LutGrading/LutGrading.php:198
+msgid "Chỉnh màu (LUT)"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:135
+msgid "Chỉnh màu ảnh bằng LUT"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:137
+#: app/src/Settings/LacaTools/Management/SystemInfoPage.php:180
+#: block-gutenberg/newsletter-block/build/index.js:1
+#: block-gutenberg/newsletter-block/edit.js:30
+msgid "Không"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:138
+msgid "Cường độ"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:139
+msgid "Kéo thanh chia để so sánh · Giữ phím \\ để xem ảnh gốc"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:142
+msgid "Ảnh sẽ bị ghi đè, không hoàn tác được."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:143
+msgid "Áp dụng & ghi đè"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:144
+msgid "Xác nhận ghi đè ảnh gốc?"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:145
+msgid "Ảnh gốc và các cỡ ảnh thu nhỏ sẽ được ghi đè bằng bản đã chỉnh màu và không thể khôi phục."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:146
+msgid "Đồng ý ghi đè"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:148
+msgid "Đang tải danh sách LUT…"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:149
+#: theme/setup/assets.php:109
+msgid "Đang tải ảnh…"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:150
+msgid "Đang áp LUT…"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:151
+msgid "Đang xuất và ghi đè ảnh…"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:152
+msgid "Hãy chọn một LUT trước khi áp dụng."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:153
+msgid "Không tải được danh sách LUT."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:154
+msgid "Không tải hoặc đọc được tệp LUT (.cube)."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:155
+msgid "Không tải được ảnh để xem trước."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:156
+msgid "Trình duyệt chặn đọc pixel do thiếu cấu hình CORS trên domain ảnh. Hãy cấu hình CORS Policy cho bucket R2 theo hướng dẫn tại trang Media Offload."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:157
+msgid "Mở trang Media Offload"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:158
+msgid "Ảnh vượt quá giới hạn kích thước texture của GPU trên máy này."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:159
+msgid "Ghi đè ảnh thất bại. Vui lòng thử lại."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:160
+msgid "Quản lý thư viện LUT"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutGrading.php:161
+msgid "Đang xử lý bằng CPU (trình duyệt không bật WebGL2)."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:35
+msgid "Ấm phim"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:40
+msgid "Lạnh trong"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:45
+msgid "Teal & Orange"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:50
+msgid "Phai màu"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:55
+msgid "Đen trắng tương phản"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:218
+msgid "Tệp LUT trống."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:221
+msgid "Tệp LUT vượt quá giới hạn 6 MB."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:224
+msgid "Tệp LUT không hợp lệ (chứa dữ liệu nhị phân)."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:245
+msgid "Không thể đọc nội dung tệp LUT."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:255
+msgid "Chỉ hỗ trợ LUT 3D (không hỗ trợ LUT_1D_SIZE)."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:264
+msgid "Dòng TITLE trong tệp LUT chứa ký tự không hợp lệ."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:272
+msgid "Tệp LUT khai báo LUT_3D_SIZE nhiều hơn 1 lần."
+msgstr ""
+
+#. translators: 1: minimum LUT size, 2: maximum LUT size
+#: app/src/Features/LutGrading/LutLibrary.php:280
+#, php-format
+msgid "Kích thước LUT_3D_SIZE phải nằm trong khoảng %1$d–%2$d."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:293
+msgid "Giá trị DOMAIN_MIN không hợp lệ."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:302
+msgid "Giá trị DOMAIN_MAX không hợp lệ."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:313
+msgid "Dữ liệu LUT chứa số không hợp lệ."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:317
+msgid "Số dòng dữ liệu trong tệp LUT vượt quá kích thước n³."
+msgstr ""
+
+#. translators: %d: 1-based line number in .cube file
+#: app/src/Features/LutGrading/LutLibrary.php:326
+#, php-format
+msgid "Tệp LUT chứa dòng không hợp lệ tại dòng %d."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:333
+msgid "Tệp LUT thiếu khai báo LUT_3D_SIZE hợp lệ."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:338
+msgid "DOMAIN_MAX phải lớn hơn DOMAIN_MIN."
+msgstr ""
+
+#. translators: 1: actual row count, 2: expected row count
+#: app/src/Features/LutGrading/LutLibrary.php:348
+#, php-format
+msgid "Số dòng dữ liệu LUT không khớp (%1$d / %2$d)."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:418
+msgid "LUT tuỳ chỉnh"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:422
+msgid "Không tạo được thư mục lưu LUT trong uploads."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutLibrary.php:439
+msgid "Không ghi được tệp LUT lên máy chủ."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:92
+msgid "Thiếu tệp ảnh kết quả gửi lên."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:101
+#: app/src/Features/LutGrading/LutRestController.php:142
+msgid "Tệp ảnh tải lên không hợp lệ."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:105
+#: app/src/Features/LutGrading/LutRestController.php:147
+msgid "Ảnh kết quả vượt quá giới hạn 25 MB."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:124
+msgid "Tệp đính kèm không tồn tại hoặc không phải ảnh."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:129
+msgid "Chỉ hỗ trợ chỉnh màu LUT cho ảnh JPEG, PNG và WebP."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:134
+msgid "LUT được chọn không tồn tại trong thư viện."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:138
+msgid "Cường độ LUT phải từ 0 đến 100."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:153
+msgid "Tệp gửi lên không phải ảnh hợp lệ."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:168
+msgid "Định dạng ảnh gửi lên không khớp với định dạng gốc của tệp đính kèm."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:175
+msgid "Không xác định được đường dẫn tệp ảnh gốc."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:197
+msgid "Kích thước ảnh gửi lên không khớp với kích thước của ảnh gốc đang dùng."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:211
+msgid "Ảnh này đang nằm trên Cloudflare R2 nhưng Media Offload đang tắt hoặc thiếu khoá kết nối. Hãy bật lại Media Offload (hoặc kéo ảnh về hosting) rồi chỉnh màu."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:223
+msgid "Ảnh này đang được xử lý chỉnh màu ở một yêu cầu khác. Vui lòng thử lại sau ít giây."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:236
+msgid "Không tạo được thư mục chứa ảnh trên máy chủ."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:242
+msgid "Không thể ghi tệp ảnh tạm trên máy chủ."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:248
+msgid "Không thể ghi đè tệp ảnh gốc trên máy chủ."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutRestController.php:332
+msgid "Ảnh trên máy chủ đã được ghi đè, nhưng đồng bộ lại lên Cloudflare R2 thất bại. Hãy kiểm tra kết nối R2 hoặc đẩy lại tệp."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:31
+#: app/src/Features/LutGrading/LutSettingsPage.php:32
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:311
+msgid "Thư viện LUT"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:47
+#: app/src/Features/LutGrading/LutSettingsPage.php:122
+#: app/src/Features/MediaOffload/OffloadSettingsPage.php:67
+#: app/src/Settings/LacaTools/BlockCatalogHub.php:38
+msgid "Không có quyền"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:62
+msgid "Vui lòng chọn tệp .cube để tải lên."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:74
+msgid "Tải tệp LUT lên thất bại. Vui lòng thử lại."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:80
+msgid "Tệp LUT phải nhỏ hơn hoặc bằng 6 MB."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:87
+msgid "Không đọc được nội dung tệp LUT vừa tải lên."
+msgstr ""
+
+#. translators: %s: uploaded LUT display name
+#: app/src/Features/LutGrading/LutSettingsPage.php:102
+#, php-format
+msgid "Đã thêm LUT \"%s\" vào thư viện."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:141
+msgid "Đã xoá LUT khỏi thư viện."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:142
+msgid "Không tìm thấy LUT cần xoá."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:177
+msgid "Thư viện LUT (.cube)"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:179
+msgid "Quản lý các tệp LUT 3D (.cube) dùng để chỉnh màu ảnh trực tiếp trong Thư viện Media và khung chọn ảnh của trình soạn thảo."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:194
+msgid "Danh sách LUT hiện có"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:196
+msgid "Mở bất kỳ ảnh JPEG, PNG hoặc WebP nào trong Thư viện Media rồi bấm \"Chỉnh màu (LUT)\" để xem trước và áp màu."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:203
+msgid "Tên LUT"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:204
+msgid "Kích thước lưới"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:206
+#: app/src/Settings/LacaAdmin/UiKitPage.php:276
+#: app/src/Settings/LacaTools/Management/ConfigPage.php:369
+#: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:240
+#: app/src/Settings/Security/MalwareScanner.php:591
+#: app/src/Settings/Security/SecurityManager.php:386
+#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1420
+msgid "Thao tác"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:226
+msgid "Tải lên"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:227
+msgid "Có sẵn (theme)"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:254
+msgid "Tải lên tệp LUT (.cube)"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:256
+msgid "Chỉ hỗ trợ định dạng Adobe .cube 3D (kích thước lưới 2–65, dung lượng tối đa 6 MB). Tệp được kiểm tra và chuẩn hoá lại trước khi lưu."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:267
+msgid "Tên hiển thị"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:276
+msgid "vd: Hoàng hôn Đà Lạt"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:279
+msgid "Để trống sẽ tự lấy dòng TITLE trong tệp hoặc tên tệp."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:285
+msgid "Tệp .cube"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:301
+msgid "Tải lên LUT"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:311
+msgid "Lưu ý khi chọn & sử dụng LUT"
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:316
+msgid "Chỉ dùng LUT dành cho ảnh thường (Rec.709 / sRGB). Không dùng LUT dành cho footage log/flat (S-Log, C-Log, V-Log…) vì sẽ làm ảnh cháy sáng hoặc bệt tương phản."
+msgstr ""
+
+#: app/src/Features/LutGrading/LutSettingsPage.php:319
+msgid "Tự kiểm tra giấy phép trước khi tải về: giấy phép CC0 dùng thoải mái, CC BY cần ghi công tác giả, còn các gói \"free\" thương mại thường cấm đóng gói/phát hành lại."
+msgstr ""
+
+#. translators: 1-4: full URL links to external LUT resources
+#: app/src/Features/LutGrading/LutSettingsPage.php:325
+#, php-format
+msgid "Một số nguồn tham khảo LUT miễn phí: %1$s · %2$s · %3$s · %4$s"
+msgstr ""
+
 #. translators: %s: site name
 #: app/src/Features/MediaOffload/MediaOffload.php:1460
 #, php-format
@@ -7026,17 +7439,12 @@ msgstr ""
 
 #: app/src/Features/MediaOffload/OffloadSettingsPage.php:38
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:111
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:301
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:302
 msgid "Media Offload (Cloudflare R2)"
 msgstr ""
 
 #: app/src/Features/MediaOffload/OffloadSettingsPage.php:39
 msgid "Media Offload"
-msgstr ""
-
-#: app/src/Features/MediaOffload/OffloadSettingsPage.php:67
-#: app/src/Settings/LacaTools/BlockCatalogHub.php:38
-msgid "Không có quyền"
 msgstr ""
 
 #: app/src/Features/MediaOffload/OffloadSettingsPage.php:108
@@ -7620,7 +8028,7 @@ msgstr ""
 #: app/src/Features/PostAudio/PostAudioManager.php:576
 #: app/src/Features/PostAudio/PostAudioManager.php:1079
 #: app/src/Features/PostAudio/PostAudioManager.php:1097
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:316
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:318
 msgid "Nghe bài viết"
 msgstr ""
 
@@ -9509,7 +9917,7 @@ msgstr ""
 
 #: app/src/Features/SePay/AdminPage.php:63
 #: app/src/Features/SePay/AdminPage.php:64
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:313
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:315
 msgid "SePay"
 msgstr ""
 
@@ -11282,7 +11690,7 @@ msgid "Xem tất cả dự án"
 msgstr ""
 
 #: app/src/Settings/AdminSettings.php:924
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:208
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:209
 msgid "Laca Admin"
 msgstr ""
 
@@ -11319,7 +11727,7 @@ msgid "Email SMTP"
 msgstr ""
 
 #: app/src/Settings/AdminSettings.php:973
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:300
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:301
 msgid "Email (SMTP)"
 msgstr ""
 
@@ -11358,7 +11766,7 @@ msgstr ""
 
 #: app/src/Settings/AdminSettings.php:997
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:93
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:299
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:300
 msgid "Trang đăng nhập"
 msgstr ""
 
@@ -11758,7 +12166,7 @@ msgstr ""
 #: app/src/Settings/AdminSettings.php:1403
 #: app/src/Settings/AdminSettings.php:1406
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:218
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:311
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:313
 msgid "AI & API Key"
 msgstr ""
 
@@ -12206,7 +12614,7 @@ msgstr ""
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:36
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:37
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:380
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:297
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:298
 msgid "Hướng dẫn cấu hình"
 msgstr ""
 
@@ -12303,7 +12711,7 @@ msgid "Cấu hình nền tảng: bảo trì, đăng nhập, gửi email, khu qu�
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:83
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:298
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:299
 msgid "Bảo trì & Khu quản trị"
 msgstr ""
 
@@ -12360,7 +12768,7 @@ msgid "Nhập 5 thông tin kết nối ngay tại trang Media Offload (hoặc kh
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:119
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:302
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:303
 msgid "Giao diện admin cho khách"
 msgstr ""
 
@@ -12377,7 +12785,7 @@ msgid "Tab \"Dashboard Widget\": chọn loại nội dung và số bài hiện t
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:130
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:283
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:284
 msgid "Bảo mật & tài khoản"
 msgstr ""
 
@@ -12434,7 +12842,7 @@ msgid "Tab \"Giám sát file\": \"Tạo baseline\" sau lần deploy cuối; mỗ
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:156
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:304
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:305
 #: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:42
 #: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:43
 #: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:146
@@ -12454,7 +12862,7 @@ msgid "Tab \"IP đã chặn\": chặn IP / dải IP tấn công nhiều lần."
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:165
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:305
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:306
 #: app/src/Settings/Security/SecurityManager.php:90
 #: app/src/Settings/Security/SecurityManager.php:91
 #: app/src/Settings/Security/SecurityManager.php:125
@@ -12490,7 +12898,7 @@ msgid "Tạo loại nội dung riêng (dự án, dịch vụ…) không cần co
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:194
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:309
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:310
 #: app/src/Settings/LacaAdmin/LacaDashboard.php:496
 msgid "Form liên hệ"
 msgstr ""
@@ -12504,7 +12912,7 @@ msgid "Lead còn được gửi về kênh Discord \"Leads\" nếu đã kết n�
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:204
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:285
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:286
 msgid "Kết nối"
 msgstr ""
 
@@ -12513,7 +12921,7 @@ msgid "Google, AI, thông báo và LacaDev."
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:208
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:310
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:312
 msgid "Dịch vụ Google"
 msgstr ""
 
@@ -12578,7 +12986,7 @@ msgid "Hiệu năng, thông tin máy chủ, sao chép cấu hình sang site khá
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:250
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:317
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:319
 msgid "Hiệu năng & Dọn dẹp"
 msgstr ""
 
@@ -12599,7 +13007,7 @@ msgid "Tab \"Dọn dẹp Database\": bật \"Dọn tự động\" hằng tuần,
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:260
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:318
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:320
 #: app/src/Settings/LacaAdmin/UiKitPage.php:235
 msgid "Thông tin hệ thống"
 msgstr ""
@@ -12609,7 +13017,7 @@ msgid "Xem phiên bản PHP (nên từ 8.1), giới hạn bộ nhớ và các ex
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:267
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:319
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:321
 msgid "Xuất / nhập cấu hình"
 msgstr ""
 
@@ -13365,50 +13773,50 @@ msgstr ""
 msgid "Chưa sẵn sàng"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:211
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:212
 msgid "Menu Laca Admin"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:281
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:282
 msgid "Bắt đầu"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:286
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:287
 msgid "Marketing"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:296
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:297
 msgid "Tổng quan & Checklist"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:303
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:304
 msgid "Tường lửa & Gia cố"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:306
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:307
 #: app/src/Settings/Security/SecurityManager.php:99
 #: app/src/Settings/Security/SecurityManager.php:100
 #: app/src/Settings/Security/SecurityManager.php:134
 msgid "Super User"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:307
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:308
 msgid "Nhật ký đăng nhập"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:312
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:314
 msgid "Dự án & Thông báo (Zalo, Telegram…)"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:314
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:316
 msgid "Đồng bộ Block & Tracker"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:315
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:317
 msgid "Exit Popup & Chatbot"
 msgstr ""
 
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:320
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:322
 msgid "Nguồn khối giao diện"
 msgstr ""
 
@@ -14058,15 +14466,6 @@ msgstr ""
 
 #: app/src/Settings/LacaAdmin/UiKitPage.php:274
 msgid "Phiên bản"
-msgstr ""
-
-#: app/src/Settings/LacaAdmin/UiKitPage.php:276
-#: app/src/Settings/LacaTools/Management/ConfigPage.php:369
-#: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:240
-#: app/src/Settings/Security/MalwareScanner.php:591
-#: app/src/Settings/Security/SecurityManager.php:386
-#: app/src/Settings/Security/TrafficMonitor/TrafficAdminPage.php:1420
-msgid "Thao tác"
 msgstr ""
 
 #: app/src/Settings/LacaAdmin/UiKitPage.php:281
@@ -15459,12 +15858,6 @@ msgstr ""
 
 #: app/src/Settings/LacaTools/Management/SystemInfoPage.php:180
 msgid "Có"
-msgstr ""
-
-#: app/src/Settings/LacaTools/Management/SystemInfoPage.php:180
-#: block-gutenberg/newsletter-block/build/index.js:1
-#: block-gutenberg/newsletter-block/edit.js:30
-msgid "Không"
 msgstr ""
 
 #: app/src/Settings/LacaTools/Management/SystemInfoPage.php:238
@@ -19962,10 +20355,6 @@ msgstr ""
 #: theme/setup/assets.php:108
 #, php-format
 msgid "%1$d / %2$d"
-msgstr ""
-
-#: theme/setup/assets.php:109
-msgid "Đang tải ảnh…"
 msgstr ""
 
 #: theme/setup/assets.php:182

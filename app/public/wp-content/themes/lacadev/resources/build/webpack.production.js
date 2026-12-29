@@ -152,7 +152,7 @@ module.exports = {
             })
         ],
         splitChunks: {
-            chunks: (chunk) => !(chunk.name && (chunk.name.startsWith('laca-seo') || chunk.name === 'sepay-blocks')),
+            chunks: (chunk) => !(chunk.name && (chunk.name.startsWith('laca-seo') || chunk.name === 'sepay-blocks' || chunk.name === 'lut-grading')),
             minSize: 20000,
             cacheGroups: {
                 // Tắt cacheGroup mặc định của webpack để CSS trong node_modules (normalize, swiper) ở lại trong theme.css

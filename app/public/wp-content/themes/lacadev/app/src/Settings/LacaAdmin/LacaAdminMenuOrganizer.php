@@ -58,6 +58,7 @@ class LacaAdminMenuOrganizer
             'items' => [
                 'laca-dynamic-cpt',
                 'laca-contact-forms',
+                'laca-lut-library',
             ],
         ],
         'integrations' => [
@@ -307,6 +308,7 @@ class LacaAdminMenuOrganizer
             'laca-login-log'             => __('Nhật ký đăng nhập', 'laca'),
             'laca-dynamic-cpt'           => __('Custom Post Types', 'laca'),
             'laca-contact-forms'         => __('Form liên hệ', 'laca'),
+            'laca-lut-library'           => __('Thư viện LUT', 'laca'),
             'laca-recaptcha'             => __('Dịch vụ Google', 'laca'),
             'laca-ai'                    => __('AI & API Key', 'laca'),
             'laca-project-notifications' => __('Dự án & Thông báo (Zalo, Telegram…)', 'laca'),

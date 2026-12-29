@@ -670,6 +670,14 @@ add_action('after_setup_theme', function () {
     } catch (\Throwable $e) {
         error_log('[laca-media-offload] Không khởi động được: ' . $e->getMessage());
     }
+
+    try {
+        if (class_exists('\App\Features\LutGrading\LutGrading')) {
+            \App\Features\LutGrading\LutGrading::boot();
+        }
+    } catch (\Throwable $e) {
+        error_log('[laca-lut-grading] Không khởi động được: ' . $e->getMessage());
+    }
 }, 20);
 
 /**
