@@ -1054,7 +1054,7 @@ class TitlesFields
         // Archive Title (if post type has archive)
         if (!empty($pt_obj->has_archive)) {
             $fields[] = Field::make("pt_{$pt_slug}_archive_title", 'variable_text', "Tiêu đề trang Lưu trữ {$name} (Archive Title)")
-                ->default('%title% %page% %sep% %sitename%')
+                ->default('%pt_plural% %page% %sep% %sitename%')
                 ->tab($tab_id)
                 ->group('titles')
                 ->translatable()

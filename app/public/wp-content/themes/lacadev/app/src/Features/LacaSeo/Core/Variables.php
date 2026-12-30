@@ -62,10 +62,14 @@ class Variables
             $string = str_replace(array_keys($replacements), array_values($replacements), $string);
         }
 
-        // Deduplicate adjacent separators matching Rank Math
+        // Deduplicate adjacent separators and trim hanging leading/trailing separators
         if ($sep !== '') {
             $q_sep = preg_quote($sep, '`');
-            $string = (string) preg_replace('`' . $q_sep . '(?:\s*' . $q_sep . ')*`u', $sep, $string);
+            $string = (string) preg_replace('`' . $q_sep . '(?:\s*' . $q_sep . ')+`u', $sep, $string);
+            $string = (string) preg_replace('`^(?:\s*' . $q_sep . '\s+)+|(?:\s+' . $q_sep . '\s*)+$`u', '', $string);
+            if (trim($string) === $sep) {
+                $string = '';
+            }
         }
 
         // Normalize excess whitespace
@@ -214,9 +218,7 @@ class Variables
 
             case 'title':
                 if (is_post_type_archive() && !self::isShopPage()) {
-                    $pt = self::getQueriedPostType();
-                    $pto = get_post_type_object($pt);
-                    return $pto ? $pto->labels->name : '';
+                    return self::getPostTypeLabel('plural', null);
                 }
                 if ($post && isset($post->post_title)) {
                     return stripslashes($post->post_title);
@@ -606,21 +608,41 @@ class Variables
 
     private static function getPostTypeLabel(string $type, ?\WP_Post $post): string
     {
-        $pt = $post ? $post->post_type : self::getQueriedPostType();
+        $pt  = ($post && !is_post_type_archive()) ? $post->post_type : self::getQueriedPostType();
         $pto = get_post_type_object($pt);
         if (!$pto) {
             return '';
         }
 
-        if ($type === 'single') {
-            return $pto->labels->singular_name ?? $pto->name;
+        $label = ($type === 'single')
+            ? (string) ($pto->labels->singular_name ?? $pto->name)
+            : (string) ($pto->labels->name ?? $pto->name);
+
+        if ($label !== '' && !is_admin()) {
+            // CPTs register labels on `init` before Polylang switches frontend locale,
+            // so re-translate the registered label against the active locale.
+            // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- dynamic registered CPT label
+            $translated = translate($label, 'laca');
+            if ($translated !== '') {
+                $label = $translated;
+            }
         }
 
-        return $pto->labels->name ?? $pto->name;
+        return $label;
     }
 
     private static function getQueriedPostType(): string
     {
+        if (is_post_type_archive()) {
+            $qv = get_query_var('post_type');
+            if (is_array($qv)) {
+                return (string) reset($qv);
+            }
+            if (is_string($qv) && $qv !== '') {
+                return $qv;
+            }
+        }
+
         $pt = get_post_type();
         if ($pt) {
             return $pt;

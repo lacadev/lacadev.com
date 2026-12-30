@@ -23,13 +23,31 @@ class Archive implements IPaper
     public function title(): string
     {
         $pt = $this->getQueriedPostType();
-        return Paper::get_from_options("pt_{$pt}_archive_title", [], '%pt_plural% Archive %page% %sep% %sitename%');
+        return Paper::get_from_options("pt_{$pt}_archive_title", [], '%pt_plural% %page% %sep% %sitename%');
     }
 
     public function description(): string
     {
         $pt = $this->getQueriedPostType();
-        return Paper::get_from_options("pt_{$pt}_archive_description", [], '%pt_plural% Archive %page% %sep% %sitename%');
+        $opt = Paper::get_from_options("pt_{$pt}_archive_description", [], '');
+        if ($opt !== '') {
+            return $opt;
+        }
+
+        $pto = get_post_type_object($pt);
+        if ($pto && !empty($pto->description)) {
+            $desc = wp_strip_all_tags((string) $pto->description);
+            if ($desc !== '' && !is_admin()) {
+                // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- dynamic registered CPT description
+                $translated = translate($desc, 'laca');
+                if ($translated !== '') {
+                    $desc = $translated;
+                }
+            }
+            return $desc;
+        }
+
+        return '';
     }
 
     public function robots(): array

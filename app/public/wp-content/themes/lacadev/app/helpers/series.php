@@ -136,10 +136,7 @@ if (!function_exists('laca_series_index_seo_title')) {
     {
         $base = __('Chuỗi bài', 'laca');
         if (class_exists('\App\Features\LacaSeo\Core\Variables')) {
-            $suffix = trim(\App\Features\LacaSeo\Core\Variables::replace('%sep% %sitename%'));
-            if ($suffix !== '') {
-                return trim($base . ' ' . $suffix);
-            }
+            return \App\Features\LacaSeo\Core\Variables::replace($base . ' %sep% %sitename%');
         }
         return $base;
     }

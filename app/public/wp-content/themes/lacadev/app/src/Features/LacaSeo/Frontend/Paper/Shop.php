@@ -12,6 +12,12 @@ class Shop extends Singular
     private function getShopPage(): ?\WP_Post
     {
         $shopId = function_exists('wc_get_page_id') ? wc_get_page_id('shop') : 0;
+        if ($shopId > 0 && function_exists('pll_get_post')) {
+            $translatedId = (int) pll_get_post($shopId);
+            if ($translatedId > 0) {
+                $shopId = $translatedId;
+            }
+        }
         return $shopId > 0 ? get_post($shopId) : null;
     }
 
@@ -25,7 +31,16 @@ class Shop extends Singular
             }
         }
 
-        return Paper::get_from_options('pt_product_archive_title', [], '%pt_plural% Archive %page% %sep% %sitename%');
+        $saved = (string) Settings::get('titles.pt_product_archive_title', '');
+        if ($saved !== '') {
+            return Variables::replace($saved, $shop);
+        }
+
+        if ($shop) {
+            return Variables::replace('%title% %page% %sep% %sitename%', $shop);
+        }
+
+        return Variables::replace('%pt_plural% %page% %sep% %sitename%');
     }
 
     public function description(): string
@@ -36,12 +51,12 @@ class Shop extends Singular
             if ($meta !== '') {
                 return Variables::replace($meta, $shop);
             }
-            if (!empty($shop->post_excerpt)) {
+            if (!empty($shop->post_excerpt) && !post_password_required($shop->ID)) {
                 return wp_strip_all_tags($shop->post_excerpt);
             }
         }
 
-        return Paper::get_from_options('pt_product_archive_description', [], '%pt_plural% Archive %page% %sep% %sitename%');
+        return Paper::get_from_options('pt_product_archive_description', $shop ?? [], '');
     }
 
     public function robots(): array
