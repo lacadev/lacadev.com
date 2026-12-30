@@ -101,18 +101,22 @@ class Paper
             return $this->title;
         }
 
-        $raw = $this->paper->title();
-        if ($raw === '') {
+        $raw   = $this->paper->title();
+        $title = '';
+        if ($raw !== '') {
+            $title = (string) preg_replace('/\s+/', ' ', $raw);
+            if (Settings::get('titles.capitalize_titles') === 'on') {
+                $title = mb_convert_case($title, MB_CASE_TITLE, 'UTF-8');
+            }
+            $title = wp_strip_all_tags(stripslashes($title), true);
+        }
+
+        $title = (string) apply_filters('laca_seo/frontend/title', $title);
+        if ($title === '') {
             $this->title = '';
             return '';
         }
 
-        $title = preg_replace('/\s+/', ' ', $raw);
-        if (Settings::get('titles.capitalize_titles') === 'on') {
-            $title = mb_convert_case($title, MB_CASE_TITLE, 'UTF-8');
-        }
-
-        $title = wp_strip_all_tags(stripslashes($title), true);
         $title = esc_html($title);
         $title = convert_smilies($title);
 
@@ -268,6 +272,13 @@ class Paper
             $canonical = $canonical_override;
         }
 
+        $filtered = (string) apply_filters('laca_seo/frontend/canonical', (string) $canonical);
+        if ($filtered !== (string) $canonical) {
+            $canonical = $filtered;
+            $this->canonical['canonical_unpaged']     = $filtered;
+            $this->canonical['canonical_no_override'] = $filtered;
+        }
+
         $this->canonical['canonical'] = $canonical;
     }
 
@@ -302,9 +313,36 @@ class Paper
         return $this->keywords;
     }
 
+    /**
+     * Known legacy English default templates treated as uncustomized when stored verbatim
+     * in options, so sites seamlessly inherit the localized variable defaults without
+     * overriding custom user values.
+     *
+     * @var array<string, string[]>
+     */
+    private const LEGACY_TITLE_DEFAULTS = [
+        '404_title' => [
+            'Page Not Found %sep% %sitename%',
+            'Page not found %sep% %sitename%',
+            'Page not found',
+        ],
+        'search_title' => [
+            '%search_query% %page% %sep% %sitename%',
+            'Searched for %search_query% %page% %sep% %sitename%',
+        ],
+    ];
+
     public static function get_from_options(string $id, mixed $args = [], string $defaultValue = ''): string
     {
         $value = (string) Settings::get("titles.{$id}", '');
+
+        if (
+            $value !== ''
+            && isset(self::LEGACY_TITLE_DEFAULTS[$id])
+            && in_array(trim($value), self::LEGACY_TITLE_DEFAULTS[$id], true)
+        ) {
+            $value = '';
+        }
 
         // Break loop if using default snippet macros
         if (!str_ends_with($id, 'default_snippet_name') && !str_ends_with($id, 'default_snippet_desc')) {

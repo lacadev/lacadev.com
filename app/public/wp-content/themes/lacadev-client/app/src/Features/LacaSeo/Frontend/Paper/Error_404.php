@@ -8,7 +8,7 @@ class Error_404 implements IPaper
 {
     public function title(): string
     {
-        return Paper::get_from_options('404_title', [], 'Page not found %sep% %sitename%');
+        return Paper::get_from_options('404_title', [], '%404_label% %sep% %sitename%');
     }
 
     public function description(): string

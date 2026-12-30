@@ -130,8 +130,8 @@ class Slack
         }
 
         $data = [];
-        $data[__('Price', 'laca')] = $this->getProductPrice($product);
-        $data[__('Availability', 'laca')] = $this->getProductAvailability($product);
+        $data[__('Giá', 'laca')] = $this->getProductPrice($product);
+        $data[__('Tình trạng', 'laca')] = $this->getProductAvailability($product);
 
         return $data;
     }
@@ -140,7 +140,7 @@ class Slack
     {
         $avail = $product->get_availability();
         $text = $avail['availability'] ?? '';
-        return !empty($text) ? $text : __('In stock', 'laca');
+        return !empty($text) ? $text : __('Còn hàng', 'laca');
     }
 
     private function getProductPrice(object $product): string
@@ -172,11 +172,11 @@ class Slack
         }
 
         if (!empty($author)) {
-            $data[__('Written by', 'laca')] = $author;
+            $data[__('Viết bởi', 'laca')] = $author;
         }
 
         if ($post && !post_password_required($post)) {
-            $data[__('Time to read', 'laca')] = $this->calculateTimeToRead($post);
+            $data[__('Thời gian đọc', 'laca')] = $this->calculateTimeToRead($post);
         }
 
         return $data;
@@ -191,7 +191,7 @@ class Slack
         $data = [];
 
         if ($post && !post_password_required($post)) {
-            $data[__('Time to read', 'laca')] = $this->calculateTimeToRead($post);
+            $data[__('Thời gian đọc', 'laca')] = $this->calculateTimeToRead($post);
         }
 
         return $data;
@@ -207,12 +207,13 @@ class Slack
 
         if ($minutes > 0) {
             return sprintf(
-                _n('%d minute', '%d minutes', (int) $minutes, 'laca'),
+                /* translators: %d: estimated reading time in minutes */
+                _n('%d phút', '%d phút', (int) $minutes, 'laca'),
                 (int) $minutes
             );
         }
 
-        return __('Less than a minute', 'laca');
+        return __('Dưới 1 phút', 'laca');
     }
 
     /**
@@ -228,7 +229,7 @@ class Slack
             return $data;
         }
 
-        $label = __('Items', 'laca');
+        $label = __('Mục', 'laca');
         $post_type_object = get_post_type_object(get_post_type());
         if (is_object($post_type_object) && isset($post_type_object->labels->name)) {
             $label = $post_type_object->labels->name;
@@ -258,8 +259,8 @@ class Slack
             return $data;
         }
 
-        $data[__('Name', 'laca')] = $author->display_name;
-        $data[__('Posts', 'laca')] = count_user_posts($author->ID);
+        $data[__('Tên', 'laca')] = $author->display_name;
+        $data[_x('Bài viết', 'author post count label', 'laca')] = count_user_posts($author->ID);
 
         return $data;
     }

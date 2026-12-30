@@ -62,10 +62,14 @@ class Variables
             $string = str_replace(array_keys($replacements), array_values($replacements), $string);
         }
 
-        // Deduplicate adjacent separators matching Rank Math
+        // Deduplicate adjacent separators and trim hanging leading/trailing separators
         if ($sep !== '') {
             $q_sep = preg_quote($sep, '`');
-            $string = (string) preg_replace('`' . $q_sep . '(?:\s*' . $q_sep . ')*`u', $sep, $string);
+            $string = (string) preg_replace('`' . $q_sep . '(?:\s*' . $q_sep . ')+`u', $sep, $string);
+            $string = (string) preg_replace('`^(?:\s*' . $q_sep . '\s+)+|(?:\s+' . $q_sep . '\s*)+$`u', '', $string);
+            if (trim($string) === $sep) {
+                $string = '';
+            }
         }
 
         // Normalize excess whitespace
@@ -176,7 +180,18 @@ class Variables
                 return (string) (++$counters[$counterKey]);
 
             case 'search_query':
-                return get_search_query();
+                return self::getCleanSearchQuery();
+
+            case 'search_label':
+                $query = self::getCleanSearchQuery();
+                if ($query !== '') {
+                    /* translators: %s: search query */
+                    return sprintf(__('Tìm kiếm: %s', 'laca'), $query);
+                }
+                return __('Tìm kiếm', 'laca');
+
+            case '404_label':
+                return __('Không tìm thấy trang', 'laca');
 
             // Paging
             case 'page':
@@ -214,9 +229,7 @@ class Variables
 
             case 'title':
                 if (is_post_type_archive() && !self::isShopPage()) {
-                    $pt = self::getQueriedPostType();
-                    $pto = get_post_type_object($pt);
-                    return $pto ? $pto->labels->name : '';
+                    return self::getPostTypeLabel('plural', null);
                 }
                 if ($post && isset($post->post_title)) {
                     return stripslashes($post->post_title);
@@ -606,21 +619,41 @@ class Variables
 
     private static function getPostTypeLabel(string $type, ?\WP_Post $post): string
     {
-        $pt = $post ? $post->post_type : self::getQueriedPostType();
+        $pt  = ($post && !is_post_type_archive()) ? $post->post_type : self::getQueriedPostType();
         $pto = get_post_type_object($pt);
         if (!$pto) {
             return '';
         }
 
-        if ($type === 'single') {
-            return $pto->labels->singular_name ?? $pto->name;
+        $label = ($type === 'single')
+            ? (string) ($pto->labels->singular_name ?? $pto->name)
+            : (string) ($pto->labels->name ?? $pto->name);
+
+        if ($label !== '' && !is_admin()) {
+            // CPTs register labels on `init` before Polylang switches frontend locale,
+            // so re-translate the registered label against the active locale.
+            // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- dynamic registered CPT label
+            $translated = translate($label, 'laca');
+            if ($translated !== '') {
+                $label = $translated;
+            }
         }
 
-        return $pto->labels->name ?? $pto->name;
+        return $label;
     }
 
     private static function getQueriedPostType(): string
     {
+        if (is_post_type_archive()) {
+            $qv = get_query_var('post_type');
+            if (is_array($qv)) {
+                return (string) reset($qv);
+            }
+            if (is_string($qv) && $qv !== '') {
+                return $qv;
+            }
+        }
+
         $pt = get_post_type();
         if ($pt) {
             return $pt;
@@ -665,13 +698,25 @@ class Variables
         return (string) max(1, (int) ($wp_query->max_num_pages ?? 1));
     }
 
+    private static function getCleanSearchQuery(): string
+    {
+        $raw = (string) get_search_query(false);
+        $clean = wp_strip_all_tags($raw, true);
+        $clean = trim((string) preg_replace('/\s+/', ' ', $clean));
+        if (mb_strlen($clean, 'UTF-8') > 60) {
+            $clean = trim(mb_substr($clean, 0, 60, 'UTF-8'));
+        }
+        return $clean;
+    }
+
     private static function getPageWithContext(string $sep): string
     {
         $page = (int) self::getPageNumber();
         $total = (int) self::getPageTotal();
 
         if ($total > 1 && $page > 1) {
-            return sprintf($sep . ' ' . __('Page %1$d of %2$d', 'laca'), $page, $total);
+            /* translators: 1: current page number, 2: total pages */
+            return sprintf($sep . ' ' . __('Trang %1$d/%2$d', 'laca'), $page, $total);
         }
 
         return '';
@@ -725,7 +770,7 @@ class Variables
             ['id' => 'sep', 'name' => 'Ký tự phân cách', 'desc' => 'Ký tự phân cách cài trong Titles & Meta', 'example' => '-'],
             ['id' => 'sitename', 'name' => 'Tên website', 'desc' => 'Tên trang web cài trong Cài đặt chung', 'example' => 'Tên website'],
             ['id' => 'sitedesc', 'name' => 'Khẩu hiệu website', 'desc' => 'Khẩu hiệu của trang web', 'example' => 'Dịch vụ chuyên nghiệp chất lượng cao'],
-            ['id' => 'page', 'name' => 'Số trang hiện tại', 'desc' => 'Hiển thị "Trang 2 của 4" khi có phân trang', 'example' => '- Page 2 of 4'],
+            ['id' => 'page', 'name' => 'Số trang hiện tại', 'desc' => 'Hiển thị "Trang 2/4" khi có phân trang', 'example' => '- Trang 2/4'],
             ['id' => 'excerpt', 'name' => 'Đoạn trích tóm tắt', 'desc' => 'Tự động trích đoạn đầu bài viết', 'example' => 'Đoạn trích tóm tắt nội dung bài viết...'],
             ['id' => 'seo_description', 'name' => 'Mô tả SEO', 'desc' => 'Mô tả SEO tuỳ chỉnh hoặc trích đoạn tự sinh', 'example' => 'Đoạn mô tả tóm tắt nội dung trang web...'],
             ['id' => 'date', 'name' => 'Ngày xuất bản', 'desc' => 'Ngày xuất bản của bài viết', 'example' => '20/10/2026'],
@@ -744,6 +789,8 @@ class Variables
             ['id' => 'org_name', 'name' => 'Tên tổ chức / doanh nghiệp', 'desc' => 'Tên cài trong Local SEO', 'example' => 'Tên công ty'],
             ['id' => 'org_logo', 'name' => 'Logo tổ chức', 'desc' => 'URL logo cài trong Local SEO', 'example' => 'http://example.com/logo.png'],
             ['id' => 'search_query', 'name' => 'Từ khoá tìm kiếm', 'desc' => 'Từ khoá người dùng nhập khi tìm kiếm', 'example' => 'Thiết kế website'],
+            ['id' => 'search_label', 'name' => 'Nhãn trang tìm kiếm (đa ngôn ngữ)', 'desc' => 'Hiển thị "Tìm kiếm: <từ khoá>" hoặc "Tìm kiếm" theo ngôn ngữ hiện tại', 'example' => 'Tìm kiếm: Thiết kế website'],
+            ['id' => '404_label', 'name' => 'Nhãn trang lỗi 404 (đa ngôn ngữ)', 'desc' => 'Hiển thị "Không tìm thấy trang" (VI) / "Page not found" (EN)', 'example' => 'Không tìm thấy trang'],
             ['id' => 'wc_price', 'name' => 'Giá sản phẩm (WooCommerce)', 'desc' => 'Giá bán hiện tại của sản phẩm', 'example' => '150000'],
             ['id' => 'wc_sku', 'name' => 'Mã SKU sản phẩm', 'desc' => 'Mã quản lý kho SKU sản phẩm', 'example' => 'SKU-001'],
             ['id' => 'wc_shortdesc', 'name' => 'Mô tả ngắn sản phẩm', 'desc' => 'Mô tả ngắn của sản phẩm WooCommerce', 'example' => 'Mô tả ngắn gọn về sản phẩm...'],

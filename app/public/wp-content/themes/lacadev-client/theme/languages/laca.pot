@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the La Cà Dev - Client theme.
 msgid ""
 msgstr ""
-"Project-Id-Version: La Cà Dev - Client 3.10.9\n"
+"Project-Id-Version: La Cà Dev - Client 3.10.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/lacadev-client\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T15:48:18+00:00\n"
+"POT-Creation-Date: 2026-12-30T07:55:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -334,7 +334,6 @@ msgstr ""
 
 #: app/src/Abstracts/AbstractPostType.php:276
 #: app/src/Abstracts/AbstractTaxonomy.php:110
-#: app/src/Features/LacaSeo/Modules/LocalSeo/StoreLocator.php:43
 #: theme/searchform.php:18
 msgid "Search"
 msgstr ""
@@ -1728,6 +1727,7 @@ msgid "Template"
 msgstr ""
 
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:46
+#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:133
 msgid "Giá"
 msgstr ""
 
@@ -2197,6 +2197,7 @@ msgstr ""
 #: app/src/Features/DiscordHub/Monitors/UpdateMonitor.php:134
 #: app/src/Features/FrontendChatbot/ChatbotLead.php:109
 #: app/src/Features/FrontendChatbot/ChatbotLead.php:121
+#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:262
 msgid "Tên"
 msgstr ""
 
@@ -2569,6 +2570,7 @@ msgid "Hệ thống đã đạt giới hạn tiếp nhận hôm nay. Vui lòng g
 msgstr ""
 
 #: app/src/Features/FrontendChatbot/ChatbotLead.php:110
+#: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:16
 #: app/src/Settings/LacaAdmin/UiKitPage.php:210
 #: theme/page_templates/template-contact.php:64
 msgid "Điện thoại"
@@ -5846,9 +5848,25 @@ msgstr ""
 msgid "Tourist Information Center"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Core/Variables.php:674
+#. translators: %s: search query
+#: app/src/Features/LacaSeo/Core/Variables.php:189
 #, php-format
-msgid "Page %1$d of %2$d"
+msgid "Tìm kiếm: %s"
+msgstr ""
+
+#: app/src/Features/LacaSeo/Core/Variables.php:191
+#: app/src/Features/LacaSeo/Modules/LocalSeo/StoreLocator.php:43
+msgid "Tìm kiếm"
+msgstr ""
+
+#: app/src/Features/LacaSeo/Core/Variables.php:194
+msgid "Không tìm thấy trang"
+msgstr ""
+
+#. translators: 1: current page number, 2: total pages
+#: app/src/Features/LacaSeo/Core/Variables.php:719
+#, php-format
+msgid "Trang %1$d/%2$d"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Fields/GeneralFields.php:614
@@ -6015,14 +6033,36 @@ msgstr ""
 msgid "Bật (Enabled)"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:265
-#, php-format
-msgid "Products tagged &ldquo;%s&rdquo;"
+#: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:45
+msgid "Lỗi 404: Không tìm thấy trang"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:461
+#. translators: %s: search query
+#: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:50
 #, php-format
-msgid "Page %s"
+msgid "Kết quả cho %s"
+msgstr ""
+
+#. translators: %s: archive name
+#: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:55
+#, php-format
+msgid "Lưu trữ: %s"
+msgstr ""
+
+#. translators: %s: product tag name
+#: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:285
+#, php-format
+msgid "Sản phẩm gắn thẻ “%s”"
+msgstr ""
+
+#: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:299
+msgid "Cửa hàng"
+msgstr ""
+
+#. translators: %s: page number
+#: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:482
+#, php-format
+msgid "Trang %s"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Frontend/FrontendSeoScore.php:145
@@ -6034,48 +6074,45 @@ msgstr ""
 msgid "Điểm SEO: %d/100"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:133
-msgid "Price"
-msgstr ""
-
 #: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:134
-msgid "Availability"
+msgid "Tình trạng"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:143
-msgid "In stock"
+#: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:446
+msgid "Còn hàng"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:175
-msgid "Written by"
+msgid "Viết bởi"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:179
 #: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:194
-msgid "Time to read"
+msgid "Thời gian đọc"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:210
+#. translators: %d: estimated reading time in minutes
+#. translators: %d: số phút còn lại
+#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:211
+#: app/src/Settings/Security/SecurityManager.php:398
 #, php-format
-msgid "%d minute"
-msgid_plural "%d minutes"
+msgid "%d phút"
+msgid_plural "%d phút"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:215
-msgid "Less than a minute"
+#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:216
+msgid "Dưới 1 phút"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:231
-msgid "Items"
+#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:232
+msgid "Mục"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:261
-msgid "Name"
-msgstr ""
-
-#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:262
-msgid "Posts"
+#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:263
+msgctxt "author post count label"
+msgid "Bài viết"
 msgstr ""
 
 #. translators: 1: Project title, 2: Site name
@@ -6143,9 +6180,10 @@ msgstr ""
 msgid "Mở Bảng điều khiển SEO"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Modules/ImageSeo/ImageSeo.php:249
+#. translators: %s: user display name
+#: app/src/Features/LacaSeo/Modules/ImageSeo/ImageSeo.php:250
 #, php-format
-msgid "Avatar of %s"
+msgid "Ảnh đại diện của %s"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/ImageSeo/ThumbnailOverlay.php:41
@@ -6168,12 +6206,8 @@ msgstr ""
 msgid "Liên kết nội bộ trỏ tới bài này"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:16
-msgid "Phone"
-msgstr ""
-
 #: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:20
-msgid "Secondary phone"
+msgid "Số điện thoại phụ"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:24
@@ -6185,19 +6219,19 @@ msgid "URL"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:36
-msgid "VAT ID"
+msgid "Mã số VAT"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:40
-msgid "Tax ID"
+msgid "Mã số thuế"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:44
-msgid "Chamber of Commerce ID"
+msgid "Mã đăng ký kinh doanh"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:48
-msgid "Price indication"
+msgid "Khoảng giá"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/LocalSeo.php:28
@@ -6256,27 +6290,27 @@ msgid "Location Category"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/OpeningHours.php:15
-msgid "Open 24/7"
+msgid "Mở cửa 24/7"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/OpeningHours.php:25
-msgid "Opening Hours:"
+msgid "Giờ mở cửa:"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/OpeningHours.php:29
-msgid " and "
+msgid " và "
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/OpeningHours.php:29
-msgid "Closed"
+msgid "Đóng cửa"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/StoreLocator.php:37
-msgid "Address, Suburb, Region, Zip or Landmark"
+msgid "Địa chỉ, quận/huyện, tỉnh/thành hoặc địa điểm"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/StoreLocator.php:123
-msgid "Sorry, no locations were found."
+msgid "Rất tiếc, không tìm thấy địa điểm nào."
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/Redirections/Categories.php:21
@@ -15584,10 +15618,6 @@ msgstr ""
 msgid "Click để sửa nhanh"
 msgstr ""
 
-#: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:446
-msgid "Còn hàng"
-msgstr ""
-
 #: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:447
 msgid "Hết hàng"
 msgstr ""
@@ -16707,12 +16737,6 @@ msgstr ""
 #: app/src/Settings/Security/SecurityManager.php:395
 #, php-format
 msgid "%d giờ"
-msgstr ""
-
-#. translators: %d: số phút còn lại
-#: app/src/Settings/Security/SecurityManager.php:398
-#, php-format
-msgid "%d phút"
 msgstr ""
 
 #: app/src/Settings/Security/SecurityManager.php:424
@@ -18985,123 +19009,97 @@ msgstr ""
 msgid "✨ Dịch ngay"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:36
 msgid "Cài đặt FAQ"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:38
 msgid "Thẻ tiêu đề câu hỏi"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:51
-#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:28
 msgid "Kiểu danh sách"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:54
 msgid "Không có (Mặc định)"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:55
-#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:32
 msgid "Số thứ tự (OL)"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:56
-#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:31
 msgid "Dấu chấm (UL)"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:69
 msgid "Tiêu đề FAQ…"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:79
 msgid "Nhập câu hỏi…"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:86
 msgid "Nhập câu trả lời…"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:94
 msgid "Xóa câu hỏi"
 msgstr ""
 
-#: block-gutenberg/block-seo-faq/build/index.js:1
 #: block-gutenberg/block-seo-faq/edit.js:99
 msgid "+ Thêm câu hỏi"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:36
 msgid "Cài đặt HowTo"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:38
 msgid "Tổng thời gian (ISO 8601, vd PT30M)"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:51
 msgid "Tiêu đề hướng dẫn (How To)…"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:58
 msgid "Mô tả tổng quan…"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:69
 msgid "Tiêu đề bước…"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:76
 msgid "Nội dung chi tiết bước…"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:84
 msgid "Xóa bước"
 msgstr ""
 
-#: block-gutenberg/block-seo-howto/build/index.js:1
 #: block-gutenberg/block-seo-howto/edit.js:89
 msgid "+ Thêm bước"
 msgstr ""
 
-#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:12
 msgid "Cài đặt Mục lục (TOC)"
 msgstr ""
 
-#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:14
 msgid "Thẻ tiêu đề"
 msgstr ""
 
-#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:45
 msgid "Tiêu đề mục lục…"
 msgstr ""
 
-#: block-gutenberg/block-seo-toc/build/index.js:1
 #: block-gutenberg/block-seo-toc/edit.js:49
 msgid "Mục lục sẽ tự động quét danh sách heading trong bài viết ngoài frontend."
 msgstr ""

@@ -6145,7 +6145,7 @@ msgstr ""
 #: app/src/Settings/LacaAdmin/UiKitPage.php:210
 #: theme/page_templates/template-contact.php:64
 msgid "Điện thoại"
-msgstr ""
+msgstr "Phone"
 
 #: app/src/Settings/LacaAdmin/UiKitPage.php:220
 msgid "4. Badges & Alerts"
@@ -6358,7 +6358,7 @@ msgstr ""
 
 #: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:446
 msgid "Còn hàng"
-msgstr ""
+msgstr "In stock"
 
 #: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:447
 msgid "Hết hàng"
@@ -8768,7 +8768,9 @@ msgstr ""
 #: app/src/Settings/Security/SecurityManager.php:398
 #, php-format
 msgid "%d phút"
-msgstr ""
+msgid_plural "%d phút"
+msgstr[0] "%d minute"
+msgstr[1] "%d minutes"
 
 #: app/src/Settings/Security/SecurityManager.php:424
 msgid "Tùy chỉnh URL đăng nhập"
@@ -19110,3 +19112,95 @@ msgstr "Featured image removed."
 
 msgid "Không thể gỡ ảnh đại diện."
 msgstr "Failed to remove featured image."
+
+#, php-format
+msgid "Trang %1$d/%2$d"
+msgstr "Page %1$d of %2$d"
+
+msgid "Không tìm thấy trang"
+msgstr "Page not found"
+
+#, php-format
+msgid "Tìm kiếm: %s"
+msgstr "Search: %s"
+
+msgid "Tìm kiếm"
+msgstr "Search"
+
+msgid "Lỗi 404: Không tìm thấy trang"
+msgstr "404 Error: page not found"
+
+#, php-format
+msgid "Kết quả cho %s"
+msgstr "Results for %s"
+
+#, php-format
+msgid "Lưu trữ: %s"
+msgstr "Archives for %s"
+
+#, php-format
+msgid "Sản phẩm gắn thẻ “%s”"
+msgstr "Products tagged “%s”"
+
+msgid "Cửa hàng"
+msgstr "Shop"
+
+#, php-format
+msgid "Trang %s"
+msgstr "Page %s"
+
+msgid "Tình trạng"
+msgstr "Availability"
+
+msgid "Viết bởi"
+msgstr "Written by"
+
+msgid "Thời gian đọc"
+msgstr "Time to read"
+
+msgid "Dưới 1 phút"
+msgstr "Less than a minute"
+
+msgid "Mục"
+msgstr "Items"
+
+msgctxt "author post count label"
+msgid "Bài viết"
+msgstr "Posts"
+
+#, php-format
+msgid "Ảnh đại diện của %s"
+msgstr "Avatar of %s"
+
+msgid "Số điện thoại phụ"
+msgstr "Secondary phone"
+
+msgid "Mã số VAT"
+msgstr "VAT ID"
+
+msgid "Mã số thuế"
+msgstr "Tax ID"
+
+msgid "Mã đăng ký kinh doanh"
+msgstr "Chamber of Commerce ID"
+
+msgid "Khoảng giá"
+msgstr "Price indication"
+
+msgid "Địa chỉ, quận/huyện, tỉnh/thành hoặc địa điểm"
+msgstr "Address, Suburb, Region, Zip or Landmark"
+
+msgid "Rất tiếc, không tìm thấy địa điểm nào."
+msgstr "Sorry, no locations were found."
+
+msgid "Mở cửa 24/7"
+msgstr "Open 24/7"
+
+msgid "Giờ mở cửa:"
+msgstr "Opening Hours:"
+
+msgid " và "
+msgstr " and "
+
+msgid "Đóng cửa"
+msgstr "Closed"

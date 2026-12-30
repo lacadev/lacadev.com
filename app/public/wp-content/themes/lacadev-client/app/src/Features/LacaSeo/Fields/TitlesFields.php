@@ -952,24 +952,24 @@ class TitlesFields
                 ),
 
             Field::make('404_title', 'variable_text', 'Tiêu đề trang Báo lỗi 404')
-                ->default('Page Not Found %sep% %sitename%')
+                ->default('%404_label% %sep% %sitename%')
                 ->tab('misc')
                 ->group('titles')
                 ->translatable()
                 ->note(
                     'Tiêu đề xuất hiện trên tab trình duyệt khi khách truy cập vào liên kết hỏng không tồn tại.',
-                    'Nhập "Không tìm thấy trang %sep% %sitename%" hoặc câu tương tự.',
+                    'Mặc định "%404_label% %sep% %sitename%" tự dịch theo ngôn ngữ (Không tìm thấy trang / Page not found).',
                     'Thẻ <title> của trang lỗi 404.'
                 ),
 
             Field::make('search_title', 'variable_text', 'Tiêu đề trang Kết quả Tìm kiếm')
-                ->default('%search_query% %page% %sep% %sitename%')
+                ->default('%search_label% %page% %sep% %sitename%')
                 ->tab('misc')
                 ->group('titles')
                 ->translatable()
                 ->note(
-                    'Tiêu đề trang khi người dùng tìm kiếm từ khoá trên website (hỗ trợ biến %search_query%).',
-                    'Ví dụ: "Tìm kiếm: %search_query% %sep% %sitename%".',
+                    'Tiêu đề trang khi người dùng tìm kiếm từ khoá trên website (hỗ trợ biến %search_label%, %search_query%).',
+                    'Mặc định "%search_label% %page% %sep% %sitename%" tự hiển thị "Tìm kiếm: <từ khoá>" hoặc "Search: <query>".',
                     'Thẻ <title> trang kết quả tìm kiếm.'
                 ),
 
@@ -1054,7 +1054,7 @@ class TitlesFields
         // Archive Title (if post type has archive)
         if (!empty($pt_obj->has_archive)) {
             $fields[] = Field::make("pt_{$pt_slug}_archive_title", 'variable_text', "Tiêu đề trang Lưu trữ {$name} (Archive Title)")
-                ->default('%title% %page% %sep% %sitename%')
+                ->default('%pt_plural% %page% %sep% %sitename%')
                 ->tab($tab_id)
                 ->group('titles')
                 ->translatable()
