@@ -496,6 +496,23 @@ if (!function_exists('laca_ed_post_card')) {
         $meta_parts = array_filter([$term_name, $reading_label], static fn($v) => $v !== '');
         $meta_line  = implode(' | ', $meta_parts);
 
+        // Optional series label ("‹Tên chuỗi› · Bài x/y") rendered before the card title (HUB-ORDER-SERIES-60).
+        // Uses cached `laca_series_post_context()` (primed term cache + 12h transient, 0 extra queries per card).
+        $series_badge_html = '';
+        if ($post->post_type === 'post' && function_exists('laca_series_post_context')) {
+            $s_ctx = laca_series_post_context($post_id);
+            if (is_array($s_ctx) && !empty($s_ctx['term']) && $s_ctx['term'] instanceof \WP_Term) {
+                /* translators: 1: series name, 2: current article number, 3: total published articles in series */
+                $series_label      = sprintf(
+                    __('%1$s · Bài %2$d/%3$d', 'laca'),
+                    (string) $s_ctx['term']->name,
+                    (int) $s_ctx['index'],
+                    (int) $s_ctx['total']
+                );
+                $series_badge_html = '<p class="ed-card__series ed-meta">' . esc_html($series_label) . '</p>';
+            }
+        }
+
         if ($variant === 'list') {
             $excerpt   = wp_trim_words(wp_strip_all_tags((string) get_the_excerpt($post_id)), 22, '…');
             $thumb_id  = (int) get_post_thumbnail_id($post_id);
@@ -514,6 +531,7 @@ if (!function_exists('laca_ed_post_card')) {
                 $html .= '<span aria-hidden="true"> · </span><span>' . esc_html($reading_label) . '</span>';
             }
             $html .= '</div>';
+            $html .= $series_badge_html;
             $html .= '<' . $heading_tag . ' class="ed-card__title"><a class="ed-card__title-link" href="' . esc_url($permalink) . '">' . esc_html($title) . '</a></' . $heading_tag . '>';
             if ($excerpt !== '') {
                 $html .= '<p class="ed-card__excerpt">' . esc_html($excerpt) . '</p>';
@@ -546,6 +564,7 @@ if (!function_exists('laca_ed_post_card')) {
             $html  = '<article class="ed-card ed-card--text">';
             $html .= '<time class="ed-card__date ed-meta" datetime="' . esc_attr($date_iso) . '">' . esc_html($short_date) . '</time>';
             $html .= '<div class="ed-card__body">';
+            $html .= $series_badge_html;
             $html .= '<' . $heading_tag . ' class="ed-card__title"><a class="ed-card__title-link" href="' . esc_url($permalink) . '">' . esc_html($title) . '</a></' . $heading_tag . '>';
             if ($excerpt !== '') {
                 $html .= '<p class="ed-card__excerpt">' . esc_html($excerpt) . '</p>';
@@ -567,6 +586,7 @@ if (!function_exists('laca_ed_post_card')) {
 
             $html  = '<article class="ed-card ed-card--row">';
             $html .= '<header class="ed-card__row-head">';
+            $html .= $series_badge_html;
             $html .= '<' . $heading_tag . ' class="ed-card__title"><a class="ed-card__title-link" href="' . esc_url($permalink) . '">' . esc_html($title) . '</a></' . $heading_tag . '>';
             if ($row_meta !== '') {
                 $html .= '<div class="ed-card__meta ed-meta">';
@@ -625,6 +645,7 @@ if (!function_exists('laca_ed_post_card')) {
             if ($compact_meta !== '') {
                 $html .= '<div class="ed-card__meta ed-meta">' . esc_html($compact_meta) . '</div>';
             }
+            $html .= $series_badge_html;
             $html .= '<' . $heading_tag . ' class="ed-card__title"><a class="ed-card__title-link" href="' . esc_url($permalink) . '">' . esc_html($title) . '</a></' . $heading_tag . '>';
             if ($reading_label !== '') {
                 $html .= '<div class="ed-card__reading ed-meta">' . esc_html($reading_label) . '</div>';
@@ -845,6 +866,7 @@ if (!function_exists('laca_ed_post_card')) {
         if ($photo_meta !== '') {
             $html .= '<div class="ed-card__meta ed-meta">' . esc_html($photo_meta) . '</div>';
         }
+        $html .= $series_badge_html;
         $html .= '<' . $heading_tag . ' class="ed-card__title"><a class="ed-card__title-link" href="' . esc_url($permalink) . '">' . esc_html($title) . '</a></' . $heading_tag . '>';
         $html .= '</div>';
         $html .= '</article>';

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T06:05:57+00:00\n"
+"POT-Creation-Date: 2026-12-30T06:39:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -40,64 +40,112 @@ msgstr ""
 msgid "Quá nhiều requests. Vui lòng thử lại sau."
 msgstr ""
 
-#: app/helpers/ajax.php:368
+#: app/helpers/ajax.php:336
+msgid "Loại nội dung này không hỗ trợ sắp xếp."
+msgstr ""
+
+#: app/helpers/ajax.php:341
+msgid "Thiếu danh sách bài cần sắp xếp."
+msgstr ""
+
+#: app/helpers/ajax.php:345
+msgid "Chỉ hỗ trợ sắp xếp tối đa 200 mục mỗi lần."
+msgstr ""
+
+#: app/helpers/ajax.php:352
+msgid "Danh sách ID không hợp lệ."
+msgstr ""
+
+#: app/helpers/ajax.php:367
+msgid "Bạn không có quyền sắp xếp một hoặc nhiều mục trong danh sách."
+msgstr ""
+
+#: app/helpers/ajax.php:420
+msgid "Đã lưu thứ tự."
+msgstr ""
+
+#: app/helpers/ajax.php:434
+msgid "Chuỗi bài không tồn tại."
+msgstr ""
+
+#: app/helpers/ajax.php:439
+msgid "Thiếu danh sách bài viết."
+msgstr ""
+
+#: app/helpers/ajax.php:443
+msgid "Chỉ hỗ trợ sắp xếp tối đa 200 bài mỗi lần."
+msgstr ""
+
+#: app/helpers/ajax.php:450
+msgid "Danh sách ID bài viết không hợp lệ."
+msgstr ""
+
+#: app/helpers/ajax.php:464
+msgid "Bạn không có quyền sắp xếp bài viết trong chuỗi này."
+msgstr ""
+
+#: app/helpers/ajax.php:484
+msgid "Đã lưu thứ tự chuỗi bài."
+msgstr ""
+
+#: app/helpers/ajax.php:506
 msgid "Thiếu tham số bắt buộc."
 msgstr ""
 
-#: app/helpers/ajax.php:372
-#: app/helpers/ajax.php:410
+#: app/helpers/ajax.php:510
+#: app/helpers/ajax.php:548
 #: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:643
 msgid "Bạn không có quyền chỉnh sửa mục này."
 msgstr ""
 
-#: app/helpers/ajax.php:376
+#: app/helpers/ajax.php:514
 msgid "Tệp được chọn không phải là ảnh hợp lệ."
 msgstr ""
 
-#: app/helpers/ajax.php:384
+#: app/helpers/ajax.php:522
 msgid "Đã cập nhật ảnh đại diện."
 msgstr ""
 
-#: app/helpers/ajax.php:386
+#: app/helpers/ajax.php:524
 #: theme/setup/assets.php:204
 msgid "Không thể cập nhật ảnh đại diện."
 msgstr ""
 
-#: app/helpers/ajax.php:406
+#: app/helpers/ajax.php:544
 msgid "Thiếu mã bài viết."
 msgstr ""
 
-#: app/helpers/ajax.php:417
+#: app/helpers/ajax.php:555
 msgid "Đã gỡ ảnh đại diện."
 msgstr ""
 
-#: app/helpers/ajax.php:419
+#: app/helpers/ajax.php:557
 msgid "Không thể gỡ ảnh đại diện."
 msgstr ""
 
-#: app/helpers/ajax.php:437
+#: app/helpers/ajax.php:575
 #, php-format
 msgid "Bạn đã gửi lời nhắn vào lúc %s. Bạn có muốn gửi thêm nội dung khác?"
 msgstr ""
 
-#: app/helpers/ajax.php:460
+#: app/helpers/ajax.php:598
 #: app/helpers/guestbook.php:713
 #: app/src/Features/ProjectManagement/FleetPage.php:152
 #: app/src/Settings/AdminSettings.php:1821
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:79
 #: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:283
-#: theme/page_templates/template-guestbook.php:82
+#: theme/page_templates/template-guestbook.php:101
 #: theme/single-case_study.php:216
 #: theme/template-parts/newsletter-form.php:77
 msgid "Website"
 msgstr ""
 
-#: app/helpers/ajax.php:461
+#: app/helpers/ajax.php:599
 #: theme/setup/theme-options.php:20
 msgid "Thương hiệu"
 msgstr ""
 
-#: app/helpers/ajax.php:462
+#: app/helpers/ajax.php:600
 #: app/src/Features/LacaSeo/Admin/ListScreens/PostList.php:124
 #: app/src/Features/LacaSeo/Admin/ListScreens/PostList.php:130
 #: app/src/Features/LacaSeo/Admin/ListScreens/TermList.php:36
@@ -106,7 +154,7 @@ msgstr ""
 msgid "SEO"
 msgstr ""
 
-#: app/helpers/ajax.php:463
+#: app/helpers/ajax.php:601
 #: app/src/Features/ContactForm/ContactFormAjaxHandler.php:165
 #: app/src/Features/ContactForm/ContactFormAjaxHandler.php:899
 #: app/src/Features/ContactForm/ContactFormAjaxHandler.php:918
@@ -118,23 +166,24 @@ msgstr ""
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:100
 #: app/src/Settings/LacaTools/Management/LargeFileScanner.php:279
 #: block-gutenberg/trip-cost-block/render.php:42
+#: theme/series-index.php:33
 #: block-gutenberg/trip-cost-block/edit.js:37
 msgid "Khác"
 msgstr ""
 
-#: app/helpers/ajax.php:466
+#: app/helpers/ajax.php:604
 msgid "Dưới 15 triệu"
 msgstr ""
 
-#: app/helpers/ajax.php:467
+#: app/helpers/ajax.php:605
 msgid "15–30 triệu"
 msgstr ""
 
-#: app/helpers/ajax.php:468
+#: app/helpers/ajax.php:606
 msgid "Trên 30 triệu"
 msgstr ""
 
-#: app/helpers/ajax.php:469
+#: app/helpers/ajax.php:607
 #: app/src/Features/ProjectManagement/FleetPage.php:130
 #: app/src/Features/ProjectManagement/FleetPage.php:690
 #: app/src/Features/ProjectManagement/FleetPage.php:725
@@ -142,61 +191,61 @@ msgid "Chưa rõ"
 msgstr ""
 
 #. translators: %s: selected service label
-#: app/helpers/ajax.php:478
+#: app/helpers/ajax.php:616
 #, php-format
 msgid "Dịch vụ: %s"
 msgstr ""
 
 #. translators: %s: selected budget range label
-#: app/helpers/ajax.php:482
+#: app/helpers/ajax.php:620
 #, php-format
 msgid "Ngân sách: %s"
 msgstr ""
 
 #. translators: %s: formatted time of previous contact submission
-#: app/helpers/ajax.php:511
+#: app/helpers/ajax.php:649
 #, php-format
 msgid "Mình vừa nhận tin nhắn của bạn lúc %s rồi. Nếu cần bổ sung gì thêm, bạn có thể đợi vài phút hoặc gửi tiếp ngay nhé."
 msgstr ""
 
-#: app/helpers/ajax.php:528
+#: app/helpers/ajax.php:666
 msgid "Token reCAPTCHA không được gửi. Vui lòng thử lại."
 msgstr ""
 
-#: app/helpers/ajax.php:547
+#: app/helpers/ajax.php:685
 msgid "Không thể kết nối với Google reCAPTCHA."
 msgstr ""
 
-#: app/helpers/ajax.php:589
+#: app/helpers/ajax.php:727
 msgid "Xác thực reCAPTCHA thất bại: "
 msgstr ""
 
-#: app/helpers/ajax.php:600
+#: app/helpers/ajax.php:738
 #, php-format
 msgid "Hệ thống nghi ngờ bạn là bot (Điểm: %s/%s)."
 msgstr ""
 
-#: app/helpers/ajax.php:620
+#: app/helpers/ajax.php:758
 msgid "Vui lòng điền đầy đủ các thông tin bắt buộc."
 msgstr ""
 
-#: app/helpers/ajax.php:626
+#: app/helpers/ajax.php:764
 msgid "Số điện thoại không hợp lệ."
 msgstr ""
 
-#: app/helpers/ajax.php:632
+#: app/helpers/ajax.php:770
 msgid "Địa chỉ email không hợp lệ."
 msgstr ""
 
-#: app/helpers/ajax.php:682
+#: app/helpers/ajax.php:820
 msgid "Lời nhắn đã được gửi thành công! Vui lòng kiểm tra email để xác nhận."
 msgstr ""
 
-#: app/helpers/ajax.php:688
+#: app/helpers/ajax.php:826
 msgid "Lời nhắn đã được gửi. Email xác nhận có thể bị lỗi, nhưng tôi sẽ phản hồi sớm!"
 msgstr ""
 
-#: app/helpers/ajax.php:693
+#: app/helpers/ajax.php:831
 msgid "Đã có lỗi xảy ra khi gửi email. Vui lòng thử lại sau hoặc liên hệ: 0776.41.00.43"
 msgstr ""
 
@@ -350,9 +399,12 @@ msgid "j \\t\\há\\n\\g n, Y"
 msgstr ""
 
 #. translators: %d: estimated reading time in minutes
+#. translators: %d: total estimated reading time in minutes
 #: app/helpers/editorial.php:474
 #: block-gutenberg/featured-post-block/render.php:132
 #: block-gutenberg/til-strip-block/render.php:160
+#: theme/taxonomy-series.php:67
+#: theme/taxonomy-series.php:155
 #: theme/template-parts/post-hero.php:25
 #, php-format
 msgid "%d phút đọc"
@@ -360,35 +412,40 @@ msgid_plural "%d phút đọc"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/helpers/editorial.php:508
+#: app/helpers/editorial.php:507
+#, php-format
+msgid "%1$s · Bài %2$d/%3$d"
+msgstr ""
+
+#: app/helpers/editorial.php:525
 msgid "Til"
 msgstr ""
 
-#: app/helpers/editorial.php:604
+#: app/helpers/editorial.php:624
 msgid "Đọc tiếp"
 msgstr ""
 
-#: app/helpers/editorial.php:718
+#: app/helpers/editorial.php:739
 msgid "km"
 msgstr ""
 
-#: app/helpers/editorial.php:1326
+#: app/helpers/editorial.php:1348
 msgid "Đoạn mở đầu (Lead)"
 msgstr ""
 
-#: app/helpers/editorial.php:1354
+#: app/helpers/editorial.php:1376
 msgid "← Trước"
 msgstr ""
 
-#: app/helpers/editorial.php:1355
+#: app/helpers/editorial.php:1377
 msgid "Sau →"
 msgstr ""
 
-#: app/helpers/editorial.php:1362
+#: app/helpers/editorial.php:1384
 msgid "Phân trang"
 msgstr ""
 
-#: app/helpers/editorial.php:1468
+#: app/helpers/editorial.php:1490
 #: app/src/PostTypes/template.php:26
 #: app/src/PostTypes/template.php:27
 #: theme/template-parts/editorial-template-archive.php:27
@@ -501,7 +558,7 @@ msgid "Căn phải"
 msgstr ""
 
 #: app/helpers/guestbook.php:127
-#: theme/page_templates/template-guestbook.php:26
+#: theme/page_templates/template-guestbook.php:45
 msgid "Chữ in (dễ đọc)"
 msgstr ""
 
@@ -531,14 +588,14 @@ msgstr ""
 
 #. translators: 1: city or place where the note was written, 2: date formatted as d/m/Y
 #: app/helpers/guestbook.php:357
-#: theme/page_templates/template-guestbook.php:346
+#: theme/page_templates/template-guestbook.php:365
 #, php-format
 msgid "%1$s, ngày %2$s"
 msgstr ""
 
 #. translators: %s: date formatted as d/m/Y
 #: app/helpers/guestbook.php:364
-#: theme/page_templates/template-guestbook.php:347
+#: theme/page_templates/template-guestbook.php:366
 #, php-format
 msgid "Ngày %s"
 msgstr ""
@@ -549,12 +606,12 @@ msgstr ""
 
 #: app/helpers/guestbook.php:709
 #: app/src/Features/FrontendChatbot/FrontendChatbotHandler.php:630
-#: theme/page_templates/template-guestbook.php:78
+#: theme/page_templates/template-guestbook.php:97
 msgid "Tên của bạn"
 msgstr ""
 
 #: app/helpers/guestbook.php:710
-#: theme/page_templates/template-guestbook.php:79
+#: theme/page_templates/template-guestbook.php:98
 msgid "Tên hoặc biệt danh…"
 msgstr ""
 
@@ -632,8 +689,8 @@ msgstr ""
 
 #. translators: %s: author name
 #: app/helpers/guestbook.php:1108
-#: app/helpers/guestbook.php:1290
-#: theme/page_templates/template-guestbook.php:348
+#: app/helpers/guestbook.php:1299
+#: theme/page_templates/template-guestbook.php:367
 #, php-format
 msgid "Chữ ký của %s"
 msgstr ""
@@ -678,6 +735,90 @@ msgstr ""
 #: app/src/Features/GoogleServices/GuideContent.php:264
 #: theme/setup/block-patterns.php:91
 msgid "Chi phí"
+msgstr ""
+
+#: app/helpers/list-sort.php:158
+msgid "Sắp xếp"
+msgstr ""
+
+#: app/helpers/list-sort.php:164
+#: app/helpers/list-sort.php:169
+#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:371
+msgid "Thứ tự"
+msgstr ""
+
+#: app/helpers/list-sort.php:184
+#: app/helpers/series.php:582
+msgid "Kéo để sắp xếp (hoặc bấm Alt + mũi tên lên/xuống)"
+msgstr ""
+
+#: app/helpers/list-sort.php:185
+#: app/helpers/series.php:583
+msgid "Kéo để sắp xếp (Alt+↑/↓)"
+msgstr ""
+
+#: app/helpers/list-sort.php:222
+msgid "Bỏ lọc để kéo-thả sắp xếp"
+msgstr ""
+
+#: app/helpers/series.php:114
+#: theme/archive.php:22
+#: theme/series-index.php:91
+#: theme/setup/taxonomies/series.php:18
+#: theme/setup/taxonomies/series.php:19
+#: theme/setup/taxonomies/series.php:31
+#: theme/taxonomy-series.php:52
+msgid "Chuỗi bài"
+msgstr ""
+
+#: app/helpers/series.php:211
+#: theme/setup/series_meta.php:26
+msgid "Cơ bản"
+msgstr ""
+
+#: app/helpers/series.php:212
+#: theme/setup/series_meta.php:27
+msgid "Trung cấp"
+msgstr ""
+
+#: app/helpers/series.php:213
+#: app/src/Features/LacaSeo/Admin/Metabox/PostMetabox.php:245
+#: app/src/Features/LacaSeo/Admin/Metabox/TermMetabox.php:157
+#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:246
+#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:288
+#: theme/setup/series_meta.php:28
+msgid "Nâng cao"
+msgstr ""
+
+#: app/helpers/series.php:227
+#: app/helpers/series.php:258
+#: theme/setup/series_meta.php:33
+#: theme/taxonomy-series.php:32
+msgid "Đang viết"
+msgstr ""
+
+#: app/helpers/series.php:228
+#: app/src/Settings/AdminSettings.php:273
+#: theme/setup/series_meta.php:34
+msgid "Hoàn thành"
+msgstr ""
+
+#: app/helpers/series.php:229
+#: app/src/Features/PostAudio/PostAudioManager.php:1083
+#: theme/setup/series_meta.php:35
+msgid "Tạm dừng"
+msgstr ""
+
+#: app/helpers/series.php:559
+msgid "Thứ tự bài viết trong chuỗi"
+msgstr ""
+
+#: app/helpers/series.php:563
+msgid "Chưa có bài viết đã xuất bản nào trong chuỗi này."
+msgstr ""
+
+#: app/helpers/series.php:567
+msgid "Kéo biểu tượng ⋮⋮ (hoặc dùng Alt + ↑/↓) để sắp xếp thứ tự bài viết trong chuỗi."
 msgstr ""
 
 #: app/helpers/template_tags.php:171
@@ -2391,10 +2532,6 @@ msgstr ""
 
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:368
 msgid "Trang cha"
-msgstr ""
-
-#: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:371
-msgid "Thứ tự"
 msgstr ""
 
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:381
@@ -5356,13 +5493,6 @@ msgstr ""
 msgid "Chung"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Admin/Metabox/PostMetabox.php:245
-#: app/src/Features/LacaSeo/Admin/Metabox/TermMetabox.php:157
-#: app/src/Settings/LacaAdmin/ConfigGuidePage.php:246
-#: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:288
-msgid "Nâng cao"
-msgstr ""
-
 #: app/src/Features/LacaSeo/Admin/Metabox/PostMetabox.php:248
 msgid "Schema"
 msgstr ""
@@ -5721,15 +5851,19 @@ msgstr ""
 
 #. translators: %d: number of saved options
 #. translators: %d: số mục cần dọn
+#. translators: %d: total entries in table of contents
 #. translators: %d: item count
 #: app/src/Features/LacaSeo/Admin/views/404-monitor.php:147
 #: app/src/Features/LacaSeo/Admin/views/redirections.php:305
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:396
 #: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:105
+#: theme/taxonomy-series.php:141
 #: block-gutenberg/gear-list-block/edit.js:439
 #, php-format,js-format
 msgid "%d mục"
-msgstr ""
+msgid_plural "%d mục"
+msgstr[0] ""
+msgstr[1] ""
 
 #: app/src/Features/LacaSeo/Admin/views/dashboard.php:34
 msgid "Báo cáo chi tiết GSC & GA4 hiện hiển thị độc lập tại Bảng điều khiển WordPress và cài đặt tại menu Dịch vụ Google."
@@ -9007,10 +9141,6 @@ msgstr ""
 msgid "Phát"
 msgstr ""
 
-#: app/src/Features/PostAudio/PostAudioManager.php:1083
-msgid "Tạm dừng"
-msgstr ""
-
 #: app/src/Features/PostAudio/PostAudioManager.php:1084
 #: app/src/Features/PostAudio/PostAudioManager.php:1116
 msgid "Bấm để nghe bằng giọng đọc của trình duyệt"
@@ -9651,6 +9781,7 @@ msgstr ""
 #: app/src/Settings/LacaAdmin/UiKitPage.php:275
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:308
 #: app/src/Settings/Security/SecurityManager.php:166
+#: theme/setup/series_meta.php:31
 #: theme/single-project.php:331
 msgid "Trạng thái"
 msgstr ""
@@ -12258,10 +12389,6 @@ msgstr ""
 #: app/src/Settings/AdminSettings.php:269
 #: block-gutenberg/now-teaser-block/edit.js:63
 msgid "Đang làm"
-msgstr ""
-
-#: app/src/Settings/AdminSettings.php:273
-msgid "Hoàn thành"
 msgstr ""
 
 #: app/src/Settings/AdminSettings.php:278
@@ -15940,6 +16067,8 @@ msgstr ""
 
 #: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:101
 #: app/src/Settings/Security/SecurityManager.php:154
+#: theme/setup/assets.php:217
+#: theme/setup/assets.php:233
 msgid "Đang lưu…"
 msgstr ""
 
@@ -16020,7 +16149,7 @@ msgstr ""
 #: theme/archive.php:99
 #: theme/home.php:88
 #: theme/setup/woocommerce.php:142
-#: theme/template-parts/editorial-journal-archive.php:228
+#: theme/template-parts/editorial-journal-archive.php:233
 #: theme/template-parts/editorial-template-archive.php:210
 #: theme/template-parts/journey/parts/newsletter.php:19
 #: block-gutenberg/blog-block/edit.js:366
@@ -16848,7 +16977,7 @@ msgid "Báo cáo vận hành tháng"
 msgstr ""
 
 #: app/src/Settings/LacaTools/ProjectPdfExporter.php:56
-#: theme/page_templates/template-guestbook.php:293
+#: theme/page_templates/template-guestbook.php:312
 msgid "Xem trước"
 msgstr ""
 
@@ -19150,7 +19279,7 @@ msgstr ""
 msgid "Xem case study"
 msgstr ""
 
-#: block-gutenberg/case-study-showcase-block/render.php:110
+#: block-gutenberg/case-study-showcase-block/render.php:109
 #: block-gutenberg/case-study-showcase-block/edit.js:243
 msgid "Chưa có dự án (case study) nào được xuất bản. Khối này sẽ tự ẩn ngoài trang."
 msgstr ""
@@ -19234,7 +19363,11 @@ msgstr ""
 msgid "Viết vài dòng →"
 msgstr ""
 
-#: block-gutenberg/guestbook-wall-block/render.php:46
+#: block-gutenberg/guestbook-wall-block/render.php:40
+msgid "Trang Sổ lưu bút chưa xuất bản hoặc đang đặt mật khẩu. Khối này sẽ tự ẩn ngoài trang."
+msgstr ""
+
+#: block-gutenberg/guestbook-wall-block/render.php:52
 msgid "Chưa có ghi chú đã duyệt nào ở trang Sổ lưu bút cho ngôn ngữ này. Khối sẽ tự ẩn ngoài trang."
 msgstr ""
 
@@ -19275,7 +19408,7 @@ msgstr ""
 #: block-gutenberg/journal-split-block/render.php:47
 #: block-gutenberg/product-grid-block/render.php:132
 #: block-gutenberg/work-showcase-block/render.php:135
-#: theme/template-parts/editorial-journal-archive.php:201
+#: theme/template-parts/editorial-journal-archive.php:206
 #: block-gutenberg/journal-split-block/edit.js:185
 msgid "Xem tất cả"
 msgstr ""
@@ -19450,12 +19583,12 @@ msgstr ""
 msgid "Xem /now →"
 msgstr ""
 
-#: block-gutenberg/now-teaser-block/render.php:141
+#: block-gutenberg/now-teaser-block/render.php:154
 msgid "Không tìm thấy trang /now hoặc khối /now chưa có mục nào. Khối này sẽ tự ẩn ngoài trang."
 msgstr ""
 
 #. translators: %s: last modified date wrapped in <time> element
-#: block-gutenberg/now-teaser-block/render.php:192
+#: block-gutenberg/now-teaser-block/render.php:205
 #, php-format
 msgid "Cập nhật %s"
 msgstr ""
@@ -19999,7 +20132,7 @@ msgstr ""
 msgid "Khách hàng nói gì"
 msgstr ""
 
-#: block-gutenberg/testimonial-block/render.php:176
+#: block-gutenberg/testimonial-block/render.php:175
 msgid "Thêm nhận xét ở Dự án tiêu biểu (hoặc chuyển sang chế độ nhập tay) — khối này tự ẩn ngoài trang khi chưa có nhận xét."
 msgstr ""
 
@@ -20237,7 +20370,7 @@ msgstr ""
 #: theme/archive.php:100
 #: theme/home.php:89
 #: theme/setup/woocommerce.php:143
-#: theme/template-parts/editorial-journal-archive.php:229
+#: theme/template-parts/editorial-journal-archive.php:234
 #: theme/template-parts/editorial-template-archive.php:211
 #: theme/template-parts/journey/parts/newsletter.php:20
 #, php-format
@@ -20249,7 +20382,7 @@ msgstr ""
 #: theme/archive.php:101
 #: theme/home.php:90
 #: theme/setup/woocommerce.php:144
-#: theme/template-parts/editorial-journal-archive.php:230
+#: theme/template-parts/editorial-journal-archive.php:235
 #: theme/template-parts/editorial-template-archive.php:212
 #: theme/template-parts/journey/parts/newsletter.php:21
 msgid "Không tải được, đang mở lại trang…"
@@ -20363,13 +20496,6 @@ msgstr ""
 
 #: theme/archive-snippet.php:129
 msgid "Không tìm thấy snippet phù hợp."
-msgstr ""
-
-#: theme/archive.php:22
-#: theme/setup/taxonomies/series.php:18
-#: theme/setup/taxonomies/series.php:19
-#: theme/setup/taxonomies/series.php:31
-msgid "Chuỗi bài"
 msgstr ""
 
 #: theme/archive.php:26
@@ -20681,45 +20807,45 @@ msgstr ""
 msgid "Mình chỉ dùng thông tin này để trả lời bạn."
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:21
+#: theme/page_templates/template-guestbook.php:40
 msgid "Ghé qua để lại vài dòng ngắn — lời nhắn sẽ hiển thị lên tường sau khi mình duyệt."
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:94
+#: theme/page_templates/template-guestbook.php:113
 msgid "Tiêu đề (không bắt buộc)"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:102
+#: theme/page_templates/template-guestbook.php:121
 msgid "Vd: Gửi Trạm một lời chào"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:107
+#: theme/page_templates/template-guestbook.php:126
 msgid "Viết từ đâu? (không bắt buộc)"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:115
+#: theme/page_templates/template-guestbook.php:134
 msgid "Vd: Đà Nẵng"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:120
+#: theme/page_templates/template-guestbook.php:139
 msgid "Lời nhắn"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:127
+#: theme/page_templates/template-guestbook.php:146
 msgid "Để lại vài dòng ngắn (tối đa 280 ký tự)…"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:133
+#: theme/page_templates/template-guestbook.php:152
 msgid "Chọn mẫu giấy"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:167
+#: theme/page_templates/template-guestbook.php:186
 #: block-gutenberg/button-block/edit.js:123
 #: block-gutenberg/photo-album-block/edit.js:1220
 msgid "Căn lề"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:194
+#: theme/page_templates/template-guestbook.php:213
 #: block-gutenberg/cta-band-block/edit.js:111
 #: block-gutenberg/gear-list-block/edit.js:170
 #: block-gutenberg/now-block/edit.js:72
@@ -20730,92 +20856,92 @@ msgstr ""
 msgid "Font tiêu đề"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:196
+#: theme/page_templates/template-guestbook.php:215
 msgid "Mặc định (font của site)"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:204
-#: theme/page_templates/template-guestbook.php:342
+#: theme/page_templates/template-guestbook.php:223
+#: theme/page_templates/template-guestbook.php:361
 msgid "Nhập tiêu đề để dùng font"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:209
+#: theme/page_templates/template-guestbook.php:228
 msgid "Nét chữ"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:221
+#: theme/page_templates/template-guestbook.php:240
 msgid "Ký tên"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:261
-#: theme/page_templates/template-guestbook.php:315
-#: theme/page_templates/template-guestbook.php:322
+#: theme/page_templates/template-guestbook.php:280
+#: theme/page_templates/template-guestbook.php:334
 #: theme/page_templates/template-guestbook.php:341
+#: theme/page_templates/template-guestbook.php:360
 msgid "Tên bạn"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:276
+#: theme/page_templates/template-guestbook.php:295
 msgid "Khung ký tên"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:282
+#: theme/page_templates/template-guestbook.php:301
 msgid "Ký lại"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:285
+#: theme/page_templates/template-guestbook.php:304
 msgid "Không ký được? Chọn Tên viết tay hoặc Chữ ký mẫu"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:292
+#: theme/page_templates/template-guestbook.php:311
 msgid "Xem trước mảnh giấy note"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:303
-#: theme/page_templates/template-guestbook.php:340
+#: theme/page_templates/template-guestbook.php:322
+#: theme/page_templates/template-guestbook.php:359
 msgid "Lời nhắn của bạn sẽ hiện ở đây…"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:343
+#: theme/page_templates/template-guestbook.php:362
 msgid "Bấm mũi tên để đổi nhanh và xem trước ngay"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:355
+#: theme/page_templates/template-guestbook.php:374
 msgid "Lời nhắn từ người ghé Trạm"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:365
+#: theme/page_templates/template-guestbook.php:384
 msgid "Đã dán note! Mình sẽ duyệt sớm rồi nó sẽ hiện lên tường."
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:372
+#: theme/page_templates/template-guestbook.php:391
 msgid "Viết một mảnh giấy note"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:378
+#: theme/page_templates/template-guestbook.php:397
 msgid "Dán lên tường"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:380
+#: theme/page_templates/template-guestbook.php:399
 msgid "Không cần tài khoản. Lời nhắn hiện lên tường sau khi mình duyệt."
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:388
+#: theme/page_templates/template-guestbook.php:407
 msgid "Tường lời nhắn"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:403
+#: theme/page_templates/template-guestbook.php:422
 msgid "Phân trang sổ lưu bút"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:410
+#: theme/page_templates/template-guestbook.php:429
 msgid "← Note mới hơn"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:420
+#: theme/page_templates/template-guestbook.php:439
 msgid "Note cũ hơn →"
 msgstr ""
 
-#: theme/page_templates/template-guestbook.php:426
+#: theme/page_templates/template-guestbook.php:445
 msgid "Chưa có lời nhắn nào. Hãy là người đầu tiên ký tên vào sổ lưu bút!"
 msgstr ""
 
@@ -20885,6 +21011,31 @@ msgstr ""
 
 #: theme/searchform.php:15
 msgid "Search &hellip;"
+msgstr ""
+
+#: theme/series-index.php:90
+msgid "Thư viện có hệ thống"
+msgstr ""
+
+#: theme/series-index.php:93
+msgid "Những chủ đề dài hơi được chia thành từng phần theo thứ tự — đọc liền mạch từ đầu tới cuối như một cuốn sổ tay nhỏ."
+msgstr ""
+
+#. translators: %d: number of series in this group
+#: theme/series-index.php:111
+#, php-format
+msgid "%d chuỗi"
+msgid_plural "%d chuỗi"
+msgstr[0] ""
+msgstr[1] ""
+
+#: theme/series-index.php:123
+#, php-format
+msgid "%1$d bài · %2$d phút"
+msgstr ""
+
+#: theme/series-index.php:170
+msgid "Chưa có chuỗi bài nào được xuất bản trong ngôn ngữ này."
 msgstr ""
 
 #. translators: %s: WordPress version
@@ -20957,42 +21108,52 @@ msgstr ""
 msgid "Đang cập nhật…"
 msgstr ""
 
-#: theme/setup/assets.php:388
+#: theme/setup/assets.php:218
+#: theme/setup/assets.php:234
+msgid "Đã lưu thứ tự"
+msgstr ""
+
+#: theme/setup/assets.php:219
+#: theme/setup/assets.php:235
+msgid "Lỗi, thử lại"
+msgstr ""
+
+#: theme/setup/assets.php:422
 msgid "Ai đang ghé trạm?"
 msgstr ""
 
-#: theme/setup/assets.php:389
+#: theme/setup/assets.php:423
 msgid "Điền tên hoặc email vào đây nhé"
 msgstr ""
 
-#: theme/setup/assets.php:390
+#: theme/setup/assets.php:424
 msgid "Chìa khóa"
 msgstr ""
 
-#: theme/setup/assets.php:391
+#: theme/setup/assets.php:425
 msgid "Nhập chìa khóa mở cửa"
 msgstr ""
 
-#: theme/setup/assets.php:393
+#: theme/setup/assets.php:427
 msgid ""
 "Chào mừng về Trạm Laca!\n"
 "Cắm sạc, pha trà và bắt đầu nào!"
 msgstr ""
 
-#: theme/setup/assets.php:394
+#: theme/setup/assets.php:428
 msgid "Rớt chìa khoá?"
 msgstr ""
 
-#: theme/setup/assets.php:395
+#: theme/setup/assets.php:429
 msgid "← Rời khỏi Trạm"
 msgstr ""
 
-#: theme/setup/assets.php:396
+#: theme/setup/assets.php:430
 msgctxt "nút chọn tiếng Việt ở trang đăng nhập"
 msgid "Vie"
 msgstr ""
 
-#: theme/setup/assets.php:397
+#: theme/setup/assets.php:431
 msgctxt "nút chọn tiếng Anh ở trang đăng nhập"
 msgid "Eng"
 msgstr ""
@@ -21534,11 +21695,12 @@ msgstr ""
 
 #: theme/setup/post_series_meta.php:15
 #: theme/template-parts/editorial-journal-archive.php:146
-#: theme/template-parts/post-series-box.php:29
+#: theme/template-parts/post-series-box.php:33
 msgid "Chuỗi bài viết"
 msgstr ""
 
 #: theme/setup/post_series_meta.php:20
+#: resources/scripts/editor/series-order-panel.js:52
 msgid "Thứ tự trong chuỗi"
 msgstr ""
 
@@ -21661,6 +21823,55 @@ msgstr ""
 
 #: theme/setup/recaptcha.php:223
 msgid "Thời gian gửi biểu mẫu không hợp lệ."
+msgstr ""
+
+#: theme/setup/series_meta.php:18
+#: theme/taxonomy-series.php:97
+msgid "Thông tin chuỗi bài"
+msgstr ""
+
+#: theme/setup/series_meta.php:21
+msgid "Ảnh bìa chuỗi bài"
+msgstr ""
+
+#: theme/setup/series_meta.php:22
+msgid "Hiển thị cạnh tiêu đề ở trang chi tiết chuỗi và làm ảnh thu nhỏ ở trang /series/. Để trống sẽ hiển thị bố cục chỉ chữ."
+msgstr ""
+
+#: theme/setup/series_meta.php:23
+msgid "Trình độ"
+msgstr ""
+
+#: theme/setup/series_meta.php:25
+msgid "Không ghi"
+msgstr ""
+
+#: theme/setup/series_meta.php:38
+msgid "Nhóm chủ đề"
+msgstr ""
+
+#: theme/setup/series_meta.php:39
+msgid "Vd: Lập trình, Ngoại ngữ…"
+msgstr ""
+
+#: theme/setup/series_meta.php:40
+msgid "Dùng để gom nhóm trên trang tổng /series/. Để trống sẽ xếp vào nhóm \"Khác\"."
+msgstr ""
+
+#: theme/setup/series_meta.php:41
+msgid "Bài dự kiến (sắp viết)"
+msgstr ""
+
+#: theme/setup/series_meta.php:45
+msgid "Liệt kê tiêu đề các bài chưa xuất bản (tối đa 30). Hiện mờ với nhãn \"Sắp viết\" trong mục lục, không có liên kết."
+msgstr ""
+
+#: theme/setup/series_meta.php:47
+msgid "Tiêu đề bài sắp viết"
+msgstr ""
+
+#: theme/setup/series_meta.php:50
+msgid "Bài dự kiến"
 msgstr ""
 
 #: theme/setup/sidebars.php:31
@@ -22340,6 +22551,45 @@ msgstr ""
 msgid "Xem dịch vụ →"
 msgstr ""
 
+#. translators: 1: number of published articles, 2: total articles including planned
+#: theme/taxonomy-series.php:60
+#, php-format
+msgid "%1$d/%2$d bài"
+msgstr ""
+
+#. translators: %d: number of published articles in the series
+#. translators: %d: number of posts in series
+#. translators: %d: number of journey articles in a region
+#: theme/taxonomy-series.php:63
+#: theme/template-parts/editorial-journal-archive.php:171
+#: theme/template-parts/journey/mini/regions.php:44
+#, php-format
+msgid "%d bài"
+msgid_plural "%d bài"
+msgstr[0] ""
+msgstr[1] ""
+
+#: theme/taxonomy-series.php:107
+msgid "Bắt đầu đọc →"
+msgstr ""
+
+#: theme/taxonomy-series.php:111
+msgid "← Tất cả chuỗi bài"
+msgstr ""
+
+#: theme/taxonomy-series.php:137
+msgid "Mục lục chuỗi bài"
+msgstr ""
+
+#: theme/taxonomy-series.php:181
+#: theme/template-parts/post-series-box.php:85
+msgid "Sắp viết"
+msgstr ""
+
+#: theme/taxonomy-series.php:187
+msgid "Chuỗi bài này chưa có bài viết nào được xuất bản."
+msgstr ""
+
 #: theme/template-parts/archive/notebook-feed.php:53
 #: theme/template-parts/journey/parts/featured-notebook.php:31
 #: theme/template-parts/journey/parts/featured-poster.php:48
@@ -22424,18 +22674,12 @@ msgstr ""
 msgid "Series"
 msgstr ""
 
-#. translators: %d: number of posts in series
-#. translators: %d: number of journey articles in a region
-#: theme/template-parts/editorial-journal-archive.php:166
-#: theme/template-parts/journey/mini/regions.php:44
-#, php-format
-msgid "%d bài"
-msgid_plural "%d bài"
-msgstr[0] ""
-msgstr[1] ""
+#: theme/template-parts/editorial-journal-archive.php:152
+msgid "Tất cả chuỗi bài →"
+msgstr ""
 
-#: theme/template-parts/editorial-journal-archive.php:195
-#: theme/template-parts/editorial-journal-archive.php:198
+#: theme/template-parts/editorial-journal-archive.php:200
+#: theme/template-parts/editorial-journal-archive.php:203
 msgid "Code ở đâu cũng được"
 msgstr ""
 
@@ -22583,30 +22827,40 @@ msgstr ""
 msgid "Dịch vụ chuyên nghiệp"
 msgstr ""
 
-#: theme/template-parts/post-series-box.php:32
+#: theme/template-parts/post-series-box.php:36
 msgid "Chuỗi bài:"
 msgstr ""
 
-#. translators: 1: current part number, 2: total parts in series
-#: theme/template-parts/post-series-box.php:42
+#. translators: 1: current article number, 2: total published articles in series
+#: theme/template-parts/post-series-box.php:46
 #, php-format
-msgid "Phần %1$d/%2$d"
+msgid "Bài %1$d/%2$d"
 msgstr ""
 
-#. translators: %d: total number of parts in the series
-#: theme/template-parts/post-series-box.php:52
+#. translators: %d: total items in series table of contents
+#: theme/template-parts/post-series-box.php:56
 #, php-format
-msgid "Xem tất cả %d phần"
+msgid "Mục lục chuỗi (%d bài)"
 msgstr ""
 
-#: theme/template-parts/post-series-next.php:26
-msgid "Phần tiếp theo trong chuỗi bài"
+#: theme/template-parts/post-series-next.php:29
+msgid "Điều hướng chuỗi bài viết"
 msgstr ""
 
-#. translators: 1: next part number, 2: total parts
-#: theme/template-parts/post-series-next.php:31
-#, php-format
-msgid "Phần tiếp theo (%1$d/%2$d) →"
+#: theme/template-parts/post-series-next.php:33
+msgid "← Bài trước"
+msgstr ""
+
+#: theme/template-parts/post-series-next.php:40
+msgid "Bài sau →"
+msgstr ""
+
+#: theme/template-parts/post-series-next.php:45
+msgid "Hoàn thành chuỗi bài"
+msgstr ""
+
+#: theme/template-parts/post-series-next.php:46
+msgid "Bạn đã đọc hết chuỗi — xem các chuỗi khác →"
 msgstr ""
 
 #. translators: %d: star rating value from 1 to 5
@@ -26022,6 +26276,14 @@ msgstr ""
 
 #: resources/scripts/editor/display-font-extension.js:83
 msgid "Chọn font hiển thị"
+msgstr ""
+
+#: resources/scripts/editor/series-order-panel.js:56
+msgid "Số thứ tự bài viết"
+msgstr ""
+
+#: resources/scripts/editor/series-order-panel.js:62
+msgid "Để trống = theo ngày đăng"
 msgstr ""
 
 #: block-gutenberg/about-laca-block/block.json

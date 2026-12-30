@@ -309,42 +309,183 @@ if (!defined('ABSPATH')) {
 }
 
 // -----------------------------------------------------------------------------
-// AJAX: Update Custom Sort Order
+// AJAX: Update Custom Sort Order (HUB-ORDER-SERIES-60)
 // -----------------------------------------------------------------------------
 /**
- * Cập nhật thứ tự sắp xếp (menu_order) cho các post qua Ajax.
+ * Cập nhật thứ tự sắp xếp (`menu_order` = 1..n) cho các CPT được phép qua Ajax.
+ *
+ * Bảo mật:
+ * - `check_ajax_referer` trước mọi thao tác.
+ * - Whitelist `post_type` qua filter `laca_sortable_post_types`.
+ * - Kiểm tra đúng `post_type` và `current_user_can('edit_post', $id)` cho TỪNG bài (fail-closed: sai 1 bài → 403, không ghi gì).
+ * - Đồng bộ `menu_order` sang các bản dịch Polylang của từng bài.
+ * - Xoá cache bài viết + cache `laca_cs_flush_cache()`.
  *
  * @action wp_ajax_update_custom_sort_order
  */
 add_action('wp_ajax_update_custom_sort_order', 'updateCustomSortOrder');
 function updateCustomSortOrder() {
-    // Basic permissions check
-    if (!current_user_can('edit_posts')) {
-        wp_send_json_error(['message' => 'Unauthorized access.']);
+    check_ajax_referer('laca_sort_posts', 'nonce');
+
+    $post_type = isset($_POST['post_type']) ? sanitize_key((string) wp_unslash($_POST['post_type'])) : '';
+    $allowed   = function_exists('laca_sortable_post_types')
+        ? laca_sortable_post_types()
+        : (array) apply_filters('laca_sortable_post_types', ['service', 'case_study']);
+
+    if ($post_type === '' || !in_array($post_type, $allowed, true)) {
+        wp_send_json_error(['message' => __('Loại nội dung này không hỗ trợ sắp xếp.', 'laca')], 403);
     }
 
-    // Kiểm tra nonce để bảo vệ CSRF
-    check_ajax_referer('update_custom_sort_order', 'nonce');
-    
-    // Kiểm tra tham số đầu vào
-    if (empty($_POST['post_ids']) || empty($_POST['current_page'])) {
-        wp_send_json_error(['message' => 'Missing parameters.']);
+    $raw_ids = isset($_POST['post_ids']) ? wp_unslash($_POST['post_ids']) : [];
+    if (!is_array($raw_ids) || empty($raw_ids)) {
+        wp_send_json_error(['message' => __('Thiếu danh sách bài cần sắp xếp.', 'laca')], 400);
     }
 
-    $postIds = array_map('absint', wp_unslash($_POST['post_ids']));
-    $currentPage = absint(wp_unslash($_POST['current_page']));
-    $order = (($currentPage - 1) * count($postIds)) + 1;
-
-    // Cập nhật menu_order cho từng post
-    foreach ($postIds as $postId) {
-        wp_update_post([
-            'ID'         => $postId,
-            'menu_order' => $order,
-        ]);
-        $order++;
+    if (count($raw_ids) > 200) {
+        wp_send_json_error(['message' => __('Chỉ hỗ trợ sắp xếp tối đa 200 mục mỗi lần.', 'laca')], 400);
     }
 
-    wp_send_json_success();
+    $post_ids = [];
+    foreach ($raw_ids as $raw_id) {
+        $id = absint($raw_id);
+        if ($id <= 0 || isset($post_ids[$id])) {
+            wp_send_json_error(['message' => __('Danh sách ID không hợp lệ.', 'laca')], 400);
+        }
+        $post_ids[$id] = $id;
+    }
+    $post_ids = array_values($post_ids);
+
+    // Pre-validate EVERY post BEFORE touching the database (atomic all-or-nothing check)
+    $validated = [];
+    foreach ($post_ids as $id) {
+        $post_obj = get_post($id);
+        if (
+            !$post_obj instanceof \WP_Post
+            || $post_obj->post_type !== $post_type
+            || !current_user_can('edit_post', $id)
+        ) {
+            wp_send_json_error(['message' => __('Bạn không có quyền sắp xếp một hoặc nhiều mục trong danh sách.', 'laca')], 403);
+        }
+        $validated[] = $post_obj;
+    }
+
+    global $wpdb;
+    $updated = 0;
+
+    foreach ($validated as $idx => $post_obj) {
+        $new_order = $idx + 1;
+        $target_ids = [(int) $post_obj->ID];
+
+        if (function_exists('pll_get_post_translations')) {
+            $translations = pll_get_post_translations((int) $post_obj->ID);
+            if (is_array($translations)) {
+                foreach ($translations as $tr_id) {
+                    $tr_id = absint($tr_id);
+                    if ($tr_id > 0 && !in_array($tr_id, $target_ids, true)) {
+                        $target_ids[] = $tr_id;
+                    }
+                }
+            }
+        }
+
+        foreach ($target_ids as $tid) {
+            if ($tid !== (int) $post_obj->ID && !current_user_can('edit_post', $tid)) {
+                continue;
+            }
+            $target_post = $tid === (int) $post_obj->ID ? $post_obj : get_post($tid);
+            if (!$target_post instanceof \WP_Post || $target_post->post_type !== $post_type) {
+                continue;
+            }
+            if ((int) $target_post->menu_order === $new_order) {
+                continue;
+            }
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- lightweight batch menu_order update followed by clean_post_cache()
+            $res = $wpdb->update(
+                $wpdb->posts,
+                ['menu_order' => $new_order],
+                ['ID' => $tid],
+                ['%d'],
+                ['%d']
+            );
+            if ($res !== false) {
+                clean_post_cache($tid);
+                $updated++;
+            }
+        }
+    }
+
+    if (function_exists('laca_cs_flush_cache')) {
+        laca_cs_flush_cache();
+    }
+
+    wp_send_json_success([
+        'updated' => $updated,
+        'message' => __('Đã lưu thứ tự.', 'laca'),
+    ]);
+}
+
+// -----------------------------------------------------------------------------
+// AJAX: Update Series Posts Order (`_series_order`) (HUB-ORDER-SERIES-60)
+// -----------------------------------------------------------------------------
+add_action('wp_ajax_laca_sort_series_posts', 'lacaSortSeriesPosts');
+function lacaSortSeriesPosts() {
+    check_ajax_referer('laca_sort_series', 'nonce');
+
+    $term_id = isset($_POST['term_id']) ? absint(wp_unslash($_POST['term_id'])) : 0;
+    $term    = $term_id > 0 ? get_term($term_id, 'series') : null;
+    if (!$term instanceof \WP_Term) {
+        wp_send_json_error(['message' => __('Chuỗi bài không tồn tại.', 'laca')], 404);
+    }
+
+    $raw_ids = isset($_POST['post_ids']) ? wp_unslash($_POST['post_ids']) : [];
+    if (!is_array($raw_ids) || empty($raw_ids)) {
+        wp_send_json_error(['message' => __('Thiếu danh sách bài viết.', 'laca')], 400);
+    }
+
+    if (count($raw_ids) > 200) {
+        wp_send_json_error(['message' => __('Chỉ hỗ trợ sắp xếp tối đa 200 bài mỗi lần.', 'laca')], 400);
+    }
+
+    $post_ids = [];
+    foreach ($raw_ids as $raw_id) {
+        $id = absint($raw_id);
+        if ($id <= 0 || isset($post_ids[$id])) {
+            wp_send_json_error(['message' => __('Danh sách ID bài viết không hợp lệ.', 'laca')], 400);
+        }
+        $post_ids[$id] = $id;
+    }
+    $post_ids = array_values($post_ids);
+
+    foreach ($post_ids as $pid) {
+        $p = get_post($pid);
+        if (
+            !$p instanceof \WP_Post
+            || $p->post_type !== 'post'
+            || !current_user_can('edit_post', $pid)
+            || !has_term($term_id, 'series', $pid)
+        ) {
+            wp_send_json_error(['message' => __('Bạn không có quyền sắp xếp bài viết trong chuỗi này.', 'laca')], 403);
+        }
+    }
+
+    $updated = 0;
+    foreach ($post_ids as $idx => $pid) {
+        $new_order = $idx + 1;
+        $cur_order = (int) get_post_meta($pid, '_series_order', true);
+        if ($cur_order !== $new_order) {
+            update_post_meta($pid, '_series_order', $new_order);
+            $updated++;
+        }
+    }
+
+    if (function_exists('laca_series_flush_term_cache')) {
+        laca_series_flush_term_cache($term_id);
+    }
+
+    wp_send_json_success([
+        'updated' => $updated,
+        'message' => __('Đã lưu thứ tự chuỗi bài.', 'laca'),
+    ]);
 }
 
 // -----------------------------------------------------------------------------

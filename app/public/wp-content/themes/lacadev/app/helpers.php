@@ -54,6 +54,9 @@ if (file_exists(APP_APP_HELPERS_DIR . 'seo-schema.php')) {
 if (file_exists(APP_APP_HELPERS_DIR . 'series.php')) {
     require_once APP_APP_HELPERS_DIR . 'series.php';
 }
+if (file_exists(APP_APP_HELPERS_DIR . 'list-sort.php')) {
+    require_once APP_APP_HELPERS_DIR . 'list-sort.php';
+}
 if (file_exists(APP_APP_HELPERS_DIR . 'provinces.php')) {
     require_once APP_APP_HELPERS_DIR . 'provinces.php';
 }

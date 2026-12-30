@@ -204,11 +204,45 @@ function app_action_admin_enqueue_assets()
         'failedUpdate'    => __('Không thể cập nhật ảnh đại diện.', 'laca'),
     ]);
 
+    $current_screen = get_current_screen();
+    if ($current_screen instanceof \WP_Screen) {
+        if (function_exists('laca_list_sort_can_sort_screen') && laca_list_sort_can_sort_screen($current_screen)) {
+            wp_localize_script('theme-admin-js-bundle', 'lacaListSort', [
+                'mode'     => 'posts',
+                'postType' => (string) $current_screen->post_type,
+                'ajaxUrl'  => admin_url('admin-ajax.php'),
+                'action'   => 'update_custom_sort_order',
+                'nonce'    => wp_create_nonce('laca_sort_posts'),
+                'i18n'     => [
+                    'saving' => __('Đang lưu…', 'laca'),
+                    'saved'  => __('Đã lưu thứ tự', 'laca'),
+                    'error'  => __('Lỗi, thử lại', 'laca'),
+                ],
+            ]);
+        } elseif ($current_screen->base === 'term' && $current_screen->taxonomy === 'series') {
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reading term ID on edit screen
+            $edit_term_id = isset($_GET['tag_ID']) ? absint($_GET['tag_ID']) : 0;
+            if ($edit_term_id > 0) {
+                wp_localize_script('theme-admin-js-bundle', 'lacaListSort', [
+                    'mode'    => 'series',
+                    'termId'  => $edit_term_id,
+                    'ajaxUrl' => admin_url('admin-ajax.php'),
+                    'action'  => 'laca_sort_series_posts',
+                    'nonce'   => wp_create_nonce('laca_sort_series'),
+                    'i18n'    => [
+                        'saving' => __('Đang lưu…', 'laca'),
+                        'saved'  => __('Đã lưu thứ tự', 'laca'),
+                        'error'  => __('Lỗi, thử lại', 'laca'),
+                    ],
+                ]);
+            }
+        }
+    }
+
     /**
      * Localize project chart data — chỉ inject trên trang Dashboard (index.php).
      * Dữ liệu được đọc từ custom post type 'project' nếu đã đăng ký.
      */
-    $current_screen = get_current_screen();
     if ($current_screen && $current_screen->id === 'dashboard' && post_type_exists('project')) {
         $chart_cache_key = 'laca_dashboard_project_charts';
         $chart_data      = get_transient($chart_cache_key);
@@ -451,7 +485,7 @@ function app_action_editor_enqueue_assets()
         // các global window.wp.* tương ứng đã sẵn sàng TRƯỚC khi chạy. Luôn
         // an toàn khai báo (dù không dùng hết) vì đang ở màn hình Block
         // Editor, các handle này chắc chắn đã được core đăng ký sẵn.
-        ['wp-element', 'wp-components', 'wp-compose', 'wp-block-editor', 'wp-data', 'wp-hooks', 'wp-i18n'],
+        ['wp-element', 'wp-components', 'wp-compose', 'wp-block-editor', 'wp-data', 'wp-hooks', 'wp-i18n', 'wp-plugins', 'wp-edit-post'],
         true
     );
 

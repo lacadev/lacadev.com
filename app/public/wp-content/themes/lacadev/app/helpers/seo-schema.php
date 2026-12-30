@@ -296,3 +296,52 @@ add_filter('laca_seo/schema/validated_data', static function (array $data): arra
     $data['FAQPage'] = $faq_entity;
     return $data;
 }, 20);
+
+/**
+ * Schema.org `ItemList` on `series` taxonomy archives (published posts only — HUB-ORDER-SERIES-60).
+ */
+add_filter('laca_seo/schema/validated_data', static function (array $data): array {
+    if (!is_tax('series') || !function_exists('laca_series_get_posts')) {
+        return $data;
+    }
+
+    $term = get_queried_object();
+    if (!$term instanceof \WP_Term) {
+        return $data;
+    }
+
+    $items = laca_series_get_posts((int) $term->term_id);
+    if (empty($items)) {
+        return $data;
+    }
+
+    $term_url = get_term_link($term);
+    $base_url = is_wp_error($term_url) ? '' : (string) $term_url;
+
+    $elements = [];
+    foreach ($items as $idx => $item) {
+        $elements[] = [
+            '@type'    => 'ListItem',
+            'position' => $idx + 1,
+            'name'     => wp_strip_all_tags((string) $item['title']),
+            'url'      => (string) $item['url'],
+        ];
+    }
+
+    $entity = [
+        '@type'           => 'ItemList',
+        '@id'             => ($base_url !== '' ? $base_url : home_url('/')) . '#series-list',
+        'name'            => wp_strip_all_tags((string) $term->name),
+        'numberOfItems'   => count($elements),
+        'itemListOrder'   => 'https://schema.org/ItemListOrderAscending',
+        'itemListElement' => $elements,
+    ];
+
+    $desc = trim(wp_strip_all_tags((string) term_description((int) $term->term_id, 'series')));
+    if ($desc !== '') {
+        $entity['description'] = $desc;
+    }
+
+    $data['ItemList'] = $entity;
+    return $data;
+}, 35);

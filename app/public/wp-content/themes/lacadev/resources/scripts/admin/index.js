@@ -9,6 +9,7 @@ import './contact-form.js';
 import { initReleaseChecklistAjax } from './release-checklist.js';
 import { initCarbonFieldsAutoSave } from './carbon-autosave.js';
 import { initListTableInlineEditor } from './list-table-inline.js';
+import { initListSort } from './list-sort.js';
 
 import Swal from 'sweetalert2';
 window.Swal = Swal;
@@ -501,12 +502,14 @@ document.addEventListener( 'DOMContentLoaded', function () {
 			initReleaseChecklistAjax();
 			initCarbonFieldsAutoSave();
 			initListTableInlineEditor();
+			initListSort();
 		} );
 	} else {
 		LacaDashboard.init();
 		initReleaseChecklistAjax();
 		initCarbonFieldsAutoSave();
 		initListTableInlineEditor();
+		initListSort();
 	}
 
 	window.LacaDashboard = LacaDashboard;

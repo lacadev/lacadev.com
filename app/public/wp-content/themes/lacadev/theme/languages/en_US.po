@@ -27117,3 +27117,183 @@ msgstr "Exclude categories (slug)"
 
 msgid "Các slug chuyên mục cần bỏ qua, cách nhau bằng dấu phẩy (vd: til)."
 msgstr "Comma-separated category slugs to skip (e.g. til)."
+
+msgid "Loại nội dung này không hỗ trợ sắp xếp."
+msgstr "This post type does not support custom sorting."
+
+msgid "Thiếu danh sách bài cần sắp xếp."
+msgstr "Missing list of posts to sort."
+
+msgid "Chỉ hỗ trợ sắp xếp tối đa 200 mục mỗi lần."
+msgstr "Supports sorting at most 200 items at once."
+
+msgid "Danh sách ID không hợp lệ."
+msgstr "Invalid ID list."
+
+msgid "Bạn không có quyền sắp xếp một hoặc nhiều mục trong danh sách."
+msgstr "You do not have permission to sort one or more items in this list."
+
+msgid "Đã lưu thứ tự."
+msgstr "Order saved."
+
+msgid "Chuỗi bài không tồn tại."
+msgstr "Series does not exist."
+
+msgid "Thiếu danh sách bài viết."
+msgstr "Missing post list."
+
+msgid "Chỉ hỗ trợ sắp xếp tối đa 200 bài mỗi lần."
+msgstr "Supports sorting at most 200 posts at once."
+
+msgid "Danh sách ID bài viết không hợp lệ."
+msgstr "Invalid post ID list."
+
+msgid "Bạn không có quyền sắp xếp bài viết trong chuỗi này."
+msgstr "You do not have permission to sort posts in this series."
+
+msgid "Đã lưu thứ tự chuỗi bài."
+msgstr "Series order saved."
+
+msgid "%1$s · Bài %2$d/%3$d"
+msgstr "%1$s · Part %2$d/%3$d"
+
+msgid "Sắp xếp"
+msgstr "Sort"
+
+msgid "Kéo để sắp xếp (hoặc bấm Alt + mũi tên lên/xuống)"
+msgstr "Drag to reorder (or press Alt + Up/Down arrow)"
+
+msgid "Kéo để sắp xếp (Alt+↑/↓)"
+msgstr "Drag to reorder (Alt+↑/↓)"
+
+msgid "Bỏ lọc để kéo-thả sắp xếp"
+msgstr "Clear filters to drag-and-drop sort"
+
+msgid "Cơ bản"
+msgstr "Beginner"
+
+msgid "Trung cấp"
+msgstr "Intermediate"
+
+msgid "Đang viết"
+msgstr "In progress"
+
+msgid "Thứ tự bài viết trong chuỗi"
+msgstr "Post order in series"
+
+msgid "Chưa có bài viết đã xuất bản nào trong chuỗi này."
+msgstr "No published posts in this series yet."
+
+msgid "Kéo biểu tượng ⋮⋮ (hoặc dùng Alt + ↑/↓) để sắp xếp thứ tự bài viết trong chuỗi."
+msgstr "Drag the ⋮⋮ handle (or use Alt + ↑/↓) to reorder posts in this series."
+
+msgid "Gỡ ảnh đại diện"
+msgstr "Remove featured image"
+
+msgid "Trang Sổ lưu bút chưa xuất bản hoặc đang đặt mật khẩu. Khối này sẽ tự ẩn ngoài trang."
+msgstr "The Guestbook page is unpublished or password-protected. This block will hide automatically on the frontend."
+
+msgid "Thư viện có hệ thống"
+msgstr "Structured reading"
+
+msgid "Những chủ đề dài hơi được chia thành từng phần theo thứ tự — đọc liền mạch từ đầu tới cuối như một cuốn sổ tay nhỏ."
+msgstr "Long-form topics broken into ordered parts — read straight through like a small handbook."
+
+msgid "%d chuỗi"
+msgstr "%d series"
+
+msgid "%1$d bài · %2$d phút"
+msgstr "%1$d posts · %2$d min"
+
+msgid "Chưa có chuỗi bài nào được xuất bản trong ngôn ngữ này."
+msgstr "No published series in this language yet."
+
+msgid "Đã lưu thứ tự"
+msgstr "Order saved"
+
+msgid "Lỗi, thử lại"
+msgstr "Error, please retry"
+
+msgid "Thông tin chuỗi bài"
+msgstr "Series details"
+
+msgid "Ảnh bìa chuỗi bài"
+msgstr "Series cover image"
+
+msgid "Hiển thị cạnh tiêu đề ở trang chi tiết chuỗi và làm ảnh thu nhỏ ở trang /series/. Để trống sẽ hiển thị bố cục chỉ chữ."
+msgstr "Displayed beside the heading on the series page and as a thumbnail on /series/. Leave blank for a text-only layout."
+
+msgid "Trình độ"
+msgstr "Level"
+
+msgid "Không ghi"
+msgstr "Unspecified"
+
+msgid "Nhóm chủ đề"
+msgstr "Topic group"
+
+msgid "Vd: Lập trình, Ngoại ngữ…"
+msgstr "e.g. Engineering, Languages…"
+
+msgid "Dùng để gom nhóm trên trang tổng /series/. Để trống sẽ xếp vào nhóm \"Khác\"."
+msgstr "Used to group series on /series/. Leave blank to group under \"Other\"."
+
+msgid "Bài dự kiến (sắp viết)"
+msgstr "Planned posts (upcoming)"
+
+msgid "Liệt kê tiêu đề các bài chưa xuất bản (tối đa 30). Hiện mờ với nhãn \"Sắp viết\" trong mục lục, không có liên kết."
+msgstr "List titles of upcoming posts (up to 30). Shown dimmed with a \"Coming soon\" badge and no link."
+
+msgid "Tiêu đề bài sắp viết"
+msgstr "Upcoming post title"
+
+msgid "Bài dự kiến"
+msgstr "Planned post"
+
+msgid "%1$d/%2$d bài"
+msgstr "%1$d/%2$d posts"
+
+msgid "Bắt đầu đọc →"
+msgstr "Start reading →"
+
+msgid "← Tất cả chuỗi bài"
+msgstr "← All series"
+
+msgid "Mục lục chuỗi bài"
+msgstr "Series syllabus"
+
+msgid "Sắp viết"
+msgstr "Coming soon"
+
+msgid "Chuỗi bài này chưa có bài viết nào được xuất bản."
+msgstr "This series has no published posts yet."
+
+msgid "Bài %1$d/%2$d"
+msgstr "Part %1$d/%2$d"
+
+msgid "Mục lục chuỗi (%d bài)"
+msgstr "Series contents (%d parts)"
+
+msgid "Điều hướng chuỗi bài viết"
+msgstr "Series navigation"
+
+msgid "← Bài trước"
+msgstr "← Previous post"
+
+msgid "Bài sau →"
+msgstr "Next post →"
+
+msgid "Hoàn thành chuỗi bài"
+msgstr "Series completed"
+
+msgid "Bạn đã đọc hết chuỗi — xem các chuỗi khác →"
+msgstr "You finished this series — browse other series →"
+
+msgid "Số thứ tự bài viết"
+msgstr "Article order number"
+
+msgid "Để trống = theo ngày đăng"
+msgstr "Leave blank to sort by publish date"
+
+msgid "Tất cả chuỗi bài →"
+msgstr "All series →"

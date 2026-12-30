@@ -67,8 +67,7 @@ if (false === $cached_ids || !is_array($cached_ids)) {
         $query_args['orderby']        = 'post__in';
     } else {
         $query_args['posts_per_page'] = $count;
-        $query_args['orderby']        = 'date';
-        $query_args['order']          = 'DESC';
+        $query_args['orderby']        = ['menu_order' => 'ASC', 'date' => 'DESC'];
     }
 
     $id_q       = new \WP_Query($query_args);

@@ -101,19 +101,22 @@ class Paper
             return $this->title;
         }
 
-        $raw = $this->paper->title();
-        if ($raw === '') {
+        $raw   = $this->paper->title();
+        $title = '';
+        if ($raw !== '') {
+            $title = (string) preg_replace('/\s+/', ' ', $raw);
+            if (Settings::get('titles.capitalize_titles') === 'on') {
+                $title = mb_convert_case($title, MB_CASE_TITLE, 'UTF-8');
+            }
+            $title = wp_strip_all_tags(stripslashes($title), true);
+        }
+
+        $title = (string) apply_filters('laca_seo/frontend/title', $title);
+        if ($title === '') {
             $this->title = '';
             return '';
         }
 
-        $title = preg_replace('/\s+/', ' ', $raw);
-        if (Settings::get('titles.capitalize_titles') === 'on') {
-            $title = mb_convert_case($title, MB_CASE_TITLE, 'UTF-8');
-        }
-
-        $title = wp_strip_all_tags(stripslashes($title), true);
-        $title = (string) apply_filters('laca_seo/frontend/title', $title);
         $title = esc_html($title);
         $title = convert_smilies($title);
 
@@ -269,6 +272,13 @@ class Paper
 
         if (!empty($canonical_override)) {
             $canonical = $canonical_override;
+        }
+
+        $filtered = (string) apply_filters('laca_seo/frontend/canonical', (string) $canonical);
+        if ($filtered !== (string) $canonical) {
+            $canonical = $filtered;
+            $this->canonical['canonical_unpaged']     = $filtered;
+            $this->canonical['canonical_no_override'] = $filtered;
         }
 
         $this->canonical['canonical'] = $canonical;

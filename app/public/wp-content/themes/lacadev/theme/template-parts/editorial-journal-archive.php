@@ -147,6 +147,11 @@ $main_posts = !empty($wp_query->posts) && is_array($wp_query->posts) ? $wp_query
                 <div class="ed-wrap">
                     <div class="ed-section-head">
                         <h2 class="ed-h2"><?php esc_html_e('Series', 'laca'); ?></h2>
+                        <?php if (function_exists('laca_series_index_url')) : ?>
+                            <a class="ed-section-head__link" href="<?php echo esc_url(laca_series_index_url()); ?>">
+                                <?php esc_html_e('Tất cả chuỗi bài →', 'laca'); ?>
+                            </a>
+                        <?php endif; ?>
                     </div>
                     <div class="ed-craft-series-strip__grid">
                         <?php foreach ($series_terms as $s_term) :

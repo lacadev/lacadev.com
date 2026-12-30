@@ -34,6 +34,10 @@ function app_bootstrap_carbon_fields_register_fields() {
         include_once APP_APP_SETUP_DIR . 'category_meta.php';
     }
 
+    if (file_exists(APP_APP_SETUP_DIR . 'series_meta.php')) {
+        include_once APP_APP_SETUP_DIR . 'series_meta.php';
+    }
+
     if (file_exists(APP_APP_SETUP_DIR . 'contact_page_meta.php')) {
         include_once APP_APP_SETUP_DIR . 'contact_page_meta.php';
     }
@@ -42,9 +46,8 @@ function app_bootstrap_carbon_fields_register_fields() {
         include_once APP_APP_SETUP_DIR . 'post_trip_meta.php';
     }
 
-    if (file_exists(APP_APP_SETUP_DIR . 'post_series_meta.php')) {
-        include_once APP_APP_SETUP_DIR . 'post_series_meta.php';
-    }
+    // `_series_order` is now registered via `register_post_meta` + Gutenberg sidebar panel
+    // (`resources/scripts/editor/series-order-panel.js`) to avoid classic metabox overwrites.
 
     if (file_exists(APP_APP_SETUP_DIR . 'post_service_cta_meta.php')) {
         include_once APP_APP_SETUP_DIR . 'post_service_cta_meta.php';

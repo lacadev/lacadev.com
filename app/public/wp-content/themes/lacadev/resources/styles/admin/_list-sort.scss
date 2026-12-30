@@ -1,0 +1,172 @@
+// Admin drag-and-drop list sorting styles (`edit.php` + `term.php?taxonomy=series`)
+// Minimal editorial styling: 1px borders, no heavy shadows.
+
+.column-laca_sort_handle {
+  width: 40px;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+.column-laca_sort_order {
+  width: 72px;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+.laca-sort-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: #646970;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: -1px;
+  cursor: grab;
+  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+
+  &:hover {
+    color: #1d2327;
+    border-color: #c3c4c7;
+    background-color: #f6f7f7;
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #2271b1;
+    outline-offset: 1px;
+    color: #1d2327;
+  }
+
+  &--disabled {
+    cursor: default;
+    color: #c3c4c7;
+  }
+}
+
+.laca-sort-order-val {
+  display: inline-block;
+  min-width: 24px;
+  font-variant-numeric: tabular-nums;
+  color: #50575e;
+  font-weight: 500;
+}
+
+#the-list.is-laca-sorting-busy,
+.laca-series-sort-list.is-laca-sorting-busy {
+  opacity: 0.72;
+}
+
+tr.laca-sort-ghost,
+.laca-series-sort-item.laca-sort-ghost {
+  background-color: #f6f7f7 !important;
+  outline: 1px dashed #8c8f94;
+}
+
+tr.laca-sort-chosen,
+tr.laca-sort-dragging,
+.laca-series-sort-item.laca-sort-chosen,
+.laca-series-sort-item.laca-sort-dragging {
+  background-color: #fff !important;
+  outline: 1px solid #1d2327;
+  box-shadow: none;
+}
+
+.laca-sort-bar {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  margin-left: 8px;
+}
+
+.laca-sort-hint {
+  display: inline-block;
+  font-size: 12px;
+  color: #646970;
+  padding: 2px 8px;
+  border: 1px solid #dcdcde;
+  border-radius: 3px;
+  background-color: #f6f7f7;
+}
+
+.laca-sort-status {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #50575e;
+
+  &:empty {
+    display: none;
+  }
+
+  &.is-saving {
+    color: #646970;
+  }
+
+  &.is-saved {
+    color: #1d6b3c;
+  }
+
+  &.is-error {
+    color: #b32d2e;
+  }
+}
+
+// Series term edit screen sortable post list
+.laca-series-sort-wrap {
+  margin: 12px 0;
+  max-width: 680px;
+}
+
+.laca-series-sort-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.laca-series-sort-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #dcdcde;
+  background-color: #fff;
+}
+
+.laca-series-sort-item {
+  display: grid;
+  grid-template-columns: 36px 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e5e5e5;
+  margin: 0;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &__title {
+    font-weight: 500;
+    color: #1d2327;
+    text-decoration: none;
+
+    &:hover {
+      color: #2271b1;
+    }
+  }
+
+  &__meta {
+    font-size: 12px;
+    color: #646970;
+  }
+}

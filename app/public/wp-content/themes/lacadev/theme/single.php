@@ -41,7 +41,7 @@ $series_ctx = function_exists('laca_series_post_context') ? laca_series_post_con
                     <?php theContent(); ?>
                 </div>
 
-                <?php if (!empty($series_ctx['next'])) : ?>
+                <?php if (!empty($series_ctx)) : ?>
                     <?php get_template_part('template-parts/post-series-next', null, ['series_ctx' => $series_ctx]); ?>
                 <?php endif; ?>
 
