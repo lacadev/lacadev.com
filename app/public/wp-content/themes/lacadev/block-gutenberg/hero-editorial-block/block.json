@@ -1,10 +1,10 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"version": "1.0.0",
+	"version": "2.0.0",
 	"name": "lacadev/hero-editorial-block",
 	"title": "Editorial: Hero",
-	"description": "Khối mở đầu 2 cột kiểu editorial (chữ trái, ảnh 4:5 phải). Lưu ý SEO/A11y: chỉ dùng tối đa 1 khối H1 trên mỗi trang.",
+	"description": "Khối mở đầu trang chủ kiểu editorial với 6 bố cục tối giản (Căn giữa, Chia đôi, Chỉ chữ, Ảnh tràn viền, Chân dung, Ba khung ảnh). Lưu ý SEO/A11y: chỉ dùng tối đa 1 khối H1 trên mỗi trang.",
 	"category": "lacadev-blocks",
 	"icon": "align-pull-right",
 	"editorScript": "lacadev-block-hero-editorial-block-editor",
@@ -14,10 +14,50 @@
 		"hero",
 		"editorial",
 		"header",
-		"banner"
+		"banner",
+		"layout"
 	],
 	"textdomain": "laca",
 	"attributes": {
+		"layout": {
+			"type": "string",
+			"enum": [
+				"center",
+				"split",
+				"statement",
+				"fullbleed",
+				"portrait",
+				"triptych"
+			],
+			"default": "center"
+		},
+		"metaLine": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"textAlign": {
+			"type": "string",
+			"enum": [
+				"",
+				"left",
+				"center"
+			],
+			"default": ""
+		},
+		"portraitShape": {
+			"type": "string",
+			"enum": [
+				"circle",
+				"square"
+			],
+			"default": "circle"
+		},
+		"gallery": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		},
 		"eyebrow": {
 			"type": "string",
 			"default": "",
@@ -53,6 +93,15 @@
 			"translatable": true
 		},
 		"secondaryUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"linkText": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"linkUrl": {
 			"type": "string",
 			"default": ""
 		},
