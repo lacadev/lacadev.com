@@ -26666,3 +26666,454 @@ msgstr "Featured image removed."
 #: app/helpers/ajax.php
 msgid "Không thể gỡ ảnh đại diện."
 msgstr "Failed to remove featured image."
+
+#. translators: %s: menu item title
+#: theme/setup/walkers/Laca_Menu_Walker.php
+msgid "Mở menu con %s"
+msgstr "Open %s submenu"
+
+#. translators: %s: menu item title
+#: theme/setup/walkers/Laca_Menu_Walker.php
+msgid "Đóng menu con %s"
+msgstr "Close %s submenu"
+
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Góc nhỏ trên site"
+msgstr "Little corners of the site"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Chưa chọn trang hợp lệ nào cho Góc nhỏ. Hãy thêm mục trong thanh cài đặt bên phải — khối sẽ tự ẩn ngoài trang khi rỗng."
+msgstr "No valid pages selected yet. Add items in the sidebar settings — this block hides automatically on the frontend when empty."
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Viết vài dòng →"
+msgstr "Leave a note →"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Chưa có ghi chú đã duyệt nào ở trang Sổ lưu bút cho ngôn ngữ này. Khối sẽ tự ẩn ngoài trang."
+msgstr "No approved guestbook notes found for this language yet. This block hides automatically on the frontend."
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Dạo này"
+msgstr "Right now"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Xem /now →"
+msgstr "Read /now →"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Không tìm thấy trang /now hoặc khối /now chưa có mục nào. Khối này sẽ tự ẩn ngoài trang."
+msgstr "Could not find a /now page or its /now block has no items. This block hides automatically on the frontend."
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Cập nhật %s"
+msgstr "Updated %s"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Mẹo nhanh"
+msgstr "Quick tips"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Xem tất cả mẹo →"
+msgstr "All quick tips →"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Chưa có bài viết trong chuyên mục TIL đã chọn cho ngôn ngữ này. Khối sẽ tự ẩn ngoài trang."
+msgstr "No posts found in the selected TIL category for this language. This block hides automatically on the frontend."
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Khám phá"
+msgstr "Explore"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Những việc mình đang làm lúc này."
+msgstr "What I am working on right now."
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Đồ nghề và phần mềm hằng ngày."
+msgstr "Hardware and daily software setup."
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Kiểm tra website"
+msgstr "Website check"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Chấm nhanh 13 tiêu chí kỹ thuật."
+msgstr "Run a quick 13-point technical check."
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Để lại vài dòng ghi chú lên tường."
+msgstr "Pin a short note onto the wall."
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Cài đặt Góc nhỏ"
+msgstr "Explore Grid settings"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Số cột trên máy tính"
+msgstr "Desktop columns"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "4 cột"
+msgstr "4 columns"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "3 cột"
+msgstr "3 columns"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Danh sách trang (%d)"
+msgstr "Pages (%d)"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Xoá mục"
+msgstr "Remove item"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Chọn trang"
+msgstr "Select page"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Nhãn hiển thị (trống = tên trang)"
+msgstr "Display label (blank = page title)"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Mô tả 1 dòng (trống = mô tả trang)"
+msgstr "One-line description (blank = excerpt)"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Nhãn phụ nhỏ (tùy chọn)"
+msgstr "Small badge (optional)"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "+ Thêm trang"
+msgstr "+ Add page"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Bài mới nhất toàn site"
+msgstr "Latest post site-wide"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Ghé trạm"
+msgstr "Drop by"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Cảm ơn những bài viết chi tiết về WordPress và cung đường Tây Bắc."
+msgstr "Thanks for the detailed WordPress notes and Northwest road stories."
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Bạn đọc"
+msgstr "Reader"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Trang gọn, đọc rất dễ chịu. Chúc bạn thêm nhiều chuyến đi mới!"
+msgstr "Clean site, calm reading experience. Wishing you many more trips ahead!"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Khách ghé qua"
+msgstr "Visitor"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Cài đặt Sổ lưu bút"
+msgstr "Guestbook Wall settings"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Mô tả ngắn (tùy chọn)"
+msgstr "Short lead (optional)"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Số ghi chú hiển thị"
+msgstr "Number of notes"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Chữ nút viết lời nhắn"
+msgstr "Write note link text"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Liên kết chữ (tùy chọn)"
+msgstr "Text link (optional)"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Mình là ai →"
+msgstr "Who I am →"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Hiển thị dạng liên kết tối giản; có thể bỏ trống nút chính khi dùng liên kết chữ."
+msgstr "Renders as a minimal editorial text link; leave primary button blank when using this link."
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Đường dẫn liên kết chữ"
+msgstr "Text link URL"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Chế độ gọn (dùng trên trang chủ)"
+msgstr "Compact mode (for homepage)"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Giới hạn chiều cao bản đồ và ẩn danh sách tỉnh bên dưới."
+msgstr "Caps map height and hides the province list below."
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Chữ liên kết xem đầy đủ"
+msgstr "Full map link text"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Xem cả bản đồ →"
+msgstr "Open full map →"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Đường dẫn xem đầy đủ"
+msgstr "Full map link URL"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Bản đồ hành trình"
+msgstr "Travel map"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Những nơi mình đã đi qua"
+msgstr "Places I have been"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Dữ liệu tự động gom từ trường Tỉnh/thành của các bài Hành trình."
+msgstr "Automatically aggregated from the Province field of Journey posts."
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Bản đồ Việt Nam 34 tỉnh/thành cùng Hoàng Sa, Trường Sa và danh sách chuyến đi sẽ hiển thị ngoài trang."
+msgstr "The 34-province Vietnam map with Hoang Sa, Truong Sa and trip list will render on the frontend."
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Hoàn thiện bộ công cụ miễn phí và chuẩn bị nội dung mới cho site."
+msgstr "Finishing free tools and preparing new site content."
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Đang đọc"
+msgstr "Reading"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "A Philosophy of Software Design."
+msgstr "A Philosophy of Software Design."
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Tự động tìm trang có khối /now"
+msgstr "Auto-detect page with /now block"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Cài đặt Dạo này (/now)"
+msgstr "Now Teaser settings"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Trang nguồn /now"
+msgstr "Source /now page"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Tự động chuyển sang bản dịch theo ngôn ngữ hiện tại khi dùng Polylang."
+msgstr "Automatically resolves the translated page for the active Polylang language."
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Số mục hiển thị"
+msgstr "Number of items"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Chữ liên kết xem thêm"
+msgstr "View more link text"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "TIL"
+msgstr "TIL"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Tắt script wp-emoji mặc định bằng 3 dòng code"
+msgstr "Disable default wp-emoji scripts in 3 lines of code"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "1 phút đọc"
+msgstr "1 min read"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Bật no_found_rows cho WP_Query không phân trang"
+msgstr "Enable no_found_rows for non-paginated WP_Query"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Chỉ preload 2 file font chính dạng woff2"
+msgstr "Preload only the 2 primary woff2 font files"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "2 phút đọc"
+msgstr "2 min read"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Cài đặt Mẹo nhanh"
+msgstr "TIL Strip settings"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Slug chuyên mục TIL"
+msgstr "TIL category slug"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Mặc định dùng slug chuyên mục TIL (til)."
+msgstr "Defaults to the TIL category slug (til)."
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Số bài hiển thị"
+msgstr "Number of posts"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Editorial: Góc nhỏ trên site (Explore Grid)"
+msgstr "Editorial: Explore Grid"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Lưới 3 hoặc 4 cột kẻ mảnh 1px dẫn tới các trang góc nhỏ trên site (/now, /uses, công cụ, bản đồ, sổ lưu bút…), tự động đồng bộ bản dịch Polylang."
+msgstr "1px border-ruled 3 or 4 column grid linking to site corners (/now, /uses, tools, map, guestbook…), synced via Polylang."
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Editorial: Tường Sổ lưu bút (Guestbook Wall)"
+msgstr "Editorial: Guestbook Wall"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Hiển thị 3–9 ghi chú mới nhất đã duyệt từ trang Sổ lưu bút với đúng mẫu giấy, nét chữ tay và liên kết sang form viết lời nhắn."
+msgstr "Displays 3–9 latest approved notes from the Guestbook with matching paper, handwriting, and link to the composer."
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Editorial: Dạo này (/now Teaser)"
+msgstr "Editorial: Now Teaser (/now)"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Trích tự động 2–6 mục đầu từ trang /now kèm ngày cập nhật gần nhất và liên kết tới trang /now."
+msgstr "Automatically pulls the first 2–6 entries from /now with last updated date and link to /now."
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Editorial: Mẹo nhanh (TIL Strip)"
+msgstr "Editorial: TIL Strip"
+
+#: block-gutenberg (HUB-HOME-58)
+msgid "Hiển thị dải 3–8 bài mẹo nhanh (TIL) dạng thẻ chữ tối giản có số thứ tự, ngày đăng và thời gian đọc."
+msgstr "Displays a strip of 3–8 TIL posts as minimal numbered text cards with date and reading time."
+
+msgid "Bộ ba khung ảnh nổi bật"
+msgstr "Featured triptych photo gallery"
+
+msgid "Đổi ảnh"
+msgstr "Replace image"
+
+msgid "Chia đôi"
+msgstr "Split"
+
+msgid "Chỉ chữ"
+msgstr "Statement"
+
+msgid "Ảnh tràn viền"
+msgstr "Full-bleed"
+
+msgid "Chân dung"
+msgstr "Portrait"
+
+msgid "Ba khung ảnh"
+msgstr "Triptych"
+
+msgid "Bố cục"
+msgstr "Layout"
+
+msgid "Chọn bố cục Hero"
+msgstr "Choose Hero layout"
+
+msgid "Dòng phụ / vị trí (tùy chọn)"
+msgstr "Meta line / location (optional)"
+
+msgid "Vd: Đà Nẵng · viết từ 2018"
+msgstr "e.g. Da Nang · writing since 2018"
+
+msgid "Để trống sẽ không hiển thị."
+msgstr "Leave blank to hide."
+
+msgid "Căn lề chữ"
+msgstr "Text alignment"
+
+msgid "Mặc định theo bố cục"
+msgstr "Layout default"
+
+msgid "Hình dạng khung chân dung"
+msgstr "Portrait frame shape"
+
+msgid "Hình tròn"
+msgstr "Circle"
+
+msgid "Hình vuông bo góc"
+msgstr "Rounded square"
+
+msgid "Để trống sẽ ẩn nút chính."
+msgstr "Leave blank to hide the primary button."
+
+msgid "Ảnh Hero & Chú thích"
+msgstr "Hero image & caption"
+
+msgid "Ba khung ảnh (Triptych)"
+msgstr "Three frames (Triptych)"
+
+msgid "Khung ảnh %d"
+msgstr "Frame %d"
+
+msgid "Vd: Viết mã / Ghi chép / Hành trình"
+msgstr "e.g. Code / Notes / Journeys"
+
+msgid "Đường dẫn (tùy chọn)"
+msgstr "Link URL (optional)"
+
+msgid "Mô tả ảnh (alt)"
+msgstr "Image description (alt)"
+
+msgid "Hero: Căn giữa"
+msgstr "Hero: Centered"
+
+msgid "Chữ căn giữa cùng ảnh rộng 16:7 phía dưới."
+msgstr "Centered copy with a wide 16:7 image below."
+
+msgid "Hero: Chia đôi"
+msgstr "Hero: Split"
+
+msgid "Chữ trái căn đáy, ảnh dọc 4:5 bên phải theo lưới 12 cột."
+msgstr "Bottom-aligned copy on the left, 4:5 portrait image on the right in a 12-column grid."
+
+msgid "Hero: Chỉ chữ"
+msgstr "Hero: Statement"
+
+msgid "Tiêu đề khổ lớn tối giản, đường kẻ 1px và dòng giới thiệu 2 cột."
+msgstr "Minimalist large display title, 1px hairline rule, and 2-column intro row."
+
+msgid "Hero: Ảnh tràn viền"
+msgstr "Hero: Full-bleed"
+
+msgid "Ảnh 21:9 tràn hết chiều ngang màn hình, chữ 2 cột ngay dưới ảnh."
+msgstr "Edge-to-edge 21:9 image with 2-column copy underneath."
+
+msgid "Hero: Chân dung"
+msgstr "Hero: Portrait"
+
+msgid "Ảnh chân dung nhỏ phía trên đoạn giới thiệu ngắn kiểu lá thư."
+msgstr "Small portrait photo above a concise personal letter intro."
+
+msgid "Hero: Ba khung ảnh"
+msgstr "Hero: Triptych"
+
+msgid "Tiêu đề căn trái và 3 khung ảnh so le có nhãn và liên kết."
+msgstr "Left-aligned heading with 3 staggered photo frames, optional labels and links."
+
+msgctxt "block description"
+msgid "Khối mở đầu trang chủ kiểu editorial với 6 bố cục tối giản (Căn giữa, Chia đôi, Chỉ chữ, Ảnh tràn viền, Chân dung, Ba khung ảnh). Lưu ý SEO/A11y: chỉ dùng tối đa 1 khối H1 trên mỗi trang."
+msgstr "Editorial homepage hero block with 6 minimalist layouts (Centered, Split, Statement, Full-bleed, Portrait, Triptych). SEO/A11y note: use at most one H1 block per page."
+
+msgctxt "block keyword"
+msgid "layout"
+msgstr "layout"
+
+msgid "Chỉ lấy bài có ảnh đại diện"
+msgstr "Only include posts with a featured image"
+
+msgid "Tránh hiển thị khung rỗng khi bài mới nhất không có ảnh đại diện (ví dụ bài TIL)."
+msgstr "Prevents an empty frame when the latest post has no featured image (e.g. a TIL post)."
+
+msgid "Loại trừ chuyên mục (slug)"
+msgstr "Exclude categories (slug)"
+
+msgid "Các slug chuyên mục cần bỏ qua, cách nhau bằng dấu phẩy (vd: til)."
+msgstr "Comma-separated category slugs to skip (e.g. til)."

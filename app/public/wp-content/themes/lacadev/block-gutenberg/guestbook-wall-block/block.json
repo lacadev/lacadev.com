@@ -1,0 +1,67 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/guestbook-wall-block",
+	"title": "Editorial: Tường Sổ lưu bút (Guestbook Wall)",
+	"description": "Hiển thị 3–9 ghi chú mới nhất đã duyệt từ trang Sổ lưu bút với đúng mẫu giấy, nét chữ tay và liên kết sang form viết lời nhắn.",
+	"category": "lacadev-blocks",
+	"icon": "format-quote",
+	"editorScript": "lacadev-block-guestbook-wall-block-editor",
+	"style": "lacadev-block-guestbook-wall-block",
+	"keywords": [
+		"guestbook",
+		"notes",
+		"so luu but",
+		"wall",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"lead": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"count": {
+			"type": "number",
+			"default": 6
+		},
+		"buttonText": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"surface": {
+			"type": "string",
+			"default": "default"
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

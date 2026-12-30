@@ -59,6 +59,10 @@
 			"type": "string",
 			"default": "stack"
 		},
+		"surface": {
+			"type": "string",
+			"default": "default"
+		},
 		"__isPreview": {
 			"type": "boolean",
 			"default": false

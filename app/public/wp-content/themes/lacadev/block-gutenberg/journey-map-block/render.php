@@ -45,6 +45,9 @@ $pinned_max          = isset($attributes['pinnedMax'])
     : 12;
 $show_pinned_toggle  = array_key_exists('showPinnedToggle', $attributes) ? (bool) $attributes['showPinnedToggle'] : true;
 $pins_feature_usable = !($pinned_mode === 'off' && !$show_pinned_toggle);
+$is_compact          = !empty($attributes['compact']);
+$more_text           = isset($attributes['moreText']) ? trim((string) $attributes['moreText']) : '';
+$more_url            = isset($attributes['moreUrl']) ? trim((string) $attributes['moreUrl']) : '';
 
 $uid = function_exists('wp_unique_id') ? wp_unique_id('laca-jm-') : 'laca-jm-1';
 
@@ -477,6 +480,9 @@ $json_payload = [
 ];
 
 $classes = ['ed-section', 'block-journey-map'];
+if ($is_compact) {
+    $classes[] = 'block-journey-map--compact';
+}
 if ($surface === 'alt') {
     $classes[] = 'ed-section--alt';
 } elseif ($surface === 'ink') {
@@ -506,16 +512,23 @@ $unresolved_old = ($show_old_map && current_user_can('edit_posts') && !empty($da
     <script type="application/json" class="journey-map__data"><?php echo wp_json_encode($json_payload); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON payload inside application/json script ?></script>
 
     <div class="ed-wrap">
-        <?php if ($eyebrow !== '' || $title !== '' || $lead !== '') : ?>
-            <div class="journey-map__head">
-                <?php if ($eyebrow !== '') : ?>
-                    <p class="ed-eyebrow journey-map__eyebrow"><?php echo esc_html($eyebrow); ?></p>
-                <?php endif; ?>
-                <?php if ($title !== '') : ?>
-                    <h2 class="ed-h2 journey-map__title"><?php echo esc_html($title); ?></h2>
-                <?php endif; ?>
-                <?php if ($lead !== '') : ?>
-                    <p class="ed-lead journey-map__lead"><?php echo esc_html($lead); ?></p>
+        <?php if ($eyebrow !== '' || $title !== '' || $lead !== '' || ($more_text !== '' && $more_url !== '')) : ?>
+            <div class="journey-map__head-row<?php echo ($more_text !== '' && $more_url !== '') ? ' ed-section-head' : ''; ?>">
+                <div class="journey-map__head">
+                    <?php if ($eyebrow !== '') : ?>
+                        <p class="ed-eyebrow journey-map__eyebrow"><?php echo esc_html($eyebrow); ?></p>
+                    <?php endif; ?>
+                    <?php if ($title !== '') : ?>
+                        <h2 class="ed-h2 journey-map__title"><?php echo esc_html($title); ?></h2>
+                    <?php endif; ?>
+                    <?php if ($lead !== '') : ?>
+                        <p class="ed-lead journey-map__lead"><?php echo esc_html($lead); ?></p>
+                    <?php endif; ?>
+                </div>
+                <?php if ($more_text !== '' && $more_url !== '') : ?>
+                    <a class="ed-section-head__link" href="<?php echo esc_url($more_url); ?>">
+                        <?php echo esc_html($more_text); ?>
+                    </a>
                 <?php endif; ?>
             </div>
         <?php endif; ?>
@@ -703,25 +716,27 @@ $unresolved_old = ($show_old_map && current_user_can('edit_posts') && !empty($da
                     </p>
                 </div>
 
-                <div class="journey-map__list-wrap">
-                    <h3 class="ed-h3 journey-map__list-title"><?php esc_html_e('Danh sách tỉnh / thành đã đi qua', 'laca'); ?></h3>
-                    <ul class="journey-map__text-list" data-jm-chips>
-                        <?php foreach ($initial_chips as $chip) : ?>
-                            <li>
-                                <button
-                                    type="button"
-                                    class="journey-map__prov-btn"
-                                    data-jm-select="<?php echo esc_attr($chip['slug']); ?>"
-                                    data-name="<?php echo esc_attr($chip['name']); ?>"
-                                    aria-pressed="false"
-                                >
-                                    <span><?php echo esc_html($chip['name']); ?></span>
-                                    <span class="ed-meta"><?php echo esc_html((string) $chip['count']); ?></span>
-                                </button>
-                            </li>
-                        <?php endforeach; ?>
-                    </ul>
-                </div>
+                <?php if (!$is_compact) : ?>
+                    <div class="journey-map__list-wrap">
+                        <h3 class="ed-h3 journey-map__list-title"><?php esc_html_e('Danh sách tỉnh / thành đã đi qua', 'laca'); ?></h3>
+                        <ul class="journey-map__text-list" data-jm-chips>
+                            <?php foreach ($initial_chips as $chip) : ?>
+                                <li>
+                                    <button
+                                        type="button"
+                                        class="journey-map__prov-btn"
+                                        data-jm-select="<?php echo esc_attr($chip['slug']); ?>"
+                                        data-name="<?php echo esc_attr($chip['name']); ?>"
+                                        aria-pressed="false"
+                                    >
+                                        <span><?php echo esc_html($chip['name']); ?></span>
+                                        <span class="ed-meta"><?php echo esc_html((string) $chip['count']); ?></span>
+                                    </button>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
             </div>
         </div>
     </div>

@@ -65,4 +65,30 @@
       justify-content: flex-start;
     }
   }
+
+  &.ed-section--ink {
+    .cta-band__title {
+      color: $edOnBand;
+    }
+
+    .cta-band__desc {
+      color: $edOnBandMuted;
+    }
+
+    .ed-btn--primary {
+      background-color: $edOnBand;
+      border-color: $edOnBand;
+      color: $edBand;
+
+      &:hover {
+        background-color: $edAccent;
+        border-color: $edAccent;
+        color: $edOnAccent;
+      }
+
+      &:focus-visible {
+        @include ed-focus-ring-on-band;
+      }
+    }
+  }
 }

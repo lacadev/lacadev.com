@@ -1,0 +1,80 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
+
+.block-now-teaser {
+  &.ed-section {
+    padding-top: $edSpace6;
+    padding-bottom: $edSpace6;
+  }
+
+  .now-teaser {
+    &__head-copy {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace2;
+    }
+
+    &__eyebrow {
+      margin: 0;
+    }
+
+    &__updated {
+      margin: calc($edSpace4 * -1) 0 $edSpace6;
+      color: $edMuted;
+    }
+
+    &__list {
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid $edLine;
+    }
+
+    &__row {
+      display: grid;
+      grid-template-columns: minmax(rem(120), rem(200)) minmax(0, 1fr);
+      gap: $edSpace3 $edSpace7;
+      align-items: baseline;
+      padding: $edSpace4 0;
+      border-bottom: 1px solid $edLine;
+
+      @include mix.maxWidth($sm) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: $edSpace2;
+      }
+    }
+
+    &__label {
+      margin: 0;
+      color: $edMuted;
+    }
+
+    &__content {
+      margin: 0;
+
+      p {
+        @include ed-type(base);
+
+        margin: 0;
+        color: $edInk;
+        max-width: $edMeasure;
+      }
+    }
+  }
+
+  &.ed-section--ink {
+    .now-teaser__list,
+    .now-teaser__row {
+      border-color: color-mix(in srgb, #{$edOnBand} 18%, transparent);
+    }
+
+    .now-teaser__updated,
+    .now-teaser__label {
+      color: $edOnBandMuted;
+    }
+
+    .now-teaser__content p {
+      color: $edOnBand;
+    }
+  }
+}

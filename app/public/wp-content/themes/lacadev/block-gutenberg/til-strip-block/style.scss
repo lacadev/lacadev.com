@@ -1,0 +1,165 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
+
+.block-til-strip {
+  &.ed-section {
+    padding-top: $edSpace6;
+    padding-bottom: $edSpace6;
+  }
+
+  .til-strip {
+    &__head-copy {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace2;
+    }
+
+    &__eyebrow {
+      margin: 0;
+    }
+
+    &__scroller {
+      &:focus-visible {
+        @include ed-focus-ring;
+      }
+
+      @include mix.maxWidth($sm) {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: $edSpace2;
+      }
+    }
+
+    &__grid {
+      list-style: none;
+      margin: 0;
+      padding: 1px 0 0 1px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+      @include mix.maxWidth($md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      @include mix.maxWidth($sm) {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: $edSpace3;
+        padding: 0;
+      }
+    }
+
+    &__item {
+      display: flex;
+      border: 1px solid $edLine;
+      margin: -1px 0 0 -1px;
+
+      @include mix.maxWidth($sm) {
+        flex: 0 0 min(80vw, rem(290));
+        scroll-snap-align: start;
+        margin: 0;
+      }
+    }
+
+    &__link {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace3;
+      padding: $edSpace5;
+      color: $edInk;
+      text-decoration: none;
+      transition: background-color $edDurFast $edEase, color $edDurFast $edEase;
+
+      &:hover {
+        background-color: $edPaper;
+
+        .til-strip__title {
+          color: $edAccentText;
+        }
+      }
+
+      &:focus-visible {
+        @include ed-focus-ring;
+
+        outline-offset: -2px;
+      }
+    }
+
+    &__num {
+      color: $edMuted;
+      font-variant-numeric: tabular-nums;
+    }
+
+    &__title {
+      @include ed-type(h3);
+
+      font-size: $edFsBase;
+      line-height: 1.45;
+      margin: 0;
+      transition: color $edDurFast $edEase;
+
+      @include mix.limitLine(2);
+    }
+
+    &__meta {
+      margin: auto 0 0;
+      color: $edMuted;
+    }
+  }
+
+  &.ed-section--alt {
+    .til-strip__link:hover {
+      background-color: $edPaper;
+    }
+  }
+
+  &:not(.ed-section--alt, .ed-section--ink) {
+    .til-strip__link:hover {
+      background-color: $edPaperAlt;
+    }
+  }
+
+  &.ed-section--ink {
+    .til-strip__grid,
+    .til-strip__item {
+      border-color: color-mix(in srgb, #{$edOnBand} 18%, transparent);
+    }
+
+    .til-strip__link {
+      color: $edOnBand;
+
+      &:hover {
+        background-color: color-mix(in srgb, #{$edOnBand} 6%, transparent);
+
+        .til-strip__title {
+          color: $edAccent;
+        }
+      }
+
+      &:focus-visible {
+        @include ed-focus-ring-on-band;
+
+        outline-offset: -2px;
+      }
+    }
+
+    .til-strip__title {
+      color: $edOnBand;
+    }
+
+    .til-strip__num,
+    .til-strip__meta {
+      color: $edOnBandMuted;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block-til-strip .til-strip__link,
+  .block-til-strip .til-strip__title {
+    transition: none;
+  }
+}

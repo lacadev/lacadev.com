@@ -1,0 +1,66 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/now-teaser-block",
+	"title": "Editorial: Dạo này (/now Teaser)",
+	"description": "Trích tự động 2–6 mục đầu từ trang /now kèm ngày cập nhật gần nhất và liên kết tới trang /now.",
+	"category": "lacadev-blocks",
+	"icon": "clock",
+	"editorScript": "lacadev-block-now-teaser-block-editor",
+	"style": "lacadev-block-now-teaser-block",
+	"keywords": [
+		"now",
+		"teaser",
+		"status",
+		"currently",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"pageId": {
+			"type": "number",
+			"default": 0
+		},
+		"count": {
+			"type": "number",
+			"default": 4
+		},
+		"moreText": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"surface": {
+			"type": "string",
+			"default": "default"
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

@@ -46,8 +46,9 @@ $more_text = !empty($attributes['moreText'])
     ? (string) $attributes['moreText']
     : __('Xem tất cả', 'laca');
 
-$post_type = function_exists('laca_ed_blog_post_type') ? laca_ed_blog_post_type() : 'post';
-$taxonomy  = function_exists('laca_ed_blog_taxonomy') ? laca_ed_blog_taxonomy() : 'category';
+$post_type        = function_exists('laca_ed_blog_post_type') ? laca_ed_blog_post_type() : 'post';
+$taxonomy         = function_exists('laca_ed_blog_taxonomy') ? laca_ed_blog_taxonomy() : 'category';
+$exclude_featured = !empty($GLOBALS['laca_home_featured_id']) ? absint($GLOBALS['laca_home_featured_id']) : 0;
 
 $left_posts = [];
 $left_url   = '';
@@ -57,7 +58,7 @@ if ($left_slug !== '') {
         $t_link   = get_term_link($left_term);
         $left_url = is_wp_error($t_link) ? '' : (string) $t_link;
 
-        $left_q = new \WP_Query([
+        $left_args = [
             'post_type'              => $post_type,
             'post_status'            => 'publish',
             'posts_per_page'         => $left_count,
@@ -73,7 +74,11 @@ if ($left_slug !== '') {
                     'include_children' => true,
                 ],
             ],
-        ]);
+        ];
+        if ($exclude_featured > 0) {
+            $left_args['post__not_in'] = [$exclude_featured];
+        }
+        $left_q     = new \WP_Query($left_args);
         $left_posts = $left_q->posts;
     }
 }
@@ -88,7 +93,7 @@ if ($right_slug !== '') {
         $t_link     = get_term_link($right_term);
         $right_url  = is_wp_error($t_link) ? '' : (string) $t_link;
 
-        $right_q = new \WP_Query([
+        $right_args = [
             'post_type'              => $post_type,
             'post_status'            => 'publish',
             'posts_per_page'         => $right_count,
@@ -104,7 +109,11 @@ if ($right_slug !== '') {
                     'include_children' => true,
                 ],
             ],
-        ]);
+        ];
+        if ($exclude_featured > 0) {
+            $right_args['post__not_in'] = [$exclude_featured];
+        }
+        $right_q     = new \WP_Query($right_args);
         $right_posts = $right_q->posts;
     }
 }

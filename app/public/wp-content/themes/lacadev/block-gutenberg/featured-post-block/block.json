@@ -31,10 +31,22 @@
 			"type": "string",
 			"default": ""
 		},
+		"requireThumbnail": {
+			"type": "boolean",
+			"default": false
+		},
+		"excludeTerms": {
+			"type": "string",
+			"default": ""
+		},
 		"label": {
 			"type": "string",
 			"default": "",
 			"translatable": true
+		},
+		"surface": {
+			"type": "string",
+			"default": "default"
 		},
 		"__isPreview": {
 			"type": "boolean",

@@ -1,0 +1,62 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/explore-grid-block",
+	"title": "Editorial: Góc nhỏ trên site (Explore Grid)",
+	"description": "Lưới 3 hoặc 4 cột kẻ mảnh 1px dẫn tới các trang góc nhỏ trên site (/now, /uses, công cụ, bản đồ, sổ lưu bút…), tự động đồng bộ bản dịch Polylang.",
+	"category": "lacadev-blocks",
+	"icon": "grid-view",
+	"editorScript": "lacadev-block-explore-grid-block-editor",
+	"style": "lacadev-block-explore-grid-block",
+	"keywords": [
+		"explore",
+		"grid",
+		"links",
+		"goc nho",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"translatable": true
+		},
+		"columns": {
+			"type": "number",
+			"default": 4
+		},
+		"surface": {
+			"type": "string",
+			"default": "default"
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

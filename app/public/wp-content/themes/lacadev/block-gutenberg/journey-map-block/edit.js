@@ -8,6 +8,7 @@ import {
 	PanelBody,
 	RangeControl,
 	SelectControl,
+	TextControl,
 	ToggleControl,
 } from '@wordpress/components';
 
@@ -34,6 +35,9 @@ export default function Edit( { attributes, setAttributes } ) {
 		pinnedPerProvince = 1,
 		pinnedMax = 12,
 		showPinnedToggle = true,
+		compact = false,
+		moreText = '',
+		moreUrl = '',
 	} = attributes;
 
 	const blockProps = useBlockProps( {
@@ -129,6 +133,36 @@ export default function Edit( { attributes, setAttributes } ) {
 						checked={ !! showPinnedToggle }
 						onChange={ ( val ) =>
 							setAttributes( { showPinnedToggle: !! val } )
+						}
+					/>
+					<ToggleControl
+						label={ __(
+							'Chế độ gọn (dùng trên trang chủ)',
+							'laca'
+						) }
+						checked={ !! compact }
+						help={ __(
+							'Giới hạn chiều cao bản đồ và ẩn danh sách tỉnh bên dưới.',
+							'laca'
+						) }
+						onChange={ ( val ) =>
+							setAttributes( { compact: !! val } )
+						}
+					/>
+					<TextControl
+						label={ __( 'Chữ liên kết xem đầy đủ', 'laca' ) }
+						value={ moreText }
+						placeholder={ __( 'Xem cả bản đồ →', 'laca' ) }
+						onChange={ ( val ) =>
+							setAttributes( { moreText: val } )
+						}
+					/>
+					<TextControl
+						label={ __( 'Đường dẫn xem đầy đủ', 'laca' ) }
+						value={ moreUrl }
+						placeholder="/ban-do-hanh-trinh/"
+						onChange={ ( val ) =>
+							setAttributes( { moreUrl: val } )
 						}
 					/>
 					<ToggleControl

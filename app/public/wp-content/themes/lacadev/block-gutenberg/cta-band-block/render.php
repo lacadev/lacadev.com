@@ -53,9 +53,17 @@ $secondary_url  = !empty($attributes['secondaryUrl'])
     ? (string) $attributes['secondaryUrl']
     : home_url('/templates/');
 
-$layout = isset($attributes['layout']) && $attributes['layout'] === 'inline' ? 'inline' : 'stack';
+$layout  = isset($attributes['layout']) && $attributes['layout'] === 'inline' ? 'inline' : 'stack';
+$surface = isset($attributes['surface']) && in_array((string) $attributes['surface'], ['default', 'alt', 'ink'], true)
+    ? (string) $attributes['surface']
+    : 'default';
 
 $classes = ['ed-section', 'block-cta-band', 'block-cta-band--' . $layout];
+if ($surface === 'alt') {
+    $classes[] = 'ed-section--alt';
+} elseif ($surface === 'ink') {
+    $classes[] = 'ed-section--ink';
+}
 if (!empty($attributes['className'])) {
     $classes[] = sanitize_text_field((string) $attributes['className']);
 }

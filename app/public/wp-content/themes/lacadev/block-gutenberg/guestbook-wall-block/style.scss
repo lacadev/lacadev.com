@@ -1,0 +1,95 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
+
+// Note paper textures, handwriting typography, and signatures (.ed-gb-note)
+// are loaded globally from block-gutenberg/_shared/_editorial.scss — no duplication here.
+.block-guestbook-wall {
+  &.ed-section {
+    padding-top: $edSpace6;
+    padding-bottom: $edSpace6;
+  }
+
+  .gb-wall {
+    &__head-copy {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace2;
+    }
+
+    &__eyebrow {
+      margin: 0;
+    }
+
+    &__lead {
+      @include ed-type(base);
+
+      color: $edInkSoft;
+      max-width: $edMeasure;
+      margin: calc($edSpace4 * -1) 0 $edSpace6;
+    }
+
+    &__scroller {
+      &:focus-visible {
+        @include ed-focus-ring;
+      }
+
+      @include mix.maxWidth($sm) {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding: $edSpace3 $edSpace1 $edSpace4;
+        margin-inline: calc($edSpace1 * -1);
+      }
+    }
+
+    &__grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: $edSpace6;
+      align-items: start;
+      padding: $edSpace2 0;
+
+      @include mix.maxWidth($md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: $edSpace5;
+      }
+
+      @include mix.maxWidth($sm) {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: $edSpace4;
+        padding: 0;
+
+        .ed-gb-note {
+          flex: 0 0 min(82vw, rem(300));
+          scroll-snap-align: start;
+        }
+      }
+    }
+  }
+
+  .ed-gb-note {
+    transition: transform $edDurFast $edEase;
+
+    &:hover {
+      transform: rotate(0deg);
+    }
+  }
+
+  &.ed-section--ink {
+    .gb-wall__lead {
+      color: $edOnBandMuted;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block-guestbook-wall .ed-gb-note {
+    transition: none;
+
+    &:hover {
+      transform: rotate(var(--tilt, 0deg));
+    }
+  }
+}

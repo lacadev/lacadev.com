@@ -8,6 +8,7 @@ import {
 	PanelBody,
 	SelectControl,
 	TextControl,
+	ToggleControl,
 	Disabled,
 	Spinner,
 } from '@wordpress/components';
@@ -24,7 +25,10 @@ export default function Edit( { attributes, setAttributes } ) {
 		mode = 'latest-in-term',
 		postId = 0,
 		termSlug = '',
+		requireThumbnail = false,
+		excludeTerms = '',
 		label = '',
+		surface = 'default',
 	} = attributes;
 
 	const blockProps = useBlockProps();
@@ -83,6 +87,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ mode }
 						options={ [
 							{
+								label: __( 'Bài mới nhất toàn site', 'laca' ),
+								value: 'latest',
+							},
+							{
 								label: __(
 									'Bài mới nhất trong chuyên mục',
 									'laca'
@@ -96,6 +104,43 @@ export default function Edit( { attributes, setAttributes } ) {
 						] }
 						onChange={ ( val ) => setAttributes( { mode: val } ) }
 					/>
+
+					{ mode === 'latest' && (
+						<>
+							<ToggleControl
+								label={ __(
+									'Chỉ lấy bài có ảnh đại diện',
+									'laca'
+								) }
+								help={ __(
+									'Tránh hiển thị khung rỗng khi bài mới nhất không có ảnh đại diện (ví dụ bài TIL).',
+									'laca'
+								) }
+								checked={ Boolean( requireThumbnail ) }
+								onChange={ ( val ) =>
+									setAttributes( {
+										requireThumbnail: Boolean( val ),
+									} )
+								}
+							/>
+
+							<TextControl
+								label={ __(
+									'Loại trừ chuyên mục (slug)',
+									'laca'
+								) }
+								value={ excludeTerms }
+								placeholder="til"
+								help={ __(
+									'Các slug chuyên mục cần bỏ qua, cách nhau bằng dấu phẩy (vd: til).',
+									'laca'
+								) }
+								onChange={ ( val ) =>
+									setAttributes( { excludeTerms: val } )
+								}
+							/>
+						</>
+					) }
 
 					{ mode === 'latest-in-term' && (
 						<TextControl
@@ -129,6 +174,28 @@ export default function Edit( { attributes, setAttributes } ) {
 						placeholder={ __( 'Bài nổi bật', 'laca' ) }
 						help={ __( 'Để trống sẽ ẩn nhãn.', 'laca' ) }
 						onChange={ ( val ) => setAttributes( { label: val } ) }
+					/>
+
+					<SelectControl
+						label={ __( 'Màu nền khối', 'laca' ) }
+						value={ surface }
+						options={ [
+							{
+								label: __( 'Nền giấy trắng', 'laca' ),
+								value: 'default',
+							},
+							{
+								label: __( 'Nền giấy phụ (--alt)', 'laca' ),
+								value: 'alt',
+							},
+							{
+								label: __( 'Nền mực tối (--ink)', 'laca' ),
+								value: 'ink',
+							},
+						] }
+						onChange={ ( val ) =>
+							setAttributes( { surface: val } )
+						}
 					/>
 				</PanelBody>
 			</InspectorControls>

@@ -65,6 +65,19 @@
 		"showPinnedToggle": {
 			"type": "boolean",
 			"default": true
+		},
+		"compact": {
+			"type": "boolean",
+			"default": false
+		},
+		"moreText": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"moreUrl": {
+			"type": "string",
+			"default": ""
 		}
 	},
 	"supports": {

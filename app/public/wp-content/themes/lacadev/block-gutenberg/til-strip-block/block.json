@@ -1,0 +1,66 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"name": "lacadev/til-strip-block",
+	"title": "Editorial: Mẹo nhanh (TIL Strip)",
+	"description": "Hiển thị dải 3–8 bài mẹo nhanh (TIL) dạng thẻ chữ tối giản có số thứ tự, ngày đăng và thời gian đọc.",
+	"category": "lacadev-blocks",
+	"icon": "lightbulb",
+	"editorScript": "lacadev-block-til-strip-block-editor",
+	"style": "lacadev-block-til-strip-block",
+	"keywords": [
+		"til",
+		"tips",
+		"meo",
+		"strip",
+		"editorial"
+	],
+	"textdomain": "laca",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"termSlug": {
+			"type": "string",
+			"default": "til"
+		},
+		"count": {
+			"type": "number",
+			"default": 6
+		},
+		"moreText": {
+			"type": "string",
+			"default": "",
+			"translatable": true
+		},
+		"surface": {
+			"type": "string",
+			"default": "default"
+		},
+		"__isPreview": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"example": {
+		"attributes": {
+			"__isPreview": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	}
+}

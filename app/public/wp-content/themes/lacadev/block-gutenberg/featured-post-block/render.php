@@ -13,10 +13,18 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$mode      = isset($attributes['mode']) && $attributes['mode'] === 'manual' ? 'manual' : 'latest-in-term';
-$post_id   = !empty($attributes['postId']) ? absint($attributes['postId']) : 0;
-$term_slug = !empty($attributes['termSlug']) ? sanitize_title((string) $attributes['termSlug']) : '';
-$label     = isset($attributes['label']) ? trim((string) $attributes['label']) : '';
+$attributes = isset($attributes) && is_array($attributes) ? $attributes : [];
+
+$raw_mode          = isset($attributes['mode']) ? (string) $attributes['mode'] : 'latest-in-term';
+$mode              = in_array($raw_mode, ['manual', 'latest', 'latest-in-term'], true) ? $raw_mode : 'latest-in-term';
+$post_id           = !empty($attributes['postId']) ? absint($attributes['postId']) : 0;
+$term_slug         = !empty($attributes['termSlug']) ? sanitize_title((string) $attributes['termSlug']) : '';
+$require_thumbnail = !empty($attributes['requireThumbnail']);
+$exclude_terms_raw = isset($attributes['excludeTerms']) ? trim((string) $attributes['excludeTerms']) : '';
+$label             = isset($attributes['label']) ? trim((string) $attributes['label']) : '';
+$surface   = isset($attributes['surface']) && in_array((string) $attributes['surface'], ['default', 'alt', 'ink'], true)
+    ? (string) $attributes['surface']
+    : 'default';
 
 $post_type = function_exists('laca_ed_blog_post_type') ? laca_ed_blog_post_type() : 'post';
 $taxonomy  = function_exists('laca_ed_blog_taxonomy') ? laca_ed_blog_taxonomy() : 'category';
@@ -39,7 +47,54 @@ if ($mode === 'manual' && $post_id > 0) {
         'update_post_term_cache' => true,
     ];
 
-    if ($term_slug !== '') {
+    if ($mode === 'latest') {
+        if ($require_thumbnail) {
+            $query_args['meta_query'] = [
+                [
+                    'key'     => '_thumbnail_id',
+                    'value'   => 0,
+                    'compare' => '>',
+                    'type'    => 'NUMERIC',
+                ],
+            ];
+        }
+
+        if ($exclude_terms_raw !== '') {
+            $exclude_ids = [];
+            $curr_lang   = function_exists('pll_current_language') ? (string) pll_current_language() : '';
+            foreach (explode(',', $exclude_terms_raw) as $raw_slug) {
+                $slug = sanitize_title(trim($raw_slug));
+                if ($slug === '') {
+                    continue;
+                }
+                $term = get_term_by('slug', $slug, $taxonomy);
+                if (!$term instanceof \WP_Term) {
+                    continue;
+                }
+                $tid = (int) $term->term_id;
+                if ($tid > 0) {
+                    $exclude_ids[$tid] = $tid;
+                    if ($curr_lang !== '' && function_exists('pll_get_term')) {
+                        $tr_id = (int) pll_get_term($tid, $curr_lang);
+                        if ($tr_id > 0) {
+                            $exclude_ids[$tr_id] = $tr_id;
+                        }
+                    }
+                }
+            }
+            if (!empty($exclude_ids)) {
+                $query_args['tax_query'] = [
+                    [
+                        'taxonomy'         => $taxonomy,
+                        'field'            => 'term_id',
+                        'terms'            => array_values($exclude_ids),
+                        'operator'         => 'NOT IN',
+                        'include_children' => true,
+                    ],
+                ];
+            }
+        }
+    } elseif ($term_slug !== '') {
         $query_args['tax_query'] = [
             [
                 'taxonomy'         => $taxonomy,
@@ -64,6 +119,7 @@ if (!$target_post instanceof \WP_Post) {
 }
 
 $pid          = (int) $target_post->ID;
+$GLOBALS['laca_home_featured_id'] = $pid;
 $permalink    = get_permalink($pid);
 $post_title   = get_the_title($pid);
 $excerpt      = wp_trim_words(wp_strip_all_tags((string) get_the_excerpt($pid)), 30, '…');
@@ -93,6 +149,11 @@ $meta_line = $location !== ''
 $thumb_id = (int) get_post_thumbnail_id($pid);
 
 $classes = ['ed-section', 'block-featured-post'];
+if ($surface === 'alt') {
+    $classes[] = 'ed-section--alt';
+} elseif ($surface === 'ink') {
+    $classes[] = 'ed-section--ink';
+}
 if (!empty($attributes['className'])) {
     $classes[] = sanitize_text_field((string) $attributes['className']);
 }

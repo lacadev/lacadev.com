@@ -932,6 +932,58 @@
       }
     }
   }
+
+  .journey-map__head-row.ed-section-head {
+    align-items: flex-end;
+
+    .journey-map__head {
+      margin-bottom: 0;
+    }
+  }
+
+  &.block-journey-map--compact.ed-section {
+    padding-top: $edSpace6;
+    padding-bottom: $edSpace6;
+  }
+
+  &.block-journey-map--compact {
+
+    .journey-map__head {
+      margin-bottom: $edSpace4;
+    }
+
+    .journey-map__stats {
+      margin-bottom: $edSpace4;
+    }
+
+    .journey-map__layout {
+      gap: $edSpace4;
+    }
+
+    .journey-map__stage.has-pinned-photos {
+      padding-block: rem(16);
+
+      @include mix.maxWidth($md) {
+        padding-block: 0;
+      }
+    }
+
+    .journey-map__stage .vn-map__svg {
+      height: min(400px, 46vh);
+
+      @include mix.maxWidth($sm) {
+        height: clamp(320px, 50vh, 400px);
+      }
+    }
+
+    .journey-map__side {
+      gap: 0;
+    }
+
+    .journey-map__panel:has(> .journey-map__panel-empty) {
+      display: none;
+    }
+  }
 }
 
 html[data-theme="dark"] {

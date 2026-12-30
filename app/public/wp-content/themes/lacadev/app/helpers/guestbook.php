@@ -489,6 +489,7 @@ if (!function_exists('laca_guestbook_page_query')) {
         $total = (int) get_comments([
             'post_id' => $post_id,
             'status'  => 'approve',
+            'parent'  => 0,
             'count'   => true,
         ]);
 
@@ -498,12 +499,13 @@ if (!function_exists('laca_guestbook_page_query')) {
 
         $raw_notes = $total > 0
             ? get_comments([
-                'post_id'               => $post_id,
-                'status'                => 'approve',
-                'orderby'               => 'comment_date_gmt',
-                'order'                 => 'DESC',
-                'number'                => $per_page,
-                'offset'                => $offset,
+                'post_id'                   => $post_id,
+                'status'                    => 'approve',
+                'parent'                    => 0,
+                'orderby'                   => 'comment_date_gmt',
+                'order'                     => 'DESC',
+                'number'                    => $per_page,
+                'offset'                    => $offset,
                 'update_comment_meta_cache' => false,
             ])
             : [];
@@ -1112,3 +1114,216 @@ add_action('manage_comments_custom_column', static function (string $column, str
         }
     }
 }, 10, 2);
+
+if (!function_exists('laca_guestbook_sig_styles_payload')) {
+    /**
+     * Build resolved font-stack payload for stylized signature presets (`sig-1..3`).
+     *
+     * @return array<string, array{font: string, stack: string, weight: int}>
+     */
+    function laca_guestbook_sig_styles_payload(): array
+    {
+        static $cached = null;
+        if (is_array($cached)) {
+            return $cached;
+        }
+        $payload = [];
+        foreach (laca_guestbook_sig_styles() as $sk => $sdef) {
+            $sf           = (string) ($sdef['font'] ?? '');
+            $payload[$sk] = [
+                'font'   => $sf,
+                'stack'  => function_exists('laca_display_font_stack') ? laca_display_font_stack($sf) : '',
+                'weight' => function_exists('laca_display_font_weight') ? laca_display_font_weight($sf) : 400,
+            ];
+        }
+        $cached = $payload;
+        return $cached;
+    }
+}
+
+if (!function_exists('laca_guestbook_find_page_id')) {
+    /**
+     * Locate the published Guestbook page ID for the current (or specified) language.
+     */
+    function laca_guestbook_find_page_id(string $lang = ''): int
+    {
+        static $memo = [];
+        $target_lang = $lang !== ''
+            ? $lang
+            : (function_exists('pll_current_language') ? (string) pll_current_language() : '');
+
+        if (array_key_exists($target_lang, $memo)) {
+            return $memo[$target_lang];
+        }
+
+        $pages = get_posts([
+            'post_type'              => 'page',
+            'post_status'            => 'publish',
+            'posts_per_page'         => 1,
+            'fields'                 => 'ids',
+            'no_found_rows'          => true,
+            'ignore_sticky_posts'    => true,
+            'update_post_meta_cache' => false,
+            'update_post_term_cache' => false,
+            'meta_key'               => '_wp_page_template',
+            'meta_value'             => 'page_templates/template-guestbook.php',
+            'lang'                   => $target_lang !== '' ? $target_lang : '',
+        ]);
+
+        $found = !empty($pages) ? (int) $pages[0] : 0;
+
+        if ($found === 0 && $target_lang !== '') {
+            $fallback = get_posts([
+                'post_type'              => 'page',
+                'post_status'            => 'publish',
+                'posts_per_page'         => 1,
+                'fields'                 => 'ids',
+                'no_found_rows'          => true,
+                'ignore_sticky_posts'    => true,
+                'update_post_meta_cache' => false,
+                'update_post_term_cache' => false,
+                'meta_key'               => '_wp_page_template',
+                'meta_value'             => 'page_templates/template-guestbook.php',
+                'lang'                   => '',
+            ]);
+            if (!empty($fallback)) {
+                $base_id = (int) $fallback[0];
+                if (function_exists('pll_get_post')) {
+                    $tr_id = (int) pll_get_post($base_id, $target_lang);
+                    if ($tr_id > 0 && get_post_status($tr_id) === 'publish') {
+                        $found = $tr_id;
+                    }
+                }
+            }
+        }
+
+        $memo[$target_lang] = $found;
+        return $found;
+    }
+}
+
+if (!function_exists('laca_guestbook_render_note')) {
+    /**
+     * Render a single Guestbook note `<article class="ed-gb-note ...">…</article>`.
+     * Shared by `theme/page_templates/template-guestbook.php` and `lacadev/guestbook-wall-block`
+     * so markup stays 100% identical across the wall page and embedded blocks.
+     *
+     * @param \WP_Comment                                                     $note               Approved guestbook comment.
+     * @param array<string, array{font: string, stack: string, weight: int}> $sig_styles_payload Optional precomputed signature style payload.
+     */
+    function laca_guestbook_render_note(\WP_Comment $note, array $sig_styles_payload = []): string
+    {
+        if (empty($sig_styles_payload)) {
+            $sig_styles_payload = laca_guestbook_sig_styles_payload();
+        }
+
+        $style = laca_guestbook_note_style($note);
+
+        $edge_cls   = (!empty($style['edge']) && $style['edge'] === 'b') ? ' ed-gb-note--edge-b' : '';
+        $hand_cls   = '';
+        $card_style = sprintf('--tilt:%ddeg;', (int) $style['tilt']);
+
+        if ($style['hand'] !== '' && $style['hand'] !== 'print' && function_exists('laca_display_font_stack')) {
+            $h_stack = laca_display_font_stack($style['hand']);
+            if ($h_stack !== '') {
+                $h_weight    = function_exists('laca_display_font_weight') ? laca_display_font_weight($style['hand']) : 400;
+                $hand_cls    = ' ed-gb-note--hand';
+                $card_style .= sprintf('--gb-hand-font:%s;--gb-hand-weight:%d;', $h_stack, $h_weight);
+            }
+        }
+
+        $title_cls   = ['ed-gb-note__title'];
+        $title_style = '';
+        if ($style['title'] !== '' && $style['font'] !== '' && function_exists('laca_display_font_stack')) {
+            $f_stack = laca_display_font_stack($style['font']);
+            if ($f_stack !== '') {
+                $f_weight    = function_exists('laca_display_font_weight') ? laca_display_font_weight($style['font']) : 400;
+                $f_thin      = function_exists('laca_display_font_is_thin') ? laca_display_font_is_thin($style['font']) : false;
+                $title_cls[] = 'has-laca-font';
+                if ($f_thin) {
+                    $title_cls[] = 'has-laca-font--thin';
+                }
+                $title_style = sprintf(
+                    ' style="--laca-font:%s;--laca-font-weight:%d;"',
+                    esc_attr($f_stack),
+                    $f_weight
+                );
+            }
+        }
+
+        $author_name  = trim((string) $note->comment_author);
+        $date_display = (string) get_comment_date('d/m/Y', $note);
+        $date_iso     = (string) get_comment_date('Y-m-d', $note);
+        $dateline     = laca_guestbook_format_dateline_html($style['place'], $date_display, $date_iso);
+
+        $sig_mode      = $style['sig'];
+        $verified_path = $sig_mode === 'draw' ? laca_guestbook_sanitize_sig_path($style['sig_path']) : '';
+        if ($sig_mode === 'draw' && $verified_path === '') {
+            $sig_mode = 'name';
+        }
+
+        ob_start();
+        ?>
+        <article
+            class="ed-gb-note ed-gb-note--<?php echo esc_attr($style['paper']); ?> ed-gb-note--align-<?php echo esc_attr($style['align']); ?><?php echo esc_attr($edge_cls . $hand_cls); ?>"
+            style="<?php echo esc_attr($card_style); ?>"
+        >
+            <span class="ed-gb-note__paper" aria-hidden="true"></span>
+            <span class="ed-gb-note__ornament" aria-hidden="true"></span>
+            <?php if ($style['title'] !== '') : ?>
+                <h3 class="<?php echo esc_attr(implode(' ', $title_cls)); ?>"<?php echo $title_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+                    <?php echo esc_html($style['title']); ?>
+                </h3>
+            <?php endif; ?>
+
+            <p class="ed-gb-note__text">
+                <?php echo nl2br(esc_html(trim((string) $note->comment_content))); ?>
+            </p>
+
+            <footer class="ed-gb-note__foot">
+                <p class="ed-gb-note__dateline">
+                    <?php echo $dateline; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside laca_guestbook_format_dateline_html ?>
+                </p>
+                <div class="ed-gb-note__signoff">
+                    <?php if ($sig_mode === 'draw') :
+                        /* translators: %s: author name */
+                        $sig_aria = sprintf(__('Chữ ký của %s', 'laca'), $author_name);
+                        ?>
+                        <svg
+                            class="ed-gb-note__sig"
+                            viewBox="0 0 300 100"
+                            role="img"
+                            aria-label="<?php echo esc_attr($sig_aria); ?>"
+                        >
+                            <path
+                                d="<?php echo esc_attr($verified_path); ?>"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2.2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+                        <strong class="ed-gb-note__author ed-gb-note__author--sub"><?php echo esc_html($author_name); ?></strong>
+                    <?php elseif ($sig_mode === 'style') :
+                        $st_key  = $style['sig_style'];
+                        $st_info = $sig_styles_payload[$st_key] ?? ($sig_styles_payload['sig-1'] ?? ['stack' => '', 'weight' => 400]);
+                        ?>
+                        <strong
+                            class="ed-gb-sig-styled ed-gb-sig-styled--<?php echo esc_attr($st_key); ?>"
+                            style="--gb-sig-font:<?php echo esc_attr((string) $st_info['stack']); ?>;--gb-sig-weight:<?php echo esc_attr((string) $st_info['weight']); ?>;"
+                        >
+                            <?php echo esc_html($author_name); ?>
+                        </strong>
+                    <?php else : ?>
+                        <strong class="ed-gb-note__author">
+                            <span class="ed-gb-note__dash" aria-hidden="true">— </span><?php echo esc_html($author_name); ?>
+                        </strong>
+                    <?php endif; ?>
+                </div>
+            </footer>
+        </article>
+        <?php
+        return (string) ob_get_clean();
+    }
+}

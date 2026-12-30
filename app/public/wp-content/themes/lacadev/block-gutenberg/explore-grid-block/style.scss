@@ -1,0 +1,213 @@
+@use "../../resources/styles/theme/abstracts/variables" as *;
+@use "../../resources/styles/theme/abstracts/mixin" as mix;
+@use "../_shared/editorial-mixins" as *;
+
+.block-explore-grid {
+  &.ed-section {
+    padding-top: $edSpace6;
+    padding-bottom: $edSpace6;
+  }
+
+  .explore-grid {
+    &__head-copy {
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace2;
+    }
+
+    &__eyebrow {
+      margin: 0;
+    }
+
+    &__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      border-top: 1px solid $edLine;
+      border-left: 1px solid $edLine;
+
+      &--cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+
+        @include mix.maxWidth($md) {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      &--cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        @include mix.maxWidth($md) {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    }
+
+    &__item {
+      display: flex;
+      border-right: 1px solid $edLine;
+      border-bottom: 1px solid $edLine;
+    }
+
+    &__link {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: $edSpace2;
+      padding: $edSpace5;
+      min-height: rem(112);
+      color: $edInk;
+      text-decoration: none;
+      transition: background-color $edDurFast $edEase, color $edDurFast $edEase;
+
+      @include mix.maxWidth($sm) {
+        padding: $edSpace4;
+        min-height: auto;
+      }
+
+      &:hover {
+        background-color: $edPaper;
+
+        .explore-grid__label {
+          color: $edAccentText;
+        }
+
+        .explore-grid__arrow {
+          color: $edAccentText;
+          transform: translateX(3px);
+        }
+      }
+
+      &:focus-visible {
+        @include ed-focus-ring;
+
+        outline-offset: -2px;
+      }
+    }
+
+    &__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: $edSpace2;
+    }
+
+    &__title-wrap {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: $edSpace2;
+      min-width: 0;
+    }
+
+    &__label {
+      font-family: $edFontDisplay;
+      font-size: $edFsBase;
+      font-weight: $semiBold;
+      line-height: 1.35;
+      color: $edInk;
+      transition: color $edDurFast $edEase;
+    }
+
+    &__badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: $edFontDisplay;
+      font-size: $edFs2xs;
+      font-weight: $medium;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: $edMuted;
+
+      &::before {
+        content: "·";
+        margin-right: rem(4);
+        color: $edMuted;
+      }
+    }
+
+    &__arrow {
+      flex-shrink: 0;
+      font-family: $edFontDisplay;
+      font-size: $edFsBase;
+      line-height: 1;
+      color: $edMuted;
+      transition: transform $edDurFast $edEase, color $edDurFast $edEase;
+    }
+
+    &__desc {
+      @include ed-type(sm);
+
+      color: $edInkSoft;
+      margin: 0;
+
+      @include mix.limitLine(2);
+
+      @include mix.maxWidth($sm) {
+        display: none;
+      }
+    }
+  }
+
+  &.ed-section--alt {
+    .explore-grid__link:hover {
+      background-color: $edPaper;
+    }
+  }
+
+  &:not(.ed-section--alt, .ed-section--ink) {
+    .explore-grid__link:hover {
+      background-color: $edPaperAlt;
+    }
+  }
+
+  &.ed-section--ink {
+    .explore-grid__list,
+    .explore-grid__item {
+      border-color: color-mix(in srgb, #{$edOnBand} 18%, transparent);
+    }
+
+    .explore-grid__link {
+      color: $edOnBand;
+
+      &:hover {
+        background-color: color-mix(in srgb, #{$edOnBand} 6%, transparent);
+
+        .explore-grid__label,
+        .explore-grid__arrow {
+          color: $edAccent;
+        }
+      }
+
+      &:focus-visible {
+        @include ed-focus-ring-on-band;
+
+        outline-offset: -2px;
+      }
+    }
+
+    .explore-grid__label {
+      color: $edOnBand;
+    }
+
+    .explore-grid__desc,
+    .explore-grid__badge,
+    .explore-grid__arrow {
+      color: $edOnBandMuted;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block-explore-grid .explore-grid__link,
+  .block-explore-grid .explore-grid__label,
+  .block-explore-grid .explore-grid__arrow {
+    transition: none;
+  }
+
+  .block-explore-grid .explore-grid__link:hover .explore-grid__arrow {
+    transform: none;
+  }
+}
