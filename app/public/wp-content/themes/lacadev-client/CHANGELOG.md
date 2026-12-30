@@ -1,5 +1,11 @@
 # Nhật ký thay đổi (Changelog)
 
+## [3.10.13] - 2026-12-30
+
+### Giao diện
+- **Thẻ theme ở Giao diện → Giao diện**: tên theme hiện đầy đủ trên dòng riêng, nút Kích hoạt/Xem trước ở dòng dưới, ảnh đúng tỉ lệ 4:3, theme đang dùng có viền đậm và nhãn "Đang kích hoạt". "Thông tin về giao diện" chỉ hiện khi rê chuột.
+- Ảnh đại diện theme (`screenshot.png`) mới, 1200×900, nhẹ hơn (1.8 MB → 7 KB).
+
 ## [3.10.12] - 2026-12-30
 
 ### Thay đổi
