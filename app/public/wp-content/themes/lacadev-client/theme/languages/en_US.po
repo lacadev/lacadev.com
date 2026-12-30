@@ -19204,3 +19204,6 @@ msgstr " and "
 
 msgid "Đóng cửa"
 msgstr "Closed"
+
+msgid "Không thể cập nhật giao diện. Vui lòng thử lại."
+msgstr "Unable to update the theme. Please try again."

@@ -123,10 +123,9 @@ class Optimize
     public function enableInstantPage()
     {
         add_action('wp_enqueue_scripts', function () {
-            $dir = function_exists('lacaThemeRootDir') ? \lacaThemeRootDir() . '/dist/' : dirname(get_stylesheet_directory()) . '/dist/';
-            $uri = function_exists('lacaDistUrl') ? \lacaDistUrl('instantpage.js') : dirname(get_stylesheet_directory_uri()) . '/dist/instantpage.js';
-            if (file_exists($dir . 'instantpage.js')) {
-                wp_enqueue_script('instantpage', $uri, [], '5.7.0', true);
+            $asset = function_exists('lacaParentAsset') ? \lacaParentAsset('instantpage.js') : null;
+            if ($asset) {
+                wp_enqueue_script('instantpage', $asset['url'], [], '5.7.0', true);
             }
         });
     }
@@ -134,10 +133,9 @@ class Optimize
     public function enableSmoothScroll()
     {
         add_action('wp_enqueue_scripts', function () {
-            $dir = function_exists('lacaThemeRootDir') ? \lacaThemeRootDir() . '/dist/' : dirname(get_stylesheet_directory()) . '/dist/';
-            $uri = function_exists('lacaDistUrl') ? \lacaDistUrl('smooth-scroll.min.js') : dirname(get_stylesheet_directory_uri()) . '/dist/smooth-scroll.min.js';
-            if (file_exists($dir . 'smooth-scroll.min.js')) {
-                wp_enqueue_script('smooth-scroll', $uri, [], '1.4.16', true);
+            $asset = function_exists('lacaParentAsset') ? \lacaParentAsset('smooth-scroll.min.js') : null;
+            if ($asset) {
+                wp_enqueue_script('smooth-scroll', $asset['url'], [], '1.4.16', true);
             }
         });
     }

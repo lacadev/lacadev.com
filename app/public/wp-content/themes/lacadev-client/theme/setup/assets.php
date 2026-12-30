@@ -13,12 +13,13 @@ use WPEmergeTheme\Facades\Assets;
  */
 function app_action_theme_enqueue_assets()
 {
-    $version = wp_get_theme()->get('Version');
+    $version        = wp_get_theme()->get('Version');
     $theme_root_dir = dirname(get_stylesheet_directory());
     $theme_root_uri = dirname(get_stylesheet_directory_uri());
-    
-    $dist_path = $theme_root_dir . '/dist/';
-    $dist_url  = $theme_root_uri . '/dist/';
+    $parent_dist    = trailingslashit(lacaDistDir());
+
+    $child_dist_path = $theme_root_dir . '/dist/';
+    $child_dist_url  = $theme_root_uri . '/dist/';
 
     /**
      * Enqueue the built-in comment-reply script for singular pages.
@@ -30,59 +31,78 @@ function app_action_theme_enqueue_assets()
     /**
      * Critical JS (inline or very small) - load in head for critical functionality
      */
-    if (file_exists($dist_path . 'critical.js')) {
-        wp_enqueue_script('theme-critical-js', $dist_url . 'critical.js', [], $version, false);
+    $criticalJs = lacaParentAsset('critical.js');
+    if ($criticalJs) {
+        wp_enqueue_script('theme-critical-js', $criticalJs['url'], [], (string) $criticalJs['ver'], false);
     }
 
     /**
-     * Vendors bundle
+     * Main JavaScript bundle (ưu tiên lacadev-client/dist/theme.js, fallback child dist/theme.js).
+     * Lưu ý: vendors.js của parent là chunk riêng cho admin.js (Chart.js/SortableJS) nên KHÔNG nạp ở frontend
+     * khi theme.js đã nằm ở parent dist; chỉ giữ tương thích ngược nếu rơi về theme.js cũ ở child dist.
      */
+    $themeJs         = lacaParentAsset('theme.js');
+    $themeFromParent = is_array($themeJs) && str_starts_with($themeJs['path'], $parent_dist);
+
     $vendor_chunks = [
-        'theme-vendors-js'      => 'vendors.js',
-        'theme-vendor-gsap-js'  => 'vendor-gsap.js',
-        'theme-vendor-swiper-js'=> 'vendor-swiper.js',
-        'theme-vendor-swal-js'  => 'vendor-swal.js',
-        'theme-vendor-836-js'   => '836.js',
+        'theme-vendor-gsap-js'   => 'vendor-gsap.js',
+        'theme-vendor-swiper-js' => 'vendor-swiper.js',
+        'theme-vendor-swal-js'   => 'vendor-swal.js',
+        'theme-vendor-836-js'    => '836.js',
     ];
     $vendors_deps = [];
+    if (!$themeFromParent && file_exists($child_dist_path . 'vendors.js')) {
+        wp_enqueue_script('theme-vendors-js', $child_dist_url . 'vendors.js', [], $version, true);
+        $vendors_deps[] = 'theme-vendors-js';
+    }
     foreach ($vendor_chunks as $handle => $file) {
-        if (file_exists($dist_path . $file)) {
-            wp_enqueue_script($handle, $dist_url . $file, [], $version, true);
+        $chunk = lacaParentAsset($file);
+        if ($chunk) {
+            wp_enqueue_script($handle, $chunk['url'], [], (string) $chunk['ver'], true);
             $vendors_deps[] = $handle;
         }
     }
 
-    /**
-     * Main JavaScript bundle (deferred)
-     */
-    Assets::enqueueScript('theme-js-bundle', $dist_url . 'theme.js', $vendors_deps, true);
+    if ($themeJs) {
+        wp_enqueue_script('theme-js-bundle', $themeJs['url'], $vendors_deps, (string) $themeJs['ver'], true);
+    } else {
+        Assets::enqueueScript('theme-js-bundle', $child_dist_url . 'theme.js', $vendors_deps, true);
+    }
 
     /**
      * Conditional assets based on page type
      */
     if (is_home() || is_archive() || is_search()) {
-        if (file_exists($dist_path . 'archive.js')) {
-            wp_enqueue_script('theme-archive-js', $dist_url . 'archive.js', ['theme-js-bundle'], $version, true);
+        $archiveJs = lacaParentAsset('archive.js');
+        if ($archiveJs) {
+            wp_enqueue_script('theme-archive-js', $archiveJs['url'], ['theme-js-bundle'], (string) $archiveJs['ver'], true);
         }
     }
 
     if (is_single() && comments_open()) {
-        if (file_exists($dist_path . 'comments.js')) {
-            wp_enqueue_script('theme-comments-js', $dist_url . 'comments.js', ['theme-js-bundle'], $version, true);
+        $commentsJs = lacaParentAsset('comments.js');
+        if ($commentsJs) {
+            wp_enqueue_script('theme-comments-js', $commentsJs['url'], ['theme-js-bundle'], (string) $commentsJs['ver'], true);
         }
     }
 
     /**
-     * Enqueue styles with preload optimization
+     * Enqueue styles with preload optimization (ưu tiên lacadev-client/dist/styles/theme.css, fallback child dist)
      */
-    Assets::enqueueStyle('theme-css-bundle', $dist_url . 'styles/theme.css');
+    $themeCss = lacaParentAsset('styles/theme.css');
+    if ($themeCss) {
+        wp_enqueue_style('theme-css-bundle', $themeCss['url'], [], (string) $themeCss['ver']);
+    } else {
+        Assets::enqueueStyle('theme-css-bundle', $child_dist_url . 'styles/theme.css');
+    }
 
     /**
      * Conditional CSS based on page type
      */
     if (is_single()) {
-        if (file_exists($dist_path . 'styles/single.css')) {
-            wp_enqueue_style('theme-single-css', $dist_url . 'styles/single.css', ['theme-css-bundle'], $version);
+        $singleCss = lacaParentAsset('styles/single.css');
+        if ($singleCss) {
+            wp_enqueue_style('theme-single-css', $singleCss['url'], ['theme-css-bundle'], (string) $singleCss['ver']);
         }
     }
 
@@ -274,20 +294,15 @@ function app_action_admin_enqueue_assets()
  * Preload critical assets in admin_head
  */
 add_action('admin_head', function() {
-    $theme_root_dir = dirname(get_stylesheet_directory());
-    $theme_root_uri = dirname(get_stylesheet_directory_uri());
-    $dist_path = $theme_root_dir . '/dist/';
-    $dist_url = $theme_root_uri . '/dist/';
-    
-    // Preload important fonts (qua filter lacadev_preload_fonts)
+    // Preload important fonts (qua filter lacadev_preload_fonts — ưu tiên parent dist, fallback child dist)
     $fonts = apply_filters('lacadev_preload_fonts', []);
 
     foreach ($fonts as $font_rel) {
-        $font_path = $dist_path . ltrim($font_rel, '/');
-        if (file_exists($font_path)) {
-            $ext = pathinfo($font_rel, PATHINFO_EXTENSION);
+        $fontAsset = lacaParentAsset(ltrim((string) $font_rel, '/'));
+        if ($fontAsset) {
+            $ext = pathinfo((string) $font_rel, PATHINFO_EXTENSION);
             $type = $ext === 'woff2' ? 'font/woff2' : ($ext === 'woff' ? 'font/woff' : 'font/ttf');
-            echo '<link rel="preload" href="' . $dist_url . ltrim($font_rel, '/') . '" as="font" type="' . esc_attr($type) . '" crossorigin>' . "\n";
+            echo '<link rel="preload" href="' . esc_url($fontAsset['url']) . '" as="font" type="' . esc_attr($type) . '" crossorigin>' . "\n";
         }
     }
 }, 1);
@@ -609,13 +624,10 @@ add_filter('style_loader_tag', function ($tag, $handle, $href) {
  */
 add_action('wp_head', function() {
     $theme_root_dir = dirname(get_stylesheet_directory());
-    $theme_root_uri = dirname(get_stylesheet_directory_uri());
-    
-    $dist_path = $theme_root_dir . '/dist/';
-    $dist_url  = $theme_root_uri . '/dist/';
-    
+    $dist_path      = $theme_root_dir . '/dist/';
+
     // 1. Inline Critical CSS (prevents FOUC when theme.css is loaded async)
-    // Child có thể trả file critical riêng theo loại trang (nhỏ + đúng hơn 1 file chung).
+    // Critical CSS luôn theo từng site con (child dist).
     $critical_path = apply_filters('lacadev_critical_css_path', $dist_path . 'styles/critical.css', $dist_path);
     if (!file_exists($critical_path)) {
         $critical_path = $dist_path . 'styles/critical.css';
@@ -631,25 +643,29 @@ add_action('wp_head', function() {
         }
     }
 
-    // 2. Preload Critical JS
-    if (file_exists($dist_path . 'critical.js')) {
-        echo '<link rel="preload" href="' . $dist_url . 'critical.js" as="script">' . "\n";
+    // 2. Preload Critical JS (ưu tiên parent dist, fallback child dist)
+    $criticalJs = lacaParentAsset('critical.js');
+    if ($criticalJs) {
+        echo '<link rel="preload" href="' . esc_url($criticalJs['url']) . '" as="script">' . "\n";
     }
 
-    // 3. Preload Main CSS Bundle (if NOT using Critical CSS)
+    // 3. Preload Main CSS Bundle (if NOT using Critical CSS — ưu tiên parent dist, fallback child dist)
     if (empty($GLOBALS['lacadev_critical_css_inlined'])) {
-         echo '<link rel="preload" href="' . $dist_url . 'styles/theme.css" as="style">' . "\n";
+        $themeCss = lacaParentAsset('styles/theme.css');
+        if ($themeCss) {
+            echo '<link rel="preload" href="' . esc_url(add_query_arg('ver', (string) $themeCss['ver'], $themeCss['url'])) . '" as="style">' . "\n";
+        }
     }
 
-    // 4. Preload important fonts (qua filter lacadev_preload_fonts)
+    // 4. Preload important fonts (qua filter lacadev_preload_fonts — ưu tiên parent dist, fallback child dist)
     $fonts = apply_filters('lacadev_preload_fonts', []);
 
     foreach ($fonts as $font_rel) {
-        $font_path = $dist_path . ltrim($font_rel, '/');
-        if (file_exists($font_path)) {
-            $ext = pathinfo($font_rel, PATHINFO_EXTENSION);
+        $fontAsset = lacaParentAsset(ltrim((string) $font_rel, '/'));
+        if ($fontAsset) {
+            $ext = pathinfo((string) $font_rel, PATHINFO_EXTENSION);
             $type = $ext === 'woff2' ? 'font/woff2' : ($ext === 'woff' ? 'font/woff' : 'font/ttf');
-            echo '<link rel="preload" href="' . $dist_url . ltrim($font_rel, '/') . '" as="font" type="' . esc_attr($type) . '" crossorigin>' . "\n";
+            echo '<link rel="preload" href="' . esc_url($fontAsset['url']) . '" as="font" type="' . esc_attr($type) . '" crossorigin>' . "\n";
         }
     }
 }, 1);

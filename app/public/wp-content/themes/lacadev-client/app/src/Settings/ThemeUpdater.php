@@ -224,11 +224,16 @@ class ThemeUpdater
             $status['errorCode']    = $result->get_error_code();
             $status['errorMessage'] = $result->get_error_message();
             wp_send_json_error($status);
-        } elseif ($result === false) {
-            if ($skin->get_errors()->has_errors()) {
-                $status['errorMessage'] = $skin->get_error_messages();
+        } elseif ($skin->get_errors()->has_errors()) {
+            $status['errorCode']    = $skin->get_errors()->get_error_code();
+            $status['errorMessage'] = $skin->get_error_messages();
+            wp_send_json_error($status);
+        } elseif ($result !== true) {
+            if ($this->lastUpgradeError instanceof \WP_Error) {
+                $status['errorCode']    = $this->lastUpgradeError->get_error_code();
+                $status['errorMessage'] = $this->lastUpgradeError->get_error_message();
             } else {
-                $status['errorMessage'] = $upgrader->strings['up_to_date'] ?? __('Giao diện đang ở phiên bản mới nhất.', 'laca');
+                $status['errorMessage'] = $upgrader->strings['up_to_date'] ?? __('Không thể cập nhật giao diện. Vui lòng thử lại.', 'laca');
             }
             wp_send_json_error($status);
         }
@@ -753,6 +758,7 @@ class ThemeUpdater
         update_option(ChildBuildNotice::MANIFEST_META_OPTION, [
             'version'                   => (string) $data->version,
             'child_rebuild_recommended' => !empty($data->child_rebuild_recommended),
+            'child_rebuild_since'       => isset($data->child_rebuild_since) ? trim((string) $data->child_rebuild_since) : '',
             'verified_at'               => time(),
         ], false);
 

@@ -17,6 +17,7 @@ $options = getopt('', [
     'requires::',
     'requires-php::',
     'child-rebuild-recommended::',
+    'child-rebuild-since::',
     'last-updated::',
     'details-url::',
     'description::',
@@ -30,9 +31,10 @@ $version      = trim((string) ($options['version'] ?? ''));
 $downloadUrl  = trim((string) ($options['download-url'] ?? ''));
 $sha256       = strtolower(trim((string) ($options['sha256'] ?? '')));
 $size         = (int) ($options['size'] ?? 0);
-$requires     = trim((string) ($options['requires'] ?? '6.4'));
-$requiresPhp  = trim((string) ($options['requires-php'] ?? '8.1'));
-$childRebuild = filter_var($options['child-rebuild-recommended'] ?? '1', FILTER_VALIDATE_BOOLEAN);
+$requires          = trim((string) ($options['requires'] ?? '6.4'));
+$requiresPhp       = trim((string) ($options['requires-php'] ?? '8.1'));
+$childRebuild      = filter_var($options['child-rebuild-recommended'] ?? '0', FILTER_VALIDATE_BOOLEAN);
+$childRebuildSince = trim((string) ($options['child-rebuild-since'] ?? ''));
 $lastUpdated  = trim((string) ($options['last-updated'] ?? gmdate('Y-m-d')));
 $detailsUrl   = trim((string) ($options['details-url'] ?? 'https://lacadev.com'));
 $description  = trim((string) ($options['description'] ?? 'Theme WordPress được code giữa những chuyến đi – bởi La Cà Dev.'));
@@ -152,6 +154,7 @@ $manifest = [
     'requires'                  => $requires,
     'requires_php'              => $requiresPhp,
     'child_rebuild_recommended' => $childRebuild,
+    'child_rebuild_since'       => $childRebuildSince,
     'last_updated'              => $lastUpdated,
     'details_url'               => $detailsUrl,
     'description'               => $description,

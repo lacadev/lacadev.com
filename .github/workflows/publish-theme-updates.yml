@@ -13,7 +13,12 @@ on:
       child_rebuild_recommended:
         description: 'Recommend child rebuild (1 or 0)'
         required: false
-        default: '1'
+        default: '0'
+        type: string
+      child_rebuild_since:
+        description: 'Minimum parent version requiring child rebuild (optional, defaults to previous manifest or empty)'
+        required: false
+        default: ''
         type: string
 
 concurrency:
@@ -46,9 +51,11 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             VERSION="${{ inputs.version }}"
             REBUILD="${{ inputs.child_rebuild_recommended }}"
+            REBUILD_SINCE="${{ inputs.child_rebuild_since }}"
           else
             VERSION="${GITHUB_REF_NAME#lacadev-client-v}"
-            REBUILD="1"
+            REBUILD="0"
+            REBUILD_SINCE=""
           fi
           if [ -z "$VERSION" ]; then
             echo "Error: Could not resolve release version." >&2
@@ -56,6 +63,7 @@ jobs:
           fi
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "child_rebuild=${REBUILD}" >> "$GITHUB_OUTPUT"
+          echo "child_rebuild_since=${REBUILD_SINCE}" >> "$GITHUB_OUTPUT"
           echo "Publishing lacadev-client version: ${VERSION}"
 
       - name: Setup PHP
@@ -85,10 +93,15 @@ jobs:
             echo "Error: Secret LACA_RELEASE_SIGNING_KEY is not configured in repository secrets." >&2
             exit 1
           fi
-          bash app/public/wp-content/themes/lacadev-client/tools/release/build-package.sh \
-            --version "${{ steps.ver.outputs.version }}" \
-            --download-url "https://lacadev.com/wp-json/laca/v1/theme-package/lacadev-client" \
+          BUILD_ARGS=(
+            --version "${{ steps.ver.outputs.version }}"
+            --download-url "https://lacadev.com/wp-json/laca/v1/theme-package/lacadev-client"
             --child-rebuild-recommended "${{ steps.ver.outputs.child_rebuild }}"
+          )
+          if [ -n "${{ steps.ver.outputs.child_rebuild_since }}" ]; then
+            BUILD_ARGS+=(--child-rebuild-since "${{ steps.ver.outputs.child_rebuild_since }}")
+          fi
+          bash app/public/wp-content/themes/lacadev-client/tools/release/build-package.sh "${BUILD_ARGS[@]}"
 
       - name: Stage upload directory for /public_html/theme-updates/
         run: |

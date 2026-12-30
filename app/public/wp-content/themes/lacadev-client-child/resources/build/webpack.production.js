@@ -62,32 +62,37 @@ const plugins = [
     new WebpackManifestPlugin(),
 ];
 
-if (!isParentBuild) {
+const parentDistRoot = require('path').resolve(__dirname, '../../../lacadev-client/dist');
+
+if (isParentBuild) {
+    plugins.push(
+        new CopyWebpackPlugin({
+            patterns: [
+                {
+                    from: require('path').resolve(__dirname, '../../../lacadev-client/resources/scripts/sw.js'),
+                    to: require('path').join(parentDistRoot, 'sw.js'),
+                },
+                {
+                    from: require('path').resolve(__dirname, '../../../lacadev-client/resources/scripts/lib/instantpage.js'),
+                    to: require('path').join(parentDistRoot, 'instantpage.js'),
+                },
+                {
+                    from: require('path').resolve(__dirname, '../../../lacadev-client/resources/scripts/lib/smooth-scroll.min.js'),
+                    to: require('path').join(parentDistRoot, 'smooth-scroll.min.js'),
+                },
+                {
+                    from: require('path').resolve(__dirname, '../../../lacadev-client/resources/scripts/lib/lazysizes.min.js'),
+                    to: require('path').join(parentDistRoot, 'lazysizes.min.js'),
+                },
+            ],
+        })
+    );
+} else {
     plugins.push(
         new BundleAnalyzerPlugin({
             analyzerMode: 'static',
             reportFilename: 'bundle-report.html',
             openAnalyzer: false
-        }),
-        new CopyWebpackPlugin({
-            patterns: [
-                {
-                    from: require('path').resolve(__dirname, '../../../lacadev-client/resources/scripts/sw.js'),
-                    to: utils.distPath('sw.js'),
-                },
-                {
-                    from: require('path').resolve(__dirname, '../../../lacadev-client/resources/scripts/lib/instantpage.js'),
-                    to: utils.distPath('instantpage.js'),
-                },
-                {
-                    from: require('path').resolve(__dirname, '../../../lacadev-client/resources/scripts/lib/smooth-scroll.min.js'),
-                    to: utils.distPath('smooth-scroll.min.js'),
-                },
-                {
-                    from: require('path').resolve(__dirname, '../../../lacadev-client/resources/scripts/lib/lazysizes.min.js'),
-                    to: utils.distPath('lazysizes.min.js'),
-                },
-            ],
         })
     );
 }
@@ -175,6 +180,8 @@ module.exports = {
             ...require('./webpack/output'),
             path: require('path').resolve(__dirname, '../../../lacadev-client/dist'),
             publicPath: 'auto',
+            uniqueName: 'lacadev_client_parent',
+            chunkLoadingGlobal: 'webpackChunklacadev_client_parent',
             clean: true,
         }
         : {

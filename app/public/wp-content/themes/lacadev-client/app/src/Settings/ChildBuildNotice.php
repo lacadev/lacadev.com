@@ -30,7 +30,7 @@ class ChildBuildNotice
         }
 
         $manifestMeta = get_option(self::MANIFEST_META_OPTION, []);
-        if (!is_array($manifestMeta) || empty($manifestMeta['child_rebuild_recommended'])) {
+        if (!is_array($manifestMeta)) {
             return;
         }
 
@@ -40,6 +40,25 @@ class ChildBuildNotice
             : (string) wp_get_theme(get_template())->get('Version');
 
         if ($parentVersion === '') {
+            return;
+        }
+
+        $rebuildSince = isset($manifestMeta['child_rebuild_since'])
+            ? trim((string) $manifestMeta['child_rebuild_since'])
+            : '';
+        $rebuildRecommended = !empty($manifestMeta['child_rebuild_recommended']);
+
+        // Xác định mốc phiên bản yêu cầu child build lại:
+        // - Có child_rebuild_since: chỉ nhắc khi builtVersion < child_rebuild_since
+        //   (hoặc < parentVersion nếu bản hiện tại bật rõ child_rebuild_recommended).
+        // - Manifest cũ chưa có child_rebuild_since: giữ hành vi cũ (chỉ nhắc khi child_rebuild_recommended bật).
+        if ($rebuildSince !== '') {
+            $requiredVersion = ($rebuildRecommended && version_compare($parentVersion, $rebuildSince, '>'))
+                ? $parentVersion
+                : $rebuildSince;
+        } elseif ($rebuildRecommended) {
+            $requiredVersion = $parentVersion;
+        } else {
             return;
         }
 
@@ -53,7 +72,7 @@ class ChildBuildNotice
             }
         }
 
-        $needsRebuild = ($builtVersion === '') || version_compare($builtVersion, $parentVersion, '<');
+        $needsRebuild = ($builtVersion === '') || version_compare($builtVersion, $requiredVersion, '<');
         if (!$needsRebuild) {
             return;
         }

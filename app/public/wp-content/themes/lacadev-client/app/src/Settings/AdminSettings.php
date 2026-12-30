@@ -1819,11 +1819,17 @@ class AdminSettings
 						}
 						try {
 							var data = JSON.parse(raw);
+							var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value');
 							var setVal = function (fieldName, val) {
 								if (!val) return;
-								var input = document.querySelector('input[name*="' + fieldName + '"]');
+								var input = document.querySelector('input[name$="[_' + fieldName + ']"]')
+									|| document.querySelector('input[name*="' + fieldName + '"]');
 								if (input) {
-									input.value = val;
+									if (nativeSetter && typeof nativeSetter.set === 'function') {
+										nativeSetter.set.call(input, val);
+									} else {
+										input.value = val;
+									}
 									input.dispatchEvent(new Event('input', { bubbles: true }));
 									input.dispatchEvent(new Event('change', { bubbles: true }));
 								}

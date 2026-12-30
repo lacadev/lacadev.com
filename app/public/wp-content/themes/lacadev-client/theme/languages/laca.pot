@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the La Cà Dev - Client theme.
 msgid ""
 msgstr ""
-"Project-Id-Version: La Cà Dev - Client 3.10.10\n"
+"Project-Id-Version: La Cà Dev - Client 3.10.11\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/lacadev-client\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T07:55:22+00:00\n"
+"POT-Creation-Date: 2026-12-30T10:56:42+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -62,7 +62,7 @@ msgid "Đã cập nhật ảnh đại diện."
 msgstr ""
 
 #: app/helpers/ajax.php:386
-#: theme/setup/assets.php:196
+#: theme/setup/assets.php:216
 msgid "Không thể cập nhật ảnh đại diện."
 msgstr ""
 
@@ -296,22 +296,22 @@ msgstr ""
 
 #: app/hooks.php:662
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:44
-#: theme/setup/assets.php:192
+#: theme/setup/assets.php:212
 msgid "Ảnh đại diện"
 msgstr ""
 
 #: app/hooks.php:663
-#: theme/setup/assets.php:193
+#: theme/setup/assets.php:213
 msgid "Gỡ ảnh đại diện"
 msgstr ""
 
 #: app/hooks.php:675
-#: theme/setup/assets.php:194
+#: theme/setup/assets.php:214
 msgid "Chọn"
 msgstr ""
 
 #: app/hooks.php:676
-#: theme/setup/assets.php:195
+#: theme/setup/assets.php:215
 msgid "ảnh"
 msgstr ""
 
@@ -368,7 +368,7 @@ msgid "Featured image"
 msgstr ""
 
 #: app/src/Abstracts/AbstractPostType.php:285
-#: theme/setup/assets.php:185
+#: theme/setup/assets.php:205
 msgid "Set featured image"
 msgstr ""
 
@@ -1079,7 +1079,7 @@ msgstr ""
 #: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:28
 #: app/src/Settings/AdminSettings.php:1770
 #: theme/page_templates/template-contact.php:52
-#: theme/setup/assets.php:378
+#: theme/setup/assets.php:393
 msgid "Email"
 msgstr ""
 
@@ -1222,7 +1222,7 @@ msgid "Chọn ảnh đính kèm minh hoạ lỗi"
 msgstr ""
 
 #: app/src/Features/ClientSupport/ClientSupportManager.php:191
-#: theme/setup/assets.php:190
+#: theme/setup/assets.php:210
 msgid "Dùng ảnh này"
 msgstr ""
 
@@ -5105,7 +5105,7 @@ msgstr ""
 #: app/src/Features/LacaSeo/Admin/Metabox/PostMetabox.php:655
 #: app/src/Features/LacaSeo/Admin/Metabox/TermMetabox.php:358
 #: app/src/Features/LacaSeo/Admin/Metabox/TermMetabox.php:402
-#: theme/setup/assets.php:189
+#: theme/setup/assets.php:209
 msgid "Chọn ảnh"
 msgstr ""
 
@@ -12764,12 +12764,12 @@ msgstr ""
 msgid "Không thể tạo snapshot cho thư mục block cũ trước khi cập nhật."
 msgstr ""
 
-#: app/src/Settings/ChildBuildNotice.php:61
+#: app/src/Settings/ChildBuildNotice.php:80
 msgid "chưa xác định"
 msgstr ""
 
 #. translators: 1: parent version child was built against, 2: current installed parent version
-#: app/src/Settings/ChildBuildNotice.php:64
+#: app/src/Settings/ChildBuildNotice.php:83
 #, php-format
 msgid "Theme con được build theo parent %1$s, parent hiện tại %2$s — cần build lại theme con (yarn build) và deploy."
 msgstr ""
@@ -16693,7 +16693,7 @@ msgid "User ẩn"
 msgstr ""
 
 #: app/src/Settings/Security/SecurityManager.php:187
-#: theme/setup/assets.php:381
+#: theme/setup/assets.php:396
 msgid "Đăng nhập"
 msgstr ""
 
@@ -18246,32 +18246,32 @@ msgstr ""
 msgid "Bạn không có quyền cập nhật giao diện trên trang này."
 msgstr ""
 
-#: app/src/Settings/ThemeUpdater.php:231
-msgid "Giao diện đang ở phiên bản mới nhất."
+#: app/src/Settings/ThemeUpdater.php:236
+msgid "Không thể cập nhật giao diện. Vui lòng thử lại."
 msgstr ""
 
-#: app/src/Settings/ThemeUpdater.php:302
+#: app/src/Settings/ThemeUpdater.php:307
 msgid "Không thể xác minh chữ ký manifest phát hành — đã huỷ cập nhật."
 msgstr ""
 
-#: app/src/Settings/ThemeUpdater.php:336
+#: app/src/Settings/ThemeUpdater.php:341
 msgid "Gói cập nhật không khớp checksum đã ký — đã huỷ cập nhật."
 msgstr ""
 
 #. translators: %s: đường dẫn style.css trong gói cập nhật
-#: app/src/Settings/ThemeUpdater.php:427
+#: app/src/Settings/ThemeUpdater.php:432
 #, php-format
 msgid "Gói cập nhật không hợp lệ: thiếu %s."
 msgstr ""
 
 #. translators: 1: new theme version, 2: required PHP version, 3: current PHP version
-#: app/src/Settings/ThemeUpdater.php:501
+#: app/src/Settings/ThemeUpdater.php:506
 #, php-format
 msgid "Bản cập nhật Parent Theme %1$s yêu cầu PHP >= %2$s (hiện tại: %3$s)."
 msgstr ""
 
 #. translators: 1: new theme version, 2: required WordPress version, 3: current WordPress version
-#: app/src/Settings/ThemeUpdater.php:519
+#: app/src/Settings/ThemeUpdater.php:524
 #, php-format
 msgid "Bản cập nhật Parent Theme %1$s yêu cầu WordPress >= %2$s (hiện tại: %3$s)."
 msgstr ""
@@ -18556,98 +18556,98 @@ msgstr ""
 msgid "Phiên bản %s"
 msgstr ""
 
-#: theme/setup/assets.php:174
+#: theme/setup/assets.php:194
 msgid "Remove Thumbnail?"
 msgstr ""
 
-#: theme/setup/assets.php:175
+#: theme/setup/assets.php:195
 msgid "Are you sure you want to remove this featured image?"
 msgstr ""
 
-#: theme/setup/assets.php:176
+#: theme/setup/assets.php:196
 msgid "Yes, remove it"
 msgstr ""
 
-#: theme/setup/assets.php:177
+#: theme/setup/assets.php:197
 msgid "Cancel"
 msgstr ""
 
-#: theme/setup/assets.php:178
+#: theme/setup/assets.php:198
 msgid "Removed!"
 msgstr ""
 
-#: theme/setup/assets.php:179
+#: theme/setup/assets.php:199
 msgid "Featured image has been removed."
 msgstr ""
 
-#: theme/setup/assets.php:180
+#: theme/setup/assets.php:200
 msgid "Error!"
 msgstr ""
 
-#: theme/setup/assets.php:181
+#: theme/setup/assets.php:201
 msgid "Failed to remove thumbnail."
 msgstr ""
 
-#: theme/setup/assets.php:184
+#: theme/setup/assets.php:204
 msgid "Choose image"
 msgstr ""
 
-#: theme/setup/assets.php:191
+#: theme/setup/assets.php:211
 msgid "Đang cập nhật…"
 msgstr ""
 
-#: theme/setup/assets.php:372
+#: theme/setup/assets.php:387
 msgid "Ai đang ghé trạm?"
 msgstr ""
 
-#: theme/setup/assets.php:373
+#: theme/setup/assets.php:388
 msgid "Điền tên hoặc email vào đây nhé"
 msgstr ""
 
-#: theme/setup/assets.php:374
+#: theme/setup/assets.php:389
 msgid "Chìa khóa"
 msgstr ""
 
-#: theme/setup/assets.php:375
+#: theme/setup/assets.php:390
 msgid "Nhập chìa khóa mở cửa"
 msgstr ""
 
-#: theme/setup/assets.php:376
+#: theme/setup/assets.php:391
 msgid "Tên đăng nhập"
 msgstr ""
 
-#: theme/setup/assets.php:377
+#: theme/setup/assets.php:392
 msgid "Ví dụ: nguyenvana"
 msgstr ""
 
-#: theme/setup/assets.php:379
+#: theme/setup/assets.php:394
 msgid "email@vidu.com"
 msgstr ""
 
-#: theme/setup/assets.php:380
+#: theme/setup/assets.php:395
 msgid "Tên đăng nhập hoặc email"
 msgstr ""
 
-#: theme/setup/assets.php:383
+#: theme/setup/assets.php:398
 msgid ""
 "Chào mừng về Trạm Laca!\n"
 "Cắm sạc, pha trà và bắt đầu nào!"
 msgstr ""
 
-#: theme/setup/assets.php:384
+#: theme/setup/assets.php:399
 msgid "Rớt chìa khoá?"
 msgstr ""
 
-#: theme/setup/assets.php:385
+#: theme/setup/assets.php:400
 msgid "← Rời khỏi Trạm"
 msgstr ""
 
-#: theme/setup/assets.php:386
+#: theme/setup/assets.php:401
 msgctxt "nút chọn tiếng Việt ở trang đăng nhập"
 msgid "Vie"
 msgstr ""
 
-#: theme/setup/assets.php:387
+#: theme/setup/assets.php:402
 msgctxt "nút chọn tiếng Anh ở trang đăng nhập"
 msgid "Eng"
 msgstr ""

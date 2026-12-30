@@ -15,7 +15,8 @@ HUB_PUBLIC="${WORKSPACE_DIR}/lacadev/app/public"
 VERSION=""
 DOWNLOAD_URL=""
 OUT_DIR="${PARENT_DIR}/releases"
-CHILD_REBUILD_RECOMMENDED="1"
+CHILD_REBUILD_RECOMMENDED="0"
+CHILD_REBUILD_SINCE="${CHILD_REBUILD_SINCE:-}"
 PUBLISH_LOCAL="0"
 
 while [[ $# -gt 0 ]]; do
@@ -33,7 +34,11 @@ while [[ $# -gt 0 ]]; do
             shift 2
             ;;
         --child-rebuild-recommended)
-            CHILD_REBUILD_RECOMMENDED="${2:-1}"
+            CHILD_REBUILD_RECOMMENDED="${2:-0}"
+            shift 2
+            ;;
+        --child-rebuild-since)
+            CHILD_REBUILD_SINCE="${2:-}"
             shift 2
             ;;
         --publish-local)
@@ -160,6 +165,8 @@ REQUIRED_PATHS=(
     "theme/style.css"
     "vendor/autoload.php"
     "vendor/enshrined/svg-sanitize"
+    "dist/theme.js"
+    "dist/styles/theme.css"
     "dist/admin.js"
     "dist/styles/admin.css"
     "dist/login.js"
@@ -221,6 +228,24 @@ else
 fi
 SIZE_BYTES="$(wc -c < "${ZIP_PATH}" | tr -d '[:space:]')"
 
+if [[ -z "${CHILD_REBUILD_SINCE}" ]]; then
+    # Mặc định kế thừa child_rebuild_since từ manifest gần nhất trong OUT_DIR; không có thì để rỗng.
+    CHILD_REBUILD_SINCE="$(php -r '
+        $files = glob($argv[1] . "/lacadev-client-*.json") ?: [];
+        $bestVer = "";
+        $bestSince = "";
+        foreach ($files as $f) {
+            $d = json_decode((string) @file_get_contents($f), true);
+            if (!is_array($d) || empty($d["version"]) || empty($d["child_rebuild_since"])) continue;
+            if ($bestVer === "" || version_compare((string) $d["version"], $bestVer, ">")) {
+                $bestVer = (string) $d["version"];
+                $bestSince = trim((string) $d["child_rebuild_since"]);
+            }
+        }
+        echo $bestSince;
+    ' "${OUT_DIR}")"
+fi
+
 php "${SCRIPT_DIR}/sign-manifest.php" \
     --slug="lacadev-client" \
     --name="La Cà Dev - Client" \
@@ -231,6 +256,7 @@ php "${SCRIPT_DIR}/sign-manifest.php" \
     --requires="6.4" \
     --requires-php="8.1" \
     --child-rebuild-recommended="${CHILD_REBUILD_RECOMMENDED}" \
+    --child-rebuild-since="${CHILD_REBUILD_SINCE}" \
     --changelog-file="${CHANGELOG_FILE}" \
     --out="${MANIFEST_PATH}"
 

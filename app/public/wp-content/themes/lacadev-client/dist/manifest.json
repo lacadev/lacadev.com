@@ -1,4 +1,6 @@
 {
+  "theme.css": "auto/styles/theme.css",
+  "theme.js": "auto/theme.js",
   "admin.css": "auto/styles/admin.css",
   "admin.js": "auto/admin.js",
   "login.css": "auto/styles/login.css",
@@ -9,7 +11,10 @@
   "laca-seo.js": "auto/laca-seo.js",
   "laca-seo-editor.css": "auto/styles/laca-seo-editor.css",
   "laca-seo-editor.js": "auto/laca-seo-editor.js",
+  "276.js": "auto/276.js",
+  "588.js": "auto/588.js",
   "vendors.js": "auto/vendors.js",
+  "381.js": "auto/381.js",
   "fonts/Quicksand-Medium.ttf": "auto/fonts/Quicksand-Medium.04b8198132.ttf",
   "fonts/Quicksand-Regular.ttf": "auto/fonts/Quicksand-Regular.61504eaec8.ttf",
   "fonts/Quicksand-SemiBold.ttf": "auto/fonts/Quicksand-SemiBold.339f8d3e09.ttf",
@@ -20,6 +25,11 @@
   "fonts/Quicksand-Medium.woff2": "auto/fonts/Quicksand-Medium.a42057b651.woff2",
   "fonts/Quicksand-Bold.woff2": "auto/fonts/Quicksand-Bold.67d3e1a1b0.woff2",
   "fonts/Quicksand-Light.woff2": "auto/fonts/Quicksand-Light.be459da291.woff2",
+  "smooth-scroll.min.js": "auto/smooth-scroll.min.js",
+  "lazysizes.min.js": "auto/lazysizes.min.js",
   "images/logo-horizontal-brush-dark.svg": "auto/images/logo-horizontal-brush-dark.5c4a9d0b86.webp",
-  "images/logo-horizontal-brush.svg": "auto/images/logo-horizontal-brush.676a20aa52.webp"
+  "images/logo-horizontal-brush.svg": "auto/images/logo-horizontal-brush.676a20aa52.webp",
+  "instantpage.js": "auto/instantpage.js",
+  "sw.js": "auto/sw.js",
+  "images/favicon.ico": "auto/images/favicon.99a6ea5879.ico"
 }
