@@ -59,3 +59,104 @@ export function resetHeaderState() {
 	// Luôn show header khi vào trang mới
 	header.classList.remove( 'header--hidden' );
 }
+
+/**
+ * Desktop Menu (cấp 2 & cấp 3):
+ * - Đo getBoundingClientRect() khi mở submenu; nếu tràn mép phải viewport thì gắn .is-flip.
+ * - Phím Escape đóng submenu đang mở và trả focus về mục cha cấp 1.
+ */
+export function initDesktopMenu() {
+	const menuList = document.querySelector( '.header__menu-list' );
+	if ( ! menuList ) {
+		return;
+	}
+
+	const controller = new AbortController();
+	const { signal } = controller;
+	const EDGE_PADDING = 12;
+	let suppressingEscFocus = false;
+
+	const updateFlipState = ( li ) => {
+		const subMenu = li.querySelector( ':scope > ul.sub-menu' );
+		if ( ! subMenu ) {
+			return;
+		}
+		subMenu.classList.remove( 'is-flip' );
+		const rect = subMenu.getBoundingClientRect();
+		if ( rect.right > window.innerWidth - EDGE_PADDING ) {
+			subMenu.classList.add( 'is-flip' );
+		}
+	};
+
+	menuList.querySelectorAll( 'li.has-children' ).forEach( ( li ) => {
+		const handleOpen = () => {
+			if ( suppressingEscFocus ) {
+				return;
+			}
+			const topLi = li.closest( '.header__menu-list > li' );
+			if ( topLi ) {
+				topLi.classList.remove( 'is-esc-closed' );
+			}
+			updateFlipState( li );
+		};
+
+		li.addEventListener( 'mouseenter', handleOpen, { signal } );
+		li.addEventListener( 'focusin', handleOpen, { signal } );
+	} );
+
+	menuList
+		.querySelectorAll( ':scope > li.has-children' )
+		.forEach( ( topLi ) => {
+			topLi.addEventListener(
+				'mouseleave',
+				() => {
+					topLi.classList.remove( 'is-esc-closed' );
+				},
+				{ signal }
+			);
+
+			topLi.addEventListener(
+				'focusout',
+				( e ) => {
+					if ( ! topLi.contains( e.relatedTarget ) ) {
+						topLi.classList.remove( 'is-esc-closed' );
+					}
+				},
+				{ signal }
+			);
+		} );
+
+	menuList.addEventListener(
+		'keydown',
+		( e ) => {
+			if ( e.key !== 'Escape' ) {
+				return;
+			}
+			const activeEl = menuList.ownerDocument.activeElement;
+			if ( ! activeEl || ! menuList.contains( activeEl ) ) {
+				return;
+			}
+			const topLi = activeEl.closest( '.header__menu-list > li' );
+			if ( ! topLi ) {
+				return;
+			}
+
+			e.preventDefault();
+			topLi.querySelectorAll( 'li.open' ).forEach( ( node ) => {
+				node.classList.remove( 'open' );
+			} );
+			topLi.classList.remove( 'open' );
+			topLi.classList.add( 'is-esc-closed' );
+
+			const topLink = topLi.querySelector( ':scope > a' );
+			if ( topLink ) {
+				suppressingEscFocus = true;
+				topLink.focus();
+				suppressingEscFocus = false;
+			}
+		},
+		{ signal }
+	);
+
+	return () => controller.abort();
+}

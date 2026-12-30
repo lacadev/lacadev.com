@@ -509,8 +509,27 @@ body.menu-open {
 // HEADER NAVIGATION STYLES (MINIMAL EDITORIAL — BE VIETNAM PRO)
 // =============================================================================
 
-.header__menu-list,
-.header__overlay-menu-list {
+.menu-item-soon__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  background-color: transparent;
+  color: $edMuted;
+  font-family: $edFontDisplay;
+  font-size: $edFsXs;
+  font-weight: $medium;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  &::before {
+    content: "·";
+    margin-right: rem(4);
+    color: $edMuted;
+  }
+}
+
+.header__menu-list {
   margin: 0;
   padding: 0;
   position: relative;
@@ -538,15 +557,22 @@ body.menu-open {
         border-right: 1px solid $edInkSoft;
         border-bottom: 1px solid $edInkSoft;
         transform: rotate(45deg);
-        transition: transform 0.2s ease, border-color 0.15s ease;
+        transition: transform $edDurFast $edEase, border-color $edDurFast $edEase;
         pointer-events: none;
       }
 
       &:hover::after,
+      &:focus-within::after,
       &.open::after {
         border-color: $edInk;
         margin-top: -1px;
         transform: rotate(-135deg);
+      }
+
+      &.is-esc-closed::after {
+        border-color: $edInkSoft;
+        margin-top: -4px;
+        transform: rotate(45deg);
       }
     }
   }
@@ -566,7 +592,7 @@ body.menu-open {
     color: $edInk;
     white-space: nowrap;
     text-decoration: none;
-    transition: color 0.15s ease;
+    transition: color $edDurFast $edEase;
 
     &:hover {
       color: $edAccentText;
@@ -583,120 +609,268 @@ body.menu-open {
     text-decoration: none;
   }
 
-  & > li.open > ul.sub-menu,
-  & > li:hover > ul.sub-menu,
-  & > li:focus-within > ul.sub-menu {
+  ul.sub-menu {
+    padding: $edSpace2 0;
+    margin: 0;
+    position: absolute;
+    top: 100%;
+    left: rem(-12);
+    min-width: rem(210);
+    list-style: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    background-color: $edPaper;
+    border: 1px solid $edLine;
+    border-radius: $edRadius;
+    z-index: 10;
+    transition: opacity $edDurFast $edEase, visibility 0s linear $edDurFast;
+
+    &.is-flip {
+      left: auto;
+      right: rem(-12);
+    }
+
+    li {
+      position: relative;
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: $edSpace2;
+      padding: rem(10) $edSpace4;
+      border-radius: $edRadius;
+      font-family: $edFontDisplay;
+      font-size: $edFsSm;
+      font-weight: $medium;
+      letter-spacing: 0;
+      line-height: 1.35;
+      color: $edInkSoft;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color $edDurFast $edEase, background-color $edDurFast $edEase;
+
+      &:hover {
+        color: $edInk;
+        background-color: $edPaperAlt;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $edAccent;
+        outline-offset: -2px;
+      }
+    }
+
+    li.actived-menu > a {
+      color: $edAccentText;
+      text-decoration: none;
+    }
+
+    li.has-children > a {
+      justify-content: space-between;
+
+      &::after {
+        content: "›";
+        margin-left: $edSpace3;
+        font-size: $edFsBase;
+        line-height: 1;
+        color: $edMuted;
+        flex-shrink: 0;
+      }
+    }
+
+    ul.sub-menu {
+      top: rem(-8);
+      left: 100%;
+      margin-left: -1px;
+      min-width: rem(210);
+      z-index: 11;
+
+      &.is-flip {
+        left: auto;
+        right: 100%;
+        margin-left: 0;
+        margin-right: -1px;
+      }
+    }
+  }
+
+  li.open > ul.sub-menu,
+  li:hover > ul.sub-menu,
+  li:focus-within > ul.sub-menu {
     visibility: visible;
     opacity: 1;
+    pointer-events: auto;
+    transition: opacity $edDurFast $edEase, visibility 0s linear 0s;
+  }
 
-    @include mix.maxWidth($lg) {
-      display: block;
-      position: static;
-      visibility: visible;
-      opacity: 1;
-    }
+  & > li.is-esc-closed > ul.sub-menu,
+  & > li.is-esc-closed ul.sub-menu {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
   }
 }
 
 .header__overlay-menu-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: rem(4);
-
-  & > li > a {
-    width: 100%;
-    padding: rem(12) 0;
-    font-size: rem(22);
-    font-weight: $regular;
-    line-height: 1.3;
-    border-bottom: 1px solid $edLine;
-    white-space: normal;
-  }
-
-  & > li.actived-menu > a {
-    text-decoration: none;
-    color: $edAccentText;
-  }
-}
-
-.menu-item-soon__badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0;
-  background-color: transparent;
-  color: $edMuted;
-  font-family: $edFontDisplay;
-  font-size: $edFsXs;
-  font-weight: $medium;
-  line-height: 1;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-
-  &::before {
-    content: "·";
-    margin-right: rem(4);
-    color: $edMuted;
-  }
-}
-
-.header__menu-list ul.sub-menu,
-.header__overlay-menu-list ul.sub-menu {
-  padding: rem(8) 0;
-  margin: 0;
-  position: absolute;
-  top: 100%;
-  left: rem(-12);
-  min-width: rem(200);
-  list-style: none;
-  opacity: 0;
-  visibility: hidden;
-  background-color: $edPaper;
-  border: 1px solid $edLine;
-  border-radius: 0;
-  transition: visibility 0.15s ease, opacity 0.15s ease;
-
-  @include mix.maxWidth($lg) {
-    display: none;
-    position: static;
-    min-width: 0;
-    padding: rem(6) 0 rem(8) rem(16);
-    border: 0;
-    background-color: transparent;
-  }
+  gap: $edSpace1;
 
   li {
     position: relative;
-
-    &.actived-menu > a {
-      color: $edAccentText;
-      text-decoration: none;
-    }
   }
 
-  a {
+  .header__overlay-item-row {
     display: flex;
     align-items: center;
-    gap: rem(6);
-    padding: rem(10) rem(16);
-    border-radius: 0;
-    font-family: $edFontDisplay;
-    font-size: rem(14);
-    font-weight: $medium;
-    letter-spacing: 0;
-    line-height: 1.35;
+    justify-content: space-between;
+    gap: $edSpace2;
+  }
+
+  .header__submenu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(44);
+    height: rem(44);
+    flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    border-radius: $edRadius;
+    background-color: transparent;
     color: $edInkSoft;
-    text-decoration: none;
-    transition: color 0.15s ease, background-color 0.15s ease;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color $edDurFast $edEase;
 
     &:hover {
       color: $edInk;
-      background-color: $edPaperAlt;
     }
 
     &:focus-visible {
       outline: 2px solid $edAccent;
       outline-offset: 2px;
     }
+
+    &-icon {
+      display: block;
+      width: rem(8);
+      height: rem(8);
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: translateY(-2px) rotate(45deg);
+      transition: transform $edDurFast $edEase;
+    }
+
+    &[aria-expanded="true"] .header__submenu-toggle-icon {
+      transform: translateY(2px) rotate(-135deg);
+    }
+  }
+
+  & > li > a,
+  & > li > .header__overlay-item-row {
+    border-bottom: 1px solid $edLine;
+  }
+
+  & > li > a,
+  & > li > .header__overlay-item-row > a {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: $edSpace1;
+    min-height: rem(44);
+    padding: $edSpace3 0;
+    font-family: $edFontDisplay;
+    font-size: $edFsLead;
+    font-weight: $regular;
+    line-height: 1.3;
+    letter-spacing: 0;
+    color: $edInk;
+    text-decoration: none;
+    white-space: normal;
+    transition: color $edDurFast $edEase;
+
+    &:hover {
+      color: $edAccentText;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $edAccent;
+      outline-offset: 3px;
+    }
+  }
+
+  & > li.actived-menu > a,
+  & > li.actived-menu > .header__overlay-item-row > a {
+    color: $edAccentText;
+  }
+
+  ul.sub-menu {
+    display: none;
+    list-style: none;
+    margin: 0 0 $edSpace2 $edSpace1;
+    padding: $edSpace1 0 $edSpace2 $edSpace4;
+    border-left: 1px solid $edLine;
+
+    a {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: $edSpace2;
+      min-height: rem(44);
+      padding: $edSpace2 0;
+      font-family: $edFontDisplay;
+      font-size: $edFsBase;
+      font-weight: $medium;
+      line-height: 1.35;
+      color: $edInkSoft;
+      text-decoration: none;
+      transition: color $edDurFast $edEase;
+
+      &:hover {
+        color: $edInk;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $edAccent;
+        outline-offset: 2px;
+      }
+    }
+
+    li.actived-menu > a,
+    li.actived-menu > .header__overlay-item-row > a {
+      color: $edAccentText;
+    }
+
+    ul.sub-menu {
+      margin: $edSpace1 0 $edSpace2 $edSpace1;
+      padding: $edSpace1 0 $edSpace1 $edSpace4;
+
+      a {
+        min-height: rem(40);
+        padding: $edSpace1 0;
+        font-size: $edFsSm;
+        font-weight: $regular;
+        color: $edMuted;
+
+        &:hover {
+          color: $edInk;
+        }
+      }
+    }
+  }
+
+  li.open > ul.sub-menu {
+    display: block;
   }
 }
 
@@ -776,8 +950,10 @@ body.menu-open {
   .header__overlay,
   .header__overlay-bg,
   .header__overlay-inner,
+  .header__menu-list > li.has-children::after,
   .header__menu-list ul.sub-menu,
-  .header__overlay-menu-list ul.sub-menu {
+  .header__overlay-menu-list .header__submenu-toggle,
+  .header__overlay-menu-list .header__submenu-toggle-icon {
     transition: none;
   }
 }

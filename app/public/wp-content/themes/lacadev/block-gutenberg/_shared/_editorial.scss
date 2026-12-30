@@ -25,13 +25,13 @@ section.ed-section,
   padding-top: $edSectionY;
   padding-bottom: $edSectionY;
 
-  &--alt {
+  &.ed-section--alt {
     --ed-muted: var(--ed-j-muted);
 
     background-color: $edPaperAlt;
   }
 
-  &--ink {
+  &.ed-section--ink {
     background-color: $edBand;
     color: $edOnBand;
 

@@ -12,12 +12,10 @@ if (!defined('ABSPATH')) {
 class Laca_Menu_Walker extends Walker_Nav_Menu
 {
     /**
-     * Starts the list before the elements are added.
-     *
-     * @param string   $output Used to append additional content (passed by reference).
-     * @param int      $depth  Depth of menu item. Used for padding.
-     * @param stdClass $args   An object of wp_nav_menu() arguments.
+     * Submenu ID generated in start_el() for the next start_lvl() call.
      */
+    private string $pending_submenu_id = '';
+
     /**
      * Custom method to add a button before the menu
      * This will be called from the walker_nav_menu_start_el filter
@@ -41,7 +39,12 @@ class Laca_Menu_Walker extends Walker_Nav_Menu
      */
     function start_lvl(&$output, $depth = 0, $args = [])
     {
-        $output .= '<ul class="sub-menu">';
+        $id_attr = $this->pending_submenu_id !== ''
+            ? ' id="' . esc_attr($this->pending_submenu_id) . '"'
+            : '';
+        $this->pending_submenu_id = '';
+
+        $output .= '<ul class="sub-menu"' . $id_attr . '>';
     }
 
     /**
@@ -100,22 +103,32 @@ class Laca_Menu_Walker extends Walker_Nav_Menu
             'menu-item-has-children',
             'menu-item-soon',
         ]));
-        
+
         // Thêm class nếu có menu con
-        if (in_array('menu-item-has-children', $classes, true) || !empty($args->has_children) || $this->has_children) {
+        $has_children = in_array('menu-item-has-children', $classes, true)
+            || (is_object($args) && !empty($args->has_children))
+            || $this->has_children;
+
+        if ($has_children) {
             $new_classes[] = 'has-children';
             $new_classes[] = 'menu-item-has-children';
         }
+
+        $is_overlay = is_object($args)
+            && isset($args->menu_class)
+            && $args->menu_class === 'header__overlay-menu-list';
+
+        $submenu_id = '';
+        if ($has_children) {
+            $submenu_id = ($is_overlay ? 'mobile' : 'desktop') . '-submenu-' . absint($item->ID);
+        }
+        $this->pending_submenu_id = $submenu_id;
 
         // Tạo chuỗi class gọn gàng
         $class_names = join(' ', array_filter(array_unique($new_classes)));
         $class_names = $class_names ? ' class="menu-item ' . esc_attr($class_names) . '"' : ' class="menu-item"';
 
         $output .= '<li' . $class_names . '>';
-
-        // Custom menu icon (optional)
-        // $icon = carbon_get_nav_menu_item_meta($item->ID, 'icon');
-        // $output .= '<img src="' . wp_get_attachment_image_url($icon) . '" alt="">';
 
         $attributes = !empty($item->attr_title) ? ' title="' . esc_attr($item->attr_title) . '"' : '';
         $attributes .= !empty($item->target) ? ' target="' . esc_attr($item->target) . '"' : '';
@@ -127,21 +140,44 @@ class Laca_Menu_Walker extends Walker_Nav_Menu
         $link_after = (is_object($args) && isset($args->link_after)) ? $args->link_after : '';
         $after = (is_object($args) && isset($args->after)) ? $args->after : '';
 
-        $item_output = $before;
-        $item_output .= '<a' . $attributes . '>';
+        $rendered_title = (string) apply_filters('the_title', $item->title, $item->ID);
+
+        $link_html = '<a' . $attributes . '>';
         // Hiển thị menu_img nếu có
         $menu_img_id = function_exists('carbon_get_nav_menu_item_meta') ? carbon_get_nav_menu_item_meta($item->ID, 'menu_img') : '';
         if ($menu_img_id) {
             $menu_img_url = wp_get_attachment_image_url($menu_img_id, 'thumbnail');
             if ($menu_img_url) {
-                $item_output .= '<img src="' . esc_url($menu_img_url) . '" alt="' . esc_attr($item->title) . '" class="menu-img">';
+                $link_html .= '<img src="' . esc_url($menu_img_url) . '" alt="' . esc_attr($item->title) . '" class="menu-img">';
             }
         }
-        $item_output .= $link_before . apply_filters('the_title', $item->title, $item->ID) . $link_after;
+        $link_html .= $link_before . $rendered_title . $link_after;
         if (in_array('menu-item-soon', $classes, true)) {
-            $item_output .= ' <span class="menu-item-soon__badge">' . esc_html__('sắp mở', 'laca') . '</span>';
+            $link_html .= ' <span class="menu-item-soon__badge">' . esc_html__('sắp mở', 'laca') . '</span>';
         }
-        $item_output .= '</a>';
+        $link_html .= '</a>';
+
+        $item_output = $before;
+        if ($is_overlay && $has_children && $submenu_id !== '') {
+            $plain_title = trim(wp_strip_all_tags($rendered_title));
+            /* translators: %s: menu item title */
+            $label_expand = sprintf(__('Mở menu con %s', 'laca'), $plain_title);
+            /* translators: %s: menu item title */
+            $label_collapse = sprintf(__('Đóng menu con %s', 'laca'), $plain_title);
+
+            $item_output .= '<div class="header__overlay-item-row">';
+            $item_output .= $link_html;
+            $item_output .= sprintf(
+                '<button type="button" class="header__submenu-toggle" aria-expanded="false" aria-controls="%s" aria-label="%s" data-label-expand="%s" data-label-collapse="%s"><span class="header__submenu-toggle-icon" aria-hidden="true"></span></button>',
+                esc_attr($submenu_id),
+                esc_attr($label_expand),
+                esc_attr($label_expand),
+                esc_attr($label_collapse)
+            );
+            $item_output .= '</div>';
+        } else {
+            $item_output .= $link_html;
+        }
         $item_output .= $after;
 
         $output .= apply_filters('walker_nav_menu_start_el', $item_output, $item, $depth, $args);

@@ -21,7 +21,7 @@ import {
 	setupGsap404,
 } from './components/animations.js';
 import { initToggleDarkMode } from './components/dark-mode.js';
-import { initHeaderScroll } from './components/header.js';
+import { initHeaderScroll, initDesktopMenu } from './components/header.js';
 import { initMobileMenu } from './components/mobile-menu.js';
 import { initPageLoader, shouldShowLoader } from './components/loader.js';
 import { initAboutLacaHero } from './pages/about-laca.js';
@@ -159,6 +159,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	// Persistent features: bind to header/nav elements that survive in-page swaps.
 	// Called ONCE — safe to call again if needed.
 	initHeaderScroll();
+	initDesktopMenu();
 	initMobileMenu();
 	initToggleDarkMode();
 	initBackToTop(); // single fixed button — must only run once

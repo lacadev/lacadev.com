@@ -45,8 +45,40 @@ export function initMobileMenu() {
 	const controller = new AbortController();
 	const { signal } = controller;
 
+	const setSubmenuOpen = ( li, expanded ) => {
+		li.classList.toggle( 'open', expanded );
+		const btn = li.querySelector(
+			':scope > .header__overlay-item-row > .header__submenu-toggle'
+		);
+		if ( btn ) {
+			btn.setAttribute( 'aria-expanded', expanded ? 'true' : 'false' );
+			const nextLabel = expanded
+				? btn.getAttribute( 'data-label-collapse' )
+				: btn.getAttribute( 'data-label-expand' );
+			if ( nextLabel ) {
+				btn.setAttribute( 'aria-label', nextLabel );
+			}
+		}
+		if ( ! expanded ) {
+			li.querySelectorAll( 'li.has-children.open' ).forEach(
+				( child ) => {
+					setSubmenuOpen( child, false );
+				}
+			);
+		}
+	};
+
+	const resetAccordions = () => {
+		overlay
+			.querySelectorAll( 'li.has-children.open' )
+			.forEach( ( openLi ) => {
+				setSubmenuOpen( openLi, false );
+			} );
+	};
+
 	const closeMenu = ( restoreFocus = false ) => {
 		setExpandedState( burgerBtn, overlay, false );
+		resetAccordions();
 		if ( restoreFocus ) {
 			burgerBtn.focus();
 		}
@@ -127,32 +159,27 @@ export function initMobileMenu() {
 		{ signal }
 	);
 
+	overlay.querySelectorAll( '.header__submenu-toggle' ).forEach( ( btn ) => {
+		btn.addEventListener(
+			'click',
+			( e ) => {
+				e.preventDefault();
+				e.stopPropagation();
+				const parentLi = btn.closest( 'li.has-children' );
+				if ( ! parentLi ) {
+					return;
+				}
+				const willOpen = ! parentLi.classList.contains( 'open' );
+				setSubmenuOpen( parentLi, willOpen );
+			},
+			{ signal }
+		);
+	} );
+
 	overlay.querySelectorAll( 'a' ).forEach( ( link ) => {
 		link.addEventListener(
 			'click',
-			( e ) => {
-				const parentLi = link.parentElement;
-				const isParent =
-					parentLi && parentLi.classList.contains( 'has-children' );
-
-				if (
-					window.innerWidth < 992 &&
-					isParent &&
-					! parentLi.classList.contains( 'open' )
-				) {
-					e.preventDefault();
-					e.stopPropagation();
-					overlay
-						.querySelectorAll( '.has-children' )
-						.forEach( ( p ) => {
-							if ( p !== parentLi ) {
-								p.classList.remove( 'open' );
-							}
-						} );
-					parentLi.classList.add( 'open' );
-					return;
-				}
-
+			() => {
 				closeMenu( false );
 			},
 			{ signal }
