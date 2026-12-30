@@ -27,6 +27,15 @@ jobs:
         with:
           fetch-depth: 0 # cần lịch sử để liệt kê file thay đổi so với lần push trước
 
+      - name: Kiểm tra cấu hình thông báo
+        run: |
+          if [ -z "${DISCORD_DEPLOY_WEBHOOK:-}" ]; then
+            echo "::warning title=Discord::Chưa cài secret DISCORD_DEPLOY_WEBHOOK — deploy lỗi sẽ không được báo"
+          fi
+          if [ -z "${LACA_DEPLOY_KEY:-}" ]; then
+            echo "::warning title=Laca Deploy Key (tuỳ chọn)::Chưa cài secret LACA_DEPLOY_KEY — bỏ qua đồng bộ manifest giám sát file với site"
+          fi
+
       - name: Liệt kê file thay đổi
         id: changes
         env:
@@ -280,15 +289,41 @@ jobs:
           : > "$RUNNER_TEMP/health.txt"
           bad=0
           for path in "/" "/wp-login.php"; do
-            code="$(curl -s -o "$RUNNER_TEMP/page.html" -w '%{http_code}' -A 'Mozilla/5.0 (LacaDeploy healthcheck)' --max-time 30 "${SITE_URL%/}${path}?deploy_check=${{ github.run_id }}" || echo 000)"
-            if [ "$code" -ge 500 ] || [ "$code" = "000" ] || grep -qiE 'critical error|Fatal error|There has been a critical' "$RUNNER_TEMP/page.html"; then
-              echo "❌ ${path} → HTTP ${code}" >> "$RUNNER_TEMP/health.txt"
-              bad=1
+            ok=0
+            last_code="000"
+            last_try=0
+            for attempt in 1 2 3; do
+              last_try="$attempt"
+              last_code="$(curl -s -o "$RUNNER_TEMP/page.html" -w '%{http_code}' -A 'Mozilla/5.0 (LacaDeploy healthcheck)' --max-time 30 "${SITE_URL%/}${path}?deploy_check=${{ github.run_id }}_${attempt}" || true)"
+              case "$last_code" in
+                ''|*[!0-9]*) last_code="000" ;;
+              esac
+              if [ "$last_code" -lt 500 ] && [ "$last_code" != "000" ] && ! grep -qiE 'critical error|Fatal error|There has been a critical' "$RUNNER_TEMP/page.html"; then
+                ok=1
+                break
+              fi
+              echo "Lần ${attempt}/3 cho ${path}: HTTP ${last_code} — đợi 15s thử lại..."
+              if [ "$attempt" -lt 3 ]; then
+                sleep 15
+              fi
+            done
+            if [ "$ok" -eq 1 ]; then
+              if [ "$last_try" -gt 1 ]; then
+                echo "✅ ${path} → HTTP ${last_code} (lần ${last_try}/3)" >> "$RUNNER_TEMP/health.txt"
+              else
+                echo "✅ ${path} → HTTP ${last_code}" >> "$RUNNER_TEMP/health.txt"
+              fi
             else
-              echo "✅ ${path} → HTTP ${code}" >> "$RUNNER_TEMP/health.txt"
+              echo "❌ ${path} → HTTP ${last_code} (lỗi 3/3 lần)" >> "$RUNNER_TEMP/health.txt"
+              bad=1
             fi
           done
           cat "$RUNNER_TEMP/health.txt"
+          {
+            echo "### Kiểm tra site sau deploy"
+            echo ""
+            sed 's/^/- /' "$RUNNER_TEMP/health.txt"
+          } >> "$GITHUB_STEP_SUMMARY"
           exit "$bad"
 
       - name: Thông báo Discord
@@ -298,24 +333,31 @@ jobs:
           AUTHOR: ${{ github.event.head_commit.author.name || github.actor }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           COMMIT_URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
+          ALERT_MENTION: ${{ vars.DISCORD_ALERT_MENTION }}
           LINT: ${{ steps.phplint.outcome }}
           FTP: ${{ steps.ftp.outcome }}
           HEALTH: ${{ steps.health.outcome }}
           MANIFEST: ${{ steps.manifest.outcome }}
           JOB: ${{ job.status }}
         run: |
+          is_fail=0
           if [ "$LINT" = "failure" ]; then
-            title="⛔ Chặn deploy: lỗi cú pháp PHP / Deploy blocked: PHP syntax error"; color=15158332
+            title="⛔ Chặn deploy: lỗi cú pháp PHP / Deploy blocked: PHP syntax error"; color=15158332; is_fail=1
           elif [ "$FTP" = "failure" ]; then
-            title="❌ Deploy thất bại / Deploy failed"; color=15158332
+            title="❌ Deploy thất bại / Deploy failed"; color=15158332; is_fail=1
           elif [ "$HEALTH" = "failure" ]; then
-            title="🔥 Deploy xong nhưng site đang lỗi / Deployed but site is DOWN"; color=15158332
+            title="🔥 Deploy xong nhưng site đang lỗi / Deployed but site is DOWN"; color=15158332; is_fail=1
           elif [ "$JOB" = "success" ]; then
             title="✅ Deploy thành công / Deploy succeeded"; color=3066993
           elif [ "$JOB" = "cancelled" ]; then
             title="⏹️ Deploy bị huỷ / Deploy cancelled"; color=9807270
           else
-            title="❌ Deploy lỗi ở bước build / Deploy failed during build"; color=15158332
+            title="❌ Deploy lỗi ở bước build / Deploy failed during build"; color=15158332; is_fail=1
+          fi
+
+          mention=""
+          if [ "$is_fail" -eq 1 ]; then
+            mention="$(printf '%s' "${ALERT_MENTION:-}" | tr -d '\r\n' | sed -E 's/^[[:space:]]+|[[:space:]]+$//g')"
           fi
 
           # Danh sách file thay đổi trong commit (gọn tối đa 25 dòng).
@@ -337,14 +379,22 @@ jobs:
 
           jq -n \
             --arg title "$title" --argjson color "$color" \
+            --arg mention "$mention" \
             --arg msg "$(printf '%s' "$COMMIT_MSG" | head -c 300)" \
             --arg author "$AUTHOR" --arg sha "${GITHUB_SHA:0:7}" \
             --arg run "$RUN_URL" --arg commit "$COMMIT_URL" --arg site "$SITE_URL" \
             --arg files "${files:-—}" --arg total "${total:-0}" \
             --arg lint "$extra" --arg health "${health:-—}" --arg monitor "$monitor" \
-            '{
+            '(if $mention != "" then {content: $mention} else {} end) + {
               username: "Laca Deploy",
-              allowed_mentions: {parse: []},
+              allowed_mentions: (
+                if $mention == "" then {parse: []}
+                elif ($mention == "@here" or $mention == "@everyone") then {parse: ["everyone"]}
+                elif ($mention | test("^<@!?[0-9]+>$")) then {users: [($mention | sub("^<@!?"; "") | sub(">$"; ""))]}
+                elif ($mention | test("^<@&[0-9]+>$")) then {roles: [($mention | sub("^<@&"; "") | sub(">$"; ""))]}
+                else {parse: []}
+                end
+              ),
               embeds: [{
                 title: $title, url: $run, color: $color,
                 description: ("**" + $msg + "**"),

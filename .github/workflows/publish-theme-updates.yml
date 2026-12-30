@@ -24,12 +24,21 @@ jobs:
   publish:
     name: Build, Sign & Publish lacadev-client
     runs-on: ubuntu-latest
+    env:
+      DISCORD_DEPLOY_WEBHOOK: ${{ secrets.DISCORD_DEPLOY_WEBHOOK }}
+      ALERT_MENTION: ${{ vars.DISCORD_ALERT_MENTION }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Kiểm tra cấu hình thông báo
+        run: |
+          if [ -z "${DISCORD_DEPLOY_WEBHOOK:-}" ]; then
+            echo "::warning title=Discord::Chưa cài secret DISCORD_DEPLOY_WEBHOOK — phát hành theme lỗi sẽ không được báo"
+          fi
 
       - name: Resolve release version
         id: ver
@@ -139,3 +148,60 @@ jobs:
             echo "Error: Expected published version ${VERSION}, got '${PUBLISHED}'" >&2
             exit 1
           fi
+
+      - name: Thông báo Discord
+        if: always() && env.DISCORD_DEPLOY_WEBHOOK != ''
+        env:
+          VERSION: ${{ steps.ver.outputs.version }}
+          REF_NAME: ${{ github.ref_name }}
+          ACTOR: ${{ github.actor }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          MANIFEST_URL: https://lacadev.com/theme-updates/lacadev-client.json
+          JOB: ${{ job.status }}
+        run: |
+          ver="${VERSION:-?}"
+          is_fail=0
+          if [ "$JOB" = "success" ]; then
+            title="✅ Đã phát hành lacadev-client ${ver}"; color=3066993
+          elif [ "$JOB" = "cancelled" ]; then
+            title="⏹️ Phát hành lacadev-client ${ver} bị huỷ"; color=9807270
+          else
+            title="❌ Phát hành lacadev-client ${ver} thất bại"; color=15158332; is_fail=1
+          fi
+
+          mention=""
+          if [ "$is_fail" -eq 1 ]; then
+            mention="$(printf '%s' "${ALERT_MENTION:-}" | tr -d '\r\n' | sed -E 's/^[[:space:]]+|[[:space:]]+$//g')"
+          fi
+
+          jq -n \
+            --arg title "$title" --argjson color "$color" \
+            --arg mention "$mention" \
+            --arg ver "$ver" --arg ref "${REF_NAME:-—}" \
+            --arg actor "${ACTOR:-—}" \
+            --arg run "$RUN_URL" --arg manifest "$MANIFEST_URL" \
+            '(if $mention != "" then {content: $mention} else {} end) + {
+              username: "Laca Release",
+              allowed_mentions: (
+                if $mention == "" then {parse: []}
+                elif ($mention == "@here" or $mention == "@everyone") then {parse: ["everyone"]}
+                elif ($mention | test("^<@!?[0-9]+>$")) then {users: [($mention | sub("^<@!?"; "") | sub(">$"; ""))]}
+                elif ($mention | test("^<@&[0-9]+>$")) then {roles: [($mention | sub("^<@&"; "") | sub(">$"; ""))]}
+                else {parse: []}
+                end
+              ),
+              embeds: [{
+                title: $title, url: $run, color: $color,
+                fields: [
+                  {name: "Phiên bản / Version", value: ("`" + $ver + "`"), inline: true},
+                  {name: "Tag / Ref", value: ("`" + $ref + "`"), inline: true},
+                  {name: "Người chạy / Actor", value: $actor, inline: true},
+                  {name: "Workflow run", value: ("[Xem chi tiết](" + $run + ")"), inline: true},
+                  {name: "Manifest", value: ("[lacadev-client.json](" + $manifest + ")"), inline: true}
+                ],
+                footer: {text: "GitHub Actions"},
+                timestamp: (now | todate)
+              }]
+            }' > "$RUNNER_TEMP/discord-release.json"
+
+          curl -sS --fail-with-body --max-time 30 -H "Content-Type: application/json" --data-binary @"$RUNNER_TEMP/discord-release.json" "$DISCORD_DEPLOY_WEBHOOK" || echo "::warning::Không gửi được thông báo Discord"
