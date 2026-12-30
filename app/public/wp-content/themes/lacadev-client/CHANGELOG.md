@@ -1,5 +1,15 @@
 # Nhật ký thay đổi (Changelog)
 
+## [3.10.11] - 2026-12-30
+
+### Sửa lỗi
+- **Tiêu đề SEO**: trang blog, lưu trữ, cửa hàng, 404 và tìm kiếm không còn hiện chữ mặc định tiếng Anh ("Archive", "Page Not Found"…) hay dấu phân cách thừa ở đầu/cuối.
+- Phân trang hiện "Trang x/y"; thêm biến `%404_label%` và `%search_label%`. Mặc định tiếng Anh cũ của tiêu đề và breadcrumb được coi là chưa tuỳ chỉnh và tự chuyển sang câu mới; giá trị đã tự đặt giữ nguyên.
+- Filter `laca_seo/frontend/title` chạy cả khi tiêu đề gốc rỗng; thêm filter `laca_seo/frontend/canonical`.
+
+### Quốc tế hoá (i18n)
+- Chuỗi frontend của LacaSeo (breadcrumb, Slack, ảnh đại diện, Local SEO) chuyển sang msgid tiếng Việt, có bản dịch `en_US`.
+
 ## [3.10.10] - 2026-12-29
 
 ### Sửa lỗi
