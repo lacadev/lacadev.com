@@ -343,7 +343,7 @@ class GeneralFields
                 ),
 
             Field::make('breadcrumbs_archive_format', 'variable_text', 'Định dạng trang Lưu trữ')
-                ->default('Archives for %s')
+                ->default('Lưu trữ: %s')
                 ->tab('breadcrumbs')
                 ->group('general')
                 ->showIf('breadcrumbs', 'on')
@@ -355,19 +355,19 @@ class GeneralFields
                 ),
 
             Field::make('breadcrumbs_search_format', 'variable_text', 'Định dạng trang Tìm kiếm')
-                ->default('Results for %s')
+                ->default('Kết quả cho %s')
                 ->tab('breadcrumbs')
                 ->group('general')
                 ->showIf('breadcrumbs', 'on')
                 ->translatable()
                 ->note(
                     'Mẫu chữ hiển thị cho trang kết quả tìm kiếm (thay %s bằng từ khoá tìm kiếm).',
-                    'Nhập "Kết quả tìm kiếm cho \'%s\'".',
+                    'Nhập "Kết quả cho %s".',
                     'Breadcrumb trang tìm kiếm hiển thị từ khoá khách hàng nhập.'
                 ),
 
             Field::make('breadcrumbs_404_label', 'text', 'Nhãn trang lỗi 404')
-                ->default('404 Error: page not found')
+                ->default('Lỗi 404: Không tìm thấy trang')
                 ->tab('breadcrumbs')
                 ->group('general')
                 ->showIf('breadcrumbs', 'on')

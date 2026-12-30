@@ -64,13 +64,31 @@ class Breadcrumbs
             $home_link = $saved_home_link !== '' ? $saved_home_link : home_url();
         }
 
+        $error404_raw       = trim((string) Settings::get('general.breadcrumbs_404_label', ''));
+        $search_format_raw  = trim((string) Settings::get('general.breadcrumbs_search_format', ''));
+        $archive_format_raw = trim((string) Settings::get('general.breadcrumbs_archive_format', ''));
+
+        $error404 = in_array($error404_raw, ['', '404 Error: page not found', 'Lỗi 404: Không tìm thấy trang'], true)
+            ? __('Lỗi 404: Không tìm thấy trang', 'laca')
+            : Polylang::translate($error404_raw);
+
+        $search_format = in_array($search_format_raw, ['', 'Results for %s', 'Kết quả cho %s'], true)
+            /* translators: %s: search query */
+            ? __('Kết quả cho %s', 'laca')
+            : Polylang::translate($search_format_raw);
+
+        $archive_format = in_array($archive_format_raw, ['', 'Archives for %s', 'Lưu trữ: %s'], true)
+            /* translators: %s: archive name */
+            ? __('Lưu trữ: %s', 'laca')
+            : Polylang::translate($archive_format_raw);
+
         $this->strings = [
             'prefix'         => $prefix,
             'home'           => $home_label,
             'home_link'      => $home_link,
-            'error404'       => (string) Settings::get('general.breadcrumbs_404_label', '404 Error: page not found'),
-            'search_format'  => (string) Settings::get('general.breadcrumbs_search_format', 'Results for %s'),
-            'archive_format' => (string) Settings::get('general.breadcrumbs_archive_format', 'Archives for %s'),
+            'error404'       => $error404,
+            'search_format'  => $search_format,
+            'archive_format' => $archive_format,
         ];
     }
 
@@ -312,7 +330,8 @@ class Breadcrumbs
             return;
         }
         $this->prependShopPage();
-        $label = sprintf(__('Products tagged &ldquo;%s&rdquo;', 'laca'), $this->getBreadcrumbTitle('term', $term->term_id, $term->name));
+        /* translators: %s: product tag name */
+        $label = sprintf(__('Sản phẩm gắn thẻ “%s”', 'laca'), $this->getBreadcrumbTitle('term', $term->term_id, $term->name));
         $this->addCrumb($label, get_term_link($term));
     }
 
@@ -326,7 +345,7 @@ class Breadcrumbs
         $name = $shop_page_id ? $this->getBreadcrumbTitle('post', $shop_page_id, get_the_title($shop_page_id)) : '';
         if (!$name) {
             $post_type = get_post_type_object('product');
-            $name      = $post_type ? $post_type->labels->singular_name : 'Shop';
+            $name      = $post_type ? $post_type->labels->singular_name : __('Cửa hàng', 'laca');
         }
         $this->addCrumb($name, get_post_type_archive_link('product') ?: home_url('/shop/'));
     }
@@ -511,7 +530,8 @@ class Breadcrumbs
             return;
         }
 
-        $this->addCrumb(sprintf(__('Page %s', 'laca'), $current_page), '', true);
+        /* translators: %s: page number */
+        $this->addCrumb(sprintf(__('Trang %s', 'laca'), $current_page), '', true);
     }
 
     private function maybeAddHomeCrumb(): void

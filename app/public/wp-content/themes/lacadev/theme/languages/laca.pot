@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T06:39:02+00:00\n"
+"POT-Creation-Date: 2026-12-30T07:39:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -60,75 +60,75 @@ msgstr ""
 msgid "Bạn không có quyền sắp xếp một hoặc nhiều mục trong danh sách."
 msgstr ""
 
-#: app/helpers/ajax.php:420
+#: app/helpers/ajax.php:423
 msgid "Đã lưu thứ tự."
 msgstr ""
 
-#: app/helpers/ajax.php:434
+#: app/helpers/ajax.php:437
 msgid "Chuỗi bài không tồn tại."
 msgstr ""
 
-#: app/helpers/ajax.php:439
+#: app/helpers/ajax.php:442
 msgid "Thiếu danh sách bài viết."
 msgstr ""
 
-#: app/helpers/ajax.php:443
+#: app/helpers/ajax.php:446
 msgid "Chỉ hỗ trợ sắp xếp tối đa 200 bài mỗi lần."
 msgstr ""
 
-#: app/helpers/ajax.php:450
+#: app/helpers/ajax.php:453
 msgid "Danh sách ID bài viết không hợp lệ."
 msgstr ""
 
-#: app/helpers/ajax.php:464
+#: app/helpers/ajax.php:467
 msgid "Bạn không có quyền sắp xếp bài viết trong chuỗi này."
 msgstr ""
 
-#: app/helpers/ajax.php:484
+#: app/helpers/ajax.php:487
 msgid "Đã lưu thứ tự chuỗi bài."
 msgstr ""
 
-#: app/helpers/ajax.php:506
+#: app/helpers/ajax.php:509
 msgid "Thiếu tham số bắt buộc."
 msgstr ""
 
-#: app/helpers/ajax.php:510
-#: app/helpers/ajax.php:548
+#: app/helpers/ajax.php:513
+#: app/helpers/ajax.php:551
 #: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:643
 msgid "Bạn không có quyền chỉnh sửa mục này."
 msgstr ""
 
-#: app/helpers/ajax.php:514
+#: app/helpers/ajax.php:517
 msgid "Tệp được chọn không phải là ảnh hợp lệ."
 msgstr ""
 
-#: app/helpers/ajax.php:522
+#: app/helpers/ajax.php:525
 msgid "Đã cập nhật ảnh đại diện."
 msgstr ""
 
-#: app/helpers/ajax.php:524
+#: app/helpers/ajax.php:527
 #: theme/setup/assets.php:204
 msgid "Không thể cập nhật ảnh đại diện."
 msgstr ""
 
-#: app/helpers/ajax.php:544
+#: app/helpers/ajax.php:547
 msgid "Thiếu mã bài viết."
 msgstr ""
 
-#: app/helpers/ajax.php:555
+#: app/helpers/ajax.php:558
 msgid "Đã gỡ ảnh đại diện."
 msgstr ""
 
-#: app/helpers/ajax.php:557
+#: app/helpers/ajax.php:560
 msgid "Không thể gỡ ảnh đại diện."
 msgstr ""
 
-#: app/helpers/ajax.php:575
+#: app/helpers/ajax.php:578
 #, php-format
 msgid "Bạn đã gửi lời nhắn vào lúc %s. Bạn có muốn gửi thêm nội dung khác?"
 msgstr ""
 
-#: app/helpers/ajax.php:598
+#: app/helpers/ajax.php:601
 #: app/helpers/guestbook.php:713
 #: app/src/Features/ProjectManagement/FleetPage.php:152
 #: app/src/Settings/AdminSettings.php:1821
@@ -140,12 +140,12 @@ msgstr ""
 msgid "Website"
 msgstr ""
 
-#: app/helpers/ajax.php:599
+#: app/helpers/ajax.php:602
 #: theme/setup/theme-options.php:20
 msgid "Thương hiệu"
 msgstr ""
 
-#: app/helpers/ajax.php:600
+#: app/helpers/ajax.php:603
 #: app/src/Features/LacaSeo/Admin/ListScreens/PostList.php:124
 #: app/src/Features/LacaSeo/Admin/ListScreens/PostList.php:130
 #: app/src/Features/LacaSeo/Admin/ListScreens/TermList.php:36
@@ -154,7 +154,7 @@ msgstr ""
 msgid "SEO"
 msgstr ""
 
-#: app/helpers/ajax.php:601
+#: app/helpers/ajax.php:604
 #: app/src/Features/ContactForm/ContactFormAjaxHandler.php:165
 #: app/src/Features/ContactForm/ContactFormAjaxHandler.php:899
 #: app/src/Features/ContactForm/ContactFormAjaxHandler.php:918
@@ -171,19 +171,19 @@ msgstr ""
 msgid "Khác"
 msgstr ""
 
-#: app/helpers/ajax.php:604
+#: app/helpers/ajax.php:607
 msgid "Dưới 15 triệu"
 msgstr ""
 
-#: app/helpers/ajax.php:605
+#: app/helpers/ajax.php:608
 msgid "15–30 triệu"
 msgstr ""
 
-#: app/helpers/ajax.php:606
+#: app/helpers/ajax.php:609
 msgid "Trên 30 triệu"
 msgstr ""
 
-#: app/helpers/ajax.php:607
+#: app/helpers/ajax.php:610
 #: app/src/Features/ProjectManagement/FleetPage.php:130
 #: app/src/Features/ProjectManagement/FleetPage.php:690
 #: app/src/Features/ProjectManagement/FleetPage.php:725
@@ -191,61 +191,61 @@ msgid "Chưa rõ"
 msgstr ""
 
 #. translators: %s: selected service label
-#: app/helpers/ajax.php:616
+#: app/helpers/ajax.php:619
 #, php-format
 msgid "Dịch vụ: %s"
 msgstr ""
 
 #. translators: %s: selected budget range label
-#: app/helpers/ajax.php:620
+#: app/helpers/ajax.php:623
 #, php-format
 msgid "Ngân sách: %s"
 msgstr ""
 
 #. translators: %s: formatted time of previous contact submission
-#: app/helpers/ajax.php:649
+#: app/helpers/ajax.php:652
 #, php-format
 msgid "Mình vừa nhận tin nhắn của bạn lúc %s rồi. Nếu cần bổ sung gì thêm, bạn có thể đợi vài phút hoặc gửi tiếp ngay nhé."
 msgstr ""
 
-#: app/helpers/ajax.php:666
+#: app/helpers/ajax.php:669
 msgid "Token reCAPTCHA không được gửi. Vui lòng thử lại."
 msgstr ""
 
-#: app/helpers/ajax.php:685
+#: app/helpers/ajax.php:688
 msgid "Không thể kết nối với Google reCAPTCHA."
 msgstr ""
 
-#: app/helpers/ajax.php:727
+#: app/helpers/ajax.php:730
 msgid "Xác thực reCAPTCHA thất bại: "
 msgstr ""
 
-#: app/helpers/ajax.php:738
+#: app/helpers/ajax.php:741
 #, php-format
 msgid "Hệ thống nghi ngờ bạn là bot (Điểm: %s/%s)."
 msgstr ""
 
-#: app/helpers/ajax.php:758
+#: app/helpers/ajax.php:761
 msgid "Vui lòng điền đầy đủ các thông tin bắt buộc."
 msgstr ""
 
-#: app/helpers/ajax.php:764
+#: app/helpers/ajax.php:767
 msgid "Số điện thoại không hợp lệ."
 msgstr ""
 
-#: app/helpers/ajax.php:770
+#: app/helpers/ajax.php:773
 msgid "Địa chỉ email không hợp lệ."
 msgstr ""
 
-#: app/helpers/ajax.php:820
+#: app/helpers/ajax.php:823
 msgid "Lời nhắn đã được gửi thành công! Vui lòng kiểm tra email để xác nhận."
 msgstr ""
 
-#: app/helpers/ajax.php:826
+#: app/helpers/ajax.php:829
 msgid "Lời nhắn đã được gửi. Email xác nhận có thể bị lỗi, nhưng tôi sẽ phản hồi sớm!"
 msgstr ""
 
-#: app/helpers/ajax.php:831
+#: app/helpers/ajax.php:834
 msgid "Đã có lỗi xảy ra khi gửi email. Vui lòng thử lại sau hoặc liên hệ: 0776.41.00.43"
 msgstr ""
 
@@ -404,7 +404,7 @@ msgstr ""
 #: block-gutenberg/featured-post-block/render.php:132
 #: block-gutenberg/til-strip-block/render.php:160
 #: theme/taxonomy-series.php:67
-#: theme/taxonomy-series.php:155
+#: theme/taxonomy-series.php:153
 #: theme/template-parts/post-hero.php:25
 #, php-format
 msgid "%d phút đọc"
@@ -737,31 +737,33 @@ msgstr ""
 msgid "Chi phí"
 msgstr ""
 
-#: app/helpers/list-sort.php:158
+#: app/helpers/list-sort.php:161
 msgid "Sắp xếp"
 msgstr ""
 
-#: app/helpers/list-sort.php:164
-#: app/helpers/list-sort.php:169
+#: app/helpers/list-sort.php:167
+#: app/helpers/list-sort.php:172
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:371
 msgid "Thứ tự"
 msgstr ""
 
-#: app/helpers/list-sort.php:184
-#: app/helpers/series.php:582
+#: app/helpers/list-sort.php:187
+#: app/helpers/series.php:681
 msgid "Kéo để sắp xếp (hoặc bấm Alt + mũi tên lên/xuống)"
 msgstr ""
 
-#: app/helpers/list-sort.php:185
-#: app/helpers/series.php:583
+#: app/helpers/list-sort.php:188
+#: app/helpers/series.php:682
 msgid "Kéo để sắp xếp (Alt+↑/↓)"
 msgstr ""
 
-#: app/helpers/list-sort.php:222
+#: app/helpers/list-sort.php:225
 msgid "Bỏ lọc để kéo-thả sắp xếp"
 msgstr ""
 
-#: app/helpers/series.php:114
+#: app/helpers/series.php:116
+#: app/helpers/series.php:137
+#: app/helpers/series.php:211
 #: theme/archive.php:22
 #: theme/series-index.php:91
 #: theme/setup/taxonomies/series.php:18
@@ -771,17 +773,28 @@ msgstr ""
 msgid "Chuỗi bài"
 msgstr ""
 
-#: app/helpers/series.php:211
+#: app/helpers/series.php:127
+#: theme/series-index.php:97
+msgid "Những chủ đề dài hơi được chia thành từng phần theo thứ tự — đọc liền mạch từ đầu tới cuối như một cuốn sổ tay nhỏ."
+msgstr ""
+
+#: app/helpers/series.php:203
+#: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:45
+#: block-gutenberg/page-intro-block/edit.js:527
+msgid "Trang chủ"
+msgstr ""
+
+#: app/helpers/series.php:310
 #: theme/setup/series_meta.php:26
 msgid "Cơ bản"
 msgstr ""
 
-#: app/helpers/series.php:212
+#: app/helpers/series.php:311
 #: theme/setup/series_meta.php:27
 msgid "Trung cấp"
 msgstr ""
 
-#: app/helpers/series.php:213
+#: app/helpers/series.php:312
 #: app/src/Features/LacaSeo/Admin/Metabox/PostMetabox.php:245
 #: app/src/Features/LacaSeo/Admin/Metabox/TermMetabox.php:157
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:246
@@ -790,34 +803,34 @@ msgstr ""
 msgid "Nâng cao"
 msgstr ""
 
-#: app/helpers/series.php:227
-#: app/helpers/series.php:258
+#: app/helpers/series.php:326
+#: app/helpers/series.php:357
 #: theme/setup/series_meta.php:33
 #: theme/taxonomy-series.php:32
 msgid "Đang viết"
 msgstr ""
 
-#: app/helpers/series.php:228
+#: app/helpers/series.php:327
 #: app/src/Settings/AdminSettings.php:273
 #: theme/setup/series_meta.php:34
 msgid "Hoàn thành"
 msgstr ""
 
-#: app/helpers/series.php:229
+#: app/helpers/series.php:328
 #: app/src/Features/PostAudio/PostAudioManager.php:1083
 #: theme/setup/series_meta.php:35
 msgid "Tạm dừng"
 msgstr ""
 
-#: app/helpers/series.php:559
+#: app/helpers/series.php:658
 msgid "Thứ tự bài viết trong chuỗi"
 msgstr ""
 
-#: app/helpers/series.php:563
+#: app/helpers/series.php:662
 msgid "Chưa có bài viết đã xuất bản nào trong chuỗi này."
 msgstr ""
 
-#: app/helpers/series.php:567
+#: app/helpers/series.php:666
 msgid "Kéo biểu tượng ⋮⋮ (hoặc dùng Alt + ↑/↓) để sắp xếp thứ tự bài viết trong chuỗi."
 msgstr ""
 
@@ -1001,7 +1014,6 @@ msgstr ""
 
 #: app/src/Abstracts/AbstractPostType.php:276
 #: app/src/Abstracts/AbstractTaxonomy.php:110
-#: app/src/Features/LacaSeo/Modules/LocalSeo/StoreLocator.php:43
 #: theme/searchform.php:18
 msgid "Search"
 msgstr ""
@@ -2444,6 +2456,7 @@ msgid "Template"
 msgstr ""
 
 #: app/src/Features/DiscordHub/Monitors/ContentMonitor.php:46
+#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:133
 msgid "Giá"
 msgstr ""
 
@@ -2857,6 +2870,7 @@ msgstr ""
 #: app/src/Features/DiscordHub/Monitors/UpdateMonitor.php:134
 #: app/src/Features/FrontendChatbot/ChatbotLead.php:109
 #: app/src/Features/FrontendChatbot/ChatbotLead.php:121
+#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:262
 #: theme/comments.php:91
 msgid "Tên"
 msgstr ""
@@ -3257,6 +3271,7 @@ msgid "Hệ thống đã đạt giới hạn tiếp nhận hôm nay. Vui lòng g
 msgstr ""
 
 #: app/src/Features/FrontendChatbot/ChatbotLead.php:110
+#: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:16
 #: app/src/Settings/LacaAdmin/UiKitPage.php:210
 #: theme/page_templates/template-contact.php:116
 msgid "Điện thoại"
@@ -4968,7 +4983,7 @@ msgid "Top trang đích có lượng truy cập cao"
 msgstr ""
 
 #: app/src/Features/GoogleServices/views/partials/google-report.php:568
-#: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:103
+#: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:121
 #: block-gutenberg/page-intro-block/edit.js:524
 msgid "Đường dẫn trang"
 msgstr ""
@@ -5857,7 +5872,7 @@ msgstr ""
 #: app/src/Features/LacaSeo/Admin/views/redirections.php:305
 #: app/src/Settings/LacaTools/Management/ConfigPage.php:396
 #: app/src/Settings/LacaTools/Management/DatabaseCleaner.php:105
-#: theme/taxonomy-series.php:141
+#: theme/taxonomy-series.php:139
 #: block-gutenberg/gear-list-block/edit.js:439
 #, php-format,js-format
 msgid "%d mục"
@@ -6442,9 +6457,26 @@ msgstr ""
 msgid "Tourist Information Center"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Core/Variables.php:674
+#. translators: %s: search query
+#: app/src/Features/LacaSeo/Core/Variables.php:189
 #, php-format
-msgid "Page %1$d of %2$d"
+msgid "Tìm kiếm: %s"
+msgstr ""
+
+#: app/src/Features/LacaSeo/Core/Variables.php:191
+#: app/src/Features/LacaSeo/Modules/LocalSeo/StoreLocator.php:43
+#: theme/search.php:41
+msgid "Tìm kiếm"
+msgstr ""
+
+#: app/src/Features/LacaSeo/Core/Variables.php:194
+msgid "Không tìm thấy trang"
+msgstr ""
+
+#. translators: 1: current page number, 2: total pages
+#: app/src/Features/LacaSeo/Core/Variables.php:719
+#, php-format
+msgid "Trang %1$d/%2$d"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Fields/GeneralFields.php:614
@@ -6611,19 +6643,40 @@ msgstr ""
 msgid "Bật (Enabled)"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:45
-#: block-gutenberg/page-intro-block/edit.js:527
-msgid "Trang chủ"
+#: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:72
+msgid "Lỗi 404: Không tìm thấy trang"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:315
+#. translators: %s: search query
+#: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:77
 #, php-format
-msgid "Products tagged &ldquo;%s&rdquo;"
+msgid "Kết quả cho %s"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:514
+#. translators: %s: archive name
+#: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:82
 #, php-format
-msgid "Page %s"
+msgid "Lưu trữ: %s"
+msgstr ""
+
+#. translators: %s: product tag name
+#: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:334
+#, php-format
+msgid "Sản phẩm gắn thẻ “%s”"
+msgstr ""
+
+#: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:348
+#: block-gutenberg/product-grid-block/render.php:26
+#: theme/setup/woocommerce.php:160
+#: theme/woocommerce/coming-soon/coming-soon-store-only.php:49
+#: block-gutenberg/product-grid-block/edit.js:88
+msgid "Cửa hàng"
+msgstr ""
+
+#. translators: %s: page number
+#: app/src/Features/LacaSeo/Frontend/Breadcrumbs.php:534
+#, php-format
+msgid "Trang %s"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Frontend/FrontendSeoScore.php:145
@@ -6635,48 +6688,45 @@ msgstr ""
 msgid "Điểm SEO: %d/100"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:133
-msgid "Price"
-msgstr ""
-
 #: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:134
-msgid "Availability"
+msgid "Tình trạng"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:143
-msgid "In stock"
+#: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:446
+msgid "Còn hàng"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:175
-msgid "Written by"
+msgid "Viết bởi"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:179
 #: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:194
-msgid "Time to read"
+msgid "Thời gian đọc"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:210
+#. translators: %d: estimated reading time in minutes
+#. translators: %d: số phút còn lại
+#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:211
+#: app/src/Settings/Security/SecurityManager.php:398
 #, php-format
-msgid "%d minute"
-msgid_plural "%d minutes"
+msgid "%d phút"
+msgid_plural "%d phút"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:215
-msgid "Less than a minute"
+#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:216
+msgid "Dưới 1 phút"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:231
-msgid "Items"
+#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:232
+msgid "Mục"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:261
-msgid "Name"
-msgstr ""
-
-#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:262
-msgid "Posts"
+#: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:263
+msgctxt "author post count label"
+msgid "Bài viết"
 msgstr ""
 
 #. translators: 1: Project title, 2: Site name
@@ -6754,9 +6804,10 @@ msgstr ""
 msgid "Mở Bảng điều khiển SEO"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Modules/ImageSeo/ImageSeo.php:249
+#. translators: %s: user display name
+#: app/src/Features/LacaSeo/Modules/ImageSeo/ImageSeo.php:250
 #, php-format
-msgid "Avatar of %s"
+msgid "Ảnh đại diện của %s"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/ImageSeo/ThumbnailOverlay.php:41
@@ -6779,12 +6830,8 @@ msgstr ""
 msgid "Liên kết nội bộ trỏ tới bài này"
 msgstr ""
 
-#: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:16
-msgid "Phone"
-msgstr ""
-
 #: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:20
-msgid "Secondary phone"
+msgid "Số điện thoại phụ"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:24
@@ -6796,19 +6843,19 @@ msgid "URL"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:36
-msgid "VAT ID"
+msgid "Mã số VAT"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:40
-msgid "Tax ID"
+msgid "Mã số thuế"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:44
-msgid "Chamber of Commerce ID"
+msgid "Mã đăng ký kinh doanh"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:48
-msgid "Price indication"
+msgid "Khoảng giá"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/LocalSeo.php:28
@@ -6870,27 +6917,27 @@ msgid "Location Category"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/OpeningHours.php:15
-msgid "Open 24/7"
+msgid "Mở cửa 24/7"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/OpeningHours.php:25
-msgid "Opening Hours:"
+msgid "Giờ mở cửa:"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/OpeningHours.php:29
-msgid " and "
+msgid " và "
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/OpeningHours.php:29
-msgid "Closed"
+msgid "Đóng cửa"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/StoreLocator.php:37
-msgid "Address, Suburb, Region, Zip or Landmark"
+msgid "Địa chỉ, quận/huyện, tỉnh/thành hoặc địa điểm"
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/LocalSeo/StoreLocator.php:123
-msgid "Sorry, no locations were found."
+msgid "Rất tiếc, không tìm thấy địa điểm nào."
 msgstr ""
 
 #: app/src/Features/LacaSeo/Modules/Redirections/Categories.php:21
@@ -16322,10 +16369,6 @@ msgstr ""
 msgid "Click để sửa nhanh"
 msgstr ""
 
-#: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:446
-msgid "Còn hàng"
-msgstr ""
-
 #: app/src/Settings/LacaTools/Management/ListTableInlineEditor.php:447
 #: block-gutenberg/product-grid-block/render.php:166
 #: theme/setup/woocommerce.php:284
@@ -17749,12 +17792,6 @@ msgstr ""
 #: app/src/Settings/Security/SecurityManager.php:395
 #, php-format
 msgid "%d giờ"
-msgstr ""
-
-#. translators: %d: số phút còn lại
-#: app/src/Settings/Security/SecurityManager.php:398
-#, php-format
-msgid "%d phút"
 msgstr ""
 
 #: app/src/Settings/Security/SecurityManager.php:424
@@ -19684,13 +19721,6 @@ msgstr ""
 msgid "WooCommerce chưa được kích hoạt. Khối lưới sản phẩm sẽ tự ẩn ngoài trang cho đến khi bật WooCommerce."
 msgstr ""
 
-#: block-gutenberg/product-grid-block/render.php:26
-#: theme/setup/woocommerce.php:160
-#: theme/woocommerce/coming-soon/coming-soon-store-only.php:49
-#: block-gutenberg/product-grid-block/edit.js:88
-msgid "Cửa hàng"
-msgstr ""
-
 #: block-gutenberg/product-grid-block/render.php:105
 msgid "Chưa có sản phẩm nào phù hợp. Khối này sẽ tự ẩn ngoài trang."
 msgstr ""
@@ -20949,10 +20979,6 @@ msgstr ""
 msgid "Portfolio Page"
 msgstr ""
 
-#: theme/search.php:41
-msgid "Tìm kiếm"
-msgstr ""
-
 #: theme/search.php:42
 msgid "Kết quả tìm kiếm"
 msgstr ""
@@ -21017,24 +21043,20 @@ msgstr ""
 msgid "Thư viện có hệ thống"
 msgstr ""
 
-#: theme/series-index.php:93
-msgid "Những chủ đề dài hơi được chia thành từng phần theo thứ tự — đọc liền mạch từ đầu tới cuối như một cuốn sổ tay nhỏ."
-msgstr ""
-
 #. translators: %d: number of series in this group
-#: theme/series-index.php:111
+#: theme/series-index.php:117
 #, php-format
 msgid "%d chuỗi"
 msgid_plural "%d chuỗi"
 msgstr[0] ""
 msgstr[1] ""
 
-#: theme/series-index.php:123
+#: theme/series-index.php:129
 #, php-format
 msgid "%1$d bài · %2$d phút"
 msgstr ""
 
-#: theme/series-index.php:170
+#: theme/series-index.php:176
 msgid "Chưa có chuỗi bài nào được xuất bản trong ngôn ngữ này."
 msgstr ""
 
@@ -21826,7 +21848,7 @@ msgid "Thời gian gửi biểu mẫu không hợp lệ."
 msgstr ""
 
 #: theme/setup/series_meta.php:18
-#: theme/taxonomy-series.php:97
+#: theme/taxonomy-series.php:96
 msgid "Thông tin chuỗi bài"
 msgstr ""
 
@@ -22569,24 +22591,24 @@ msgid_plural "%d bài"
 msgstr[0] ""
 msgstr[1] ""
 
-#: theme/taxonomy-series.php:107
+#: theme/taxonomy-series.php:105
 msgid "Bắt đầu đọc →"
 msgstr ""
 
-#: theme/taxonomy-series.php:111
+#: theme/taxonomy-series.php:109
 msgid "← Tất cả chuỗi bài"
 msgstr ""
 
-#: theme/taxonomy-series.php:137
+#: theme/taxonomy-series.php:135
 msgid "Mục lục chuỗi bài"
 msgstr ""
 
-#: theme/taxonomy-series.php:181
-#: theme/template-parts/post-series-box.php:85
+#: theme/taxonomy-series.php:183
+#: theme/template-parts/post-series-box.php:89
 msgid "Sắp viết"
 msgstr ""
 
-#: theme/taxonomy-series.php:187
+#: theme/taxonomy-series.php:189
 msgid "Chuỗi bài này chưa có bài viết nào được xuất bản."
 msgstr ""
 
@@ -22843,23 +22865,23 @@ msgstr ""
 msgid "Mục lục chuỗi (%d bài)"
 msgstr ""
 
-#: theme/template-parts/post-series-next.php:29
+#: theme/template-parts/post-series-next.php:31
 msgid "Điều hướng chuỗi bài viết"
 msgstr ""
 
-#: theme/template-parts/post-series-next.php:33
+#: theme/template-parts/post-series-next.php:40
 msgid "← Bài trước"
 msgstr ""
 
-#: theme/template-parts/post-series-next.php:40
+#: theme/template-parts/post-series-next.php:52
 msgid "Bài sau →"
 msgstr ""
 
-#: theme/template-parts/post-series-next.php:45
+#: theme/template-parts/post-series-next.php:57
 msgid "Hoàn thành chuỗi bài"
 msgstr ""
 
-#: theme/template-parts/post-series-next.php:46
+#: theme/template-parts/post-series-next.php:58
 msgid "Bạn đã đọc hết chuỗi — xem các chuỗi khác →"
 msgstr ""
 

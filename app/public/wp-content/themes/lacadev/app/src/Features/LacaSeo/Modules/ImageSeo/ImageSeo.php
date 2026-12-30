@@ -246,7 +246,8 @@ class ImageSeo
             return $avatar;
         }
 
-        $attrs['alt'] = sprintf(__('Avatar of %s', 'laca'), $newAlt);
+        /* translators: %s: user display name */
+        $attrs['alt'] = sprintf(__('Ảnh đại diện của %s', 'laca'), $newAlt);
         $newTag = '<img' . self::attributesToString($attrs) . '>';
 
         $altCase = (string) Settings::get('general.img_alt_change_case', '');

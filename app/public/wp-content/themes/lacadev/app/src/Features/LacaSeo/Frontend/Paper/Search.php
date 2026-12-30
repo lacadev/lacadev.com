@@ -10,7 +10,7 @@ class Search implements IPaper
 {
     public function title(): string
     {
-        return Paper::get_from_options('search_title', [], 'Searched for %search_query% %page% %sep% %sitename%');
+        return Paper::get_from_options('search_title', [], '%search_label% %page% %sep% %sitename%');
     }
 
     public function description(): string

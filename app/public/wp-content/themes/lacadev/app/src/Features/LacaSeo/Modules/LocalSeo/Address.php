@@ -13,11 +13,11 @@ class Address
         $labels = [
             'telephone'        => [
                 'key'   => 'telephone',
-                'label' => __('Phone', 'laca'),
+                'label' => __('Điện thoại', 'laca'),
             ],
             'secondary_number' => [
                 'key'   => 'secondary_number',
-                'label' => __('Secondary phone', 'laca'),
+                'label' => __('Số điện thoại phụ', 'laca'),
             ],
             'fax'              => [
                 'key'   => 'faxNumber',
@@ -33,19 +33,19 @@ class Address
             ],
             'vat_id'           => [
                 'key'   => 'vatID',
-                'label' => __('VAT ID', 'laca'),
+                'label' => __('Mã số VAT', 'laca'),
             ],
             'tax_id'           => [
                 'key'   => 'taxID',
-                'label' => __('Tax ID', 'laca'),
+                'label' => __('Mã số thuế', 'laca'),
             ],
             'coc_id'           => [
                 'key'   => 'coc_id',
-                'label' => __('Chamber of Commerce ID', 'laca'),
+                'label' => __('Mã đăng ký kinh doanh', 'laca'),
             ],
             'pricerange'       => [
                 'key'   => 'priceRange',
-                'label' => __('Price indication', 'laca'),
+                'label' => __('Khoảng giá', 'laca'),
             ],
         ];
 

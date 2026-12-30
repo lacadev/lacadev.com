@@ -29,7 +29,7 @@ class Singular implements IPaper
     {
         $post = $this->getPost();
         if (!$post) {
-            return Paper::get_from_options('404_title', [], 'Page not found');
+            return Paper::get_from_options('404_title', [], '%404_label% %sep% %sitename%');
         }
 
         $meta = (string) get_post_meta($post->ID, '_laca_seo_title', true);

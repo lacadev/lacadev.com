@@ -19,7 +19,7 @@ class Taxonomy implements IPaper
     {
         $term = $this->getTerm();
         if (!$term) {
-            return Paper::get_from_options('404_title', [], 'Page not found');
+            return Paper::get_from_options('404_title', [], '%404_label% %sep% %sitename%');
         }
 
         $meta = (string) get_term_meta($term->term_id, '_laca_seo_title', true);
