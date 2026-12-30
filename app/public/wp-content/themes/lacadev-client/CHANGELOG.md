@@ -1,5 +1,18 @@
 # Nhật ký thay đổi (Changelog)
 
+## [3.10.12] - 2026-12-30
+
+### Thay đổi
+- **Không cần build lại theme con khi cập nhật parent**: `theme.js` và `theme.css` giao diện ngoài trang nay nằm sẵn trong `dist/` của parent và đi kèm bản cập nhật. Site chưa có các file này trong parent vẫn dùng bản trong `dist/` của theme con. Theme con chỉ còn build phần riêng (`child.js`, `child.css`, critical CSS).
+- Thông báo "cần build lại theme con" chỉ hiện khi bản phát hành ghi rõ mốc `child_rebuild_since`.
+
+### Sửa lỗi
+- **Dán cấu hình JSON từ Hub** (Kết nối LacaDev → Site Tracker): điền đủ cả 3 khoá Tracker/Catalog/Remote và lưu được.
+- **Nút "Cập nhật ngay" trên thẻ theme** không còn báo "Đã cập nhật!" khi tải gói thất bại; hiện đúng lỗi.
+
+### Quốc tế hoá (i18n)
+- Thêm bản dịch `en_US` cho câu báo lỗi cập nhật mới.
+
 ## [3.10.11] - 2026-12-30
 
 ### Sửa lỗi
