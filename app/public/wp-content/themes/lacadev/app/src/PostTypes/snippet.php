@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
 /**
  * Custom Post Type: Snippet (`/snippets/`) + Taxonomy `snippet_tag` (HUB-IDEAS-38 B2).
  */
-class Snippet extends \App\Abstracts\AbstractPostType
+class snippet extends \App\Abstracts\AbstractPostType
 {
     public function __construct()
     {
