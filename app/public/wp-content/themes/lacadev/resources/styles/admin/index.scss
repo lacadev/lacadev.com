@@ -311,20 +311,285 @@ button[data-toggle="password-toggle"] {
   font-family: "dashicons", sans-serif !important;
 }
 
-// Theme card cleanup in Appearance screen.
-.theme-browser .theme .theme-name {
-  padding: 20px 10px;
-  display: flex;
-  align-items: center;
-}
+// Theme cards in Appearance -> Themes screen.
+body.themes-php .theme-browser {
+  .theme {
+    container-type: inline-size;
+    background: var(--laca-bg);
+    border: 1px solid var(--laca-border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: none;
+    transition: border-color var(--laca-durations-fast) ease;
 
-.theme-browser .theme .theme-actions,
-.theme-browser .theme.active .theme-actions {
-  background: transparent;
-  opacity: 1;
-  border: none;
-}
+    .theme-screenshot {
+      position: relative;
+      overflow: hidden;
+      background: var(--laca-bg-subtle);
+      border-bottom: 1px solid var(--laca-border);
 
-.theme-browser .theme .theme-screenshot:after {
-  padding-top: 50%;
+      &::after {
+        content: "";
+        display: block;
+        padding-top: 75%;
+      }
+
+      img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 1;
+        transition: none;
+      }
+    }
+
+    .more-details {
+      position: absolute;
+      top: 37.5cqi;
+      left: 50%;
+      right: auto;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      padding: 6px 14px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--laca-fg);
+      color: var(--laca-bg);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+      text-shadow: none;
+      box-shadow: none;
+      opacity: 0;
+      transition: opacity 150ms ease;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    .update-message {
+      position: static;
+      margin: 0;
+      padding: 8px 16px;
+      border: 0;
+      border-bottom: 1px solid var(--laca-warning-border);
+      border-radius: 0;
+      background: var(--laca-warning-bg);
+      color: var(--laca-warning);
+      box-shadow: none;
+
+      p {
+        margin: 0;
+        padding: 0;
+        font-size: 12px;
+        line-height: 1.4;
+        color: inherit;
+      }
+
+      .button-link {
+        color: inherit;
+        font-weight: 600;
+        text-decoration: underline;
+      }
+    }
+
+    .theme-id-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      background: var(--laca-bg);
+    }
+
+    .theme-name {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--laca-fg);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: normal;
+      text-overflow: initial;
+      box-shadow: none;
+    }
+
+    .theme-actions {
+      position: static;
+      top: auto;
+      right: auto;
+      transform: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      opacity: 1;
+
+      .button {
+        float: none;
+        margin: 0;
+      }
+    }
+
+    &:hover,
+    &.focus,
+    &:focus-within {
+      border-color: var(--laca-border-emphasized);
+
+      .theme-screenshot {
+        background: var(--laca-bg-subtle);
+
+        img {
+          opacity: 1;
+        }
+      }
+
+      .more-details {
+        display: inline-flex;
+        opacity: 1;
+      }
+    }
+
+    &.active {
+      border-color: var(--laca-fg);
+
+      .theme-name {
+        padding: 0;
+        background: transparent;
+        color: var(--laca-fg);
+        font-weight: 600;
+        box-shadow: none;
+
+        span {
+          display: inline-flex;
+          align-items: center;
+          margin-right: 4px;
+          padding: 1px 8px;
+          border: 1px solid var(--laca-success-border);
+          border-radius: 999px;
+          background: var(--laca-success-bg);
+          color: var(--laca-success);
+          font-size: 11px;
+          font-weight: 600;
+          line-height: 1.25;
+          vertical-align: 1px;
+        }
+      }
+
+      .theme-actions {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        opacity: 1;
+      }
+
+      &:hover,
+      &.focus,
+      &:focus-within {
+        border-color: var(--laca-fg);
+      }
+    }
+
+    &.add-new-theme {
+      background: var(--laca-bg-subtle);
+      border: 1px dashed var(--laca-border-emphasized);
+      border-radius: 12px;
+      overflow: hidden;
+
+      .theme-screenshot {
+        border-bottom: 0;
+        background: transparent;
+      }
+
+      span::after {
+        top: 50%;
+        left: 50%;
+        width: 64px;
+        height: 64px;
+        margin: 0;
+        transform: translate(-50%, -50%);
+        background: var(--laca-bg-muted);
+        color: var(--laca-fg-subtle);
+        font-size: 32px;
+        line-height: 64px;
+        text-indent: 0;
+        transition: background-color var(--laca-durations-fast) ease, color var(--laca-durations-fast) ease;
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
+      }
+
+      .theme-name {
+        display: block;
+        margin: 0;
+        padding: 16px;
+        text-align: center;
+        color: var(--laca-fg-muted);
+        font-weight: 600;
+      }
+
+      a {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        text-decoration: none;
+
+        &::after {
+          content: none;
+        }
+
+        &:hover,
+        &:focus {
+          &::after {
+            content: none;
+            background: transparent;
+          }
+
+          .theme-screenshot {
+            background: transparent;
+          }
+
+          span::after {
+            background: var(--laca-fg);
+            color: var(--laca-bg);
+          }
+
+          .theme-name {
+            color: var(--laca-fg);
+          }
+        }
+      }
+
+      &:hover,
+      &:focus-within {
+        background: var(--laca-bg-muted);
+        border-color: var(--laca-fg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
 }
