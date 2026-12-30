@@ -1676,6 +1676,11 @@ class AdminSettings
 						->set_default_value(true)
 						->set_help_text(__('Tắt khi Fleet cho thấy mọi site đều \'signed\'.', 'laca')),
 
+					Field::make('checkbox', 'laca_theme_package_public', __('Cho phép site chưa liên kết tải bản cập nhật parent theme', 'laca'))
+						->set_option_value('yes')
+						->set_default_value(true)
+						->set_help_text(__('Gói cập nhật vẫn được kiểm tra chữ ký số Ed25519 và SHA-256 ở phía site khách.', 'laca')),
+
 					Field::make('html', 'block_catalog_refresh', '')
 						->set_html(static function () {
 							$nonce = wp_create_nonce('laca_refresh_block_catalog');

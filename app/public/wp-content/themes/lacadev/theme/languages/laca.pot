@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T07:39:28+00:00\n"
+"POT-Creation-Date: 2026-12-30T10:56:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -131,7 +131,7 @@ msgstr ""
 #: app/helpers/ajax.php:601
 #: app/helpers/guestbook.php:713
 #: app/src/Features/ProjectManagement/FleetPage.php:152
-#: app/src/Settings/AdminSettings.php:1821
+#: app/src/Settings/AdminSettings.php:1826
 #: app/src/Settings/LacaAdmin/ConfigGuidePage.php:79
 #: app/src/Settings/LacaAdmin/LacaAdminMenuOrganizer.php:283
 #: theme/page_templates/template-guestbook.php:101
@@ -1764,7 +1764,7 @@ msgstr ""
 #: app/src/Features/LacaSeo/Modules/LocalSeo/Address.php:28
 #: app/src/Features/QuoteCalculator/QuoteCalculatorHandler.php:152
 #: app/src/Features/SiteCheck/SiteCheckEndpoint.php:944
-#: app/src/Settings/AdminSettings.php:1820
+#: app/src/Settings/AdminSettings.php:1825
 #: theme/comments.php:95
 #: theme/page_templates/template-contact.php:105
 msgid "Email"
@@ -13279,83 +13279,91 @@ msgstr ""
 msgid "Tắt khi Fleet cho thấy mọi site đều 'signed'."
 msgstr ""
 
+#: app/src/Settings/AdminSettings.php:1679
+msgid "Cho phép site chưa liên kết tải bản cập nhật parent theme"
+msgstr ""
+
 #: app/src/Settings/AdminSettings.php:1682
+msgid "Gói cập nhật vẫn được kiểm tra chữ ký số Ed25519 và SHA-256 ở phía site khách."
+msgstr ""
+
+#: app/src/Settings/AdminSettings.php:1687
 msgid "Làm mới danh mục ngay"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1684
+#: app/src/Settings/AdminSettings.php:1689
 msgid "Danh mục được cache 6 tiếng — bấm nút này nếu vừa cập nhật block trong thư viện nội bộ và muốn site khách thấy ngay, không cần chờ."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1706
+#: app/src/Settings/AdminSettings.php:1711
 msgid "Login Socials"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1708
+#: app/src/Settings/AdminSettings.php:1713
 msgid "laca-login-socials"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1709
+#: app/src/Settings/AdminSettings.php:1714
 msgid "Google"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1713
+#: app/src/Settings/AdminSettings.php:1718
 msgid "Bật Login Google"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1714
+#: app/src/Settings/AdminSettings.php:1719
 msgid "Client ID"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1716
+#: app/src/Settings/AdminSettings.php:1721
 msgid "Client Secret"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1718
+#: app/src/Settings/AdminSettings.php:1723
 msgid "Redirect URI"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1774
+#: app/src/Settings/AdminSettings.php:1779
 msgid "Quản trị & HD Sử dụng"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1776
+#: app/src/Settings/AdminSettings.php:1781
 msgid "laca-management-settings"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1777
+#: app/src/Settings/AdminSettings.php:1782
 msgid "Dashboard Widget"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1781
+#: app/src/Settings/AdminSettings.php:1786
 msgid "Các Post Type hiển thị"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1792
+#: app/src/Settings/AdminSettings.php:1797
 msgid "Để trống để tự động hiển thị tất cả các loại nội dung quan trọng (Posts, Services, Projects, Properties...)."
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1795
+#: app/src/Settings/AdminSettings.php:1800
 msgid "Số lượng bài hiển thị"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1800
+#: app/src/Settings/AdminSettings.php:1805
 msgid "Nội dung HD Sử dụng"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1804
+#: app/src/Settings/AdminSettings.php:1809
 msgid "Tiêu đề trang"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1807
+#: app/src/Settings/AdminSettings.php:1812
 msgid "Đoạn giới thiệu"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1810
+#: app/src/Settings/AdminSettings.php:1815
 msgid "Các khối hướng dẫn (Blog, WooCommerce...)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1813
+#: app/src/Settings/AdminSettings.php:1818
 #: block-gutenberg/explore-grid-block/edit.js:203
 #: block-gutenberg/guestbook-wall-block/edit.js:100
 #: block-gutenberg/now-teaser-block/edit.js:117
@@ -13363,31 +13371,31 @@ msgstr ""
 msgid "Tiêu đề khối"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1814
+#: app/src/Settings/AdminSettings.php:1819
 msgid "Màu viền (Border top)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1815
+#: app/src/Settings/AdminSettings.php:1820
 msgid "Nội dung hướng dẫn (Link, Video, Text)"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1818
+#: app/src/Settings/AdminSettings.php:1823
 msgid "Thông tin hỗ trợ kỹ thuật"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1819
+#: app/src/Settings/AdminSettings.php:1824
 msgid "Điện thoại/Zalo"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1823
+#: app/src/Settings/AdminSettings.php:1828
 msgid "Vai trò Khách hàng"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1827
+#: app/src/Settings/AdminSettings.php:1832
 msgid "Gán vai trò Khách hàng cho người dùng"
 msgstr ""
 
-#: app/src/Settings/AdminSettings.php:1840
+#: app/src/Settings/AdminSettings.php:1845
 msgid "Chọn các tài khoản thuộc nhóm khách hàng để áp dụng phân quyền an toàn."
 msgstr ""
 
@@ -15326,7 +15334,7 @@ msgid "Chưa có danh mục block khả dụng. Kiểm tra thư viện block n�
 msgstr ""
 
 #: app/src/Settings/LacaTools/ClientRequestHandler.php:66
-#: app/src/Settings/LacaTools/ThemePackageEndpoint.php:52
+#: app/src/Settings/LacaTools/ThemePackageEndpoint.php:58
 msgid "Project không tồn tại hoặc đã ngừng hoạt động."
 msgstr ""
 
@@ -15339,7 +15347,7 @@ msgid "Thiếu thông tin xác thực HMAC hoặc secret key."
 msgstr ""
 
 #: app/src/Settings/LacaTools/ClientRequestHandler.php:113
-#: app/src/Settings/LacaTools/ThemePackageEndpoint.php:103
+#: app/src/Settings/LacaTools/ThemePackageEndpoint.php:108
 msgid "Secret key không đúng."
 msgstr ""
 
@@ -17255,27 +17263,33 @@ msgstr ""
 msgid "✅ Site khách đã HOẠT ĐỘNG TRỞ LẠI: %1$s (%2$s). Phản hồi: %3$dms"
 msgstr ""
 
-#: app/src/Settings/LacaTools/ThemePackageEndpoint.php:38
+#: app/src/Settings/LacaTools/ThemePackageEndpoint.php:41
 msgid "Gói theme không hợp lệ."
 msgstr ""
 
-#: app/src/Settings/LacaTools/ThemePackageEndpoint.php:61
+#: app/src/Settings/LacaTools/ThemePackageEndpoint.php:70
 msgid "Chữ ký HMAC không hợp lệ."
 msgstr ""
 
-#: app/src/Settings/LacaTools/ThemePackageEndpoint.php:71
+#: app/src/Settings/LacaTools/ThemePackageEndpoint.php:115
 msgid "Legacy authentication đã bị tắt. Yêu cầu ký HMAC qua header X-Laca-*."
 msgstr ""
 
-#: app/src/Settings/LacaTools/ThemePackageEndpoint.php:86
+#: app/src/Settings/LacaTools/ThemePackageEndpoint.php:121
 msgid "Thiếu thông tin xác thực trong header."
 msgstr ""
 
-#: app/src/Settings/LacaTools/ThemePackageEndpoint.php:120
+#: app/src/Settings/LacaTools/ThemePackageEndpoint.php:135
 msgid "Đã vượt giới hạn tải gói cập nhật (tối đa 10 lần mỗi giờ)."
 msgstr ""
 
-#: app/src/Settings/LacaTools/ThemePackageEndpoint.php:145
+#. translators: %d: maximum anonymous downloads allowed per hour
+#: app/src/Settings/LacaTools/ThemePackageEndpoint.php:146
+#, php-format
+msgid "Đã vượt giới hạn tải gói cập nhật ẩn danh (tối đa %d lần mỗi giờ)."
+msgstr ""
+
+#: app/src/Settings/LacaTools/ThemePackageEndpoint.php:172
 msgid "Gói theme không tồn tại trên máy chủ."
 msgstr ""
 
