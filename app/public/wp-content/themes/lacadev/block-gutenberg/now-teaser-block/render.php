@@ -31,6 +31,8 @@ $more_text = isset($attributes['moreText']) && trim((string) $attributes['moreTe
 $curr_lang = function_exists('pll_current_language') ? (string) pll_current_language() : '';
 
 // Resolve target /now page (explicit pageId -> Polylang translation, or auto-discover page containing lacadev/now-block)
+// Never expose password-protected pages (checks `post_password === ''` rather than `post_password_required()`
+// so an unlocked visitor cookie can never leak private content into full-page cache).
 $target_post = null;
 if ($req_id > 0) {
     $resolved_id = $req_id;
@@ -41,7 +43,7 @@ if ($req_id > 0) {
         }
     }
     $candidate = get_post($resolved_id);
-    if ($candidate instanceof \WP_Post && $candidate->post_status === 'publish') {
+    if ($candidate instanceof \WP_Post && $candidate->post_status === 'publish' && $candidate->post_password === '') {
         $target_post = $candidate;
     }
 }
@@ -55,22 +57,23 @@ if (!$target_post instanceof \WP_Post) {
             $tr_id = (int) pll_get_post($slug_id, $curr_lang);
             if ($tr_id > 0) {
                 $tr_post = get_post($tr_id);
-                if ($tr_post instanceof \WP_Post && $tr_post->post_status === 'publish') {
+                if ($tr_post instanceof \WP_Post && $tr_post->post_status === 'publish' && $tr_post->post_password === '') {
                     $target_post = $tr_post;
                 }
             }
         }
-        if (!$target_post instanceof \WP_Post && has_block('lacadev/now-block', $by_slug)) {
+        if (!$target_post instanceof \WP_Post && $by_slug->post_password === '' && has_block('lacadev/now-block', $by_slug)) {
             $target_post = $by_slug;
         }
     }
 }
 
 if (!$target_post instanceof \WP_Post) {
-    // Fallback: search published pages containing `wp:lacadev/now-block` in current language
+    // Fallback: search published, non-password-protected pages containing `wp:lacadev/now-block` in current language
     $found_pages = get_posts([
         'post_type'              => 'page',
         'post_status'            => 'publish',
+        'has_password'           => false,
         'posts_per_page'         => 1,
         'no_found_rows'          => true,
         'ignore_sticky_posts'    => true,
@@ -79,9 +82,19 @@ if (!$target_post instanceof \WP_Post) {
         's'                      => 'wp:lacadev/now-block',
         'lang'                   => $curr_lang,
     ]);
-    if (!empty($found_pages) && $found_pages[0] instanceof \WP_Post && has_block('lacadev/now-block', $found_pages[0])) {
+    if (
+        !empty($found_pages)
+        && $found_pages[0] instanceof \WP_Post
+        && $found_pages[0]->post_password === ''
+        && has_block('lacadev/now-block', $found_pages[0])
+    ) {
         $target_post = $found_pages[0];
     }
+}
+
+// Final defense-in-depth check before cache lookup or `parse_blocks()`
+if ($target_post instanceof \WP_Post && $target_post->post_password !== '') {
+    $target_post = null;
 }
 
 $items = [];

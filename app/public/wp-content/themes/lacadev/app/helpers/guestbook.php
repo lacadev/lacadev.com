@@ -1159,6 +1159,7 @@ if (!function_exists('laca_guestbook_find_page_id')) {
         $pages = get_posts([
             'post_type'              => 'page',
             'post_status'            => 'publish',
+            'has_password'           => false,
             'posts_per_page'         => 1,
             'fields'                 => 'ids',
             'no_found_rows'          => true,
@@ -1170,12 +1171,19 @@ if (!function_exists('laca_guestbook_find_page_id')) {
             'lang'                   => $target_lang !== '' ? $target_lang : '',
         ]);
 
-        $found = !empty($pages) ? (int) $pages[0] : 0;
+        $found = 0;
+        if (!empty($pages)) {
+            $cand = get_post((int) $pages[0]);
+            if ($cand instanceof \WP_Post && $cand->post_status === 'publish' && $cand->post_password === '') {
+                $found = (int) $cand->ID;
+            }
+        }
 
         if ($found === 0 && $target_lang !== '') {
             $fallback = get_posts([
                 'post_type'              => 'page',
                 'post_status'            => 'publish',
+                'has_password'           => false,
                 'posts_per_page'         => 1,
                 'fields'                 => 'ids',
                 'no_found_rows'          => true,
@@ -1189,9 +1197,10 @@ if (!function_exists('laca_guestbook_find_page_id')) {
             if (!empty($fallback)) {
                 $base_id = (int) $fallback[0];
                 if (function_exists('pll_get_post')) {
-                    $tr_id = (int) pll_get_post($base_id, $target_lang);
-                    if ($tr_id > 0 && get_post_status($tr_id) === 'publish') {
-                        $found = $tr_id;
+                    $tr_id   = (int) pll_get_post($base_id, $target_lang);
+                    $tr_post = $tr_id > 0 ? get_post($tr_id) : null;
+                    if ($tr_post instanceof \WP_Post && $tr_post->post_status === 'publish' && $tr_post->post_password === '') {
+                        $found = (int) $tr_post->ID;
                     }
                 }
             }

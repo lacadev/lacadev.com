@@ -15,6 +15,25 @@ if (!defined('ABSPATH')) {
 
 the_post();
 $page_id = (int) get_the_ID();
+
+if (post_password_required($page_id)) {
+    ?>
+    <div class="ed-guestbook ed-guestbook--locked">
+        <header class="ed-guestbook__hero">
+            <div class="ed-wrap">
+                <h1 class="ed-h1"><?php the_title(); ?></h1>
+            </div>
+        </header>
+        <section class="ed-section">
+            <div class="ed-wrap">
+                <?php echo get_the_password_form($page_id); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress core password form ?>
+            </div>
+        </section>
+    </div>
+    <?php
+    return;
+}
+
 $bc_html = function_exists('laca_seo_get_breadcrumbs') ? trim((string) laca_seo_get_breadcrumbs()) : '';
 $lead    = trim(wp_strip_all_tags((string) get_the_excerpt($page_id)));
 if ($lead === '') {

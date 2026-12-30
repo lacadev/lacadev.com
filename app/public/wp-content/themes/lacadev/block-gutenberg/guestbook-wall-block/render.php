@@ -34,9 +34,15 @@ $button_text = isset($attributes['buttonText']) && trim((string) $attributes['bu
     : __('Viết vài dòng →', 'laca');
 
 $gb_page_id = laca_guestbook_find_page_id();
-$wall       = $gb_page_id > 0
-    ? laca_guestbook_page_query($gb_page_id, 1, $count)
-    : ['notes' => [], 'total' => 0, 'total_pages' => 1, 'paged' => 1, 'used_fonts' => []];
+$gb_post    = $gb_page_id > 0 ? get_post($gb_page_id) : null;
+if (!$gb_post instanceof \WP_Post || $gb_post->post_status !== 'publish' || $gb_post->post_password !== '') {
+    if (defined('REST_REQUEST') && REST_REQUEST && current_user_can('edit_posts')) {
+        echo '<div class="ed-editor-notice">' . esc_html__('Trang Sổ lưu bút chưa xuất bản hoặc đang đặt mật khẩu. Khối này sẽ tự ẩn ngoài trang.', 'laca') . '</div>';
+    }
+    return;
+}
+
+$wall       = laca_guestbook_page_query($gb_page_id, 1, $count);
 
 $notes      = $wall['notes'];
 $used_fonts = $wall['used_fonts'];
