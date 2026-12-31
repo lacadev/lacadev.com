@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T10:56:34+00:00\n"
+"POT-Creation-Date: 2026-12-31T03:49:45+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: laca\n"
@@ -2872,6 +2872,8 @@ msgstr ""
 #: app/src/Features/FrontendChatbot/ChatbotLead.php:121
 #: app/src/Features/LacaSeo/Frontend/OpenGraph/Slack.php:262
 #: theme/comments.php:91
+#: block-gutenberg/quote-calculator-block/edit.js:518
+#: block-gutenberg/quote-calculator-block/edit.js:675
 msgid "Tên"
 msgstr ""
 
@@ -3061,6 +3063,7 @@ msgstr ""
 #: app/src/Features/GoogleServices/views/search-console.php:188
 #: block-gutenberg/block-seo-faq/edit.js:193
 #: block-gutenberg/block-seo-howto/edit.js:155
+#: block-gutenberg/quote-calculator-block/edit.js:926
 msgid "Hiển thị"
 msgstr ""
 
@@ -9788,6 +9791,7 @@ msgstr ""
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:874
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:1048
 #: app/src/Features/ProjectManagement/LacaProjectsHub.php:1094
+#: block-gutenberg/quote-calculator-block/edit.js:352
 msgid "Dự án"
 msgstr ""
 
@@ -10680,6 +10684,9 @@ msgid "SĐT / Zalo"
 msgstr ""
 
 #: app/src/Features/QuoteCalculator/QuoteCalculatorHandler.php:153
+#: block-gutenberg/quote-calculator-block/render.php:255
+#: block-gutenberg/quote-calculator-block/edit.js:375
+#: block-gutenberg/quote-calculator-block/edit.js:469
 msgid "Loại dự án"
 msgstr ""
 
@@ -15368,6 +15375,7 @@ msgid "Sửa nội dung"
 msgstr ""
 
 #: app/src/Settings/LacaTools/ClientRequestHandler.php:160
+#: block-gutenberg/quote-calculator-block/edit.js:342
 msgid "Tính năng mới"
 msgstr ""
 
@@ -17695,7 +17703,7 @@ msgid "Đang mở khoá…"
 msgstr ""
 
 #: app/src/Settings/Security/SecurityManager.php:160
-#: block-gutenberg/quote-calculator-block/render.php:69
+#: block-gutenberg/quote-calculator-block/render.php:196
 #: block-gutenberg/site-check-block/render.php:120
 #: theme/comments.php:29
 #: theme/template-parts/newsletter-form.php:58
@@ -19779,156 +19787,201 @@ msgid "Chưa có dự án nào phù hợp để hiển thị."
 msgstr ""
 
 #: block-gutenberg/quote-calculator-block/render.php:22
-#: block-gutenberg/quote-calculator-block/edit.js:107
+#: block-gutenberg/quote-calculator-block/edit.js:932
 msgid "Giá tham khảo, báo giá chính thức sau khi trao đổi."
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:25
+#: block-gutenberg/quote-calculator-block/render.php:78
+#: block-gutenberg/quote-calculator-block/edit.js:57
 msgid "Landing page"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:26
+#: block-gutenberg/quote-calculator-block/render.php:79
+#: block-gutenberg/quote-calculator-block/edit.js:64
 msgid "Website giới thiệu"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:27
+#: block-gutenberg/quote-calculator-block/render.php:80
+#: block-gutenberg/quote-calculator-block/edit.js:71
 msgid "Website bán hàng"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:28
+#: block-gutenberg/quote-calculator-block/render.php:81
+#: block-gutenberg/quote-calculator-block/edit.js:78
 msgid "Nhận diện thương hiệu"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:29
+#: block-gutenberg/quote-calculator-block/render.php:82
+#: block-gutenberg/quote-calculator-block/edit.js:85
 msgid "SEO hằng tháng"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:37
+#: block-gutenberg/quote-calculator-block/render.php:91
+#: block-gutenberg/quote-calculator-block/edit.js:97
 msgid "Giỏ hàng & thanh toán"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:38
+#: block-gutenberg/quote-calculator-block/render.php:92
+#: block-gutenberg/quote-calculator-block/edit.js:103
 msgid "Blog / Ghi chép"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:39
+#: block-gutenberg/quote-calculator-block/render.php:93
+#: block-gutenberg/quote-calculator-block/edit.js:109
 msgid "Đặt lịch hẹn"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:40
+#: block-gutenberg/quote-calculator-block/render.php:94
+#: block-gutenberg/quote-calculator-block/edit.js:115
 msgid "Trợ lý AI / Chatbot"
 msgstr ""
 
+#: block-gutenberg/quote-calculator-block/render.php:143
+#: block-gutenberg/quote-calculator-block/edit.js:356
+msgid "Số trang thêm ngoài khung cơ bản"
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/render.php:148
+#: block-gutenberg/quote-calculator-block/edit.js:360
+msgid "Đa ngôn ngữ (VI + EN)"
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/render.php:153
+#: block-gutenberg/quote-calculator-block/edit.js:361
+msgid "Thêm gói nhận diện thương hiệu"
+msgstr ""
+
+#. translators: %s: rush multiplier
+#: block-gutenberg/quote-calculator-block/render.php:160
+#: block-gutenberg/quote-calculator-block/edit.js:364
+#, php-format,js-format
+msgid "Cần làm gấp (×%s)"
+msgstr ""
+
 #. translators: 1: min million VND, 2: max million VND
-#: block-gutenberg/quote-calculator-block/render.php:59
+#: block-gutenberg/quote-calculator-block/render.php:176
 #, php-format
 msgid "Khoảng %1$s – %2$s triệu"
 msgstr ""
 
 #. translators: 1: min million VND, 2: max million VND
-#: block-gutenberg/quote-calculator-block/render.php:61
+#: block-gutenberg/quote-calculator-block/render.php:178
 #, php-format
 msgid "Khoảng %1$s – %2$s triệu / tháng"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:62
+#. translators: %s: million VND
+#: block-gutenberg/quote-calculator-block/render.php:180
+#, php-format
+msgid "Khoảng %s triệu"
+msgstr ""
+
+#. translators: %s: million VND per month
+#: block-gutenberg/quote-calculator-block/render.php:182
+#, php-format
+msgid "Khoảng %s triệu / tháng"
+msgstr ""
+
+#. translators: %s: million VND
+#: block-gutenberg/quote-calculator-block/render.php:184
+#, php-format
+msgid "Từ %s triệu"
+msgstr ""
+
+#. translators: %s: million VND per month
+#: block-gutenberg/quote-calculator-block/render.php:186
+#, php-format
+msgid "Từ %s triệu / tháng"
+msgstr ""
+
+#. translators: %s: amount
+#: block-gutenberg/quote-calculator-block/render.php:188
+#, php-format
+msgid "từ %s"
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/render.php:189
 msgid "Giá gốc:"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:63
+#: block-gutenberg/quote-calculator-block/render.php:190
 msgid "Trang thêm:"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:64
+#: block-gutenberg/quote-calculator-block/render.php:191
 msgid "Tính năng:"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:65
+#: block-gutenberg/quote-calculator-block/render.php:192
 msgid "Gói nhận diện đi kèm:"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:66
+#: block-gutenberg/quote-calculator-block/render.php:193
 msgid "Đa ngôn ngữ:"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:67
+#: block-gutenberg/quote-calculator-block/render.php:194
 msgid "Tiến độ gấp:"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:68
+#: block-gutenberg/quote-calculator-block/render.php:195
 msgid "triệu"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:70
-#: block-gutenberg/quote-calculator-block/render.php:182
 #: block-gutenberg/quote-calculator-block/render.php:197
+#: block-gutenberg/quote-calculator-block/render.php:330
+#: block-gutenberg/quote-calculator-block/render.php:345
 msgid "Gửi cấu hình này để nhận báo giá chi tiết"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:71
+#: block-gutenberg/quote-calculator-block/render.php:198
 msgid "Vui lòng nhập tên cùng SĐT/Zalo hoặc email."
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:72
+#: block-gutenberg/quote-calculator-block/render.php:199
 msgid "Không thể gửi lúc này. Vui lòng thử lại sau."
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:119
-msgid "01. Loại dự án"
-msgstr ""
-
-#: block-gutenberg/quote-calculator-block/render.php:120
+#: block-gutenberg/quote-calculator-block/render.php:256
 msgid "Chọn loại dự án"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:137
-msgid "02. Số trang thêm ngoài khung cơ bản"
+#: block-gutenberg/quote-calculator-block/render.php:283
+#: block-gutenberg/quote-calculator-block/edit.js:409
+#: block-gutenberg/quote-calculator-block/edit.js:632
+msgid "Tính năng bổ sung"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:144
-msgid "03. Tính năng bổ sung"
+#: block-gutenberg/quote-calculator-block/render.php:301
+#: block-gutenberg/quote-calculator-block/edit.js:457
+#: block-gutenberg/quote-calculator-block/edit.js:806
+msgid "Tuỳ chọn thêm"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:160
-msgid "04. Tuỳ chọn thêm"
-msgstr ""
-
-#: block-gutenberg/quote-calculator-block/render.php:163
-msgid "Đa ngôn ngữ (VI + EN)"
-msgstr ""
-
-#: block-gutenberg/quote-calculator-block/render.php:166
-msgid "Thêm gói nhận diện thương hiệu"
-msgstr ""
-
-#: block-gutenberg/quote-calculator-block/render.php:169
-msgid "Cần làm gấp (×1.3)"
-msgstr ""
-
-#: block-gutenberg/quote-calculator-block/render.php:176
+#: block-gutenberg/quote-calculator-block/render.php:324
 #: block-gutenberg/trip-facts-block/render.php:33
 #: theme/setup/post_trip_meta.php:44
 #: block-gutenberg/trip-facts-block/edit.js:16
 msgid "Chi phí ước tính"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:185
+#: block-gutenberg/quote-calculator-block/render.php:333
 msgid "Họ và tên *"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:186
+#: block-gutenberg/quote-calculator-block/render.php:334
 msgid "Nguyễn Văn A"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:189
+#: block-gutenberg/quote-calculator-block/render.php:337
 msgid "Số điện thoại / Zalo *"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:190
+#: block-gutenberg/quote-calculator-block/render.php:338
 msgid "09xx xxx xxx"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/render.php:193
+#: block-gutenberg/quote-calculator-block/render.php:341
 msgid "Email (tuỳ chọn)"
 msgstr ""
 
@@ -23244,6 +23297,8 @@ msgstr ""
 #: block-gutenberg/photo-essay-block/edit.js:244
 #: block-gutenberg/pricing-block/edit.js:122
 #: block-gutenberg/process-block/edit.js:111
+#: block-gutenberg/quote-calculator-block/edit.js:486
+#: block-gutenberg/quote-calculator-block/edit.js:643
 #: block-gutenberg/route-timeline-block/edit.js:113
 #: block-gutenberg/service-feature-block/edit.js:159
 #: block-gutenberg/service-index-block/edit.js:180
@@ -23287,7 +23342,7 @@ msgstr ""
 #: block-gutenberg/newsletter-block/edit.js:70
 #: block-gutenberg/now-block/edit.js:164
 #: block-gutenberg/now-teaser-block/edit.js:157
-#: block-gutenberg/quote-calculator-block/edit.js:114
+#: block-gutenberg/quote-calculator-block/edit.js:939
 #: block-gutenberg/service-feature-block/edit.js:115
 #: block-gutenberg/site-check-block/edit.js:73
 #: block-gutenberg/stats-block/edit.js:245
@@ -23308,7 +23363,7 @@ msgstr ""
 #: block-gutenberg/newsletter-block/edit.js:78
 #: block-gutenberg/now-block/edit.js:168
 #: block-gutenberg/now-teaser-block/edit.js:161
-#: block-gutenberg/quote-calculator-block/edit.js:118
+#: block-gutenberg/quote-calculator-block/edit.js:943
 #: block-gutenberg/service-feature-block/edit.js:119
 #: block-gutenberg/site-check-block/edit.js:77
 #: block-gutenberg/stats-block/edit.js:249
@@ -23329,7 +23384,7 @@ msgstr ""
 #: block-gutenberg/newsletter-block/edit.js:74
 #: block-gutenberg/now-block/edit.js:172
 #: block-gutenberg/now-teaser-block/edit.js:165
-#: block-gutenberg/quote-calculator-block/edit.js:122
+#: block-gutenberg/quote-calculator-block/edit.js:947
 #: block-gutenberg/service-feature-block/edit.js:123
 #: block-gutenberg/site-check-block/edit.js:81
 #: block-gutenberg/stats-block/edit.js:253
@@ -23349,7 +23404,7 @@ msgstr ""
 #: block-gutenberg/milestones-block/edit.js:335
 #: block-gutenberg/now-block/edit.js:176
 #: block-gutenberg/now-teaser-block/edit.js:169
-#: block-gutenberg/quote-calculator-block/edit.js:126
+#: block-gutenberg/quote-calculator-block/edit.js:951
 #: block-gutenberg/site-check-block/edit.js:85
 #: block-gutenberg/stats-block/edit.js:257
 #: block-gutenberg/tech-list-block/edit.js:351
@@ -23407,6 +23462,8 @@ msgstr ""
 #: block-gutenberg/photo-essay-block/edit.js:275
 #: block-gutenberg/pricing-block/edit.js:151
 #: block-gutenberg/process-block/edit.js:143
+#: block-gutenberg/quote-calculator-block/edit.js:592
+#: block-gutenberg/quote-calculator-block/edit.js:737
 #: block-gutenberg/route-timeline-block/edit.js:142
 #: block-gutenberg/service-feature-block/edit.js:187
 #: block-gutenberg/service-index-block/edit.js:209
@@ -23426,6 +23483,8 @@ msgstr ""
 #: block-gutenberg/photo-essay-block/edit.js:284
 #: block-gutenberg/pricing-block/edit.js:160
 #: block-gutenberg/process-block/edit.js:154
+#: block-gutenberg/quote-calculator-block/edit.js:605
+#: block-gutenberg/quote-calculator-block/edit.js:750
 #: block-gutenberg/route-timeline-block/edit.js:151
 #: block-gutenberg/service-feature-block/edit.js:199
 #: block-gutenberg/service-index-block/edit.js:218
@@ -24012,6 +24071,8 @@ msgstr ""
 
 #: block-gutenberg/explore-grid-block/edit.js:328
 #: block-gutenberg/now-block/edit.js:143
+#: block-gutenberg/quote-calculator-block/edit.js:614
+#: block-gutenberg/quote-calculator-block/edit.js:759
 msgid "Xoá mục"
 msgstr ""
 
@@ -25526,48 +25587,152 @@ msgstr ""
 msgid "Nhập URL:"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/edit.js:48
-msgid "Hệ số & đơn giá (triệu VND)"
+#. translators: %s: minimum price in million VND per month
+#: block-gutenberg/quote-calculator-block/edit.js:187
+#, js-format
+msgid "từ %s tr / tháng"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/edit.js:52
-msgid "Đơn giá mỗi trang thêm (triệu)"
+#. translators: %s: minimum price in million VND
+#: block-gutenberg/quote-calculator-block/edit.js:193
+#, js-format
+msgid "từ %s tr"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/edit.js:62
-msgid "Hệ số đa ngôn ngữ"
+#. translators: %s: price or range in million VND per month
+#: block-gutenberg/quote-calculator-block/edit.js:205
+#, js-format
+msgid "%s tr / tháng"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/edit.js:72
-msgid "Hệ số tiến độ gấp"
+#. translators: %s: price or range in million VND
+#: block-gutenberg/quote-calculator-block/edit.js:211
+#, js-format
+msgid "%s tr"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/edit.js:82
-msgid "Gói nhận diện tối thiểu (triệu)"
+#: block-gutenberg/quote-calculator-block/edit.js:301
+msgid "Loại dự án mới"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/edit.js:95
-msgid "Gói nhận diện tối đa (triệu)"
+#: block-gutenberg/quote-calculator-block/edit.js:353
+msgid "Tháng"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/edit.js:105
+#: block-gutenberg/quote-calculator-block/edit.js:381
+#: block-gutenberg/quote-calculator-block/edit.js:415
+msgid "(Chưa đặt tên)"
+msgstr ""
+
+#. translators: 1: max extra pages, 2: price per page in million VND
+#: block-gutenberg/quote-calculator-block/edit.js:398
+#, js-format
+msgid "Thanh kéo 0–%1$d trang · %2$s tr / trang"
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/edit.js:473
+msgid "Mục đầu tiên trong danh sách sẽ được chọn sẵn ngoài trang."
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/edit.js:531
+#: block-gutenberg/quote-calculator-block/edit.js:688
+#: block-gutenberg/quote-calculator-block/edit.js:858
+msgid "Giá thấp (triệu)"
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/edit.js:547
+#: block-gutenberg/quote-calculator-block/edit.js:704
+#: block-gutenberg/quote-calculator-block/edit.js:872
+msgid "Giá cao (triệu)"
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/edit.js:551
+#: block-gutenberg/quote-calculator-block/edit.js:708
+#: block-gutenberg/quote-calculator-block/edit.js:876
+msgid "Không giới hạn"
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/edit.js:555
+#: block-gutenberg/quote-calculator-block/edit.js:712
+#: block-gutenberg/quote-calculator-block/edit.js:880
+msgid "Để trống hoặc 0 để hiển thị \"Từ … triệu\"."
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/edit.js:572
+msgid "Tính theo"
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/edit.js:627
+msgid "+ Thêm loại dự án"
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/edit.js:772
+msgid "+ Thêm tính năng"
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/edit.js:777
+msgid "Trang thêm"
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/edit.js:781
+msgid "Đơn giá mỗi trang (triệu)"
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/edit.js:788
+msgid "Số trang tối đa trên thanh kéo"
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/edit.js:789
+msgid "Nhập 0 để ẩn bước này."
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/edit.js:796
+msgid "Nhãn bước"
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/edit.js:810
+msgid "Hiện tuỳ chọn đa ngôn ngữ"
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/edit.js:819
+msgid "Nhãn đa ngôn ngữ"
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/edit.js:827
+#: block-gutenberg/quote-calculator-block/edit.js:915
+msgid "Hệ số nhân"
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/edit.js:839
+msgid "Hiện gói nhận diện đi kèm"
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/edit.js:848
+msgid "Nhãn gói nhận diện"
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/edit.js:898
+msgid "Hiện tuỳ chọn làm gấp"
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/edit.js:907
+msgid "Nhãn làm gấp"
+msgstr ""
+
+#: block-gutenberg/quote-calculator-block/edit.js:930
 msgid "Ghi chú cuối bảng tính"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/edit.js:147
+#: block-gutenberg/quote-calculator-block/edit.js:972
 msgid "Ước tính nhanh"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/edit.js:157
+#: block-gutenberg/quote-calculator-block/edit.js:982
 msgid "Tính khoảng chi phí dự án"
 msgstr ""
 
-#: block-gutenberg/quote-calculator-block/edit.js:170
+#: block-gutenberg/quote-calculator-block/edit.js:995
 msgid "Chọn nhu cầu để xem khoảng chi phí ước tính ngay lập tức."
-msgstr ""
-
-#: block-gutenberg/quote-calculator-block/edit.js:179
-msgid "Bảng tính giá tương tác sẽ hiển thị ngoài trang với cấu hình đơn giá và hệ số ở thanh cài đặt bên phải."
 msgstr ""
 
 #: block-gutenberg/route-timeline-block/edit.js:45

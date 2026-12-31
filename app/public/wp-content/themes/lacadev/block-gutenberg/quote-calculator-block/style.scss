@@ -87,6 +87,17 @@
       &:focus-visible {
         @include ed-focus-ring;
       }
+
+      &--static {
+        cursor: default;
+        pointer-events: none;
+      }
+    }
+
+    &__chip-price {
+      margin-left: $edSpace2;
+      opacity: 0.72;
+      font-size: $edFsXs;
     }
 
     &__range-head {

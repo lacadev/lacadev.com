@@ -27395,3 +27395,125 @@ msgstr "Update packages are still verified with Ed25519 signature and SHA-256 on
 #, php-format
 msgid "Đã vượt giới hạn tải gói cập nhật ẩn danh (tối đa %d lần mỗi giờ)."
 msgstr "Anonymous update package download limit exceeded (maximum %d per hour)."
+
+msgid "Số trang thêm ngoài khung cơ bản"
+msgstr "Extra pages beyond base scope"
+
+msgid "Tính năng bổ sung"
+msgstr "Additional features"
+
+msgid "Tuỳ chọn thêm"
+msgstr "Additional options"
+
+#, php-format
+msgid "Cần làm gấp (×%s)"
+msgstr "Rush delivery (×%s)"
+
+#, php-format
+msgid "Khoảng %s triệu"
+msgstr "Approx. %sM VND"
+
+#, php-format
+msgid "Khoảng %s triệu / tháng"
+msgstr "Approx. %sM VND / month"
+
+#, js-format
+msgid "%s tr / tháng"
+msgstr "%sM / month"
+
+#, js-format
+msgid "%s tr"
+msgstr "%sM"
+
+msgid "Loại dự án mới"
+msgstr "New project type"
+
+msgid "Tháng"
+msgstr "Month"
+
+msgid "(Chưa đặt tên)"
+msgstr "(Untitled)"
+
+#, js-format
+msgid "Thanh kéo 0–%1$d trang · %2$s tr / trang"
+msgstr "Slider 0–%1$d pages · %2$sM / page"
+
+msgid "Mục đầu tiên trong danh sách sẽ được chọn sẵn ngoài trang."
+msgstr "The first item in the list is selected by default on the frontend."
+
+msgid "Giá thấp (triệu)"
+msgstr "Min price (M VND)"
+
+msgid "Giá cao (triệu)"
+msgstr "Max price (M VND)"
+
+msgid "Tính theo"
+msgstr "Billing unit"
+
+msgid "+ Thêm loại dự án"
+msgstr "+ Add project type"
+
+msgid "+ Thêm tính năng"
+msgstr "+ Add feature"
+
+msgid "Trang thêm"
+msgstr "Extra pages"
+
+msgid "Đơn giá mỗi trang (triệu)"
+msgstr "Price per extra page (M VND)"
+
+msgid "Số trang tối đa trên thanh kéo"
+msgstr "Max pages on slider"
+
+msgid "Nhập 0 để ẩn bước này."
+msgstr "Enter 0 to hide this step."
+
+msgid "Nhãn bước"
+msgstr "Step label"
+
+msgid "Hiện tuỳ chọn đa ngôn ngữ"
+msgstr "Show multilingual option"
+
+msgid "Nhãn đa ngôn ngữ"
+msgstr "Multilingual label"
+
+msgid "Hệ số nhân"
+msgstr "Multiplier"
+
+msgid "Hiện gói nhận diện đi kèm"
+msgstr "Show brand identity add-on"
+
+msgid "Nhãn gói nhận diện"
+msgstr "Brand identity label"
+
+msgid "Hiện tuỳ chọn làm gấp"
+msgstr "Show rush delivery option"
+
+msgid "Nhãn làm gấp"
+msgstr "Rush delivery label"
+
+#, php-format
+msgid "Từ %s triệu"
+msgstr "From %s M VND"
+
+#, php-format
+msgid "Từ %s triệu / tháng"
+msgstr "From %s M VND / month"
+
+#, php-format
+msgid "từ %s"
+msgstr "from %s"
+
+#, js-format
+msgid "từ %s tr"
+msgstr "from %s M"
+
+#, js-format
+msgid "từ %s tr / tháng"
+msgstr "from %s M / month"
+
+msgid "Để trống hoặc 0 để hiển thị \"Từ … triệu\"."
+msgstr "Leave empty or 0 to show \"From … M VND\"."
+
+msgid "Không giới hạn"
+msgstr "No upper limit"

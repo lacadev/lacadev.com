@@ -1,4 +1,12 @@
 ( function () {
+	const num = ( v, fallback ) => {
+		if ( v === undefined || v === null || v === '' ) {
+			return fallback;
+		}
+		const parsed = Number( v );
+		return Number.isNaN( parsed ) ? fallback : parsed;
+	};
+
 	const initQuoteCalc = ( root ) => {
 		if ( ! root || root.dataset.qcReady === '1' ) {
 			return;
@@ -45,21 +53,52 @@
 			rush: false,
 		};
 
-		const fmt = ( num ) => {
-			const rounded = Math.round( num * 10 ) / 10;
-			return Number.isInteger( rounded )
-				? String( rounded )
-				: String( rounded );
+		const fmt = ( n ) => {
+			const rounded = Math.round( n * 100 ) / 100;
+			return String( rounded );
 		};
 
-		const formatRange = ( min, max, unit ) => {
+		const formatAmount = ( minVal, maxVal, unitText, plus, isOpen ) => {
+			const a = fmt( minVal );
+			const prefix = plus ? '+' : '';
+			if ( isOpen ) {
+				const inner = `${ a } ${ unitText }`.trim();
+				const fromStr = ( i18n.fromAmount || 'từ %s' ).replace(
+					'%s',
+					inner
+				);
+				return `${ prefix }${ fromStr }`;
+			}
+			const b = fmt( maxVal );
+			if ( a === '0' && b === '0' ) {
+				return '';
+			}
+			const body = a === b ? a : `${ a }–${ b }`;
+			return `${ prefix }${ body } ${ unitText }`.trim();
+		};
+
+		const formatRange = ( min, max, unit, isOpen ) => {
+			const minStr = fmt( min );
+			if ( isOpen ) {
+				const fromTpl =
+					unit === 'month'
+						? i18n.rangeMonthFrom || '%s'
+						: i18n.rangeProjectFrom || '%s';
+				return fromTpl.replace( '%s', minStr );
+			}
+			const maxStr = fmt( max );
+			if ( minStr === maxStr ) {
+				const singleTpl =
+					unit === 'month'
+						? i18n.rangeMonthSingle || '%s'
+						: i18n.rangeProjectSingle || '%s';
+				return singleTpl.replace( '%s', minStr );
+			}
 			const tpl =
 				unit === 'month'
 					? i18n.rangeMonth || '%1$s – %2$s'
 					: i18n.rangeProject || '%1$s – %2$s';
-			return tpl
-				.replace( '%1$s', fmt( min ) )
-				.replace( '%2$s', fmt( max ) );
+			return tpl.replace( '%1$s', minStr ).replace( '%2$s', maxStr );
 		};
 
 		const compute = () => {
@@ -71,80 +110,106 @@
 					min: 0,
 					max: 0,
 					unit: 'project',
+					open: false,
 					lines: [],
 					projectLabel: '',
 				};
 			}
 
-			let min = Number( pt.min || 0 );
-			let max = Number( pt.max || 0 );
+			let min = num( pt.min, 0 );
+			let max = num( pt.max, 0 );
+			let open = Boolean( pt.open ) || ( min > 0 && max <= 0 );
 			const unit = pt.unit || 'project';
 			const mUnit = i18n.millionUnit || '';
+			const baseAmt = formatAmount( min, max, mUnit, false, open );
 			const lines = [
-				`${ i18n.baseLabel || '' } ${ pt.label } (${ fmt(
-					min
-				) }–${ fmt( max ) } ${ mUnit })`,
+				baseAmt
+					? `${ i18n.baseLabel || '' } ${ pt.label } (${ baseAmt })`
+					: `${ i18n.baseLabel || '' } ${ pt.label }`,
 			];
 
 			if ( state.extraPages > 0 ) {
-				const add =
-					state.extraPages * Number( config.extraPagePrice || 1 );
+				const add = state.extraPages * num( config.extraPagePrice, 1 );
 				min += add;
 				max += add;
+				const addAmt = formatAmount( add, add, mUnit, true, false );
 				lines.push(
-					`${ i18n.extraPagesLabel || '' } +${
-						state.extraPages
-					} (+${ fmt( add ) } ${ mUnit })`
+					addAmt
+						? `${ i18n.extraPagesLabel || '' } +${
+								state.extraPages
+						  } (${ addAmt })`
+						: `${ i18n.extraPagesLabel || '' } +${
+								state.extraPages
+						  }`
 				);
 			}
 
 			features.forEach( ( f ) => {
 				if ( state.features.has( f.key ) ) {
-					const fMin = Number( f.min || 0 );
-					const fMax = Number( f.max || 0 );
+					const fMin = num( f.min, 0 );
+					const fMax = num( f.max, 0 );
+					const fOpen =
+						Boolean( f.open ) || ( fMin > 0 && fMax <= 0 );
+					if ( fOpen ) {
+						open = true;
+					}
 					min += fMin;
 					max += fMax;
+					const fAmt = formatAmount( fMin, fMax, mUnit, true, fOpen );
 					lines.push(
-						`${ i18n.featurePrefix || '' } ${ f.label } (+${ fmt(
-							fMin
-						) }–${ fmt( fMax ) } ${ mUnit })`
+						fAmt
+							? `${ i18n.featurePrefix || '' } ${
+									f.label
+							  } (${ fAmt })`
+							: `${ i18n.featurePrefix || '' } ${ f.label }`
 					);
 				}
 			} );
 
 			if ( state.branding ) {
-				const bMin = Number( config.brandingMin || 8 );
-				const bMax = Number( config.brandingMax || 15 );
+				const bMin = num( config.brandingMin, 8 );
+				const bMax = num( config.brandingMax, 15 );
+				const bOpen =
+					Boolean( config.brandingOpen ) || ( bMin > 0 && bMax <= 0 );
+				if ( bOpen ) {
+					open = true;
+				}
 				min += bMin;
 				max += bMax;
+				const bAmt = formatAmount( bMin, bMax, mUnit, true, bOpen );
 				lines.push(
-					`${ i18n.brandingLabel || '' } +${ fmt( bMin ) }–${ fmt(
-						bMax
-					) } ${ mUnit }`
+					bAmt
+						? `${ i18n.brandingLabel || '' } ${ bAmt }`
+						: ( i18n.brandingLabel || '' ).replace( /:\s*$/, '' )
 				);
 			}
 
 			if ( state.multilingual ) {
-				const mult = Number( config.multilingualMultiplier || 1.25 );
+				const mult = num( config.multilingualMultiplier, 1.25 );
 				min *= mult;
 				max *= mult;
 				lines.push( `${ i18n.multiLabel || '' } ×${ fmt( mult ) }` );
 			}
 
 			if ( state.rush ) {
-				const mult = Number( config.rushMultiplier || 1.3 );
+				const mult = num( config.rushMultiplier, 1.3 );
 				min *= mult;
 				max *= mult;
 				lines.push( `${ i18n.rushLabel || '' } ×${ fmt( mult ) }` );
 			}
 
-			return { min, max, unit, lines, projectLabel: pt.label };
+			return { min, max, unit, open, lines, projectLabel: pt.label };
 		};
 
 		const render = () => {
 			const res = compute();
 			if ( totalEl ) {
-				totalEl.textContent = formatRange( res.min, res.max, res.unit );
+				totalEl.textContent = formatRange(
+					res.min,
+					res.max,
+					res.unit,
+					res.open
+				);
 			}
 			if ( breakdownEl ) {
 				breakdownEl.innerHTML = '';
@@ -257,7 +322,7 @@
 						fd.append( 'project_type', res.projectLabel );
 						fd.append(
 							'estimate',
-							formatRange( res.min, res.max, res.unit )
+							formatRange( res.min, res.max, res.unit, res.open )
 						);
 						fd.append( 'summary', res.lines.join( '\n' ) );
 						fd.append( 'page_url', window.location.href );

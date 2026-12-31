@@ -140,6 +140,7 @@ class AITranslationParser
                 'linktarget', 'target', 'align', 'quotealign', 'quotefontfamily',
                 'quotefontsize', 'quotefontsizetablet', 'quotefontsizemobile',
                 'asidetype', 'number', 'year', 'color', 'mode', 'type', 'months',
+                'key', 'min', 'max', 'unit',
             ];
             foreach ($value as $k => $v) {
                 if (in_array(strtolower((string) $k), $nonTranslatableKeys, true)) {
