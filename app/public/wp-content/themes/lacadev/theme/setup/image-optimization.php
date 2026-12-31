@@ -177,37 +177,51 @@ function lacadev_generate_webp_image($source_path, $destination_path) {
     if (!file_exists($source_path)) {
         return false;
     }
-    
+
     // Load image based on type
     $image = false;
-    $info = getimagesize($source_path);
+    $info  = @getimagesize($source_path);
+    if ($info === false || empty($info['mime'])) {
+        return false;
+    }
     $mime = $info['mime'];
-    
+
     switch ($mime) {
         case 'image/jpeg':
             $image = @imagecreatefromjpeg($source_path);
             break;
         case 'image/png':
             $image = @imagecreatefrompng($source_path);
-            // Preserve transparency
-            imagealphablending($image, false);
-            imagesavealpha($image, true);
+            if ($image !== false) {
+                if (!imageistruecolor($image)) {
+                    imagepalettetotruecolor($image);
+                }
+                imagealphablending($image, false);
+                imagesavealpha($image, true);
+            }
             break;
         case 'image/gif':
             $image = @imagecreatefromgif($source_path);
+            if ($image !== false) {
+                if (!imageistruecolor($image)) {
+                    imagepalettetotruecolor($image);
+                }
+                imagealphablending($image, false);
+                imagesavealpha($image, true);
+            }
             break;
     }
-    
+
     if ($image === false) {
         return false;
     }
-    
+
     // Generate WebP with 75% quality
     $result = imagewebp($image, $destination_path, 75);
-    
+
     // Free memory
     imagedestroy($image);
-    
+
     return $result;
 }
 
