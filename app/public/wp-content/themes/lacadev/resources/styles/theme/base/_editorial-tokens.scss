@@ -13,6 +13,7 @@
   --ed-rule: #121212; /* 2px section/footer divider */
   --ed-paper: #ffffff;
   --ed-paper-alt: #f7f7f5;
+  --ed-media-logo-bg: #efeee9;
   --ed-accent: #e8792b; /* hover link underline, active menu underline, focus ring */
   --ed-accent-text: #b85a16; /* >= 4.5:1 WCAG AA on white */
   --ed-tip-bg: #fdf1e7;
@@ -144,6 +145,7 @@ html[data-theme="dark"] {
   --ed-rule: #f2f0ec;
   --ed-paper: #141413;
   --ed-paper-alt: #1d1c1a;
+  --ed-media-logo-bg: #e9e7e1; /* keep light surface in dark mode so dark logos remain legible */
   --ed-accent-text: #f0a066;
   --ed-tip-bg: #2a2017;
   --ed-band: #0b0b0a;

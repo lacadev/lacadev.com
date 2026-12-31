@@ -293,6 +293,24 @@ class case_study extends \App\Abstracts\AbstractPostType
                     ->set_width(50)
                     ->set_attribute('placeholder', 'WordPress, WooCommerce, SePay')
                     ->set_help_text(__('Ngăn cách bằng dấu phẩy.', 'laca')),
+                Field::make('select', 'cs_thumb_style', __('Kiểu ảnh đại diện', 'laca'))
+                    ->set_width(50)
+                    ->set_options([
+                        'photo' => __('Ảnh chụp — lấp đầy khung', 'laca'),
+                        'logo'  => __('Logo / ảnh nền trong suốt — căn giữa, có lề', 'laca'),
+                    ])
+                    ->set_default_value('photo')
+                    ->set_help_text(__('Chọn "Logo" khi ảnh đại diện là logo hoặc PNG nền trong suốt/nền trắng.', 'laca')),
+                Field::make('color', 'cs_thumb_bg', __('Màu nền khung logo', 'laca'))
+                    ->set_width(50)
+                    ->set_conditional_logic([
+                        [
+                            'field'   => 'cs_thumb_style',
+                            'value'   => 'logo',
+                            'compare' => '=',
+                        ],
+                    ])
+                    ->set_help_text(__('Để trống dùng nền mặc định. Ảnh logo nền trắng sẽ tự hoà vào nền sáng; với nền tối hãy dùng logo PNG nền trong suốt.', 'laca')),
                 Field::make('textarea', 'cs_outcome', __('Kết quả nổi bật', 'laca'))
                     ->set_rows(2)
                     ->set_attribute('maxLength', '180')

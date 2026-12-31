@@ -27517,3 +27517,21 @@ msgstr "Leave empty or 0 to show \"From … M VND\"."
 
 msgid "Không giới hạn"
 msgstr "No upper limit"
+
+msgid "Kiểu ảnh đại diện"
+msgstr "Featured image style"
+
+msgid "Ảnh chụp — lấp đầy khung"
+msgstr "Photo — fill frame"
+
+msgid "Logo / ảnh nền trong suốt — căn giữa, có lề"
+msgstr "Logo / transparent PNG — centered with padding"
+
+msgid "Chọn \"Logo\" khi ảnh đại diện là logo hoặc PNG nền trong suốt/nền trắng."
+msgstr "Choose \"Logo\" when the featured image is a logo or transparent/white-background PNG."
+
+msgid "Màu nền khung logo"
+msgstr "Logo frame background color"
+
+msgid "Để trống dùng nền mặc định. Ảnh logo nền trắng sẽ tự hoà vào nền sáng; với nền tối hãy dùng logo PNG nền trong suốt."
+msgstr "Leave empty to use the default background. White-background logos blend into light backgrounds automatically; for dark backgrounds, use a transparent PNG logo."

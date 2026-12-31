@@ -234,10 +234,12 @@ if (function_exists('laca_cs_scrub_client_html') && !empty($meta['anonymous'])) 
         </div>
     </header>
 
-    <?php if ($thumb_id > 0 && function_exists('getResponsivePostThumbnail')) : ?>
+    <?php if ($thumb_id > 0 && function_exists('getResponsivePostThumbnail')) :
+        $cover_frame = function_exists('laca_cs_media_frame') ? laca_cs_media_frame($post_id) : ['class' => '', 'style' => ''];
+        ?>
         <div class="ed-cs-cover">
             <div class="ed-wrap">
-                <div class="ed-media ed-media--16x9 ed-cs-cover__media">
+                <div class="ed-media ed-media--16x9 ed-cs-cover__media<?php echo esc_attr($cover_frame['class']); ?>"<?php echo $cover_frame['style']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper ?>>
                     <?php
                     echo getResponsivePostThumbnail($post_id, 'large', [
                         'alt'           => $title,

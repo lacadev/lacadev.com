@@ -411,7 +411,8 @@ if (!function_exists('laca_ed_post_card')) {
             }
 
             if ($thumb_id > 0 && function_exists('getResponsivePostThumbnail')) {
-                $media_html = '<div class="ed-media ed-media--4x3 ed-card__media">'
+                $cs_frame   = function_exists('laca_cs_media_frame') ? laca_cs_media_frame($post_id) : ['class' => '', 'style' => ''];
+                $media_html = '<div class="ed-media ed-media--4x3 ed-card__media' . esc_attr($cs_frame['class']) . '"' . $cs_frame['style'] . '>'
                     . getResponsivePostThumbnail($post_id, $image_size, $img_attrs)
                     . '</div>';
             } else {
@@ -1678,6 +1679,83 @@ if (!function_exists('laca_ed_logo_data')) {
             'dark_url'  => $dark_url,
             'width'     => $width,
             'height'    => $height,
+        ];
+    }
+}
+
+if (!function_exists('laca_cs_hex_is_light')) {
+    /**
+     * Check whether a sanitized 3- or 6-digit hex color is light enough for multiply blending.
+     * Uses linear relative luminance (0.2126*R + 0.7152*G + 0.0722*B) on 0..1 channels.
+     */
+    function laca_cs_hex_is_light(string $hex): bool
+    {
+        $h = ltrim(trim($hex), '#');
+        if (strlen($h) === 3) {
+            $h = $h[0] . $h[0] . $h[1] . $h[1] . $h[2] . $h[2];
+        }
+        if (strlen($h) !== 6 || !ctype_xdigit($h)) {
+            return true;
+        }
+
+        $r = hexdec(substr($h, 0, 2)) / 255.0;
+        $g = hexdec(substr($h, 2, 2)) / 255.0;
+        $b = hexdec(substr($h, 4, 2)) / 255.0;
+
+        return (0.2126 * $r + 0.7152 * $g + 0.0722 * $b) >= 0.6;
+    }
+}
+
+if (!function_exists('laca_cs_media_frame')) {
+    /**
+     * Build extra class and inline style attributes for a `case_study` thumbnail frame.
+     * Always applies `.ed-media--framed` for case studies; adds `.ed-media--logo`, optional
+     * `--ed-media-bg`, and `.ed-media--logo-blend` (for default or light custom backgrounds)
+     * when `cs_thumb_style` is set to `logo`.
+     *
+     * @param int $post_id Case study post ID.
+     * @return array{class:string,style:string}
+     */
+    function laca_cs_media_frame(int $post_id): array
+    {
+        if ($post_id <= 0) {
+            return ['class' => ' ed-media--framed', 'style' => ''];
+        }
+
+        $raw_style = function_exists('carbon_get_post_meta')
+            ? carbon_get_post_meta($post_id, 'cs_thumb_style')
+            : '';
+        if (!is_string($raw_style) || $raw_style === '') {
+            $raw_style = (string) get_post_meta($post_id, '_cs_thumb_style', true);
+        }
+        $thumb_style = in_array($raw_style, ['photo', 'logo'], true) ? $raw_style : 'photo';
+
+        $class = ' ed-media--framed';
+        $style = '';
+
+        if ($thumb_style === 'logo') {
+            $class .= ' ed-media--logo';
+
+            $raw_bg = function_exists('carbon_get_post_meta')
+                ? carbon_get_post_meta($post_id, 'cs_thumb_bg')
+                : '';
+            if (!is_string($raw_bg) || $raw_bg === '') {
+                $raw_bg = (string) get_post_meta($post_id, '_cs_thumb_bg', true);
+            }
+            $hex = sanitize_hex_color(trim($raw_bg));
+            if (is_string($hex) && $hex !== '') {
+                $style = ' style="' . esc_attr('--ed-media-bg:' . $hex) . '"';
+                if (laca_cs_hex_is_light($hex)) {
+                    $class .= ' ed-media--logo-blend';
+                }
+            } else {
+                $class .= ' ed-media--logo-blend';
+            }
+        }
+
+        return [
+            'class' => $class,
+            'style' => $style,
         ];
     }
 }

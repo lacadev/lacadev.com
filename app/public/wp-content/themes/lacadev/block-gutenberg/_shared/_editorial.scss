@@ -315,6 +315,40 @@ section.ed-section,
     aspect-ratio: 16 / 10;
   }
 
+  &--framed {
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--ed-line);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+  }
+
+  &--logo {
+    background-color: var(--ed-media-bg, var(--ed-media-logo-bg));
+
+    picture {
+      width: 100%;
+      height: 100%;
+    }
+
+    img {
+      object-fit: contain;
+      padding: 8%;
+      box-sizing: border-box;
+    }
+  }
+
+  &--logo-blend {
+    isolation: isolate;
+
+    img {
+      mix-blend-mode: multiply;
+    }
+  }
+
   &--empty {
     background-color: $edPaperAlt;
 

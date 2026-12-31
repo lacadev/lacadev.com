@@ -167,11 +167,12 @@ $anchor_attr = !empty($attributes['anchor'])
 
                 $meta_parts = array_values(array_filter([$client, $year], static fn($s) => $s !== ''));
                 $has_thumb  = has_post_thumbnail($pid);
+                $cs_frame   = function_exists('laca_cs_media_frame') ? laca_cs_media_frame($pid) : ['class' => '', 'style' => ''];
                 ?>
                 <article class="cs-showcase__row">
                     <?php if ($has_thumb) : ?>
                         <a
-                            class="cs-showcase__media ed-media ed-media--16x9"
+                            class="cs-showcase__media ed-media ed-media--16x9<?php echo esc_attr($cs_frame['class']); ?>"<?php echo $cs_frame['style']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper ?>
                             href="<?php echo esc_url($permalink); ?>"
                             tabindex="-1"
                             aria-hidden="true"

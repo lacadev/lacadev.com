@@ -181,11 +181,14 @@ $anchor_attr = !empty($attributes['anchor'])
                             : get_post_meta($pid, '_quick_view_img', true);
                         $qv_id  = absint($raw_qv);
                     }
+                    $cs_frame = (get_post_type($pid) === 'case_study' && function_exists('laca_cs_media_frame'))
+                        ? laca_cs_media_frame($pid)
+                        : ['class' => '', 'style' => ''];
                 ?>
                     <article class="work-sc__card">
                         <a class="work-sc__link" href="<?php echo esc_url($permalink); ?>">
                             <?php if ($thumb_id > 0 && function_exists('getResponsivePostThumbnail')) : ?>
-                                <div class="ed-media ed-media--4x3">
+                                <div class="ed-media ed-media--4x3<?php echo esc_attr($cs_frame['class']); ?>"<?php echo $cs_frame['style']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper ?>>
                                     <?php
                                     echo getResponsivePostThumbnail($pid, 'tablet', [
                                         'alt'             => '',
@@ -196,7 +199,7 @@ $anchor_attr = !empty($attributes['anchor'])
                                     ?>
                                 </div>
                             <?php elseif ($qv_id > 0 && function_exists('getResponsiveImage')) : ?>
-                                <div class="ed-media ed-media--4x3">
+                                <div class="ed-media ed-media--4x3<?php echo esc_attr($cs_frame['class']); ?>"<?php echo $cs_frame['style']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper ?>>
                                     <?php
                                     echo getResponsiveImage($qv_id, 'tablet', [
                                         'alt'             => '',
